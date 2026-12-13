@@ -44,7 +44,8 @@
       var i = out.lastIndexOf('<div class="btns">');
       out = i < 0 ? out + c : out.slice(0, i) + c + out.slice(i);
     }
-    return lang === 'ar' ? ar5txt(out) : out;
+    if (lang === 'ar') return ar5txt(out).replace(/ dir="ltr"/g, ' dir="rtl"');
+    return out;
   };
 
   secHtml = function(a){
