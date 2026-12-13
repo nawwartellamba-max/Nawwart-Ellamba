@@ -27,7 +27,7 @@
 })();
 (function () {
   var ev = null, box = null;
-  function hide() { if (box) { box.remove(); box = null; } }
+  function hide() { if (box) { box.remove(); box = null; } document.body.style.paddingBottom = ''; }
   window.addEventListener('beforeinstallprompt', function (e) {
     e.preventDefault(); ev = e; hide();
     box = document.createElement('button'); box.type = 'button'; box.className = 'pwa-install';
@@ -35,6 +35,7 @@
     box.textContent = '\u062b\u0628\u0651\u062a\u064a \u0643\u062a\u0637\u0628\u064a\u0642 \u2022 Install app';
     box.addEventListener('click', function () { var p = ev; ev = null; hide(); if (p) p.prompt(); });
     document.body.appendChild(box);
+    document.body.style.paddingBottom = '84px';
   });
   window.addEventListener('appinstalled', hide);
 })();
