@@ -78,7 +78,7 @@
         return '<a href="#" class="card" style="--c:' + COL[(i) % COL.length] + '" data-act="go:g6u' + u.n + '"><b class="ico num">' + u.n + '</b><strong>' + esc(tt(u.t)) + '</strong><span>' +
           esc(cntTxt(u.l.length, lang === 'ar') + ' • ' + qTxt(qs, lang === 'ar')) + '</span></a>';
       }).join('') + '</div>' +
-      '<div class="btns" style="margin-top:18px"><button type="button" class="btn primary" data-g6final>' + w('امتحان آخر المنهج', 'End-of-curriculum exam') + '</button></div>' +
+      '<div class="btns" style="margin-top:18px"><button type="button" class="btn primary" data-g6final onclick="if(window.g6Final){window.g6Final();}return false;">' + w('امتحان آخر المنهج', 'End-of-curriculum exam') + '</button></div>' +
       '<div class="note"><strong>' + w('امتحان آخر المنهج', 'End-of-curriculum exam') + '</strong><br>' + esc(w('أسئلة من كل دروس الصف السادس: ٣ أسئلة من كل درس على الأقل.', 'Questions from every Grade 6 lesson: at least 3 per lesson.')) + '</div>';
   }
   var COL = ['#19b5a5', '#f08a24', '#7c5cff', '#e8554e', '#2f8fe0', '#9a6a43', '#19b5a5', '#f08a24', '#7c5cff', '#e8554e'];
@@ -247,6 +247,7 @@
     }
   });
 
+  window.g6Final = function () { view = 'g6final'; render(); window.scrollTo(0, 0); };
   if (typeof render2 !== 'function') window.render2 = function () { var y = window.scrollY; render(); window.scrollTo(0, y); };
   var xs = document.createElement('script');
   xs.src = 'g6x.js';
