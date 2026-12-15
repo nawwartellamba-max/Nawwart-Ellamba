@@ -22,6 +22,19 @@
     return { n: n, q: q };
   }
 
+  function pluralAr(n, one, two, few, many) {
+    if (n === 1) return one;
+    if (n === 2) return two;
+    if (n >= 3 && n <= 10) return n + ' ' + few;
+    return n + ' ' + many;
+  }
+  function cntTxt(n, isAr) {
+    return isAr ? pluralAr(n, 'درس', 'درسان', 'دروس', 'درسًا') : (n === 1 ? '1 lesson' : n + ' lessons');
+  }
+  function qTxt(n, isAr) {
+    return isAr ? pluralAr(n, 'سؤال', 'سؤالان', 'أسئلة', 'سؤالًا') : (n === 1 ? '1 question' : n + ' questions');
+  }
+
   /* ---------- نصوص الواجهة ---------- */
   function w(ar, en) { return lang === 'ar' ? ar : en; }
 
@@ -59,11 +72,11 @@
   /* ---------- شاشة الفصل ---------- */
   function gradeHtml6() {
     var c = cnt();
-    return '<h2>' + esc(gname('g6')) + '</h2><div class="sub">' + esc(w(c.n + ' درسًا في ' + G.length + ' فصول • ' + c.q + ' سؤالًا', c.n + ' lessons in ' + G.length + ' chapters • ' + c.q + ' questions')) + '</div><div class="grid">' +
+    return '<h2>' + esc(gname('g6')) + '</h2><div class="sub">' + esc(cntTxt(c.n, lang === 'ar') + w(' في ' + G.length + ' فصول • ', ' in ' + G.length + ' chapters • ') + qTxt(c.q, lang === 'ar')) + '</div><div class="grid">' +
       G.map(function (u, i) {
         var qs = 0; u.l.forEach(function (l) { qs += (l.q || []).length; });
         return '<a href="#" class="card" style="--c:' + COL[(i) % COL.length] + '" data-act="go:g6u' + u.n + '"><b class="ico num">' + u.n + '</b><strong>' + esc(tt(u.t)) + '</strong><span>' +
-          esc(w(u.l.length + ' دروس • ' + qs + ' سؤال', u.l.length + ' lessons • ' + qs + ' questions')) + '</span></a>';
+          esc(cntTxt(u.l.length, lang === 'ar') + ' • ' + qTxt(qs, lang === 'ar')) + '</span></a>';
       }).join('') + '</div>';
   }
   var COL = ['#19b5a5', '#f08a24', '#7c5cff', '#e8554e', '#2f8fe0', '#9a6a43', '#19b5a5', '#f08a24', '#7c5cff', '#e8554e'];
@@ -74,7 +87,7 @@
     u.l.forEach(function (l, j) {
       var q = (l.q || []).length;
       out += '<a href="#" class="card" style="--c:' + COL[i % COL.length] + '" data-act="go:' + l.id + '"><b class="ico num">' + (j + 1) + '</b><strong>' + esc(tt(l.t)) + '</strong><span>' +
-        esc(w('شرح + ' + (l.sim ? 'تجربة + ' : '') + 'اختبار (' + q + ' سؤال)', 'Explanation + ' + (l.sim ? 'experiment + ' : '') + 'quiz (' + q + ' questions)')) + '</span></a>';
+        esc(w('شرح + ' + (l.sim ? 'تجربة + ' : '') + 'اختبار (' + qTxt(q, true) + ')', 'Explanation + ' + (l.sim ? 'experiment + ' : '') + 'quiz (' + qTxt(q, false) + ')')) + '</span></a>';
     });
     return out + '</div><div class="btns">' + btn(w('العودة إلى الفصول', 'Back to chapters'), 'go:g6') + '</div>';
   }
@@ -145,7 +158,7 @@
     var out = prevStage(s);
     if (s !== 'primary' || !G.length) return out;
     var c = cnt();
-    return out.replace(/(data-act="go:g6">[\s\S]*?<span>)[^<]*(<\/span>)/, '$1' + esc(w(G.length + ' فصول • ' + c.n + ' درسًا', G.length + ' chapters • ' + c.n + ' lessons')) + '$2');
+    return out.replace(/(data-act="go:g6">[\s\S]*?<span>)[^<]*(<\/span>)/, '$1' + esc(w(G.length + ' فصول • ' + cntTxt(c.n, true), G.length + ' chapters • ' + cntTxt(c.n, false))) + '$2');
   };
 
   crumbs = function () {
