@@ -4,3 +4,11 @@
 main h2,main p,main li,main h3,.intro,.foot,h1{text-shadow:0 0 6px #fffe,0 0 3px #fff}
 .hero h2{text-shadow:0 2px 0 #00000026}
 .pgn,blockquote small,.note small,.result small,.wn{display:none}
+
+/* شخصية اللمبة جوه الامتحان */
+.qhead{display:flex;align-items:center;gap:12px;margin:6px 0 14px}
+.qhead .qq{margin:0;flex:1}
+.qbulb{flex:none;width:72px;height:72px;border-radius:50%;object-fit:cover;background:#e9f8f6;border:3px solid #cfe9e6;box-shadow:0 3px 0 #d8ece9}
+.qbulb.happy{border-color:#ffd34d;box-shadow:0 3px 0 #f0c53a}
+.qbulb.sad{border-color:#f3b6ba;box-shadow:0 3px 0 #e9a5a9}
+@media(max-width:600px){.qbulb{width:60px;height:60px}.qhead{gap:10px}}
