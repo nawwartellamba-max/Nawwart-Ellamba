@@ -9,6 +9,15 @@
   var SIM = window.P1SIM = window.P1SIM || {};
   var ST = window.P1STATE = window.P1STATE || { sim: {}, tab: {} };
   var EXU = { n: '\u2605', t: { ar: 'امتحان آخر المنهج', en: 'End-of-term exam' } };
+  /* أسماء صفوف المرحلة الإعدادية بالإنجليزي: Prep 1/2/3 بدل Grade 1/2/3 */
+  var prevGname = gname;
+  gname = function (g) {
+    if (g === 'p1' || g === 'p2' || g === 'p3') {
+      var ar = { p1: 'الصف الأول', p2: 'الصف الثاني', p3: 'الصف الثالث' };
+      return lang === 'ar' ? ar[g] : 'Prep ' + g.slice(1);
+    }
+    return prevGname(g);
+  };
   function exam() {
     return { id: 'p1exam', t: { ar: 'امتحان شامل على المنهج كله', en: 'Full exam on the whole curriculum' },
       q: window.P1EXAM || [] };
