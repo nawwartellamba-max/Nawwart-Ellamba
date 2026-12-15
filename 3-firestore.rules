@@ -1,0 +1,66 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+    function isTeacher() {
+      return signedIn() && request.auth.token.email == 'nawwartellamba@gmail.com';
+    }
+    function isSelf(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+    function anyStr(v, max) {
+      return v is string && v.size() <= max;
+    }
+    function okStr(v, max) {
+      return v is string && v.size() > 0 && v.size() <= max;
+    }
+    function profileNameMatches() {
+      return get(/databases/$(database)/documents/students/$(request.auth.uid)).data.name == request.resource.data.name;
+    }
+    function validResult() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['uid','name','examId','exam','chapter','level','lang','score','total','correct','wrong','percent','seconds','a','wt','createdAt'])
+        && okStr(d.name, 40)
+        && okStr(d.examId, 60)
+        && okStr(d.exam, 200)
+        && anyStr(d.chapter, 90)
+        && anyStr(d.level, 40)
+        && anyStr(d.lang, 4)
+        && d.score is int && d.total is int && d.total > 0 && d.total <= 200
+        && d.score >= 0 && d.score <= d.total
+        && d.correct is int && d.wrong is int && d.correct + d.wrong == d.total
+        && d.percent is int && d.percent >= 0 && d.percent <= 100
+        && d.seconds is int && d.seconds >= 0 && d.seconds <= 86400
+        && d.a is list && d.a.size() <= 200
+        && d.wt is list && d.wt.size() <= 60
+        && d.createdAt == request.time;
+    }
+
+    // الطلبة: كل طالب بيقرأ ويكتب ملفه هو بس. المدرس بيقرأ الكل.
+    match /students/{uid} {
+      allow get: if isSelf(uid) || isTeacher();
+      allow list: if isTeacher();
+      allow create: if isSelf(uid)
+        && request.resource.data.keys().hasOnly(['name', 'key', 'createdAt', 'lastSeen'])
+        && okStr(request.resource.data.name, 40)
+        && okStr(request.resource.data.key, 80)
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.lastSeen == request.time;
+      allow update: if isSelf(uid)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lastSeen'])
+        && request.resource.data.lastSeen == request.time;
+      allow delete: if isTeacher();
+    }
+
+    // النتائج: الطالب بيضيف نتيجته بس، وبيقرأ نتايجه بس. مفيش تعديل ولا مسح للطالب.
+    match /results/{id} {
+      allow get: if signedIn() && (resource.data.uid == request.auth.uid || isTeacher());
+      allow list: if signedIn() && (resource.data.uid == request.auth.uid || isTeacher());
+      allow create: if isSelf(request.resource.data.uid) && validResult() && profileNameMatches();
+      allow update, delete: if isTeacher();
+    }
+  }
+}
