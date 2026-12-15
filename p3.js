@@ -107,8 +107,8 @@
     var tab = ST.tab[l.id] || (l.id === 'p3exam' ? 'quiz' : 'explain');
     var qn = (l.q || []).length;
     var out = '<div class="hero" style="--c:' + c + '"><b class="ico big num">' + u.n + '</b><div><div class="sub">' + esc(tt(u.t)) + '</div><h2>' + esc(tt(l.t)) + '</h2></div></div>' +
-      '<div class="tabs"><button type="button" class="' + (tab === 'explain' ? 'on' : '') + '" data-p3tab="explain">' + w('الشرح', 'Explanation') + '</button>' +
-      '<button type="button" class="' + (tab === 'quiz' ? 'on' : '') + '" data-p3tab="quiz">' + esc(w('اختبر نفسك', 'Quiz')) + ' (' + qn + ')</button></div>';
+      (l.id === 'p3exam' ? '' : '<div class="tabs"><button type="button" class="' + (tab === 'explain' ? 'on' : '') + '" data-p3tab="explain">' + w('الشرح', 'Explanation') + '</button>' +
+      '<button type="button" class="' + (tab === 'quiz' ? 'on' : '') + '" data-p3tab="quiz">' + esc(w('اختبر نفسك', 'Quiz')) + ' (' + qn + ')</button></div>');
     if (tab === 'quiz') {
       out += '<div class="sim">' + quizHtml(l.id).replace(/<p>[^<]*<small>\([^<]*\)<\/small><\/p>/g, '') + '</div>' +
         '<div class="btns">' + btn(w('العودة إلى الدروس', 'Back to lessons'), (l.id === 'p3exam') ? 'go:p3' : 'go:p3u' + u.n) + '</div>';
