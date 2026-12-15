@@ -9,7 +9,7 @@
   var SIM = window.G6SIM = window.G6SIM || {};
   var ST = window.G6STATE = window.G6STATE || { sim: {}, tab: {} };
 
-  function isG6(v) { return v === 'g6' || /^g6[u-]/.test(String(v)); }
+  function isG6(v) { return v === 'g6' || v === 'g6final' || /^g6[u-]/.test(String(v)); }
   function unit(id) { var m = /^g6u(\d+)$/.exec(id); return m ? G[+m[1] - 1] : null; }
   function lesson(id) {
     for (var i = 0; i < G.length; i++) for (var j = 0; j < G[i].l.length; j++) if (G[i].l[j].id === id) return { u: G[i], l: G[i].l[j] };
