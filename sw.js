@@ -1,6 +1,8 @@
-var V = 'nl-v3';
+var V = 'nl-v4';
 var SHELL = ['./', 'index.html', 'style.css', 'manifest.webmanifest', 'icon.svg', 'icon-32.png', 'icon-192.png', 'icon-512.png', 'nl-bulb-think.png', 'nl-bulb-happy.png', 'nl-bulb-sad.png', 'nl-bulb-logo.png', 'downloads.json'];
 for (var i = 1; i <= 29; i++) SHELL.push('s' + (i < 10 ? '0' : '') + i + '.js');
+SHELL.push('g6.js');
+for (var g = 1; g <= 10; g++) SHELL.push('g6c' + g + '.js');
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(V).then(function (c) {
     return Promise.all(SHELL.map(function (u) { return c.add(new Request(u, { cache: 'reload' })).catch(function () {}); }));
