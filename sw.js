@@ -1,5 +1,5 @@
-var V = 'nl-v1';
-var SHELL = ['./', 'index.html', 'style.css', 'manifest.webmanifest', 'icon.svg', 'IMG-20261126-WA0016.jpg', 'downloads.json'];
+var V = 'nl-v2';
+var SHELL = ['./', 'index.html', 'style.css', 'manifest.webmanifest', 'icon.svg', 'icon-32.png', 'icon-192.png', 'icon-512.png', 'nl-bulb-think.png', 'nl-bulb-happy.png', 'nl-bulb-sad.png', 'downloads.json'];
 for (var i = 1; i <= 29; i++) SHELL.push('s' + (i < 10 ? '0' : '') + i + '.js');
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(V).then(function (c) {
