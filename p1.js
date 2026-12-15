@@ -101,8 +101,8 @@
 
   /* ---------- شاشة الدرس ---------- */
   function lessonHtml6(x) {
-    var u = x.u, l = x.l, i = u.n - 1, c = COL[i % COL.length];
-    var tab = ST.tab[l.id] || 'explain';
+    var u = x.u, l = x.l, i = u.n - 1, c = (l.id === 'p1exam') ? '#ffb400' : COL[i % COL.length];
+    var tab = ST.tab[l.id] || (l.id === 'p1exam' ? 'quiz' : 'explain');
     var qn = (l.q || []).length;
     var out = '<div class="hero" style="--c:' + c + '"><b class="ico big num">' + u.n + '</b><div><div class="sub">' + esc(tt(u.t)) + '</div><h2>' + esc(tt(l.t)) + '</h2></div></div>' +
       '<div class="tabs"><button type="button" class="' + (tab === 'explain' ? 'on' : '') + '" data-p1tab="explain">' + w('الشرح', 'Explanation') + '</button>' +
