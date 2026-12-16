@@ -143,27 +143,52 @@
     ]
   });
 
-  window.P1SIM.photoResp = function (st, isAr) {
-    var mode = st.md || 'photo';
-    var photo = mode === 'photo';
-    var svg = '<div class="stage" dir="ltr"><svg viewBox="0 0 320 180" role="img"><rect width="320" height="180" fill="#eef7fb" rx="14"/>' +
-      (photo ? '<circle cx="60" cy="40" r="20" fill="#ffc83d"/><text x="60" y="45" font-size="11" text-anchor="middle" fill="#7a5232">' + (isAr ? 'ضوء' : 'light') + '</text>'
-        : '<rect x="40" y="28" width="40" height="26" rx="8" fill="#e8554e"/><text x="60" y="46" font-size="10" text-anchor="middle" fill="#fff">O2</text>') +
-      '<rect x="120" y="60" width="80" height="60" rx="12" fill="#3aa757" opacity=".8"/><text x="160" y="96" font-size="12" fill="#fff" text-anchor="middle">' + (photo ? (isAr ? 'كلوروبلاست' : 'chloroplast') : (isAr ? 'ميتوكوندريا' : 'mitochondrion')) + '</text>' +
-      '<text x="160" y="40" font-size="12" text-anchor="middle" fill="#251f21">' + (photo ? 'CO2 + H2O' : 'C6H12O6 + O2') + '</text>' +
-      '<text x="160" y="152" font-size="12" text-anchor="middle" fill="#251f21">' + (photo ? 'C6H12O6 + O2' : 'CO2 + H2O + ' + (isAr ? 'طاقة' : 'energy')) + '</text>' +
-      '<path d="M160 50 v10" stroke="#251f21" stroke-width="2" marker-end="url(#ar)"/><path d="M160 120 v20" stroke="#251f21" stroke-width="2" marker-end="url(#ar)"/>' +
-      '<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#251f21"/></marker></defs></svg></div>';
-    return '<div class="sim"><p class="simtitle">' + (isAr ? 'جرّب: البناء الضوئي والتنفس الخلوي' : 'Try it: photosynthesis and cellular respiration') + '</p>' +
-      '<div class="crow" role="group">' +
-      '<button type="button" class="opt' + (photo ? ' on' : '') + '" data-p1sim="photoResp" data-p1pick="md" data-v="photo">' + (isAr ? 'البناء الضوئي' : 'Photosynthesis') + '</button>' +
-      '<button type="button" class="opt' + (!photo ? ' on' : '') + '" data-p1sim="photoResp" data-p1pick="md" data-v="resp">' + (isAr ? 'التنفس الخلوي' : 'Cellular respiration') + '</button>' +
-      '</div>' + svg +
-      '<div class="result" role="status"><p class="win">' + (photo
-        ? (isAr ? 'ثاني أكسيد الكربون + ماء ← جلوكوز + أكسجين، في البلاستيدات الخضراء وفي وجود الكلوروفيل والضوء.' : 'Carbon dioxide + water → glucose + oxygen, in chloroplasts with chlorophyll and light.')
-        : (isAr ? 'جلوكوز + أكسجين ← ثاني أكسيد الكربون + ماء + طاقة، في الميتوكوندريا، ليلًا ونهارًا.' : 'Glucose + oxygen → carbon dioxide + water + energy, in mitochondria, day and night.')) + '</p><p>' +
-      (isAr ? 'العملان متكاملان: نواتج البناء الضوئي هي المواد الداخلة في التنفس الخلوي.' : 'The two processes complete each other: the products of photosynthesis are the inputs of cellular respiration.') + '</p></div></div>';
-  };
+  /* ---------- تجربة تفاعلية: البناء الضوئي (ضوء + كلوروفيل) ---------- */
+  (function () {
+    function view(st, isAr) {
+      var light = st.light ? 1 : 0, chl = st.chl ? 1 : 0, run = light && chl;
+      var s = '<svg viewBox="0 0 320 190" role="img"><rect width="320" height="190" rx="16" fill="#eef7fb"/>';
+      s += '<circle cx="286" cy="30" r="16" fill="' + (light ? '#ffd34d' : '#d8d8de') + '"/>';
+      for (var i = 0; i < 4; i++) s += '<line x1="' + (262 - i * 6) + '" y1="' + (44 + i * 8) + '" x2="' + (246 - i * 8) + '" y2="' + (58 + i * 12) + '" stroke="' + (light ? '#ffc928' : '#d8d8de') + '" stroke-width="2"/>';
+      s += '<rect x="70" y="34" width="150" height="122" rx="14" fill="#e6f6fb" fill-opacity=".55" stroke="#9bb7c6" stroke-width="3"/>';
+      s += '<path d="M96 128 q22 -34 44 -2" fill="none" stroke="' + (chl ? '#2d7a3d' : '#b9a36a') + '" stroke-width="4"/>';
+      s += '<path d="M118 128 L118 100" stroke="' + (chl ? '#2d7a3d' : '#b9a36a') + '" stroke-width="4"/>';
+      s += '<ellipse cx="118" cy="96" rx="14" ry="9" fill="' + (chl ? '#3aa655' : '#cdbf8e') + '"/>';
+      s += '<ellipse cx="140" cy="108" rx="12" ry="7" fill="' + (chl ? '#3aa655' : '#cdbf8e') + '"/>';
+      s += '<ellipse cx="98" cy="110" rx="11" ry="7" fill="' + (chl ? '#3aa655' : '#cdbf8e') + '"/>';
+      if (run) {
+        for (var b = 0; b < 5; b++) {
+          s += '<circle class="p1s-bub" style="animation-delay:' + (b * .6) + 's" cx="' + (110 + b * 16) + '" cy="130" r="4.5" fill="none" stroke="#2f8fe0" stroke-width="2"/>';
+        }
+        s += '<path d="M150 60 L150 44" stroke="#19b5a5" stroke-width="3" marker-end="url(#p1ar5)"/>';
+        s += '<text x="150" y="40" font-size="11" text-anchor="middle" fill="#0f8c80">O₂</text>';
+        s += '<defs><marker id="p1ar5" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#19b5a5"/></marker></defs>';
+      }
+      s += '<text x="145" y="176" font-size="11" text-anchor="middle" fill="#585254">' + (isAr ? 'نبات في وعاء مغلق فيه ماء' : 'a plant in a closed jar with water') + '</text>';
+      s += '</svg>';
+      return '<div class="stage" dir="ltr">' + s + '</div>';
+    }
+    function out(st, isAr) {
+      var light = st.light ? 1 : 0, chl = st.chl ? 1 : 0, head = '<div class="result">';
+      if (!light && !chl) return head + '<p class="win">' + (isAr ? 'لا ضوء ولا كلوروفيل: لا يحدث بناء ضوئي' : 'No light and no chlorophyll: no photosynthesis') + '</p><p>' + (isAr ? 'البناء الضوئي يحتاج ثاني أكسيد الكربون والماء وطاقة ضوئية وكلوروفيل.' : 'Photosynthesis needs carbon dioxide, water, light energy and chlorophyll.') + '</p></div>';
+      if (!light) return head + '<p class="win">' + (isAr ? 'بدون ضوء: البناء الضوئي يتوقف' : 'Without light: photosynthesis stops') + '</p><p>' + (isAr ? 'معادلة البناء الضوئي تحتاج طاقة ضوئية، فبدونها لا تتحول الطاقة الضوئية إلى طاقة كيميائية مختزنة في الجلوكوز.' : 'The photosynthesis equation needs light energy; without it, light energy is not converted into chemical energy stored in glucose.') + '</p></div>';
+      if (!chl) return head + '<p class="win">' + (isAr ? 'بدون كلوروفيل: البناء الضوئي لا يحدث' : 'Without chlorophyll: photosynthesis does not happen') + '</p><p>' + (isAr ? 'الكلوروفيل الموجود في البلاستيدات الخضراء شرط لحدوث البناء الضوئي، وبدونه لا تُصنع المادة الغذائية.' : 'The chlorophyll inside the chloroplasts is required for photosynthesis; without it the plant makes no food.') + '</p></div>';
+      return head + '<p class="win">' + (isAr ? 'يحدث البناء الضوئي: فقاعات أكسجين تتصاعد' : 'Photosynthesis is running: oxygen bubbles rise') + '</p>' +
+        '<p>' + (isAr ? 'ثاني أكسيد الكربون + ماء ← جلوكوز + أكسجين، في وجود الكلوروفيل وطاقة ضوئية.' : 'Carbon dioxide + water → glucose + oxygen, in the presence of chlorophyll and light energy.') + '</p>' +
+        '<p>' + (isAr ? 'تتحول الطاقة الضوئية إلى طاقة كيميائية مختزنة في الجلوكوز، ويُطلق الأكسجين.' : 'Light energy is changed into chemical energy stored in glucose, and oxygen is released.') + '</p></div>';
+    }
+    function tb(key, val, label, on) { return '<button type="button" class="opt' + (on ? ' on' : '') + '" data-p1sim="photoResp" data-p1pick="' + key + '" data-v="' + val + '">' + label + '</button>'; }
+    var sim = function (st, isAr) {
+      var light = st.light ? 1 : 0, chl = st.chl ? 1 : 0;
+      return '<div class="sim"><p class="simtitle">' + (isAr ? 'جرّب: أضئ الضوء وشاهد البناء الضوئي' : 'Try it: switch on the light and watch photosynthesis') + '</p>' +
+        '<div class="crow">' + tb('light', light ? 0 : 1, isAr ? (light ? 'أطفئ الضوء' : 'أضئ الضوء') : (light ? 'turn the light off' : 'turn the light on'), light) +
+        tb('chl', chl ? 0 : 1, isAr ? (chl ? 'أزل الكلوروفيل' : 'أعد الكلوروفيل') : (chl ? 'remove the chlorophyll' : 'restore the chlorophyll'), chl) + '</div>' +
+        '<div data-p1view>' + view(st, isAr) + '</div><div data-p1out>' + out(st, isAr) + '</div></div>';
+    };
+    sim.view = view; sim.out = out;
+    window.P1SIM.photoResp = sim;
+  })();
+
 
   U.l.push({
     id: 'p1-3-3',
@@ -226,48 +251,128 @@
     ]
   });
 
-  window.P1SIM.microbePick = function (st, isAr) {
-    var list = {
-      rhiz: { n: ['بكتيريا العقد الجذرية', 'root-nodule bacteria'], g: ['أوليات النواة', 'prokaryote'], r: ['نافعة: تمد النبات البقولي بالنيتروجين في صورة مركبات.', 'Useful: supplies legume plants with nitrogen in usable compounds.'] },
-      lact: { n: ['بكتيريا اللبن الزبادي', 'yoghurt bacteria'], g: ['أوليات النواة', 'prokaryote'], r: ['نافعة: تحول اللاكتوز إلى حمض اللاكتيك في الزبادي.', 'Useful: turns lactose into lactic acid in yoghurt.'] },
-      pen: { n: ['بنسيليوم نوتاتم', 'Penicillium notatum'], g: ['حقيقيات النواة', 'eukaryote'], r: ['نافعة: يفرز مادة استُخلص منها البنسيلين.', 'Useful: releases the substance penicillin was extracted from.'] },
-      yeast: { n: ['فطر الخميرة', 'yeast'], g: ['حقيقيات النواة', 'eukaryote'], r: ['نافعة: صناعة الخبز والكحول الإيثيلي.', 'Useful: bread making and ethyl alcohol.'] },
-      amiba: { n: ['إنتاميبا هستولوتيكا', 'Entamoeba histolytica'], g: ['حقيقيات النواة', 'eukaryote'], r: ['ضارة: تسبب الدوسنتاريا.', 'Harmful: causes dysentery.'] },
-      salm: { n: ['السالمونيلا التيفية', 'Salmonella typhi'], g: ['أوليات النواة', 'prokaryote'], r: ['ضارة: تسبب التيفويد.', 'Harmful: causes typhoid.'] }
+  /* ---------- تجربة تفاعلية: اصنع الزبادي (نشاط الكتاب) ---------- */
+  (function () {
+    function view(st, isAr) {
+      var step = st.step || 0, temp = st.temp == null ? 42 : st.temp;
+      var milk = step === 0 ? '#fdfbf5' : step === 1 ? '#f7f3e6' : step >= 3 ? '#fbfaf4' : '#f8f5ea';
+      var thick = step >= 3;
+      var s = '<svg viewBox="0 0 320 190" role="img"><rect width="320" height="190" rx="16" fill="#eef7fb"/>';
+      s += '<path d="M92 62 L228 62 L216 158 Q214 168 204 168 L116 168 Q106 168 104 158 Z" fill="#fff" stroke="#9bb7c6" stroke-width="4"/>';
+      s += '<path d="M97 92 L223 92 L214 158 Q213 164 204 164 L116 164 Q107 164 106 158 Z" fill="' + milk + '" stroke="none"/>';
+      if (step === 5) s += '<path d="M97 92 L223 92 L214 158 Q213 164 204 164 L116 164 Q107 164 106 158 Z" fill="#f2edda" stroke="none" opacity=".85"/>';
+      s += '<ellipse cx="160" cy="92" rx="63" ry="8" fill="' + (thick ? '#f4f0e0' : milk) + '" stroke="#9bb7c6" stroke-width="2"/>';
+      if (step === 1) {
+        for (var b = 0; b < 6; b++) s += '<circle class="p1s-bub" style="animation-delay:' + (b * .4) + 's" cx="' + (112 + b * 18) + '" cy="130" r="4" fill="none" stroke="#8fd3ef" stroke-width="2"/>';
+      }
+      s += '<text x="160" y="184" font-size="11" text-anchor="middle" fill="#585254">' + (isAr ? 'اللبن' : 'milk') + (step === 2 ? (isAr ? ' + الزبادي السابق' : ' + starter yogurt') : '') + '</text>';
+      s += '<rect x="252" y="70" width="22" height="98" rx="10" fill="#e8f6fb" stroke="#9bb7c6" stroke-width="2"/>';
+      var h = Math.max(0, Math.min(1, (temp - 4) / 46)) * 90;
+      s += '<rect x="255" y="' + (165 - h) + '" width="16" height="' + h + '" rx="8" fill="' + (temp >= 35 && temp <= 45 ? '#f08a24' : '#2f8fe0') + '"/>';
+      s += '<text x="263" y="62" font-size="11" text-anchor="middle" fill="#585254">' + temp + '°</text>';
+      s += '<line x1="274" y1="88" x2="284" y2="88" stroke="#19b5a5" stroke-width="2"/><line x1="274" y1="107" x2="284" y2="107" stroke="#19b5a5" stroke-width="2"/>';
+      s += '</svg>';
+      return '<div class="stage" dir="ltr">' + s + '</div>' +
+        '<p class="p1s-legend">' + (isAr ? 'المدى الدافئ المناسب لنمو بكتيريا اللبن: 35 إلى 45 درجة مئوية.' : 'The warm range suitable for the yogurt bacteria: 35 to 45 degrees.') + '</p>';
+    }
+    function out(st, isAr) {
+      var step = st.step || 0, temp = st.temp == null ? 42 : st.temp, head = '<div class="result">';
+      if (step === 0) return head + '<p class="win">' + (isAr ? 'الخطوة 1: اغلِ اللبن مع التقليب 25 دقيقة' : 'Step 1: boil the milk while stirring for 25 minutes') + '</p><p>' + (isAr ? 'الغلي 25 دقيقة يقتل أي بكتيريا موجودة في اللبن، حتى تبدأ بكتيريا الزبادي عملها وحدها.' : 'Boiling for 25 minutes kills any bacteria already in the milk so that only the yogurt bacteria work.') + '</p></div>';
+      if (step === 1) return head + '<p class="win">' + (isAr ? 'الخطوة 2: برّد اللبن إلى 42 درجة مئوية' : 'Step 2: cool the milk to 42 degrees') + '</p><p>' + (isAr ? 'يُترك اللبن ليبرد حتى يصبح دافئًا (42°س)، ثم يُضاف نصف كوب زبادي سابق التحضير يحتوي على بكتيريا اللبن.' : 'The milk is left to cool until it is warm (42 degrees), then half a cup of ready yogurt with the milk bacteria is added.') + '</p>' +
+        '<p>' + (isAr ? 'الحرارة الآن ' + temp + ' درجة: ' + (temp === 42 ? 'مناسبة، أضف الزبادي.' : 'انتظر حتى تصل إلى 42 درجة قبل إضافة الزبادي.') : 'The temperature is now ' + temp + ': ' + (temp === 42 ? 'right, add the yogurt.' : 'wait until it reaches 42 before adding the yogurt.')) + '</p></div>';
+      if (step === 2) {
+        var ok = temp >= 35 && temp <= 45;
+        return head + '<p class="win">' + (isAr ? 'الخطوة 3: اتركه في مكان دافئ 4 إلى 5 ساعات' : 'Step 3: leave it in a warm place for 4 to 5 hours') + '</p><p>' + (isAr ? 'بكتيريا اللبن تحوّل سكر اللاكتوز إلى حمض اللاكتيك، وهذا الحمض هو الذي يعطي الزبادي مذاقه وقوامه المميزين.' : 'The milk bacteria turn lactose sugar into lactic acid, and that acid gives the yogurt its special taste and texture.') + '</p>' +
+          '<p>' + (isAr ? 'الحرارة الآن ' + temp + ' درجة: ' + (ok ? 'داخل المدى المناسب 35 : 45، اضغط «انتظر 5 ساعات».' : 'خارج المدى المناسب 35 : 45، فالبكتيريا لا تنمو جيدًا.') : 'The temperature is now ' + temp + ': ' + (ok ? 'inside the suitable 35 to 45 range, press wait 5 hours.' : 'outside the suitable 35 to 45 range, so the bacteria do not grow well.')) + '</p></div>';
+      }
+      if (step === 3) return head + '<p class="win">' + (isAr ? 'تم التخمر: أصبح زبادي' : 'Fermented: it is yogurt now') + '</p><p>' + (isAr ? 'بعد 4 : 5 ساعات في مكان دافئ اكتمل التخمر وتكوّن حمض اللاكتيك، فأصبح للبن مذاق الزبادي وقوامه.' : 'After 4 to 5 hours in a warm place the fermentation is complete and lactic acid has formed, giving the milk the yogurt taste and texture.') + '</p>' +
+        '<p>' + (isAr ? 'الخطوة التالية: انقله إلى الثلاجة ليتوقف نشاط البكتيريا ويحتفظ بطعمه.' : 'Next: move it to the fridge so the bacteria stop working and it keeps its taste.') + '</p></div>';
+      if (step === 4) return head + '<p class="win">' + (isAr ? 'زبادي سليم في الثلاجة' : 'Good yogurt, kept in the fridge') + '</p><p>' + (isAr ? 'التبريد يوقف نشاط بكتيريا اللبن الزبادي فيتوقف إنتاج حمض اللاكتيك ويبقى الطعم والقوام كما هما.' : 'Cooling stops the yogurt bacteria, so no more lactic acid is made and the taste and texture stay as they are.') + '</p></div>';
+      return head + '<p class="win">' + (isAr ? 'طعمه فسد: حمض لاكتيك أكثر من اللازم' : 'Spoiled: too much lactic acid') + '</p><p>' + (isAr ? 'عدم الاحتفاظ بالزبادي في الثلاجة يجعل البكتيريا تستمر في النشاط، فيزداد حمض اللاكتيك وتزيد الحموضة ويفسد طعمه.' : 'Keeping the yogurt out of the fridge lets the bacteria carry on, so more lactic acid forms, the acidity rises and the taste spoils.') + '</p></div>';
+    }
+    function tb(key, val, label) { return '<button type="button" class="opt" data-p1sim="microbePick" data-p1pick="' + key + '" data-v="' + val + '">' + label + '</button>'; }
+    var sim = function (st, isAr) {
+      var step = st.step || 0, temp = st.temp == null ? 42 : st.temp;
+      var btns = '';
+      if (step === 0) btns = tb('step', 1, isAr ? 'اغلِ اللبن 25 دقيقة' : 'boil the milk 25 minutes');
+      else if (step === 1) btns = tb('step', 2, isAr ? 'أضف ملعقة زبادي' : 'add a spoon of yogurt');
+      else if (step === 2) btns = tb('step', temp >= 35 && temp <= 45 ? 3 : 2, isAr ? 'انتظر 4–5 ساعات' : 'wait 4 to 5 hours');
+      else if (step === 3) btns = tb('step', 4, isAr ? 'انقله إلى الثلاجة' : 'move it to the fridge') + tb('step', 5, isAr ? 'اتركه دافئًا أكثر' : 'leave it warm longer');
+      else btns = tb('step', 0, isAr ? 'من جديد' : 'start again');
+      return '<div class="sim"><p class="simtitle">' + (isAr ? 'جرّب: اصنع الزبادي خطوة بخطوة' : 'Try it: make yogurt step by step') + '</p>' +
+        '<label class="p1s-rngrow"><span>' + (isAr ? 'الحرارة (°س)' : 'temperature') + ': <b data-p1lbl>' + temp + '</b></span>' +
+        '<input type="range" class="p1s-rng" min="4" max="50" step="1" value="' + temp + '" data-p1sim="microbePick" data-p1rng="temp" aria-label="' + (isAr ? 'درجة الحرارة' : 'temperature') + '"></label>' +
+        '<div class="crow">' + btns + '</div>' +
+        '<div data-p1view>' + view(st, isAr) + '</div><div data-p1out>' + out(st, isAr) + '</div></div>';
     };
-    var key = st.mb || 'rhiz', m = list[key] || list.rhiz;
-    var svg = '<div class="stage" dir="ltr"><svg viewBox="0 0 300 130" role="img"><rect width="300" height="130" fill="#eef7fb" rx="14"/>' +
-      '<ellipse cx="150" cy="65" rx="70" ry="34" fill="#dff0ea" stroke="#19b5a5" stroke-width="2"/>' +
-      '<circle cx="120" cy="60" r="7" fill="#7c5cff"/><circle cx="150" cy="70" r="7" fill="#7c5cff"/><circle cx="178" cy="58" r="7" fill="#7c5cff"/>' +
-      '<text x="150" y="112" font-size="11" text-anchor="middle" fill="#251f21">' + m.g[isAr ? 0 : 1] + '</text></svg></div>';
-    return '<div class="sim"><p class="simtitle">' + (isAr ? 'جرّب: تعرّف على ميكروب' : 'Try it: meet a microbe') + '</p>' +
-      '<div class="crow" role="group">' + Object.keys(list).map(function (k) {
-        return '<button type="button" class="opt' + (k === key ? ' on' : '') + '" data-p1sim="microbePick" data-p1pick="mb" data-v="' + k + '">' + list[k].n[isAr ? 0 : 1] + '</button>';
-      }).join('') + '</div>' + svg +
-      '<div class="result" role="status"><p class="win">' + m.n[isAr ? 0 : 1] + ' — ' + m.g[isAr ? 0 : 1] + '</p><p>' + m.r[isAr ? 0 : 1] + '</p></div></div>';
-  };
+    sim.view = view; sim.out = out;
+    sim.lbl = function (st) { return String(st.temp == null ? 42 : st.temp); };
+    window.P1SIM.microbePick = sim;
+  })();
 
-  window.P1SIM.cellCompare = function (st, isAr) {
-    var cells = {
-      animal: { n: ['خلية حيوانية', 'animal cell'], has: [['الغشاء البلازمي', 'plasma membrane'], ['السيتوبلازم', 'cytoplasm'], ['النواة', 'nucleus'], ['الميتوكوندريا', 'mitochondria'], ['الريبوسومات', 'ribosomes'], ['جهاز جولجي', 'Golgi apparatus'], ['الشبكة الإندوبلازمية', 'endoplasmic reticulum'], ['الجسم المركزي', 'centriole']], no: [['الجدار الخلوي', 'cell wall'], ['البلاستيدات الخضراء', 'chloroplasts']] },
-      plant: { n: ['خلية نباتية', 'plant cell'], has: [['الجدار الخلوي', 'cell wall'], ['الغشاء البلازمي', 'plasma membrane'], ['السيتوبلازم', 'cytoplasm'], ['النواة', 'nucleus'], ['الميتوكوندريا', 'mitochondria'], ['الريبوسومات', 'ribosomes'], ['جهاز جولجي', 'Golgi apparatus'], ['البلاستيدات الخضراء', 'chloroplasts']], no: [['الجسم المركزي', 'centriole']] },
-      bacteria: { n: ['خلية بكتيرية', 'bacterial cell'], has: [['الجدار الخلوي', 'cell wall'], ['الغشاء البلازمي', 'plasma membrane'], ['السيتوبلازم', 'cytoplasm'], ['الريبوسومات', 'ribosomes']], no: [['النواة الحقيقية', 'true nucleus'], ['الميتوكوندريا', 'mitochondria'], ['البلاستيدات الخضراء', 'chloroplasts'], ['جهاز جولجي', 'Golgi apparatus']] }
+
+  /* ---------- تجربة تفاعلية: مجهر يقارن الخلايا ---------- */
+  (function () {
+    var CELL = [['الخلية الحيوانية', 'animal cell'], ['الخلية النباتية', 'plant cell'], ['الخلية البكتيرية', 'bacterial cell']];
+    var ST2 = [
+      { t: ['الغشاء البلازمي', 'plasma membrane'], in: [1, 1, 1], d: ['يحيط بالخلية وينظم مرور المواد منها وإليها.', 'surrounds the cell and controls what enters and leaves it.'] },
+      { t: ['السيتوبلازم', 'cytoplasm'], in: [1, 1, 1], d: ['وسط تسبح فيه مكونات الخلية وتحدث فيه تفاعلاتها.', 'the medium where the cell parts are suspended and its reactions take place.'] },
+      { t: ['الريبوسومات', 'ribosomes'], in: [1, 1, 1], d: ['تراكيب صغيرة تساعد الخلية في بناء البروتينات.', 'small structures that help the cell build proteins.'] },
+      { t: ['الجدار الخلوي', 'cell wall'], in: [0, 1, 1], d: ['غلاف خارجي يدعم الخلية ويحميها، ويوجد في الخلية النباتية والبكتيرية.', 'an outer covering that supports and protects the cell; found in plant and bacterial cells.'] },
+      { t: ['النواة الحقيقية والغشاء النووي', 'true nucleus and nuclear membrane'], in: [1, 1, 0], d: ['يحيط الغشاء النووي بالمادة الوراثية ويفصلها عن السيتوبلازم.', 'the nuclear membrane surrounds the genetic material and separates it from the cytoplasm.'] },
+      { t: ['الميتوكوندريا', 'mitochondria'], in: [1, 1, 0], d: ['تُحرر الطاقة من الغذاء في عملية التنفس الخلوي.', 'release energy from food in cell respiration.'] },
+      { t: ['الشبكة الإندوبلازمية', 'endoplasmic reticulum'], in: [1, 1, 0], d: ['شبكة من أنابيب تنقل المواد داخل الخلية.', 'a network of tubes that moves materials inside the cell.'] },
+      { t: ['جهاز جولجي', 'Golgi apparatus'], in: [1, 1, 0], d: ['يُجهّز المواد ويُخرجها خارج الخلية.', 'prepares materials and sends them out of the cell.'] },
+      { t: ['البلاستيدات الخضراء', 'chloroplasts'], in: [0, 1, 0], d: ['تحتوي على الكلوروفيل ويحدث فيها البناء الضوئي.', 'contain chlorophyll and carry out photosynthesis.'] },
+      { t: ['الجسم المركزي', 'centrosome'], in: [1, 0, 0], d: ['يساعد في انقسام الخلية الحيوانية.', 'helps the animal cell divide.'] }
+    ];
+    var POS = [[250, 52], [160, 96], [205, 130], [160, 30], [118, 78], [206, 66], [222, 104], [150, 138], [104, 132], [252, 120]];
+    function outline(c) {
+      if (c === 0) return '<ellipse cx="160" cy="92" rx="118" ry="74" fill="#fff5f8" stroke="#e8554e" stroke-width="3"/>';
+      if (c === 1) return '<rect x="42" y="18" width="236" height="148" rx="18" fill="#f2fbf1" stroke="#3aa655" stroke-width="6"/>';
+      return '<rect x="64" y="46" width="192" height="92" rx="46" fill="#f7f2ff" stroke="#7c5cff" stroke-width="6"/>';
+    }
+    function view(st, isAr) {
+      var c = st.c == null ? 0 : st.c, sel = st.sel == null ? -1 : st.sel;
+      var s = '<svg viewBox="0 0 320 190" role="img"><rect width="320" height="190" rx="16" fill="#eef7fb"/>';
+      s += outline(c);
+      for (var i = 0; i < ST2.length; i++) {
+        var has = ST2[i].in[c] === 1, x = POS[i][0], y = POS[i][1];
+        var on = sel === i;
+        s += '<circle cx="' + x + '" cy="' + y + '" r="11" fill="' + (has ? (on ? '#19b5a5' : '#d9f6f1') : '#efefef') + '" stroke="' + (on ? '#f08a24' : has ? '#19b5a5' : '#bdbdbd') + '" stroke-width="' + (on ? 3 : 2) + '"' + (has ? '' : ' stroke-dasharray="3 3"') + '/>';
+        s += '<text x="' + x + '" y="' + (y + 4) + '" font-size="10" font-weight="700" text-anchor="middle" fill="' + (has ? '#0f8c80' : '#9a9a9a') + '">' + (has ? (i + 1) : '✗') + '</text>';
+      }
+      s += '<text x="160" y="184" font-size="11" text-anchor="middle" fill="#585254">' + CELL[c][isAr ? 0 : 1] + '</text>';
+      s += '</svg>';
+      return '<div class="stage" dir="ltr">' + s + '</div>';
+    }
+    function out(st, isAr) {
+      var c = st.c == null ? 0 : st.c, sel = st.sel == null ? -1 : st.sel, head = '<div class="result">';
+      if (sel < 0) {
+        var has = [], miss = [];
+        for (var i = 0; i < ST2.length; i++) (ST2[i].in[c] ? has : miss).push((i + 1) + '. ' + ST2[i].t[isAr ? 0 : 1]);
+        return head + '<p class="win">' + (isAr ? 'اضغط على رقم لتفحص التركيب تحت المجهر' : 'Tap a number to inspect that structure under the microscope') + '</p><p>' + (isAr ? 'موجود في ' + CELL[c][0] + ': ' + has.join(' ، ') + '.' : 'Present in the ' + CELL[c][1] + ': ' + has.join(', ') + '.') + '</p>' +
+          '<p>' + (isAr ? 'غير موجود: ' + (miss.length ? miss.join(' ، ') : 'لا شيء') + '.' : 'Missing: ' + (miss.length ? miss.join(', ') : 'nothing') + '.') + '</p></div>';
+      }
+      var hasIt = ST2[sel].in[c] === 1;
+      return head + '<p class="win">' + (isAr ? ST2[sel].t[0] + ': ' + (hasIt ? 'موجود' : 'غير موجود') + ' في ' + CELL[c][0] : ST2[sel].t[1] + ': ' + (hasIt ? 'present' : 'absent') + ' in the ' + CELL[c][1]) + '</p>' +
+        '<p>' + (hasIt ? (isAr ? ST2[sel].d[0] : ST2[sel].d[1]) : (isAr ? 'هذا التركيب لا يوجد في ' + CELL[c][0] + '، واختلاف التركيب يرتبط باختلاف الوظيفة.' : 'This structure is not found in the ' + CELL[c][1] + '; a difference in structure goes with a difference in function.')) + '</p>' +
+        '<p>' + (isAr ? 'التراكيب المشتركة بين الخلايا الثلاث: الغشاء البلازمي والسيتوبلازم والريبوسومات.' : 'The three cells share the plasma membrane, the cytoplasm and the ribosomes.') + '</p></div>';
+    }
+    function cb(c, on, isAr) { return '<button type="button" class="opt' + (on ? ' on' : '') + '" data-p1sim="cellCompare" data-p1pick="c,sel" data-v="' + c + ',-1">' + CELL[c][isAr ? 0 : 1] + '</button>'; }
+    function sb(i, on) { return '<button type="button" class="opt' + (on ? ' on' : '') + '" data-p1sim="cellCompare" data-p1pick="sel" data-v="' + i + '">' + (i + 1) + '</button>'; }
+    var sim = function (st, isAr) {
+      var c = st.c == null ? 0 : st.c, sel = st.sel == null ? -1 : st.sel;
+      return '<div class="sim"><p class="simtitle">' + (isAr ? 'جرّب: قارن الخلايا تحت المجهر' : 'Try it: compare cells under the microscope') + '</p>' +
+        '<div class="crow">' + [0, 1, 2].map(function (x) { return cb(x, x === c, isAr); }).join('') + '</div>' +
+        '<div data-p1view>' + view(st, isAr) + '</div>' +
+        '<div class="crow">' + ST2.map(function (s2, i) { return sb(i, i === sel); }).join('') + '</div>' +
+        '<div data-p1out>' + out(st, isAr) + '</div></div>';
     };
-    var key = st.cl || 'plant', c = cells[key] || cells.plant;
-    var svg = '<div class="stage" dir="ltr"><svg viewBox="0 0 300 160" role="img"><rect width="300" height="160" fill="#eef7fb" rx="14"/>' +
-      (key === 'bacteria' ? '<rect x="70" y="40" width="160" height="80" rx="40" fill="#dff0ea" stroke="#19b5a5" stroke-width="3"/>'
-        : '<rect x="70" y="30" width="160" height="100" rx="' + (key === 'plant' ? '6' : '34') + '" fill="#dff0ea" stroke="#19b5a5" stroke-width="3"/>') +
-      '<circle cx="150" cy="80" r="20" fill="#7c5cff" opacity=".7"/>' +
-      (key === 'plant' ? '<ellipse cx="105" cy="55" rx="12" ry="7" fill="#3aa757"/><ellipse cx="195" cy="105" rx="12" ry="7" fill="#3aa757"/>' : '') +
-      (key === 'animal' ? '<circle cx="150" cy="118" r="6" fill="#e8554e"/>' : '') +
-      (key === 'bacteria' ? '<path d="M120 80 q30 -20 60 0" stroke="#7c5cff" stroke-width="3" fill="none"/>' : '') +
-      '</svg></div>';
-    return '<div class="sim"><p class="simtitle">' + (isAr ? 'جرّب: ماذا تحتوي الخلية؟' : 'Try it: what does the cell contain?') + '</p>' +
-      '<div class="crow" role="group">' + Object.keys(cells).map(function (k) {
-        return '<button type="button" class="opt' + (k === key ? ' on' : '') + '" data-p1sim="cellCompare" data-p1pick="cl" data-v="' + k + '">' + cells[k].n[isAr ? 0 : 1] + '</button>';
-      }).join('') + '</div>' + svg +
-      '<div class="result" role="status"><p class="win">' + c.n[isAr ? 0 : 1] + '</p><p><b>' + (isAr ? 'تحتوي على: ' : 'Has: ') + '</b>' + c.has.map(function (x) { return x[isAr ? 0 : 1]; }).join(' • ') + '</p><p><b>' + (isAr ? 'لا تحتوي على: ' : 'Does not have: ') + '</b>' + c.no.map(function (x) { return x[isAr ? 0 : 1]; }).join(' • ') + '</p></div></div>';
-  };
+    sim.view = view; sim.out = out;
+    window.P1SIM.cellCompare = sim;
+  })();
+
 
 
   /* ---------- أسئلة إضافية: سؤال على كل نقطة في دروس الوحدة الثالثة ---------- */
