@@ -123,7 +123,7 @@
         l.vocab.map(function (v) { return '<span><b>' + esc(v[0]) + '</b> ' + esc(v[1]) + '</span>'; }).join('') + '</div>';
     }
     var backTo = (l.id === 'p3exam') ? 'go:p3' : 'go:p3u' + u.n;
-    return out + '<div class="btns">' + btn(w('العودة إلى الدروس', 'Back to lessons'), backTo) + btn(w('اختبر نفسك', 'Quiz'), 'p3tab:quiz', 'primary') + '</div>';
+    return out + '<div class="btns">' + btn(w('العودة إلى الدروس', 'Back to lessons'), backTo) + '<button type="button" class="btn primary" data-p3tab="quiz">' + esc(w('اختبر نفسك', 'Quiz')) + '</button>' + '</div>';
   }
 
   /* ---------- الأسئلة ---------- */
