@@ -24,7 +24,7 @@
 
   var st = {
     app: null, auth: null, db: null, sdk: null,
-    user: null, profile: null, ready: false, sdkPromise: null, busy: false
+    user: null, profile: null, name: '', ready: false, sdkPromise: null, busy: false
   };
 
   /* ---------- أدوات صغيرة ---------- */
@@ -88,11 +88,13 @@
         st.user = u || null;
         st.ready = true;
         if (u) {
-          loadProfile();
-          flushQueue();
-          saveFinishedQuizzes();
+          /* بنستنى الملف الشخصي الأول — الدرجة بتتحفظ باسمه */
+          loadProfile().then(function () {
+            flushQueue();
+            saveFinishedQuizzes();
+          });
         } else {
-          st.profile = null;
+          st.profile = null; st.name = '';
           refreshBar();
         }
       });
@@ -108,7 +110,7 @@
   function loadProfile() {
     var fs = st.sdk.fs, uid = st.user.uid;
     return fs.getDoc(fs.doc(st.db, 'students', uid)).then(function (snap) {
-      st.profile = snap && snap.exists() ? snap.data() : null;
+      st.profile = snap && snap.exists() ? snap.data() : st.profile;
       refreshBar();
     }).catch(function () { refreshBar(); });
   }
@@ -154,6 +156,7 @@
   function signInStudent(name, code) {
     var clean = String(name || '').trim().replace(/\s+/g, ' ');
     var key = normName(clean);
+    st.name = clean;
     if (key.length < 2) return Promise.reject(new Error('NAME_SHORT'));
     if (!/^\d{4}$/.test(code)) return Promise.reject(new Error('CODE_BAD'));
     return loadSDK().then(function (sdk) {
@@ -441,7 +444,7 @@
     if (secs > 86400) secs = 86400;
     return {
       uid: st.user.uid,
-      name: (st.profile && st.profile.name) || 'طالب',
+      name: (st.profile && st.profile.name) || st.name || '',
       examId: String(key).slice(0, 60),
       exam: short(info.exam, 180),
       chapter: short(info.chapter, 90),
@@ -506,6 +509,13 @@
     if (mm.status === 'saving' || mm.status === 'saved') return;
     if (!st.user) { mm.status = ''; refreshSaves(); return; }
     if (!st.sdk) { mm.status = 'wait'; refreshSaves(); return; }
+    if (!(st.profile && st.profile.name) && !st.name) {
+      /* الاسم لسه مجاش — نستنى الملف الشخصي وبعدين نحفظ */
+      mm.status = 'wait';
+      refreshSaves();
+      loadProfile().then(function () { refreshSaves(); saveNow(key, q, list); });
+      return;
+    }
     var payload = buildPayload(key, q, list);
     payload.cid = cid();
     mm.status = 'saving';
@@ -519,6 +529,12 @@
       if (code === 'permission-denied') {
         mm.status = 'denied';
         mm.msg = errText(e);
+        /* لو الرفض جاي من إن الاسم لسه مش محمّل، نجرّب مرة كمان بعد التحميل */
+        if (!(st.profile && st.profile.name)) {
+          loadProfile().then(function () {
+            if (st.profile && st.profile.name) { mm.status = ''; saveNow(key, q, list); }
+          });
+        }
       } else {
         queueAdd(payload);
         mm.status = 'queued';
@@ -553,6 +569,7 @@
       cls += ' bad';
       msg = '⚠️ مش قادر أحفظ الدرجة';
       small = h(mm.msg || '') + ' — قول للميس إيمان.';
+      btn = '<button type="button" class="nlbtn primary" data-nl="save">جرّب تحفظ تاني</button>';
     } else if (mm.status === 'wait') {
       msg = '⏳ بنجهز حسابك…';
     } else {
