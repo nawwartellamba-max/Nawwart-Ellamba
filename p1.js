@@ -73,16 +73,59 @@
 
   /* ---------- التجارب التفاعلية ---------- */
   function simState(id) { return ST.sim[id] || (ST.sim[id] = { a: 0 }); }
+  function simCss() {
+    if (document.getElementById('p1simcss')) return;
+    var el = document.createElement('style');
+    el.id = 'p1simcss';
+    el.textContent = '.p1s-legend{margin:6px 0 0;font-size:12.5px;color:#585254;line-height:1.6}' +
+      '.p1s-cap{margin:4px 0 0;font-size:12px;color:#585254;text-align:center}' +
+      '.p1s-row2{display:flex;gap:8px;align-items:flex-start;justify-content:center;flex-wrap:wrap}' +
+      '.p1s-row2>div{flex:1 1 40%;max-width:210px}' +
+      '.p1s-row2 svg{width:100%;height:auto;display:block}' +
+      '.p1s-rngrow{display:grid;gap:6px;font-size:14px;font-weight:700;color:#0f8c80}' +
+      '.p1s-rng{width:100%;height:36px;accent-color:#19b5a5}' +
+      '.p1s-slide{transition:transform .5s ease}' +
+      '.p1s-spin{animation:p1spin 9s linear infinite}' +
+      '.p1s-pulse{animation:p1pulse 2.4s ease-in-out infinite}' +
+      '.p1s-bub{animation:p1bub 2.6s ease-in infinite}' +
+      '@keyframes p1spin{to{transform:rotate(360deg)}}' +
+      '@keyframes p1pulse{50%{opacity:.6}}' +
+      '@keyframes p1bub{0%{transform:translateY(0);opacity:0}30%{opacity:1}100%{transform:translateY(-46px);opacity:0}}' +
+      '@media(prefers-reduced-motion:reduce){.p1s-spin,.p1s-pulse,.p1s-bub{animation:none}.p1s-slide{transition:none}}';
+    document.head.appendChild(el);
+  }
   function simHtml(id) {
     var f = SIM[id];
     if (!f) return '';
+    simCss();
     return f(simState(id), lang === 'ar');
   }
+  function setVals(s, key, val) {
+    var ks = String(key).split(','), vs = String(val).split(',');
+    for (var i = 0; i < ks.length; i++) {
+      var v = vs[i];
+      s[ks[i]] = (v !== '' && !isNaN(+v)) ? +v : v;
+    }
+  }
   window.p1pick = function (sim, key, val) {
-    var s = simState(sim);
-    s[key] = val;
+    setVals(simState(sim), key, val);
     if (window.render2) window.render2(); else render();
   };
+  /* شرائح التحكم داخل التجربة: تحديث الرسم والنتيجة فقط من غير إعادة رسم الصفحة */
+  function simRefresh(rng) {
+    var id = rng.getAttribute('data-p1sim'), key = rng.getAttribute('data-p1rng');
+    if (!id || !key || !SIM[id]) return;
+    var st = simState(id), isAr = lang === 'ar';
+    setVals(st, key, rng.value);
+    var box = rng.closest('.sim');
+    if (!box) return;
+    var vw = box.querySelector('[data-p1view]');
+    if (vw && SIM[id].view) vw.innerHTML = SIM[id].view(st, isAr);
+    var ot = box.querySelector('[data-p1out]');
+    if (ot && SIM[id].out) ot.innerHTML = SIM[id].out(st, isAr);
+    var lb = box.querySelector('[data-p1lbl]');
+    if (lb && SIM[id].lbl) lb.textContent = SIM[id].lbl(st, key, isAr);
+  }
 
   /* ---------- شاشة الفصل ---------- */
   function gradeHtml6() {
@@ -121,9 +164,13 @@
         '<div class="btns">' + btn(w('العودة إلى الدروس', 'Back to lessons'), (l.id === 'p1exam') ? 'go:p1' : 'go:p1u' + u.n) + '</div>';
       return out;
     }
-    if (l.sim) out += simHtml(l.sim);
-    out += '<div dir="' + (lang === 'ar' ? 'rtl' : 'ltr') + '">';
-    (l.sec || []).forEach(function (s) { out += secHtml6(s); });
+    var dir = lang === 'ar' ? 'rtl' : 'ltr', secs = l.sec || [], at = (typeof l.simAt === 'number') ? l.simAt : 0;
+    out += '<div dir="' + dir + '">';
+    secs.forEach(function (s, i) {
+      out += secHtml6(s);
+      if (l.sim && i === at) out += simHtml(l.sim);
+    });
+    if (l.sim && !secs.length) out += simHtml(l.sim);
     out += '</div>';
     if (l.vocab && l.vocab.length) {
       out += '<h3>' + w('الكلمات (إنجليزي / عربي)', 'Words (English / Arabic)') + '</h3><div class="voc">' +
@@ -222,6 +269,14 @@
       e.preventDefault();
       window.p1pick(g.getAttribute('data-p1sim'), g.getAttribute('data-p1pick'), g.getAttribute('data-v'));
     }
+  });
+  document.addEventListener('input', function (e) {
+    var r = e.target.closest ? e.target.closest('[data-p1rng]') : null;
+    if (r) simRefresh(r);
+  });
+  document.addEventListener('change', function (e) {
+    var r = e.target.closest ? e.target.closest('[data-p1rng]') : null;
+    if (r) simRefresh(r);
   });
 
   if (typeof render2 !== 'function') window.render2 = function () { var y = window.scrollY; render(); window.scrollTo(0, y); };
