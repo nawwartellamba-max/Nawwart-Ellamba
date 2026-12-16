@@ -5,6 +5,8 @@
   U.l.push({
     id: 'p2-1-1',
     t: { ar: 'حالات المادة', en: 'States of Matter' },
+    sim: 'particles',
+    simAt: 6,
     sec: [
       {
         h: { ar: 'تصنيف المادة حسب حالتها الفيزيائية', en: 'Classifying matter by its physical state' },
@@ -18,7 +20,8 @@
       {
         h: { ar: 'الشكل والانسيابية', en: 'Shape and fluidity' },
         p: [
-          { ar: 'المادة الصلبة مثل الخشب والحديد لها شكل ثابت، وحجمها لا يتغير عند نقلها من مكان إلى آخر. أما السوائل مثل الماء والزيت فيمكن سكبها من إناء إلى آخر وتأخذ شكل الإناء الذي يحتويها، ولكن حجمها يبقى كما هو.', en: 'Solid matter such as wood and iron has a fixed shape, and its volume does not change when it is moved from one place to another. Liquids such as water and oil can be poured from one container to another and take the shape of the container that holds them, but their volume stays the same.' },
+          { ar: 'المادة الصلبة مثل الخشب والحديد لها شكل ثابت، وحجمها لا يتغير عند نقلها من مكان إلى آخر.', en: 'Solid matter such as wood and iron has a fixed shape, and its volume does not change when it is moved from one place to another.' },
+          { ar: 'أما السوائل مثل الماء والزيت فيمكن سكبها من إناء إلى آخر وتأخذ شكل الإناء الذي يحتويها، ولكن حجمها يبقى كما هو.', en: 'Liquids such as water and oil can be poured from one container to another and take the shape of the container that holds them, but their volume stays the same.' },
           { ar: 'والغازات تشبه السوائل في الانسيابية، ويتغير شكلها حسب شكل الإناء الذي يحتويها؛ ولذلك تُصنَّف السوائل والغازات في مجموعة واحدة تُسمى المائعات.', en: 'Gases are similar to liquids in fluidity, and their shape changes with the shape of the container that holds them; that is why liquids and gases are classified in one group called fluids.' },
           { ar: 'ويختلف انسياب السوائل باختلاف لزوجتها، فاللزوجة هي مقاومة السائل للانسياب.', en: 'The flow of liquids varies according to their viscosity; viscosity is the resistance of a liquid to flow.' }
         ]
@@ -50,7 +53,8 @@
       {
         h: { ar: 'نظرية الجسيمات للمادة وافتراضاتها', en: 'The particle theory of matter and its assumptions' },
         p: [
-          { ar: 'يحاول العلماء دائمًا تفسير الظواهر الطبيعية المختلفة بوضع افتراضات لفهم كيفية عمل الأشياء، وعندما تنجح هذه الافتراضات في تفسير ظواهر كثيرة تتحول إلى نظرية علمية. ومن النظريات التي نجحت في تفسير الكثير من سلوك المادة وخواصها نظرية الجسيمات للمادة.', en: 'Scientists always try to explain natural phenomena by making assumptions, and when these assumptions succeed in explaining many phenomena they become a scientific theory. One theory that succeeded in explaining much of the behaviour and properties of matter is the particle theory of matter.' }
+          { ar: 'يحاول العلماء دائمًا تفسير الظواهر الطبيعية المختلفة بوضع افتراضات لفهم كيفية عمل الأشياء، وعندما تنجح هذه الافتراضات في تفسير ظواهر كثيرة تتحول إلى نظرية علمية.', en: 'Scientists always try to explain natural phenomena by making assumptions, and when these assumptions succeed in explaining many phenomena they become a scientific theory.' },
+          { ar: 'ومن النظريات التي نجحت في تفسير الكثير من سلوك المادة وخواصها نظرية الجسيمات للمادة.', en: 'One theory that succeeded in explaining much of the behaviour and properties of matter is the particle theory of matter.' }
         ],
         ul: [
           { ar: 'كل المادة تتكون من جسيمات صغيرة جدًا لا يمكن رؤيتها بالعين المجردة.', en: 'All matter is made up of particles so tiny that they cannot be seen with the naked eye.' },
@@ -125,6 +129,8 @@
   U.l.push({
     id: 'p2-1-2',
     t: { ar: 'تغيرات حالات المادة', en: 'Changes in the States of Matter' },
+    sim: 'heatcurve',
+    simAt: 1,
     sec: [
       {
         h: { ar: 'تغير الحالة الفيزيائية للمادة', en: 'The change in the physical state of matter' },
@@ -146,7 +152,8 @@
         h: { ar: 'العوامل المؤثرة في درجتي الانصهار والغليان', en: 'Factors affecting the melting and boiling points' },
         p: [
           { ar: 'لكل مادة نقية درجة انصهار ودرجة غليان ثابتتان عند الضغط الجوي العادي، وهما تتأثران بعاملين: الضغط الجوي، ودرجة نقاء المادة.', en: 'Every pure substance has fixed melting and boiling points at normal atmospheric pressure, and they are affected by two factors: atmospheric pressure and the degree of purity of the substance.' },
-          { ar: 'الضغط الجوي: عندما يزيد الضغط الجوي على الماء النقي عن الضغط العادي تصبح درجة غليانه أعلى من 100°س ودرجة تجمده أقل من 0°س. وعندما يقل الضغط الجوي كما في قمم الجبال تصبح درجة غليان الماء أقل من 100°س، حيث تقل درجة الحرارة بمقدار 1°س لكل 300 متر من الارتفاع.', en: 'Atmospheric pressure: when the pressure on pure water rises above normal, its boiling point becomes higher than 100 °C and its freezing point lower than 0 °C. When the pressure falls, as on mountain peaks, the boiling point becomes lower than 100 °C, decreasing by 1 °C for every 300 m of altitude.' },
+          { ar: 'الضغط الجوي: عندما يزيد الضغط الجوي على الماء النقي عن الضغط العادي تصبح درجة غليانه أعلى من 100°س ودرجة تجمده أقل من 0°س.', en: 'Atmospheric pressure: when the pressure on pure water rises above normal, its boiling point becomes higher than 100 °C and its freezing point lower than 0 °C.' },
+          { ar: 'وعندما يقل الضغط الجوي كما في قمم الجبال تصبح درجة غليان الماء أقل من 100°س، حيث تقل درجة الحرارة بمقدار 1°س لكل 300 متر من الارتفاع.', en: 'When the pressure falls, as on mountain peaks, the boiling point becomes lower than 100 °C, decreasing by 1 °C for every 300 m of altitude.' },
           { ar: 'درجة النقاء: الشوائب تؤثر في قوى التجاذب بين جسيمات المادة النقية فيتغير مقدار الطاقة اللازمة لتغير حالتها، وبالتالي تتغير درجتا انصهارها وغليانها، ويعتمد مقدار الزيادة في درجة الغليان والنقص في درجة التجمد على تركيز المحلول. ويُتحقق من نقاء مادة بمقارنة درجة انصهارها أو غليانها بقيمها الثابتة في الحالة النقية.', en: 'Purity: impurities affect the attractive forces between the particles of a pure substance, so the energy needed to change its state changes and both its melting and boiling points change. The size of the rise in boiling point and the fall in freezing point depends on the concentration of the solution. The purity of a substance is checked by comparing its melting or boiling point with the fixed values for its pure state.' }
         ],
         tbl: {
@@ -159,7 +166,8 @@
         h: { ar: 'تحولات المادة عمليات عكوسة', en: 'Conversions of matter are reversible processes' },
         p: [
           { ar: 'تحول المادة من حالة إلى أخرى عملية عكوسة، فالانصهار والتجمد عمليتان عكوسان، وكذلك التبخر والتكاثف.', en: 'The conversion of matter from one state to another is a reversible process: melting and freezing are reversible, and so are evaporation and condensation.' },
-          { ar: 'وتحول المادة من حالة إلى أخرى تغير فيزيائي لا يصحبه تغير في تركيب جزيئاتها ولا تكوّن مواد جديدة، فجزيئات الماء لا تتحلل إلى هيدروجين وأكسجين عند تغير حالتها الفيزيائية. أما التغيرات الكيميائية فيحدث فيها تغير في تركيب المادة وتتكون مواد جديدة.', en: 'The conversion of a substance from one state to another is a physical change that is not accompanied by a change in the composition of its molecules or the formation of new substances: water molecules do not break down into hydrogen and oxygen when their state changes. In chemical changes the composition of the substance changes and new substances are formed.' },
+          { ar: 'وتحول المادة من حالة إلى أخرى تغير فيزيائي لا يصحبه تغير في تركيب جزيئاتها ولا تكوّن مواد جديدة، فجزيئات الماء لا تتحلل إلى هيدروجين وأكسجين عند تغير حالتها الفيزيائية.', en: 'The conversion of a substance from one state to another is a physical change that is not accompanied by a change in the composition of its molecules or the formation of new substances: water molecules do not break down into hydrogen and oxygen when their state changes.' },
+          { ar: 'أما التغيرات الكيميائية فيحدث فيها تغير في تركيب المادة وتتكون مواد جديدة.', en: 'In chemical changes the composition of the substance changes and new substances are formed.' },
           { ar: 'ويتكاثف بخار الماء عندما يفقد الحرارة بملامسة سطح بارد فيتحول إلى قطرات ماء كما في الندى على أوراق النباتات، ويتجمد الماء في فريزر الثلاجة عندما يفقد الطاقة الحرارية.', en: 'Water vapour condenses when it loses heat by touching a cold surface and turns into droplets, as in dew on plant leaves, and water freezes in the freezer when it loses thermal energy.' }
         ]
       },
@@ -218,6 +226,8 @@
   U.l.push({
     id: 'p2-1-3',
     t: { ar: 'الطاقة الداخلية ودرجة الحرارة', en: 'Internal Energy and Temperature' },
+    sim: 'specheat',
+    simAt: 2,
     sec: [
       {
         h: { ar: 'مفهوم النظام', en: 'The concept of a system' },
@@ -234,9 +244,11 @@
       {
         h: { ar: 'مفهوم الطاقة الداخلية ودرجة الحرارة', en: 'Internal energy and temperature' },
         p: [
-          { ar: 'وفقًا لنظرية الجسيمات للمادة يتكون النظام من جسيمات لكل منها طاقة حركة وطاقة وضع، ومجموع هاتين الطاقتين يُعرف بالطاقة الداخلية للنظام. وتزداد الطاقة الداخلية للنظام بزيادة طاقة حركة جسيماته أو طاقة وضعها أو الاثنين معًا.', en: 'According to the particle theory of matter, a system is made of particles each having kinetic and potential energy; the sum of these two energies is the internal energy of the system. The internal energy increases when the kinetic energy of its particles, or their potential energy, or both, increase.' },
+          { ar: 'وفقًا لنظرية الجسيمات للمادة يتكون النظام من جسيمات لكل منها طاقة حركة وطاقة وضع، ومجموع هاتين الطاقتين يُعرف بالطاقة الداخلية للنظام.', en: 'According to the particle theory of matter, a system is made of particles each having kinetic and potential energy; the sum of these two energies is the internal energy of the system.' },
+          { ar: 'وتزداد الطاقة الداخلية للنظام بزيادة طاقة حركة جسيماته أو طاقة وضعها أو الاثنين معًا.', en: 'The internal energy increases when the kinetic energy of its particles, or their potential energy, or both, increase.' },
           { ar: 'وطاقة الوضع لجسيمات المادة الصلبة أكبر ما يمكن، أما طاقة الوضع لجسيمات الغاز فتقترب من الصفر.', en: 'The potential energy of the particles of a solid is the greatest, while the potential energy of gas particles is almost zero.' },
-          { ar: 'ودرجة حرارة النظام تعبر ببساطة عن مدى سخونته أو برودته، وتُعد مقياسًا لمتوسط طاقة الحركة لجسيماته. وزيادة متوسط طاقة الحركة لجسيمات النظام تؤدي إلى زيادة درجة حرارته، فجسيمات الماء الساخن لها متوسط طاقة حركة أكبر من جسيمات الماء البارد.', en: 'The temperature of a system expresses how hot or cold it is and is a measure of the average kinetic energy of its particles. An increase in the average kinetic energy of the particles raises the temperature, so hot water particles have a higher average kinetic energy than cold water particles.' }
+          { ar: 'ودرجة حرارة النظام تعبر ببساطة عن مدى سخونته أو برودته، وتُعد مقياسًا لمتوسط طاقة الحركة لجسيماته.', en: 'The temperature of a system expresses how hot or cold it is and is a measure of the average kinetic energy of its particles.' },
+          { ar: 'وزيادة متوسط طاقة الحركة لجسيمات النظام تؤدي إلى زيادة درجة حرارته، فجسيمات الماء الساخن لها متوسط طاقة حركة أكبر من جسيمات الماء البارد.', en: 'An increase in the average kinetic energy of the particles raises the temperature, so hot water particles have a higher average kinetic energy than cold water particles.' }
         ],
         note: [{ ar: 'فهم رياضي', en: 'Mathematical understanding' }, { ar: 'متوسط طاقة الحركة للجسيمات = طاقة الحركة الكلية لكل الجسيمات ÷ عدد الجسيمات، والطاقة الداخلية للنظام = طاقة الحركة + طاقة الوضع لكل الجسيمات.', en: 'Average kinetic energy of particles = total kinetic energy of all particles ÷ number of particles, and internal energy of the system = kinetic energy + potential energy of all particles.' }]
       },
@@ -300,6 +312,8 @@
   U.l.push({
     id: 'p2-1-4',
     t: { ar: 'طرق انتقال الحرارة', en: 'Methods of Heat Transfer' },
+    sim: 'heatways',
+    simAt: 2,
     sec: [
       {
         h: { ar: 'انتقال الحرارة', en: 'Heat transfer' },
@@ -326,7 +340,8 @@
       {
         h: { ar: 'الموصلات والعوازل الحرارية', en: 'Thermal conductors and insulators' },
         p: [
-          { ar: 'التوصيل الحراري مقياس لمدى قدرة المادة على توصيل الحرارة خلالها، والمواد تختلف في توصيلها الحراري. فالفلزات موصلات جيدة للحرارة وتُسمى موصلات حرارية، والمواد ذات التوصيل الحراري المنخفض جدًا مثل الخشب والبلاستيك تُعد موصلات رديئة للحرارة وتُسمى عوازل حرارية.', en: 'Thermal conductivity is a measure of how well a substance conducts heat through it, and substances differ in it. Metals are good conductors of heat and are called thermal conductors; substances with very low thermal conductivity, such as wood and plastic, are thermal insulators.' }
+          { ar: 'التوصيل الحراري مقياس لمدى قدرة المادة على توصيل الحرارة خلالها، والمواد تختلف في توصيلها الحراري.', en: 'Thermal conductivity is a measure of how well a substance conducts heat through it, and substances differ in it.' },
+          { ar: 'فالفلزات موصلات جيدة للحرارة وتُسمى موصلات حرارية، والمواد ذات التوصيل الحراري المنخفض جدًا مثل الخشب والبلاستيك تُعد موصلات رديئة للحرارة وتُسمى عوازل حرارية.', en: 'Metals are good conductors of heat and are called thermal conductors; substances with very low thermal conductivity, such as wood and plastic, are thermal insulators.' }
         ],
         ul: [
           { ar: 'الماس هو أفضل موصل حراري بين العناصر الطبيعية، ويأتي بعده الفضة ثم النحاس.', en: 'Diamond is the best thermal conductor among the natural elements, followed by silver then copper.' },
@@ -378,4 +393,197 @@
       { q: { ar: 'عند لمس كتلة معدنية كانت في ماء يغلي ثم وضعت في ماء بارد فإن الحرارة تنتقل ..............', en: 'When a metal block taken from boiling water is put in cold water, heat transfers ..........' }, o: [{ ar: 'من الكتلة المعدنية إلى الماء البارد', en: 'from the metal block to the cold water' }, { ar: 'من الماء البارد إلى الكتلة المعدنية', en: 'from the cold water to the metal block' }, { ar: 'لا تنتقل حرارة', en: 'not at all' }], r: 0, line: { ar: 'الحرارة تنتقل من الجسم الأعلى في درجة الحرارة إلى الأقل.', en: 'Heat transfers from the hotter body to the colder one.' } }
     ]
   });
+})();
+
+/* ===== تجارب تفاعلية — الصف الثاني الإعدادي: الوحدة الأولى (المادة والطاقة) ===== */
+(function () {
+  var S = window.P2SIM, H = window.P2H;
+  function T(isAr, ar, en) { return isAr ? ar : en; }
+
+  /* --- حالات المادة: حركة الجسيمات في الحالات الثلاث --- */
+  S.particles = function (st, isAr) {
+    var mode = st.m || 'solid';
+    var C = {
+      solid: { gx: 9, gy: 5, sp: 24, jit: 1.1, dur: 1.7, col: '#2f8fe0', x0: 62, y0: 56, r: 6 },
+      liquid: { gx: 8, gy: 4, sp: 28, jit: 3.2, dur: 1.15, col: '#19b5a5', x0: 60, y0: 70, r: 6 },
+      gas: { gx: 6, gy: 3, sp: 42, jit: 8, dur: .8, col: '#7c5cff', x0: 56, y0: 48, r: 5 }
+    }[mode];
+    var s = '<rect x="18" y="20" width="264" height="140" rx="16" fill="#eef7fb" stroke="#9bb7c6" stroke-width="2"/>';
+    var n = 0;
+    for (var iy = 0; iy < C.gy; iy++) {
+      for (var ix = 0; ix < C.gx; ix++) {
+        var jx = ((ix * 7 + iy * 13) % 5 - 2) * (mode === 'solid' ? .7 : 2);
+        var jy = ((ix * 11 + iy * 5) % 5 - 2) * (mode === 'solid' ? .7 : 2);
+        s += '<circle cx="' + (C.x0 + ix * C.sp + jx).toFixed(1) + '" cy="' + (C.y0 + iy * C.sp + jy).toFixed(1) +
+          '" r="' + C.r + '" fill="' + C.col + '" opacity=".92" class="p2jig" style="--jx:' +
+          (C.jit * (.6 + (n % 3) * .3)).toFixed(2) + 'px;--jy:' + (-C.jit * (.5 + (n % 4) * .25)).toFixed(2) +
+          'px;--jd:' + (C.dur + (n % 5) * .07).toFixed(2) + 's;animation-delay:-' + ((n % 9) * .13).toFixed(2) + 's"/>';
+        n++;
+      }
+    }
+    var line = {
+      solid: T(isAr,
+        'قوى التجاذب بين الجسيمات قوية جدًا والمسافات بينها صغيرة جدًا، فلا تستطيع الجسيمات الحركة من موضعها بل تهتز في موضعها الثابت.',
+        'Attraction between the particles is very strong and the gaps are very small, so the particles cannot move from place to place; they only vibrate in place.'),
+      liquid: T(isAr,
+        'قوى التجاذب ضعيفة نسبيًا والمسافات أكبر، فتتحرك الجسيمات بحرية أكبر مع بقائها متجاورة.',
+        'Attraction is weaker and the gaps are larger, so the particles move more freely while staying close together.'),
+      gas: T(isAr,
+        'قوى التجاذب ضعيفة جدًا والمسافات كبيرة، فتتحرك جسيمات الغاز حركة عشوائية بحرية تامة.',
+        'Attraction is very weak and the gaps are large, so gas particles move freely at random.')
+    }[mode];
+    var prop = {
+      solid: T(isAr, 'شكل ثابت وحجم ثابت', 'fixed shape and fixed volume'),
+      liquid: T(isAr, 'يأخذ شكل الإناء وحجمه ثابت', 'takes the shape of the container, volume stays the same'),
+      gas: T(isAr, 'يأخذ شكل الإناء وحجمه، وقابل للانضغاط', 'takes the shape and volume of the container, and can be compressed')
+    }[mode];
+    return '<div class="sim">' + H.title(T(isAr, 'جرّب: غيّر الحالة وشاهد حركة الجسيمات', 'Try it: change the state and watch the particles')) +
+      H.row(T(isAr, 'الحالة الفيزيائية', 'Physical state'),
+        H.btn('particles', 'm', 'solid', T(isAr, 'صلبة', 'Solid'), mode === 'solid') +
+        H.btn('particles', 'm', 'liquid', T(isAr, 'سائلة', 'Liquid'), mode === 'liquid') +
+        H.btn('particles', 'm', 'gas', T(isAr, 'غازية', 'Gas'), mode === 'gas')) +
+      H.st(s, 180) +
+      H.res('<p class="win">' + prop + '</p><p>' + line + '</p>') + '</div>';
+  };
+
+  /* --- منحنى تسخين الماء --- */
+  S.heatcurve = function (st, isAr) {
+    var k = Math.max(0, Math.min(3, st.k || 0));
+    var P = [
+      { x: 34, y: 132, t: -10, ar: 'ترتفع درجة حرارة الثلج تدريجيًا حتى تصل إلى درجة الانصهار 0°س.', en: 'The ice warms up gradually until it reaches the melting point, 0 C.' },
+      { x: 96, y: 104, t: 0, ar: 'عند درجة الانصهار يبدأ الثلج في التحول إلى ماء، وتبقى درجة الحرارة ثابتة حتى يتم الانصهار الكامل.', en: 'At the melting point the ice starts turning into water and the temperature stays constant until it has all melted.' },
+      { x: 240, y: 40, t: 100, ar: 'باستمرار اكتساب الماء مزيدًا من الطاقة الحرارية ترتفع درجة حرارته تدريجيًا حتى تصل إلى درجة الغليان 100°س.', en: 'As the water keeps gaining heat its temperature rises gradually until it reaches the boiling point, 100 C.' },
+      { x: 288, y: 40, t: 100, ar: 'تبقى درجة حرارة الماء والبخار ثابتة حتى يتم التبخر الكامل.', en: 'The temperature of the water and the steam stays constant until all of it has evaporated.' }
+    ];
+    var cur = P[k];
+    var s = '<rect width="300" height="196" fill="#eef7fb" rx="14"/>';
+    s += '<line x1="26" y1="150" x2="290" y2="150" stroke="#9bb7c6" stroke-width="2"/>';
+    s += '<line x1="26" y1="150" x2="26" y2="26" stroke="#9bb7c6" stroke-width="2"/>';
+    s += '<line x1="26" y1="104" x2="290" y2="104" stroke="#ffd34d" stroke-width="1.5" stroke-dasharray="5 5"/>';
+    s += '<line x1="26" y1="40" x2="290" y2="40" stroke="#e8554e" stroke-width="1.5" stroke-dasharray="5 5"/>';
+    s += '<text x="286" y="100" font-size="10" fill="#8a8486" text-anchor="end">0&#176;</text>';
+    s += '<text x="286" y="36" font-size="10" fill="#8a8486" text-anchor="end">100&#176;</text>';
+    s += '<polyline points="34,132 96,104 176,104 240,40 288,40" fill="none" stroke="#19b5a5" stroke-width="3.5" stroke-linejoin="round"/>';
+    s += '<circle cx="' + cur.x + '" cy="' + cur.y + '" r="8" fill="#f08a24" stroke="#fff" stroke-width="2" class="p2pop"/>';
+    /* كأس صغير يوضح الحالة */
+    var st1 = k === 0 ? T(isAr, 'ثلج', 'Ice') : (k === 1 ? T(isAr, 'انصهار', 'Melting') : (k === 2 ? T(isAr, 'ماء يسخن', 'Water heating') : T(isAr, 'غليان', 'Boiling')));
+    s += '<rect x="34" y="162" width="46" height="26" rx="5" fill="#fff" stroke="#251f21" stroke-width="2"/>';
+    var fill = k === 0 ? '#cfe9f6' : (k === 3 ? '#dff1ff' : '#7cc6f0');
+    s += '<rect x="37" y="176" width="40" height="9" fill="' + fill + '"/>';
+    if (k === 0) s += '<rect x="40" y="170" width="10" height="8" fill="#e8f6ff" stroke="#9bb7c6"/><rect x="55" y="170" width="10" height="8" fill="#e8f6ff" stroke="#9bb7c6"/>';
+    if (k === 3) s += '<circle cx="48" cy="168" r="3" fill="#fff" class="p2rise"/><circle cx="62" cy="172" r="2.5" fill="#fff" class="p2rise" style="animation-delay:-1s"/>';
+    s += '<text x="94" y="182" font-size="12" font-weight="700" fill="#251f21">' + st1 + '</text>';
+    s += '<text x="176" y="22" font-size="12" font-weight="700" fill="#0f8c80" text-anchor="middle">' + T(isAr, 'الزمن ←', 'Time') + '</text>';
+    return '<div class="sim">' + H.title(T(isAr, 'جرّب: سخّن الثلج خطوة خطوة وراقب منحنى التسخين', 'Try it: heat the ice step by step and follow the heating curve')) +
+      '<div class="crow">' + (k < 3 ? H.btn('heatcurve', 'k', String(k + 1), T(isAr, 'سخّن أكثر', 'Heat more'), true) : '') +
+      H.btn('heatcurve', 'k', '0', T(isAr, 'أعد من البداية', 'Start again'), false) + '</div>' +
+      H.st(s, 196) +
+      H.res('<p class="win">' + T(isAr, 'درجة الحرارة الآن: ', 'Temperature now: ') + '<bdi>' + cur.t + '</bdi>' + T(isAr, '°س', ' C') + '</p><p>' + T(isAr, cur.ar, cur.en) + '</p>') +
+      '</div>';
+  };
+
+  /* --- العوامل المؤثرة في التغير في درجة الحرارة (كتلة/نوع المادة) --- */
+  S.specheat = function (st, isAr) {
+    var mat = st.mat || 'oil', mass = st.mass || '1';
+    var dT = mat === 'oil' ? 20 : (mass === 'half' ? 10 : 5);
+    var label = (mat === 'oil' ? T(isAr, 'زيت', 'Oil') : T(isAr, 'ماء', 'Water')) + ' ' +
+      (mass === 'half' ? T(isAr, '½ كجم', '0.5 kg') : T(isAr, '1 كجم', '1 kg'));
+    function panel(x, name, val, col) {
+      var bw = Math.round(val / 20 * 70);
+      var o = '<rect x="' + x + '" y="30" width="104" height="112" rx="10" fill="#fff" stroke="#d8d4d4" stroke-width="2"/>';
+      o += '<text x="' + (x + 52) + '" y="50" font-size="11" font-weight="700" fill="#251f21" text-anchor="middle">' + name + '</text>';
+      o += '<rect x="' + (x + 16) + '" y="62" width="' + bw + '" height="26" rx="6" fill="' + col + '" class="p2grow" style="--g0:.05"/>';
+      o += '<line x1="' + (x + 16) + '" y1="62" x2="' + (x + 16) + '" y2="88" stroke="#d8d4d4" stroke-width="2"/>';
+      o += '<text x="' + (x + 52) + '" y="116" font-size="13" font-weight="800" fill="#0f8c80" text-anchor="middle" direction="ltr">+' + val + T(isAr, '°س', ' C') + '</text>';
+      return o;
+    }
+    var s = '<rect width="300" height="156" fill="#eef7fb" rx="14"/>';
+    s += panel(20, T(isAr, 'ماء 1 كجم (مرجع)', 'Water 1 kg (reference)'), 5, '#2f8fe0');
+    s += panel(176, label, dT, mat === 'oil' ? '#f08a24' : '#2f8fe0');
+    s += '<text x="150" y="24" font-size="11" fill="#585254" text-anchor="middle">' + T(isAr, 'نفس كمية الحرارة ونفس المدة', 'Same amount of heat, same time') + '</text>';
+    var line = mat === 'oil'
+      ? T(isAr, 'ترتفع درجة حرارة كتلة من الزيت بدرجة أكبر من كتلة مساوية من الماء عند اكتسابهما نفس كمية الحرارة، لأن الحرارة النوعية للماء أعلى.',
+        'A mass of oil rises more in temperature than an equal mass of water given the same heat, because the specific heat of water is higher.')
+      : (mass === 'half'
+        ? T(isAr, 'عند تسخين كتلتين مختلفتين من المادة نفسها لنفس المدة بنفس المصدر الحراري، يكون التغير في درجة حرارة الكتلة الأصغر أكبر، لأن الطاقة تتوزع على عدد أقل من الجسيمات.',
+          'Heating two different masses of the same substance for the same time with the same heater gives a bigger temperature change in the smaller mass, because the energy is shared among fewer particles.')
+        : T(isAr, 'هذه هي الحالة المرجعية: كتلة 1 كجم من الماء. غيّر المادة أو الكتلة وقارن.', 'This is the reference case: 1 kg of water. Change the material or the mass and compare.'));
+    return '<div class="sim">' + H.title(T(isAr, 'جرّب: غيّر المادة والكتلة وشاهد مقدار التغير في درجة الحرارة', 'Try it: change the material and the mass and watch the temperature change')) +
+      H.row(T(isAr, 'نوع المادة', 'Material'),
+        H.btn('specheat', 'mat', 'water', T(isAr, 'ماء', 'Water'), mat === 'water') +
+        H.btn('specheat', 'mat', 'oil', T(isAr, 'زيت', 'Oil'), mat === 'oil')) +
+      H.row(T(isAr, 'الكتلة', 'Mass'),
+        H.btn('specheat', 'mass', '1', T(isAr, '1 كجم', '1 kg'), mass === '1') +
+        H.btn('specheat', 'mass', 'half', T(isAr, '½ كجم', '0.5 kg'), mass === 'half')) +
+      H.st(s, 156) + H.res('<p>' + line + '</p>') + '</div>';
+  };
+
+  /* --- طرق انتقال الحرارة: توصيل / حمل / إشعاع --- */
+  S.heatways = function (st, isAr) {
+    var w = st.w || 'cond', mat = st.mat || 'metal';
+    var tabs = H.row(T(isAr, 'طريقة الانتقال', 'Transfer method'),
+      H.btn('heatways', 'w', 'cond', T(isAr, 'التوصيل', 'Conduction'), w === 'cond') +
+      H.btn('heatways', 'w', 'conv', T(isAr, 'الحمل', 'Convection'), w === 'conv') +
+      H.btn('heatways', 'w', 'rad', T(isAr, 'الإشعاع', 'Radiation'), w === 'rad'));
+    var s = '', line = '', extra = '';
+    if (w === 'cond') {
+      var metal = mat === 'metal';
+      s = '<rect width="300" height="180" fill="#eef7fb" rx="14"/>';
+      /* كأس مفتوح من أعلى */
+      s += '<path d="M70 62 v72 a10 10 0 0 0 10 10 h140 a10 10 0 0 0 10-10 v-72" fill="#fff" stroke="#251f21" stroke-width="2.5"/>';
+      s += '<rect x="73" y="96" width="154" height="46" fill="#7cc6f0" opacity=".85"/>';
+      /* مصدر الحرارة تحت الكأس */
+      s += '<path d="M110 150 l8 14 l8-14 l8 14 l8-14 l8 14 l8-14 l8 14 l8-14" fill="none" stroke="#e8554e" stroke-width="3" stroke-linejoin="round"/>';
+      s += '<circle cx="126" cy="120" r="3" fill="#fff" class="p2rise"/><circle cx="150" cy="124" r="3" fill="#fff" class="p2rise" style="animation-delay:-.8s"/><circle cx="172" cy="118" r="3" fill="#fff" class="p2rise" style="animation-delay:-1.4s"/>';
+      /* الملعقة */
+      var col = metal ? '#9aa6b2' : (mat === 'wood' ? '#a9793f' : '#7c5cff');
+      s += '<rect x="146" y="40" width="10" height="102" rx="5" fill="' + col + '" stroke="#251f21" stroke-width="1.5"/>';
+      if (metal) {
+        for (var i = 0; i < 5; i++) {
+          s += '<rect x="147" y="' + (46 + i * 12) + '" width="8" height="11" rx="3" fill="#e8554e" opacity="' + (0.35 + i * 0.14).toFixed(2) + '" class="p2mv" style="--fx:0px;--fy:26px;--tx:0px;--ty:0px;--fo:0"/>';
+        }
+      }
+      s += '<text x="170" y="52" font-size="11" font-weight="700" fill="' + (metal ? '#b3242f' : '#0f8c80') + '">' + (metal ? T(isAr, 'ساخنة', 'hot') : T(isAr, 'باردة', 'cool')) + '</text>';
+      line = metal
+        ? T(isAr, 'الملعقة المعدنية فقط هي التي تسخن عند لمس طرفها، لأن الحرارة تنتقل خلال الأجسام الصلبة من نقطة إلى أخرى دون أن تنتقل الجسيمات نفسها من موضعها.',
+          'Only the metal spoon gets hot at its handle: heat travels through solids from point to point without the particles themselves moving along.')
+        : T(isAr, 'الخشب والبلاستيك عوازل حرارية: التوصيل الحراري فيها منخفض جدًا، فلا تسخن أطرافها مثل المعدن.',
+          'Wood and plastic are thermal insulators: their conduction is very low, so their handles do not heat up like metal.');
+      extra = H.row(T(isAr, 'مادة الملعقة', 'Spoon material'),
+        H.btn('heatways', 'mat', 'metal', T(isAr, 'معدن', 'Metal'), mat === 'metal') +
+        H.btn('heatways', 'mat', 'wood', T(isAr, 'خشب', 'Wood'), mat === 'wood') +
+        H.btn('heatways', 'mat', 'plastic', T(isAr, 'بلاستيك', 'Plastic'), mat === 'plastic'));
+    } else if (w === 'conv') {
+      s = '<rect width="300" height="180" fill="#eef7fb" rx="14"/>';
+      s += '<path d="M70 34 h160 v104 a12 12 0 0 1-12 12 H82 a12 12 0 0 1-12-12 z" fill="#fff" stroke="#251f21" stroke-width="2"/>';
+      s += '<rect x="73" y="70" width="154" height="77" fill="#8fd0f2" opacity=".8"/>';
+      s += '<rect x="120" y="140" width="60" height="6" rx="3" fill="#e8554e"/>';
+      for (var c = 0; c < 4; c++) {
+        s += '<circle cx="' + (110 + c * 22) + '" cy="132" r="5" fill="#7c5cff" class="p2rise" style="animation-delay:-' + (c * .55).toFixed(2) + 's"/>';
+        s += '<circle cx="' + (120 + c * 20) + '" cy="86" r="4.5" fill="#2f8fe0" class="p2rise" style="animation-delay:-' + (1.1 + c * .45).toFixed(2) + 's"/>';
+      }
+      s += '<path d="M236 128 v-44" stroke="#19b5a5" stroke-width="3" fill="none" marker-end="url(#p2ar)"/>';
+      s += '<defs><marker id="p2ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#19b5a5"/></marker></defs>';
+      s += '<text x="244" y="86" font-size="11" fill="#0f8c80">' + T(isAr, 'دافئ يصعد', 'warm rises') + '</text>';
+      s += '<text x="244" y="134" font-size="11" fill="#0f8c80">' + T(isAr, 'بارد يهبط', 'cool sinks') + '</text>';
+      line = T(isAr, 'عند تسخين الجزء السفلي من السائل تزداد طاقة حركة جسيماته فتتباعد ويقل كثافته فيصعد إلى أعلى، ويحل محله الجزء الأبرد الأكثر كثافة فيهبط إلى أسفل، فتتكون تيارات الحمل.',
+        'Heating the bottom of a liquid speeds its particles up, they spread out, the liquid becomes less dense and rises, and the cooler denser part sinks in its place: that is the convection current.');
+    } else {
+      s = '<rect width="300" height="180" fill="#eef7fb" rx="14"/>';
+      s += '<circle cx="54" cy="52" r="24" fill="#ffc83d" class="p2beam"/>';
+      for (var r = 0; r < 5; r++) {
+        s += '<line x1="' + (84 + r * 6) + '" y1="' + (30 + r * 22) + '" x2="' + (128 + r * 6) + '" y2="' + (44 + r * 22) + '" stroke="#f0a800" stroke-width="3" stroke-linecap="round" opacity=".8"/>';
+      }
+      s += '<rect x="150" y="46" width="46" height="92" rx="8" fill="#3b3a3c" stroke="#251f21" stroke-width="2"/>';
+      s += '<text x="173" y="152" font-size="10" fill="#585254" text-anchor="middle">' + T(isAr, 'سطح داكن', 'dark') + '</text>';
+      s += '<rect x="216" y="46" width="46" height="92" rx="8" fill="#e6e9ec" stroke="#9bb7c6" stroke-width="2"/>';
+      s += '<text x="239" y="152" font-size="10" fill="#585254" text-anchor="middle">' + T(isAr, 'سطح لامع', 'shiny') + '</text>';
+      s += '<text x="173" y="76" font-size="16" font-weight="800" fill="#e8554e" text-anchor="middle">' + T(isAr, 'يسخن', 'hot') + '</text>';
+      s += '<text x="239" y="76" font-size="16" font-weight="800" fill="#2f8fe0" text-anchor="middle">' + T(isAr, 'لا يسخن', 'cool') + '</text>';
+      line = T(isAr, 'الحرارة تنتقل من الشمس إلى الأرض بالإشعاع دون وسط مادي. والأسطح الداكنة تمتص الإشعاع الحراري بدرجة أكبر وتسخن أكثر، أما الأسطح اللامعة فتعكس معظم الإشعاع ولا تسخن بدرجة كبيرة.',
+        'Heat reaches the Earth from the Sun by radiation with no material in between. Dark surfaces absorb more and get hotter; shiny surfaces reflect most of the radiation and stay cooler.');
+    }
+    return '<div class="sim">' + H.title(T(isAr, 'جرّب: اختر طريقة الانتقال وشاهد كيف تنتقل الحرارة', 'Try it: pick a transfer method and watch the heat move')) +
+      tabs + (w === 'cond' ? extra : '') + H.st(s, 180) + H.res('<p>' + line + '</p>') + '</div>';
+  };
 })();
