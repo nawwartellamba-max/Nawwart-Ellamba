@@ -503,10 +503,21 @@
     }, Promise.resolve()).then(function () { refreshSaves(); });
   }
 
+  /* ملف الطالب لازم يكون موجود قبل أي حفظ: قواعد الأمان بتقارن اسم النتيجة باسم الملف */
+  function ensureProfileDoc() {
+    if (!st.user || !st.sdk) return Promise.resolve();
+    if (st.profile && st.profile.name) return Promise.resolve();
+    return loadProfile().then(function () {
+      if (st.profile && st.profile.name) return;
+      if (!st.name) return;
+      return ensureProfile(st.name, normName(st.name)).catch(function () {});
+    }).catch(function () {});
+  }
+
   function saveNow(key, q, list) {
     if (!q || !list || !list.length) return;
     var mm = m(q);
-    if (mm.status === 'saving' || mm.status === 'saved') return;
+    if (mm.status === 'saving' || mm.status === 'saved' || mm.busy) return;
     if (!st.user) { mm.status = ''; refreshSaves(); return; }
     if (!st.sdk) { mm.status = 'wait'; refreshSaves(); return; }
     if (!(st.profile && st.profile.name) && !st.name) {
@@ -520,21 +531,32 @@
     payload.cid = cid();
     mm.status = 'saving';
     mm.msg = '';
+    mm.busy = 1;
     refreshSaves();
-    st.sdk.fs.addDoc(st.sdk.fs.collection(st.db, 'results'), clean(payload)).then(function () {
+    ensureProfileDoc().then(function () {
+      return st.sdk.fs.addDoc(st.sdk.fs.collection(st.db, 'results'), clean(payload));
+    }).then(function () {
+      mm.busy = 0;
       mm.status = 'saved';
       refreshSaves();
     }).catch(function (e) {
+      mm.busy = 0;
       var code = (e && e.code) || '';
+      if (code === 'permission-denied' && (mm.tries || 0) < 3) {
+        /* أول حفظ بعد التسجيل بيرفض لحد ما ملف الطالب يبقى متاح للقواعد — بنجرّب تاني */
+        mm.tries = (mm.tries || 0) + 1;
+        mm.status = 'wait';
+        mm.msg = '';
+        refreshSaves();
+        setTimeout(function () {
+          mm.status = '';
+          ensureProfileDoc().then(function () { saveNow(key, q, list); });
+        }, 1500 * mm.tries);
+        return;
+      }
       if (code === 'permission-denied') {
         mm.status = 'denied';
         mm.msg = errText(e);
-        /* لو الرفض جاي من إن الاسم لسه مش محمّل، نجرّب مرة كمان بعد التحميل */
-        if (!(st.profile && st.profile.name)) {
-          loadProfile().then(function () {
-            if (st.profile && st.profile.name) { mm.status = ''; saveNow(key, q, list); }
-          });
-        }
       } else {
         queueAdd(payload);
         mm.status = 'queued';
