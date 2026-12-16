@@ -5,6 +5,8 @@
   U.l.push({
     id: 'p2-2-1',
     t: { ar: 'التفاعلات الكيميائية', en: 'Chemical Reactions' },
+    sim: 'reactevid',
+    simAt: 2,
     sec: [
       {
         h: { ar: 'التغير الفيزيائي والتغير الكيميائي', en: 'Physical change and chemical change' },
@@ -76,6 +78,8 @@
   U.l.push({
     id: 'p2-2-2',
     t: { ar: 'المعادلات الكيميائية', en: 'Chemical Equations' },
+    sim: 'balance',
+    simAt: 2,
     sec: [
       {
         h: { ar: 'التعبير عن التفاعل الكيميائي بمعادلة رمزية', en: 'Expressing a chemical reaction with a symbolic equation' },
@@ -150,6 +154,8 @@
   U.l.push({
     id: 'p2-2-3',
     t: { ar: 'الكيمياء الغذائية', en: 'Nutritional Chemistry' },
+    sim: 'foodtest',
+    simAt: 1,
     sec: [
       {
         h: { ar: 'ما الكيمياء الغذائية؟', en: 'What is nutritional chemistry?' },
@@ -213,4 +219,139 @@
       { q: { ar: 'يُستخدم النشا والسكريات في صناعة ..............', en: 'Starch and sugars are used in making ..........' }, o: [{ ar: 'بعض مستحضرات التجميل', en: 'some cosmetics' }, { ar: 'الحديد والصلب', en: 'iron and steel' }, { ar: 'الأسمنت', en: 'cement' }], r: 0, line: { ar: 'من استخدامات النشا والسكريات الصناعية صناعة بعض مستحضرات التجميل.', en: 'One industrial use of starch and sugars is making some cosmetics.' } }
     ]
   });
+})();
+
+/* ===== تجارب تفاعلية — الصف الثاني الإعدادي: الوحدة الثانية (المادة والتفاعلات الكيميائية) ===== */
+(function () {
+  var S = window.P2SIM, H = window.P2H;
+  function T(isAr, ar, en) { return isAr ? ar : en; }
+
+  /* --- دلائل حدوث التفاعل الكيميائي --- */
+  S.reactevid = function (st, isAr) {
+    var m = st.m || 'fizz', on = st.go === '1';
+    var s = '', line = '', ctl = '';
+    if (m === 'fizz') {
+      s = '<rect width="300" height="190" fill="#eef7fb" rx="14"/>';
+      s += '<rect x="118" y="96" width="64" height="72" rx="10" fill="#e8f6ff" stroke="#251f21" stroke-width="2"/>';
+      s += '<rect x="140" y="74" width="20" height="24" fill="#e8f6ff" stroke="#251f21" stroke-width="2"/>';
+      var br = on ? 32 : 16;
+      s += '<ellipse cx="150" cy="' + (on ? 44 : 58) + '" rx="' + br + '" ry="' + (br - 3) + '" fill="#ff9db5" stroke="#e8554e" stroke-width="2" class="p2pop"/>';
+      s += '<rect x="121" y="120" width="58" height="46" fill="#cfeeff" opacity=".9"/>';
+      if (on) {
+        for (var b = 0; b < 5; b++) {
+          s += '<circle cx="' + (130 + b * 11) + '" cy="158" r="' + (2.5 + (b % 3)) + '" fill="#fff" stroke="#7cc6f0" stroke-width="1" class="p2rise" style="animation-delay:-' + (b * .42).toFixed(2) + 's"/>';
+        }
+        s += '<text x="150" y="184" font-size="10" fill="#0f8c80" text-anchor="middle">' + T(isAr, 'فقاعات غاز', 'gas bubbles') + '</text>';
+      }
+      s += '<text x="228" y="120" font-size="11" font-weight="700" fill="#251f21" text-anchor="middle">' + T(isAr, 'خل +', 'vinegar +') + '</text>';
+      s += '<text x="228" y="136" font-size="11" font-weight="700" fill="#251f21" text-anchor="middle">' + T(isAr, 'بيكربونات', 'baking') + '</text>';
+      s += '<text x="228" y="152" font-size="11" font-weight="700" fill="#251f21" text-anchor="middle">' + T(isAr, 'الصوديوم', 'soda') + '</text>';
+      line = on
+        ? T(isAr, 'يحدث فوران وتصاعد غاز ثاني أكسيد الكربون الذي يملأ البالون: تصاعد الغاز دليل على حدوث تفاعل كيميائي.',
+          'The mixture fizzes and carbon dioxide gas fills the balloon: the escaping gas is evidence that a chemical reaction has happened.')
+        : T(isAr, 'اضغط «أضف الخل» وشاهد ما يحدث داخل الزجاجة.', 'Press "Add the vinegar" and watch what happens in the bottle.');
+      ctl = H.btn('reactevid', 'go', on ? '0' : '1', on ? T(isAr, 'أعد التجربة', 'Reset') : T(isAr, 'أضف الخل', 'Add the vinegar'), true);
+    } else {
+      s = '<rect width="300" height="190" fill="#eef7fb" rx="14"/>';
+      s += '<path d="M96 62 h108 v92 a10 10 0 0 1-10 10 H106 a10 10 0 0 1-10-10 z" fill="#fff" stroke="#251f21" stroke-width="2"/>';
+      s += '<rect x="99" y="92" width="102" height="69" fill="' + (on ? '#e9f4fb' : '#2f8fe0') + '" opacity="' + (on ? '1' : '.75') + '" class="p2fade" style="--o0:' + (on ? '1' : '.75') + ';--o1:' + (on ? '1' : '.75') + '"/>';
+      s += '<rect x="140" y="74" width="18" height="76" rx="3" fill="#c9cfd6" stroke="#8a8486" stroke-width="1.5"/>';
+      if (on) s += '<rect x="140" y="112" width="18" height="38" rx="3" fill="#a5502a" opacity=".95" class="p2pop"/>';
+      s += '<text x="228" y="110" font-size="11" font-weight="700" fill="#251f21" text-anchor="middle">' + T(isAr, 'لوح زنك في', 'zinc in') + '</text>';
+      s += '<text x="228" y="126" font-size="11" font-weight="700" fill="#251f21" text-anchor="middle">' + T(isAr, 'كبريتات النحاس', 'copper sulfate') + '</text>';
+      line = on
+        ? T(isAr, 'يزيل الزنك اللون الأزرق للمحلول لتكوين محلول كبريتات الزنك العديم اللون، ويترسب نحاس بني محمر على لوح الزنك: تغير اللون وتكوّن راسب دليلان على حدوث تفاعل كيميائي.',
+          'The zinc removes the blue colour of the solution and a reddish-brown copper deposit forms on the zinc plate: a colour change and a deposit are both evidence of a chemical reaction.')
+        : T(isAr, 'اضغط «ضع لوح الزنك» وراقب لون المحلول ولوح الزنك.', 'Press "Put the zinc in" and watch the colour of the solution and the plate.');
+      ctl = H.btn('reactevid', 'go', on ? '0' : '1', on ? T(isAr, 'أعد التجربة', 'Reset') : T(isAr, 'ضع لوح الزنك', 'Put the zinc in'), true);
+    }
+    return '<div class="sim">' + H.title(T(isAr, 'جرّب: نفّذ التجربة وشاهد دليل حدوث التفاعل', 'Try it: run the experiment and watch for the evidence of a reaction')) +
+      H.row(T(isAr, 'التجربة', 'Experiment'),
+        H.btn('reactevid', 'm', 'fizz', T(isAr, 'بيكربونات + خل', 'Baking soda + vinegar'), m === 'fizz') +
+        H.btn('reactevid', 'm', 'zinc', T(isAr, 'زنك + كبريتات النحاس', 'Zinc + copper sulfate'), m === 'zinc')) +
+      H.st(s, 190) + '<div class="btns">' + ctl + '</div>' + H.res('<p>' + line + '</p>') + '</div>';
+  };
+
+  /* --- موازنة المعادلة الكيميائية --- */
+  S.balance = function (st, isAr) {
+    var a = Math.max(1, Math.min(3, +(st.a || 1)));
+    var b = Math.max(1, Math.min(3, +(st.b || 1)));
+    var c = Math.max(1, Math.min(4, +(st.c || 1)));
+    var L = { C: 1, H: 4, O: 2 * a };
+    var R = { C: b, H: 2 * c, O: 2 * b + c };
+    var ok = L.C === R.C && L.H === R.H && L.O === R.O;
+    function chip(v, same) { return '<b class="' + (same ? 'ok' : 'no') + '">' + v + '</b>'; }
+    function plus(sim, key, val, label, dis) {
+      return '<button type="button" class="opt" data-p2sim="' + sim + '" data-p2pick="' + key + '" data-v="' + val + '"' + (dis ? ' disabled' : '') + '>' + label + '</button>';
+    }
+    var eq = '<div class="p2eq" dir="ltr" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:10px 4px">' +
+      '<span>CH<sub>4</sub></span><span>+</span><span style="color:#f08a24">' + a + '</span><span>O<sub>2</sub></span>' +
+      '<span>&#8594;</span><span style="color:#f08a24">' + b + '</span><span>CO<sub>2</sub></span><span>+</span>' +
+      '<span style="color:#f08a24">' + c + '</span><span>H<sub>2</sub>O</span></div>';
+    var ctl = '<div class="choice"><span class="clabel">' + T(isAr, 'معامل O₂', 'O2 coefficient') + '</span><div class="crow" dir="ltr">' +
+      plus('balance', 'a', String(a - 1), '−', a <= 1) + '<span class="clabel">' + a + '</span>' + plus('balance', 'a', String(a + 1), '+', a >= 3) + '</div></div>' +
+      '<div class="choice"><span class="clabel">' + T(isAr, 'معامل CO₂', 'CO2 coefficient') + '</span><div class="crow" dir="ltr">' +
+      plus('balance', 'b', String(b - 1), '−', b <= 1) + '<span class="clabel">' + b + '</span>' + plus('balance', 'b', String(b + 1), '+', b >= 3) + '</div></div>' +
+      '<div class="choice"><span class="clabel">' + T(isAr, 'معامل H₂O', 'H2O coefficient') + '</span><div class="crow" dir="ltr">' +
+      plus('balance', 'c', String(c - 1), '−', c <= 1) + '<span class="clabel">' + c + '</span>' + plus('balance', 'c', String(c + 1), '+', c >= 4) + '</div></div>';
+    var tbl = '<div class="tw"><table><tr><th>' + T(isAr, 'العنصر', 'Element') + '</th><th>' + T(isAr, 'المواد المتفاعلة', 'Reactants') + '</th><th>' + T(isAr, 'النواتج', 'Products') + '</th></tr>' +
+      ['C', 'H', 'O'].map(function (e) {
+        return '<tr><th>' + e + '</th><td>' + chip(L[e], L[e] === R[e]) + '</td><td>' + chip(R[e], L[e] === R[e]) + '</td></tr>';
+      }).join('') + '</table></div>';
+    return '<div class="sim">' + H.title(T(isAr, 'جرّب: وازن المعادلة بتغيير المعاملات', 'Try it: balance the equation by changing the coefficients')) +
+      eq + ctl + tbl +
+      H.res(ok
+        ? '<p class="win">' + T(isAr, 'المعادلة موزونة', 'The equation is balanced') + '</p><p>' + T(isAr, 'عدد ذرات كل عنصر في المواد المتفاعلة يساوي عددها في النواتج، تحقيقًا لقانون حفظ الكتلة.', 'Every element now has the same number of atoms on both sides, as the law of conservation of mass requires.') + '</p>'
+        : '<p>' + T(isAr, 'المعادلة ليست موزونة بعد: عدد ذرات كل عنصر لازم يكون متساويًا في الطرفين. جرّب معاملات تانية.', 'The equation is not balanced yet: each element needs the same number of atoms on both sides. Try other coefficients.') + '</p>') +
+      '</div>';
+  };
+
+  /* --- الكشف عن المواد الغذائية --- */
+  S.foodtest = function (st, isAr) {
+    var samp = st.s || 'potato', rea = st.r || 'iodine', on = st.go === '1';
+    var NAMES = {
+      potato: [T(isAr, 'بطاطس', 'Potato'), '#e8dcb5'],
+      glucose: [T(isAr, 'محلول جلوكوز', 'Glucose solution'), '#eef6fb'],
+      white: [T(isAr, 'بياض بيض', 'Egg white'), '#f3f0e6'],
+      yolk: [T(isAr, 'صفار بيض', 'Egg yolk'), '#f5d76e']
+    };
+    var RN = {
+      iodine: T(isAr, 'اليود', 'Iodine'),
+      benedict: T(isAr, 'بندكت', 'Benedict'),
+      biuret: T(isAr, 'بيوريت', 'Biuret'),
+      sudan: T(isAr, 'السودان الرابع', 'Sudan IV')
+    };
+    var RES = {
+      'potato|iodine': ['#1c2a63', T(isAr, 'يتحول لون اليود إلى الأزرق الداكن، وهذا يدل على وجود النشا في البطاطس.', 'The iodine turns dark blue, which shows that starch is present in the potato.')],
+      'glucose|benedict': ['#e8554e', T(isAr, 'يتغير لون محلول بندكت الأزرق بعد التسخين في حمام مائي، ويصبح أخضر أو أصفر أو برتقالي أو أحمر تبعًا لتركيز الجلوكوز.', 'After heating in a water bath the blue Benedict solution changes to green, yellow, orange or red depending on the glucose concentration.')],
+      'white|biuret': ['#7c5cff', T(isAr, 'يتحول لون محلول بيوريت من الأزرق إلى البنفسجي، وهذا يدل على وجود البروتين في بياض البيض.', 'The biuret solution turns from blue to violet, which shows that protein is present in the egg white.')],
+      'yolk|sudan': ['#e8722b', T(isAr, 'يظهر لون أحمر برتقالي عند إضافة السودان الرابع، وهذا يدل على وجود الدهون في صفار البيض.', 'A red-orange colour appears with Sudan IV, which shows that fat is present in the yolk.')]
+    };
+    var key = samp + '|' + rea;
+    var hit = RES[key];
+    var liquid = hit && on ? hit[0] : NAMES[samp][1];
+    var s = '<rect width="300" height="190" fill="#eef7fb" rx="14"/>';
+    s += '<path d="M126 52 h48 v76 a24 24 0 0 1-48 0 z" fill="#fff" stroke="#251f21" stroke-width="2"/>';
+    s += '<path d="M129 96 h42 v32 a21 21 0 0 1-42 0 z" fill="' + liquid + '" opacity=".92" class="p2fade" style="--o0:' + (on ? '.35' : '.92') + ';--o1:.92"/>';
+    if (on) s += '<circle cx="150" cy="70" r="4" fill="' + (hit ? hit[0] : '#cfd6dc') + '" class="p2mv" style="--fx:0px;--fy:-16px;--tx:0px;--ty:0px;--fo:0"/>';
+    s += '<text x="150" y="176" font-size="11" font-weight="700" fill="#251f21" text-anchor="middle">' + NAMES[samp][0] + ' + ' + RN[rea] + '</text>';
+    return '<div class="sim">' + H.title(T(isAr, 'جرّب: اختر العينة والكاشف وشاهد النتيجة', 'Try it: pick a sample and a reagent and watch the result')) +
+      H.row(T(isAr, 'العينة', 'Sample'),
+        H.btn('foodtest', 's', 'potato', NAMES.potato[0], samp === 'potato') +
+        H.btn('foodtest', 's', 'glucose', NAMES.glucose[0], samp === 'glucose') +
+        H.btn('foodtest', 's', 'white', NAMES.white[0], samp === 'white') +
+        H.btn('foodtest', 's', 'yolk', NAMES.yolk[0], samp === 'yolk')) +
+      H.row(T(isAr, 'الكاشف', 'Reagent'),
+        H.btn('foodtest', 'r', 'iodine', RN.iodine, rea === 'iodine') +
+        H.btn('foodtest', 'r', 'benedict', RN.benedict, rea === 'benedict') +
+        H.btn('foodtest', 'r', 'biuret', RN.biuret, rea === 'biuret') +
+        H.btn('foodtest', 'r', 'sudan', RN.sudan, rea === 'sudan')) +
+      H.st(s, 190) +
+      '<div class="btns">' + H.btn('foodtest', 'go', on ? '0' : '1', on ? T(isAr, 'أعد', 'Reset') : T(isAr, 'أضف الكاشف', 'Add the reagent'), true) + '</div>' +
+      H.res(on
+        ? (hit ? '<p class="win">' + T(isAr, 'نتيجة إيجابية', 'Positive result') + '</p><p>' + hit[1] + '</p>'
+          : '<p>' + T(isAr, 'لا يظهر تغير مميز في اللون مع هذه العينة، فالكاشف لا يكشف هذه المادة الغذائية.', 'No clear colour change with this sample: this reagent does not test for that food substance.') + '</p>')
+        : '<p>' + T(isAr, 'اختر العينة والكاشف ثم اضغط «أضف الكاشف».', 'Choose a sample and a reagent, then press "Add the reagent".') + '</p>') +
+      '</div>';
+  };
 })();
