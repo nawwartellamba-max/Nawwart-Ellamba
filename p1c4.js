@@ -109,50 +109,104 @@
     ]
   });
 
-  window.P1SIM.planetPick = function (st, isAr) {
-    var P = {
-      mercury: { n: ['عطارد', 'Mercury'], d: 4878, t: ['كوكب صخري', 'rocky'], at: ['هيدروجين وهيليوم (رقيق جدًا)', 'hydrogen and helium (very thin)'], v: ['لا توجد براكين نشطة', 'no active volcanoes'] },
-      venus: { n: ['الزهرة', 'Venus'], d: 12120, t: ['كوكب صخري', 'rocky'], at: ['ثاني أكسيد الكربون (كثيف)', 'carbon dioxide (dense)'], v: ['براكين نشطة', 'active volcanoes'] },
-      earth: { n: ['الأرض', 'Earth'], d: 12756, t: ['كوكب صخري', 'rocky'], at: ['نيتروجين وأكسجين', 'nitrogen and oxygen'], v: ['براكين نشطة', 'active volcanoes'] },
-      mars: { n: ['المريخ', 'Mars'], d: 6787, t: ['كوكب صخري (الأحمر)', 'rocky (red)'], at: ['ثاني أكسيد الكربون', 'carbon dioxide'], v: ['آثار براكين بلا نشاط حالي', 'old volcanoes, none active now'] },
-      jupiter: { n: ['المشتري', 'Jupiter'], d: 142948, t: ['كوكب غازي', 'gas'], at: ['هيدروجين وهيليوم', 'hydrogen and helium'], v: ['لا توجد براكين', 'no volcanoes'] },
-      saturn: { n: ['زحل', 'Saturn'], d: 120536, t: ['كوكب غازي', 'gas'], at: ['مثل المشتري', 'like Jupiter'], v: ['لا توجد براكين', 'no volcanoes'] },
-      uranus: { n: ['أورانوس', 'Uranus'], d: 51181, t: ['كوكب غازي', 'gas'], at: ['هيدروجين وهيليوم وميثان', 'hydrogen, helium, methane'], v: ['لا توجد براكين', 'no volcanoes'] },
-      neptune: { n: ['نبتون', 'Neptune'], d: 49660, t: ['كوكب غازي (الأزرق)', 'gas (blue)'], at: ['مثل أورانوس', 'like Uranus'], v: ['لا توجد براكين', 'no volcanoes'] }
+  /* ---------- تجربة تفاعلية: المزولة وحركة الشمس الظاهرية ---------- */
+  (function () {
+    function sunPos(h) {
+      var t = (h - 6) / 12;
+      return { x: 34 + t * 252, y: 150 - Math.sin(t * Math.PI) * 120 };
+    }
+    function view(st, isAr) {
+      var h = st.h == null ? 12 : st.h, p = sunPos(h), base = 160, gy = 152;
+      var t = (h - 6) / 12, alt = Math.sin(t * Math.PI);
+      var len = 16 + (1 - alt) * 74, dir = h < 12 ? 1 : h > 12 ? -1 : 0;
+      var s = '<svg viewBox="0 0 320 190" role="img"><rect width="320" height="190" rx="16" fill="#eaf6fd"/>';
+      s += '<rect y="152" width="320" height="38" fill="#d8c9a8"/>';
+      s += '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="15" fill="#ffd34d"/>';
+      for (var i = 0; i < 8; i++) {
+        var a = i * Math.PI / 4;
+        s += '<line x1="' + (p.x + Math.cos(a) * 19).toFixed(1) + '" y1="' + (p.y + Math.sin(a) * 19).toFixed(1) + '" x2="' + (p.x + Math.cos(a) * 25).toFixed(1) + '" y2="' + (p.y + Math.sin(a) * 25).toFixed(1) + '" stroke="#ffc928" stroke-width="2"/>';
+      }
+      s += '<polygon points="' + base + ',' + gy + ' ' + (base + dir * len).toFixed(1) + ',' + gy + ' ' + (base + dir * len + 12).toFixed(1) + ',158 ' + (base + 12) + ',158" fill="#8a7a5a" opacity=".35"/>';
+      s += '<rect x="' + (base - 4) + '" y="' + (gy - 64) + '" width="8" height="64" fill="#8a5a2b"/>';
+      s += '<circle cx="' + base + '" cy="' + (gy - 64) + '" r="5" fill="#f08a24"/>';
+      s += '<text x="' + base + '" y="176" font-size="11" text-anchor="middle" fill="#585254">' + (isAr ? 'المزولة' : 'sundial') + '</text>';
+      s += '<text x="20" y="20" font-size="12" font-weight="700" fill="#0f8c80">' + (isAr ? 'الساعة ' : 'time ') + h + ':00</text>';
+      s += '</svg>';
+      return '<div class="stage" dir="ltr">' + s + '</div>';
+    }
+    function out(st, isAr) {
+      var h = st.h == null ? 12 : st.h, head = '<div class="result">';
+      if (h === 12) {
+        return head + '<p class="win">' + (isAr ? 'وقت الظهيرة: أقصر ظل' : 'Noon: the shortest shadow') + '</p><p>' + (isAr ? 'عند الظهيرة يكون الارتفاع الظاهري للشمس أكبر ما يمكن، لذلك يكون طول الظل أقل ما يمكن.' : 'At noon the apparent height of the Sun is greatest, so the shadow is shortest.') + '</p>' +
+          '<p>' + (isAr ? 'كانت المزولة ساعة شمسية قديمة تحدد الوقت من طول الظل واتجاهه.' : 'The sundial was an old clock that told the time from the length and direction of the shadow.') + '</p></div>';
+      }
+      return head + '<p class="win">' + (isAr ? (h < 12 ? 'قبل الظهيرة: الشمس من الشرق والظل طويل نحو الغرب' : 'بعد الظهيرة: الشمس نحو الغرب والظل طويل نحو الشرق') : (h < 12 ? 'Before noon: the Sun is in the east and the shadow falls long towards the west' : 'After noon: the Sun is towards the west and the shadow falls long towards the east')) + '</p>' +
+        '<p>' + (isAr ? 'كلما قل الارتفاع الظاهري للشمس (عند الشروق والغروب) طال الظل، وكلما زاد ارتفاعها قصر الظل.' : 'The lower the apparent height of the Sun (at sunrise and sunset), the longer the shadow, and the higher the Sun the shorter the shadow.') + '</p>' +
+        '<p>' + (isAr ? 'تبدو الشمس متحركة من الشرق إلى الغرب بسبب دوران الأرض حول محورها من الغرب إلى الشرق، وهو ما يُسمى الحركة الظاهرية للشمس.' : 'The Sun seems to move from east to west because the Earth spins on its axis from west to east, and this is called the apparent motion of the Sun.') + '</p></div>';
+    }
+    var sim = function (st, isAr) {
+      var h = st.h == null ? 12 : st.h;
+      return '<div class="sim"><p class="simtitle">' + (isAr ? 'جرّب: حرّك الشمس وشاهد طول الظل' : 'Try it: move the Sun and watch the shadow') + '</p>' +
+        '<label class="p1s-rngrow"><span>' + (isAr ? 'الساعة' : 'hour') + ': <b data-p1lbl>' + h + ':00</b></span>' +
+        '<input type="range" class="p1s-rng" min="6" max="18" step="1" value="' + h + '" data-p1sim="planetPick" data-p1rng="h" aria-label="' + (isAr ? 'ساعة اليوم' : 'hour of the day') + '"></label>' +
+        '<div data-p1view>' + view(st, isAr) + '</div><div data-p1out>' + out(st, isAr) + '</div></div>';
     };
-    var key = st.pt || 'earth', p = P[key] || P.earth;
-    var svg = '<div class="stage" dir="ltr"><svg viewBox="0 0 320 150" role="img"><rect width="320" height="150" fill="#eef7fb" rx="14"/>' +
-      '<circle cx="60" cy="75" r="34" fill="' + (p.t[1].indexOf('gas') === 0 ? '#9ad1f5' : '#e0a86a') + '"/>' +
-      '<circle cx="60" cy="75" r="44" fill="none" stroke="#9bb7c6" stroke-dasharray="4 5"/>' +
-      '<text x="190" y="60" font-size="14" fill="#251f21" text-anchor="middle">' + p.n[isAr ? 0 : 1] + '</text>' +
-      '<text x="190" y="84" font-size="12" fill="#251f21" text-anchor="middle">' + (isAr ? 'القطر ' : 'Diameter ') + p.d + ' km</text></svg></div>';
-    return '<div class="sim"><p class="simtitle">' + (isAr ? 'جرّب: خصائص كواكب المجموعة الشمسية' : 'Try it: properties of the planets') + '</p>' +
-      '<div class="crow" role="group">' + Object.keys(P).map(function (k) {
-        return '<button type="button" class="opt' + (k === key ? ' on' : '') + '" data-p1sim="planetPick" data-p1pick="pt" data-v="' + k + '">' + P[k].n[isAr ? 0 : 1] + '</button>';
-      }).join('') + '</div>' + svg +
-      '<div class="result" role="status"><p class="win">' + p.n[isAr ? 0 : 1] + ': ' + p.t[isAr ? 0 : 1] + '</p><p>' + (isAr ? 'الغلاف الجوي: ' : 'Atmosphere: ') + p.at[isAr ? 0 : 1] + ' • ' + (isAr ? 'النشاط البركاني: ' : 'Volcanoes: ') + p.v[isAr ? 0 : 1] + '</p></div></div>';
-  };
+    sim.view = view; sim.out = out;
+    sim.lbl = function (st) { return (st.h == null ? 12 : st.h) + ':00'; };
+    window.P1SIM.planetPick = sim;
+  })();
 
-  window.P1SIM.eclipseSim = function (st, isAr) {
-    var mode = st.mo || 'total';
-    var total = mode === 'total', partial = mode === 'partial';
-    var svg = '<div class="stage" dir="ltr"><svg viewBox="0 0 340 170" role="img"><rect width="340" height="170" fill="#eef7fb" rx="14"/>' +
-      '<circle cx="40" cy="85" r="22" fill="#ffc83d"/><text x="40" y="140" font-size="11" text-anchor="middle" fill="#7a5232">' + (isAr ? 'الشمس' : 'Sun') + '</text>' +
-      '<circle cx="170" cy="85" r="26" fill="#2f8fe0"/><text x="170" y="140" font-size="11" text-anchor="middle" fill="#251f21">' + (isAr ? 'الأرض' : 'Earth') + '</text>' +
-      '<path d="M196 55 L320 20 L320 150 L196 115 Z" fill="#3b3b4a" opacity="' + (total ? '.55' : '.35') + '"/>' +
-      '<circle cx="285" cy="85" r="18" fill="' + (total ? '#3b3b4a' : (partial ? '#8a8a99' : '#e8554e')) + '"/>' +
-      '<text x="285" y="140" font-size="11" text-anchor="middle" fill="#251f21">' + (isAr ? 'القمر' : 'Moon') + '</text></svg></div>';
-    var txt = total ? ['القمر داخل ظل الأرض تمامًا: خسوف كلي، يظهر القمر كقرص معتم.', 'The Moon is fully in the Earth\'s umbra: a total eclipse, the Moon looks dark.']
-      : partial ? ['القمر داخل ظل الأرض جزئيًا: خسوف جزئي، يظهر القمر ناقصًا.', 'The Moon is partly in the Earth\'s umbra: a partial eclipse, the Moon looks partly darkened.']
-      : ['القمر في شبه ظل الأرض: يُرى قرصًا أحمر بإضاءة خافتة، وهذا لا يُعد خسوفًا.', 'The Moon is in the Earth\'s penumbra: a dim red disc, not counted as an eclipse.'];
-    return '<div class="sim"><p class="simtitle">' + (isAr ? 'جرّب: خسوف القمر' : 'Try it: the lunar eclipse') + '</p>' +
-      '<div class="crow" role="group">' +
-      '<button type="button" class="opt' + (total ? ' on' : '') + '" data-p1sim="eclipseSim" data-p1pick="mo" data-v="total">' + (isAr ? 'خسوف كلي' : 'Total') + '</button>' +
-      '<button type="button" class="opt' + (partial ? ' on' : '') + '" data-p1sim="eclipseSim" data-p1pick="mo" data-v="partial">' + (isAr ? 'خسوف جزئي' : 'Partial') + '</button>' +
-      '<button type="button" class="opt' + (!total && !partial ? ' on' : '') + '" data-p1sim="eclipseSim" data-p1pick="mo" data-v="pen">' + (isAr ? 'شبه الظل' : 'Penumbra') + '</button>' +
-      '</div>' + svg +
-      '<div class="result" role="status"><p class="win">' + txt[isAr ? 0 : 1] + '</p><p>' + (isAr ? 'خسوف القمر يحدث عندما تقع الأرض بين الشمس والقمر فتحجب ضوء الشمس عنه.' : 'A lunar eclipse happens when the Earth lies between the Sun and the Moon and blocks sunlight.') + '</p></div></div>';
-  };
+
+  /* ---------- تجربة تفاعلية: المصباح والكرة واللوح — اصنع خسوفًا ---------- */
+  (function () {
+    var UMB = 40, PEN = 64, RM = 24, MX = 280, MY = 130;
+    function view(st, isAr) {
+      var d = st.d == null ? 0 : st.d, ey = 130 + d * 0.9, off = Math.abs(d * 0.9);
+      var s = '<svg viewBox="0 0 320 260" role="img"><rect width="320" height="260" rx="16" fill="#1d2b45"/>';
+      s += '<circle cx="26" cy="130" r="20" fill="#ffd34d"/><text x="26" y="172" font-size="10" text-anchor="middle" fill="#ffe9a3">' + (isAr ? 'الشمس' : 'Sun') + '</text>';
+      s += '<polygon points="150,' + (ey - 30) + ' ' + MX + ',' + (ey - PEN) + ' ' + MX + ',' + (ey + PEN) + ' 150,' + (ey + 30) + '" fill="#f4f6ff" opacity=".16"/>';
+      s += '<polygon points="150,' + (ey - 30) + ' ' + MX + ',' + (ey - UMB) + ' ' + MX + ',' + (ey + UMB) + ' 150,' + (ey + 30) + '" fill="#0b1020" opacity=".85" id="p1umbP"/>';
+      s += '<defs><clipPath id="p1clU"><polygon points="150,' + (ey - 30) + ' ' + MX + ',' + (ey - UMB) + ' ' + MX + ',' + (ey + UMB) + ' 150,' + (ey + 30) + '"/></clipPath>' +
+        '<clipPath id="p1clP"><polygon points="150,' + (ey - 30) + ' ' + MX + ',' + (ey - PEN) + ' ' + MX + ',' + (ey + PEN) + ' 150,' + (ey + 30) + '"/></clipPath></defs>';
+      s += '<circle cx="' + MX + '" cy="' + MY + '" r="' + RM + '" fill="#fdfbf2"/>';
+      s += '<circle cx="' + MX + '" cy="' + MY + '" r="' + RM + '" fill="#b8323a" opacity=".45" clip-path="url(#p1clP)"/>';
+      s += '<circle cx="' + MX + '" cy="' + MY + '" r="' + RM + '" fill="#241a1c" clip-path="url(#p1clU)"/>';
+      s += '<circle cx="150" cy="' + ey + '" r="30" fill="#3aa655" stroke="#2d7a3d" stroke-width="2"/>';
+      s += '<text x="150" y="' + (ey + 4) + '" font-size="11" text-anchor="middle" fill="#eafff0">' + (isAr ? 'الأرض' : 'Earth') + '</text>';
+      s += '<text x="' + MX + '" y="' + (MY + RM + 18) + '" font-size="11" text-anchor="middle" fill="#ffe9a3">' + (isAr ? 'القمر (بدر)' : 'Moon (full)') + '</text>';
+      s += '</svg>';
+      return '<div class="stage" dir="ltr">' + s + '</div>' +
+        '<p class="p1s-legend">' + (isAr ? 'المنطقة الداكنة ظل الأرض، والمنطقة الفاتحة شبه الظل.' : 'The dark cone is the Earth shadow, the pale cone is the penumbra.') + '</p>';
+    }
+    function state(d) {
+      var off = Math.abs(d * 0.9);
+      if (off + RM <= UMB) return 'total';
+      if (off < UMB + RM) return 'partial';
+      if (off < PEN + RM) return 'pen';
+      return 'none';
+    }
+    function out(st, isAr) {
+      var d = st.d == null ? 0 : st.d, k = state(d), head = '<div class="result">';
+      if (k === 'total') return head + '<p class="win">' + (isAr ? 'خسوف كلي' : 'A total lunar eclipse') + '</p><p>' + (isAr ? 'وقعت الأرض على الخط الواصل بين الشمس والقمر فحجبت ضوء الشمس كله عن القمر، فيظهر القمر قرصًا معتمًا.' : 'The Earth lies on the line between the Sun and the Moon and blocks all the sunlight from the Moon, so the Moon looks like a dark disc.') + '</p>' +
+        '<p>' + (isAr ? 'يحدث ذلك والقمر في طور البدر في منتصف الشهر العربي.' : 'This happens while the Moon is full, in the middle of the lunar month.') + '</p></div>';
+      if (k === 'partial') return head + '<p class="win">' + (isAr ? 'خسوف جزئي' : 'A partial lunar eclipse') + '</p><p>' + (isAr ? 'حجبت الأرض جزءًا من ضوء الشمس عن القمر فيظهر القمر ناقصًا.' : 'The Earth blocks part of the sunlight from the Moon, so the Moon appears incomplete.') + '</p>' +
+        '<p>' + (isAr ? 'حرّك الكرة حتى تصبح على الخط تمامًا بين الشمس والقمر لترى الخسوف الكلي.' : 'Move the ball until it is exactly on the line between the Sun and the Moon to see a total eclipse.') + '</p></div>';
+      if (k === 'pen') return head + '<p class="win">' + (isAr ? 'ليس خسوفًا: القمر في شبه الظل' : 'Not an eclipse: the Moon is in the penumbra') + '</p><p>' + (isAr ? 'عند وقوع القمر بالكامل في منطقة شبه ظل الأرض يُرى قرصًا أحمر مضاءً بإضاءة خافتة، وهذا لا يُعد خسوفًا.' : 'When the Moon is entirely inside the Earth penumbra it is seen as a red disc faintly lit, and this is not counted as an eclipse.') + '</p></div>';
+      return head + '<p class="win">' + (isAr ? 'القمر بدر مضيء: لا خسوف' : 'The Moon is a bright full moon: no eclipse') + '</p><p>' + (isAr ? 'الأرض بعيدة عن الخط الواصل بين الشمس والقمر، فيصل ضوء الشمس كله إلى القمر.' : 'The Earth is away from the line between the Sun and the Moon, so all the sunlight reaches the Moon.') + '</p>' +
+        '<p>' + (isAr ? 'كلما اقتربت الأرض من الخط الواصل بين الشمس والقمر اقترب الخسوف من الكلي.' : 'The closer the Earth moves to the line between the Sun and the Moon, the closer the eclipse comes to total.') + '</p></div>';
+    }
+    var sim = function (st, isAr) {
+      var d = st.d == null ? 0 : st.d;
+      return '<div class="sim"><p class="simtitle">' + (isAr ? 'جرّب: حرّك الكرة (الأرض) بين المصباح واللوح' : 'Try it: move the ball (Earth) between the lamp and the board') + '</p>' +
+        '<label class="p1s-rngrow"><span>' + (isAr ? 'موضع الأرض' : 'Earth position') + ': <b data-p1lbl>' + d + '</b></span>' +
+        '<input type="range" class="p1s-rng" min="-100" max="100" step="5" value="' + d + '" data-p1sim="eclipseSim" data-p1rng="d" aria-label="' + (isAr ? 'موضع الأرض' : 'Earth position') + '"></label>' +
+        '<div data-p1view>' + view(st, isAr) + '</div><div data-p1out>' + out(st, isAr) + '</div></div>';
+    };
+    sim.view = view; sim.out = out;
+    sim.lbl = function (st) { return String(st.d == null ? 0 : st.d); };
+    window.P1SIM.eclipseSim = sim;
+  })();
+
 
 
   /* ---------- أسئلة إضافية: سؤال على كل نقطة في دروس الوحدة الرابعة ---------- */
