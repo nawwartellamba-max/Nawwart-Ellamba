@@ -149,8 +149,9 @@
     ]
   });
 
-  window.P1SIM.periodicPick = function (st, isAr) {
-    var els = {
+  /* ---------- تجربة تفاعلية: حدد موقع العنصر في الجدول الدوري ---------- */
+  (function () {
+    var ELS = {
       Li: { z: 3, d: [2, 1], g: 1, v: 1, t: ['فلز قلوي', 'alkali metal'] },
       C: { z: 6, d: [2, 4], g: 14, v: 4, t: ['لافلز', 'nonmetal'] },
       O: { z: 8, d: [2, 6], g: 16, v: 2, t: ['لافلز', 'nonmetal'] },
@@ -158,28 +159,60 @@
       Cl: { z: 17, d: [2, 8, 7], g: 17, v: 1, t: ['هالوجين (لافلز)', 'halogen (nonmetal)'] },
       Ar: { z: 18, d: [2, 8, 8], g: 18, v: 0, t: ['غاز نبيل', 'noble gas'] }
     };
-    var key = st.el || 'Na', e = els[key] || els.Na;
-    var order = ['Li', 'C', 'O', 'Na', 'Cl', 'Ar'];
-    var shells = '<div class="stage" dir="ltr"><svg viewBox="0 0 300 200" role="img"><rect width="300" height="200" fill="#eef7fb" rx="14"/>';
-    shells += '<circle cx="150" cy="100" r="18" fill="#e8554e" opacity=".85"/><text x="150" y="105" font-size="12" fill="#fff" text-anchor="middle">' + e.z + 'p</text>';
-    e.d.forEach(function (c, i) {
-      var r = 36 + i * 30;
-      shells += '<circle cx="150" cy="100" r="' + r + '" fill="none" stroke="#9bb7c6" stroke-width="1.5" stroke-dasharray="4 5"/>';
-      for (var j = 0; j < c; j++) {
-        var a = j * 2 * Math.PI / c + i * .5;
-        shells += '<circle cx="' + (150 + Math.cos(a) * r).toFixed(1) + '" cy="' + (100 + Math.sin(a) * r).toFixed(1) + '" r="4.5" fill="#2f8fe0"/>';
+    var ORDER = ['Li', 'C', 'O', 'Na', 'Cl', 'Ar'], GROUPS = [1, 2, 13, 14, 15, 16, 17, 18];
+    function lewis(v, sym) {
+      var pos = [[0, -22], [24, 0], [0, 22], [-24, 0]], s = '<svg viewBox="-46 -46 92 92" width="92" height="92" role="img"><circle r="34" fill="#e8f9f6" stroke="#19b5a5" stroke-width="2"/>';
+      s += '<text y="7" font-size="18" font-weight="700" text-anchor="middle" fill="#251f21">' + sym + '</text>';
+      for (var i = 0; i < v; i++) {
+        var side = i % 4, pair = Math.floor(i / 4);
+        var dx = pos[side][0], dy = pos[side][1];
+        var ox = side === 1 ? -5 : side === 3 ? 5 : 0, oy = side === 0 ? 5 : side === 2 ? -5 : 0;
+        s += '<circle cx="' + (dx + (pair ? ox : -ox)) + '" cy="' + (dy + (pair ? oy : -oy)) + '" r="3.6" fill="#2f8fe0"/>';
       }
-    });
-    shells += '</svg></div>';
-    return '<div class="sim"><p class="simtitle">' + (isAr ? 'جرّب: اختر عنصرًا واقرأ موقعه وتكافؤه' : 'Try it: pick an element and read its position and valency') + '</p>' +
-      '<div class="crow" role="group">' + order.map(function (k) {
-        return '<button type="button" class="opt' + (k === key ? ' on' : '') + '" data-p1sim="periodicPick" data-p1pick="el" data-v="' + k + '">' + k + '</button>';
-      }).join('') + '</div>' + shells +
-      '<div class="result" role="status"><p class="win">' + key + ' (' + (isAr ? 'العدد الذري ' : 'Z = ') + e.z + ') • ' + (isAr ? 'التوزيع الإلكتروني: ' : 'Electrons: ') + e.d.join(' , ') +
-      ' • ' + (isAr ? 'الدورة ' : 'Period ') + e.d.length + ' • ' + (isAr ? 'المجموعة ' : 'Group ') + e.g +
-      ' • ' + (isAr ? 'التكافؤ ' : 'Valency ') + e.v + ' • ' + e.t[isAr ? 0 : 1] + '</p><p>' +
-      (isAr ? 'رقم الدورة = عدد مستويات الطاقة المشغولة، ورقم المجموعة = عدد إلكترونات المستوى الأخير.' : 'Period = number of occupied levels; group = electrons in the outermost level.') + '</p></div></div>';
-  };
+      return s + '</svg>';
+    }
+    function view(st, isAr) {
+      var k = st.el || 'Na', e = ELS[k] || ELS.Na;
+      var s = '<svg viewBox="0 0 320 210" role="img"><rect width="320" height="210" rx="16" fill="#eef7fb"/>';
+      s += '<circle cx="120" cy="105" r="20" fill="#e8554e" opacity=".9"/><text x="120" y="110" font-size="12" fill="#fff" text-anchor="middle">' + e.z + '</text>';
+      e.d.forEach(function (c, i) {
+        var r = 40 + i * 30;
+        s += '<circle cx="120" cy="105" r="' + r + '" fill="none" stroke="#9bb7c6" stroke-width="1.5" stroke-dasharray="4 5"/>';
+        for (var j = 0; j < c; j++) {
+          var a = j * 2 * Math.PI / c + i * .5;
+          s += '<circle cx="' + (120 + Math.cos(a) * r).toFixed(1) + '" cy="' + (105 + Math.sin(a) * r).toFixed(1) + '" r="4.5" fill="#2f8fe0"/>';
+        }
+      });
+      s += '<g transform="translate(255,105)">' + lewis(e.v, k) + '</g>';
+      s += '<text x="255" y="185" font-size="11" fill="#585254" text-anchor="middle">' + (isAr ? 'تمثيل لويس' : 'Lewis dots') + '</text>';
+      s += '</svg>';
+      return '<div class="stage" dir="ltr">' + s + '</div>' +
+        '<p class="p1s-legend">' + (isAr ? 'التوزيع الإلكتروني: ' + e.d.join(' , ') + ' — النقاط حول الرمز هي إلكترونات التكافؤ (إلكترونات المستوى الأخير).' : 'Electron distribution: ' + e.d.join(' , ') + ' — the dots around the symbol are the valence electrons (outermost level).') + '</p>';
+    }
+    function out(st, isAr) {
+      var k = st.el || 'Na', e = ELS[k] || ELS.Na, pd = st.pd || 0, gp = st.gp || 0;
+      var head = '<div class="result">';
+      if (!pd || !gp) return head + '<p class="win">' + (isAr ? 'اختر الدورة والمجموعة ثم شاهد النتيجة' : 'Pick the period and the group, then check') + '</p><p>' + (isAr ? 'رقم الدورة = عدد مستويات الطاقة المشغولة، ورقم المجموعة = عدد إلكترونات المستوى الأخير.' : 'Period = number of occupied energy levels; group = electrons in the outermost level.') + '</p></div>';
+      var ok = pd === e.d.length && gp === e.g;
+      return head + '<p class="win">' + (ok ? (isAr ? 'صح: ' + k + ' في الدورة ' + e.d.length + ' والمجموعة ' + e.g : 'Correct: ' + k + ' is in period ' + e.d.length + ', group ' + e.g) : (isAr ? 'مش صح: ' + k + ' في الدورة ' + e.d.length + ' والمجموعة ' + e.g : 'Not right: ' + k + ' is in period ' + e.d.length + ', group ' + e.g)) + '</p>' +
+        '<p>' + (isAr ? 'توزيعه الإلكتروني ' + e.d.join(' , ') + '، فعدد مستويات الطاقة المشغولة ' + e.d.length + ' (الدورة) وإلكترونات المستوى الأخير ' + e.d[e.d.length - 1] + ' (المجموعة).' : 'Its distribution is ' + e.d.join(' , ') + ': ' + e.d.length + ' occupied levels (the period) and ' + e.d[e.d.length - 1] + ' outermost electrons (the group).') + '</p>' +
+        '<p>' + (isAr ? 'التكافؤ ' + e.v + ' — ' + (e.g === 1 || e.g === 2 ? 'تكافؤ عناصر المجموعتين 1 و2 يساوي رقم المجموعة.' : e.g === 18 ? 'الغاز النبيل مستوى طاقته الأخير ممتلئ فلا تكافؤ له.' : 'تكافؤ عناصر المجموعات من 15 إلى 17 = 8 − عدد إلكترونات المستوى الأخير.') + ' وهو ' + e.t[isAr ? 0 : 1] + '.' : 'Valency ' + e.v + ' — ' + (e.g === 1 || e.g === 2 ? 'for groups 1 and 2 the valency equals the group number.' : e.g === 18 ? 'a noble gas has a full outer level, so no valency.' : 'for groups 15 to 17, valency = 8 − outermost electrons.') + ' It is a ' + e.t[1] + '.') + '</p></div>';
+    }
+    function eb(k, on) { return '<button type="button" class="opt' + (on ? ' on' : '') + '" data-p1sim="periodicPick" data-p1pick="el,pd,gp" data-v="' + k + ',0,0">' + k + '</button>'; }
+    function gb(val, on, isAr) { return '<button type="button" class="opt' + (on ? ' on' : '') + '" data-p1sim="periodicPick" data-p1pick="gp" data-v="' + val + '">' + (isAr ? 'مجموعة ' : 'group ') + val + '</button>'; }
+    function pb(val, on, isAr) { return '<button type="button" class="opt' + (on ? ' on' : '') + '" data-p1sim="periodicPick" data-p1pick="pd" data-v="' + val + '">' + (isAr ? 'دورة ' : 'period ') + val + '</button>'; }
+    var sim = function (st, isAr) {
+      var k = st.el || 'Na', pd = st.pd || 0, gp = st.gp || 0;
+      return '<div class="sim"><p class="simtitle">' + (isAr ? 'جرّب: حدد دورة العنصر ومجموعته' : 'Try it: place the element in its period and group') + '</p>' +
+        '<div class="crow">' + ORDER.map(function (x) { return eb(x, x === k); }).join('') + '</div>' +
+        '<div class="crow">' + [1, 2, 3].map(function (x) { return pb(x, x === pd, isAr); }).join('') + '</div>' +
+        '<div class="crow">' + GROUPS.map(function (x) { return gb(x, x === gp, isAr); }).join('') + '</div>' +
+        '<div data-p1view>' + view(st, isAr) + '</div><div data-p1out>' + out(st, isAr) + '</div></div>';
+    };
+    sim.view = view; sim.out = out;
+    window.P1SIM.periodicPick = sim;
+  })();
+
 
   U.l.push({
     id: 'p1-1-3',
@@ -238,29 +271,94 @@
     ]
   });
 
-  window.P1SIM.matterSort = function (st, isAr) {
-    var items = [
-      { k: 'salt', n: ['ملح الطعام في الماء', 'salt in water'], c: 'mix', why: ['مخلوط متجانس، يُفصل بالتبخير والتكثيف.', 'Homogeneous mixture, separated by evaporation and condensation.'] },
-      { k: 'sand', n: ['رمل في الماء', 'sand in water'], c: 'mix', why: ['مخلوط غير متجانس، يُفصل بالترشيح.', 'Heterogeneous mixture, separated by filtration.'] },
-      { k: 'mercury', n: ['الزئبق', 'mercury'], c: 'el', why: ['عنصر: أبسط صورة نقية، لا يمكن تحليله إلى ما هو أبسط.', 'Element: the simplest pure form, cannot be broken down further.'] },
-      { k: 'oxide', n: ['أكسيد الزئبق', 'mercury oxide'], c: 'comp', why: ['مركب: يُفصل بالتسخين إلى أكسجين وزئبق.', 'Compound: separated by heating into oxygen and mercury.'] },
-      { k: 'water', n: ['الماء', 'water'], c: 'comp', why: ['مركب: يُحلل كهربيًا إلى هيدروجين وأكسجين.', 'Compound: electrolysed into hydrogen and oxygen.'] },
-      { k: 'ozone', n: ['الأوزون O₃', 'ozone O₃'], c: 'el', why: ['عنصر: ثلاث ذرات من العنصر نفسه.', 'Element: three atoms of the same element.'] }
+  /* ---------- تجربة تفاعلية: افصل مكونات المخلوط ---------- */
+  (function () {
+    var MX = [
+      { t: ['رمل وماء', 'sand and water'], hom: false, right: 1, parts: ['الرمل', 'الماء'] },
+      { t: ['ملح وماء', 'salt and water'], hom: true, right: 2, parts: ['الملح', 'الماء'] },
+      { t: ['برادة حديد ورمل', 'iron filings and sand'], hom: false, right: 3, parts: ['الحديد', 'الرمل'] },
+      { t: ['أكسيد الزئبق', 'mercury oxide'], hom: null, right: 4, parts: ['الزئبق', 'الأكسجين'] }
     ];
-    var key = st.it || 'salt', it = items[0];
-    items.forEach(function (x) { if (x.k === key) it = x; });
-    var names = { mix: ['مخلوط', 'mixture'], el: ['عنصر', 'element'], comp: ['مركب', 'compound'] };
-    var svg = '<div class="stage" dir="ltr"><svg viewBox="0 0 300 120" role="img"><rect width="300" height="120" fill="#eef7fb" rx="14"/>' +
-      '<rect x="20" y="24" width="76" height="70" rx="10" fill="#fff" stroke="#19b5a5" stroke-width="2"/><text x="58" y="66" font-size="14" text-anchor="middle" fill="#19b5a5">' + (isAr ? 'مخلوط' : 'mixture') + '</text>' +
-      '<rect x="112" y="24" width="76" height="70" rx="10" fill="#fff" stroke="#f08a24" stroke-width="2"/><text x="150" y="66" font-size="14" text-anchor="middle" fill="#f08a24">' + (isAr ? 'عنصر' : 'element') + '</text>' +
-      '<rect x="204" y="24" width="76" height="70" rx="10" fill="#fff" stroke="#7c5cff" stroke-width="2"/><text x="242" y="66" font-size="14" text-anchor="middle" fill="#7c5cff">' + (isAr ? 'مركب' : 'compound') + '</text>' +
-      '<circle cx="' + (it.c === 'mix' ? 58 : it.c === 'el' ? 150 : 242) + '" cy="100" r="8" fill="#e8554e"/></svg></div>';
-    return '<div class="sim"><p class="simtitle">' + (isAr ? 'جرّب: صنّف المادة' : 'Try it: classify the substance') + '</p>' +
-      '<div class="crow" role="group">' + items.map(function (x) {
-        return '<button type="button" class="opt' + (x.k === key ? ' on' : '') + '" data-p1sim="matterSort" data-p1pick="it" data-v="' + x.k + '">' + x.n[isAr ? 0 : 1] + '</button>';
-      }).join('') + '</div>' + svg +
-      '<div class="result" role="status"><p class="win">' + it.n[isAr ? 0 : 1] + ': ' + names[it.c][isAr ? 0 : 1] + '</p><p>' + it.why[isAr ? 0 : 1] + '</p></div></div>';
-  };
+    var ME = ['', 'ترشيح', 'تبخير وتكثيف', 'فصل مغناطيسي', 'تسخين'];
+    var MEE = ['', 'filtration', 'evaporation and condensation', 'magnetic separation', 'heating'];
+    function beaker(mi) {
+      var s = '<svg viewBox="0 0 160 150" role="img">';
+      s += '<path d="M30 20 L30 120 Q30 132 42 132 L118 132 Q130 132 130 120 L130 20" fill="#fff" stroke="#9bb7c6" stroke-width="4"/>';
+      s += '<path d="M34 60 L34 120 Q34 128 42 128 L118 128 Q126 128 126 120 L126 60 Z" fill="#bfe8ff"/>';
+      var i;
+      if (mi === 0) { for (i = 0; i < 26; i++) s += '<circle cx="' + (42 + (i * 37) % 76) + '" cy="' + (86 + (i * 53) % 38) + '" r="2.6" fill="#c8a165"/>'; }
+      if (mi === 1) { for (i = 0; i < 22; i++) s += '<circle cx="' + (44 + (i * 41) % 72) + '" cy="' + (74 + (i * 29) % 48) + '" r="1.7" fill="#fff"/>'; }
+      if (mi === 2) { for (i = 0; i < 20; i++) s += '<rect x="' + (44 + (i * 43) % 68) + '" y="' + (88 + (i * 31) % 34) + '" width="4" height="1.6" fill="#3a3a3a"/>'; for (i = 0; i < 18; i++) s += '<circle cx="' + (46 + (i * 47) % 66) + '" cy="' + (92 + (i * 37) % 30) + '" r="2.4" fill="#c8a165"/>'; }
+      if (mi === 3) { s += '<path d="M34 100 L126 100 L126 128 Q126 128 118 128 L42 128 Q34 128 34 120 Z" fill="#e07a3a"/>'; }
+      return '<div class="stage" dir="ltr">' + s + '</svg></div>';
+    }
+    function result(mi) {
+      var s = '<svg viewBox="0 0 200 150" role="img">', i;
+      if (mi === 0) {
+        s += '<path d="M60 20 L140 20 L110 80 L90 80 Z" fill="#eef7fb" stroke="#9bb7c6" stroke-width="3"/>';
+        s += '<rect x="88" y="80" width="24" height="34" fill="#eef7fb" stroke="#9bb7c6" stroke-width="3"/>';
+        s += '<circle cx="100" cy="66" r="2.6" fill="#c8a165"/><circle cx="108" cy="60" r="2.6" fill="#c8a165"/><circle cx="94" cy="58" r="2.6" fill="#c8a165"/>';
+        s += '<rect x="84" y="116" width="32" height="24" rx="4" fill="#bfe8ff" stroke="#9bb7c6" stroke-width="3"/>';
+      } else if (mi === 1) {
+        s += '<rect x="50" y="104" width="100" height="26" rx="4" fill="#bfe8ff" stroke="#9bb7c6" stroke-width="3"/>';
+        s += '<path d="M56 100 q9 -16 18 -2 q9 -16 18 -2 q9 -16 18 -2 q9 -16 18 -2" fill="none" stroke="#8fd3ef" stroke-width="3"/>';
+        s += '<g transform="translate(100,64)"><rect x="-28" y="-18" width="56" height="34" rx="6" fill="#fff" stroke="#9bb7c6" stroke-width="3"/><rect x="-21" y="-12" width="15" height="11" fill="#e6f6fb"/><rect x="-2" y="-12" width="15" height="11" fill="#e6f6fb"/></g>';
+        for (i = 0; i < 14; i++) s += '<rect x="' + (56 + (i * 29) % 84) + '" y="' + (110 + (i * 17) % 14) + '" width="4" height="4" fill="#fff"/>';
+      } else if (mi === 2) {
+        s += '<path d="M40 34 q20 -18 40 0 L120 34 q-20 18 -40 0 Z" fill="#e8554e"/><rect x="78" y="34" width="4" height="24" fill="#3a3a3a"/>';
+        s += '<rect x="120" y="60" width="44" height="8" rx="4" fill="#3a3a3a"/>';
+        s += '<rect x="128" y="68" width="26" height="10" fill="#c8a165"/>';
+      } else {
+        s += '<path d="M30 118 L60 58 L170 58" fill="none" stroke="#9bb7c6" stroke-width="3"/>';
+        s += '<circle cx="60" cy="118" r="10" fill="#e07a3a"/><circle cx="82" cy="118" r="6" fill="#e07a3a"/><circle cx="44" cy="116" r="5" fill="#e07a3a"/>';
+        s += '<circle cx="120" cy="78" r="5" fill="#bfe8ff" stroke="#2f8fe0" stroke-width="2"/><circle cx="142" cy="68" r="4" fill="#bfe8ff" stroke="#2f8fe0" stroke-width="2"/>';
+      }
+      return '<div class="stage" dir="ltr">' + s + '</svg></div>';
+    }
+    function view(st, isAr) {
+      var mi = st.mx == null ? 0 : st.mx, m = st.m || 0, mx = MX[mi], ok = m && m === mx.right;
+      var h = '<div class="p1s-row2"><div>' + beaker(mi) + '<p class="p1s-cap">' + (isAr ? 'قبل' : 'before') + ': ' + mx.t[isAr ? 0 : 1] + '</p></div>';
+      if (m) h += '<div>' + (ok ? result(mi) : beaker(mi)) + '<p class="p1s-cap">' + (isAr ? 'بعد' : 'after') + ': ' + (ok ? (isAr ? mx.parts[0] + ' + ' + mx.parts[1] : (mi === 0 ? 'sand + water' : mi === 1 ? 'salt + water' : mi === 2 ? 'iron + sand' : 'mercury + oxygen')) : (isAr ? 'لم يتغير شيء' : 'nothing changed')) + '</p></div>';
+      return h + '</div>';
+    }
+    function out(st, isAr) {
+      var mi = st.mx == null ? 0 : st.mx, m = st.m || 0, mx = MX[mi];
+      var head = '<div class="result">';
+      if (!m) return head + '<p class="win">' + (isAr ? 'اختر طريقة الفصل المناسبة' : 'Choose the right separation method') + '</p><p>' + (isAr ? 'المخلوط تُفصل مكوناته بطرق فيزيائية، والمركب يُفصل بطرق كيميائية.' : 'A mixture is separated by physical methods; a compound by chemical methods.') + '</p></div>';
+      var ok = m === mx.right;
+      var why = [
+        isAr ? 'الرمل لا يذوب في الماء فهو مخلوط غير متجانس، ويفصله الترشيح: يبقى الرمل على ورقة الترشيح ويمر الماء.' : 'Sand does not dissolve, so this heterogeneous mixture is separated by filtration: the sand stays on the filter paper and the water passes through.',
+        isAr ? 'الملح ذائب في الماء فهو مخلوط متجانس يمر مع الماء خلال ورقة الترشيح، لذلك يُفصل بالتبخير والتكثيف: يتبخر الماء ويتبقى الملح، ثم يتكثف البخار ماءً.' : 'Salt is dissolved, a homogeneous mixture that passes through filter paper with the water, so it is separated by evaporation and condensation: the water evaporates, the salt stays behind, and the vapour condenses back to water.',
+        isAr ? 'الحديد مادة مغناطيسية والرمل ليس كذلك، فيفصل المغناطيس برادة الحديد ويترك الرمل.' : 'Iron is magnetic and sand is not, so a magnet pulls out the iron filings and leaves the sand.',
+        isAr ? 'أكسيد الزئبق مركب وليس مخلوطًا، فلا تُفصل مكوناته بطرق فيزيائية بل بالتسخين إلى عنصري الزئبق والأكسجين.' : 'Mercury oxide is a compound, not a mixture, so its components are separated chemically by heating into the elements mercury and oxygen.'
+      ][mi];
+      var wrong = [
+        '',
+        isAr ? 'الترشيح يفصل المخلوط غير المتجانس فقط.' : 'Filtration only separates a heterogeneous mixture.',
+        isAr ? 'التبخير يفصل مخلوطًا متجانسًا مثل محلول الملح.' : 'Evaporation separates a homogeneous mixture such as salt solution.',
+        isAr ? 'المغناطيس يجذب المواد المغناطيسية فقط مثل الحديد.' : 'A magnet only attracts magnetic materials such as iron.',
+        isAr ? 'التسخين طريقة كيميائية تُستخدم لفصل المركبات لا المخاليط.' : 'Heating is a chemical method for compounds, not for mixtures.'
+      ][m];
+      var kind = mx.hom === null
+        ? (isAr ? 'أكسيد الزئبق مركب: مادة نقية تتحد عناصرها كيميائيًا بنسب كتلية ثابتة.' : 'Mercury oxide is a compound: a pure substance whose elements are chemically combined in fixed mass ratios.')
+        : mx.hom ? (isAr ? 'هذا المخلوط متجانس: مكوناته لا تُميز بالعين المجردة.' : 'This mixture is homogeneous: its components cannot be told apart by eye.')
+          : (isAr ? 'هذا المخلوط غير متجانس: مكوناته تُميز بالعين المجردة.' : 'This mixture is heterogeneous: its components can be told apart by eye.');
+      return head + '<p class="win">' + (ok ? (isAr ? 'صح: ' + ME[m] : 'Correct: ' + MEE[m]) : (isAr ? 'مش مناسب: ' + ME[m] : 'Not suitable: ' + MEE[m])) + '</p>' +
+        '<p>' + (ok ? why : wrong) + '</p><p>' + kind + '</p></div>';
+    }
+    function mb(mi, on, isAr) { return '<button type="button" class="opt' + (on ? ' on' : '') + '" data-p1sim="matterSort" data-p1pick="mx,m" data-v="' + mi + ',0">' + MX[mi].t[isAr ? 0 : 1] + '</button>'; }
+    function meb(val, on, isAr) { return '<button type="button" class="opt' + (on ? ' on' : '') + '" data-p1sim="matterSort" data-p1pick="m" data-v="' + val + '">' + (isAr ? ME[val] : MEE[val]) + '</button>'; }
+    var sim = function (st, isAr) {
+      var mi = st.mx == null ? 0 : st.mx, m = st.m || 0;
+      return '<div class="sim"><p class="simtitle">' + (isAr ? 'جرّب: اختر المخلوط ثم طريقة الفصل' : 'Try it: pick a mixture, then a separation method') + '</p>' +
+        '<div class="crow">' + [0, 1, 2, 3].map(function (x) { return mb(x, x === mi, isAr); }).join('') + '</div>' +
+        '<div class="crow">' + [1, 2, 3, 4].map(function (x) { return meb(x, x === m, isAr); }).join('') + '</div>' +
+        '<div data-p1view>' + view(st, isAr) + '</div><div data-p1out>' + out(st, isAr) + '</div></div>';
+    };
+    sim.view = view; sim.out = out;
+    window.P1SIM.matterSort = sim;
+  })();
+
 
   U.l.push({
     id: 'p1-1-4',
@@ -325,59 +423,131 @@
     ]
   });
 
-  window.P1SIM.bondType = function (st, isAr) {
-    var pairs = {
-      nacl: { a: 'Na', b: 'Cl', t: 'ionic', txt: ['الفلز يفقد إلكترونًا واللافلز يكتسبه، فيتكون أيونان متجاذبان كهربيًا.', 'The metal loses an electron and the nonmetal gains it, giving two ions held by electric attraction.'] },
-      hcl: { a: 'H', b: 'Cl', t: 'cov', txt: ['كل ذرة تشارك بإلكترونها المفرد، فيدور الزوج المشترك حول الذرتين.', 'Each atom shares its single electron, and the shared pair moves around both atoms.'] },
-      o2: { a: 'O', b: 'O', t: 'cov', txt: ['ذرتا لافلز من العنصر نفسه تشاركان بإلكترونين لكل ذرة، فتكون الرابطة ثنائية.', 'Two atoms of the same nonmetal each share two electrons, giving a double bond.'] },
-      n2: { a: 'N', b: 'N', t: 'cov', txt: ['ذرتا نيتروجين تشاركان بثلاثة إلكترونات لكل ذرة، فتكون الرابطة ثلاثية.', 'Two nitrogen atoms each share three electrons, giving a triple bond.'] },
-      h2: { a: 'H', b: 'H', t: 'cov', txt: ['ذرتا هيدروجين تشاركان بإلكترون واحد لكل ذرة، فتكون رابطة أحادية.', 'Two hydrogen atoms share one electron each, giving a single bond.'] },
-      mgo: { a: 'Mg', b: 'O', t: 'ionic', txt: ['الماغنسيوم فلز يفقد إلكترونين والأكسجين لافلز يكتسبهما.', 'Magnesium is a metal that loses two electrons and oxygen is a nonmetal that gains them.'] }
-    };
-    var key = st.pr || 'nacl', pr = pairs[key] || pairs.nacl;
-    var label = { ionic: ['ترابط أيوني', 'ionic bond'], cov: ['ترابط تساهمي', 'covalent bond'] };
-    var svg = '<div class="stage" dir="ltr"><svg viewBox="0 0 300 130" role="img"><rect width="300" height="130" fill="#eef7fb" rx="14"/>' +
-      '<circle cx="90" cy="65" r="26" fill="#f08a24" opacity=".85"/><text x="90" y="71" font-size="16" fill="#fff" text-anchor="middle">' + pr.a + '</text>' +
-      '<circle cx="210" cy="65" r="26" fill="#2f8fe0" opacity=".85"/><text x="210" y="71" font-size="16" fill="#fff" text-anchor="middle">' + pr.b + '</text>' +
-      (pr.t === 'ionic' ? '<path d="M120 65 h60" stroke="#e8554e" stroke-width="3" stroke-dasharray="6 5"/><text x="150" y="55" font-size="12" text-anchor="middle" fill="#e8554e">+ -</text>'
-        : '<circle cx="150" cy="65" r="9" fill="#19b5a5"/><circle cx="150" cy="65" r="3" fill="#fff"/>') + '</svg></div>';
-    return '<div class="sim"><p class="simtitle">' + (isAr ? 'جرّب: ما نوع الترابط بين الذرتين؟' : 'Try it: what bond joins the two atoms?') + '</p>' +
-      '<div class="crow" role="group">' + Object.keys(pairs).map(function (k) {
-        var q = pairs[k];
-        return '<button type="button" class="opt' + (k === key ? ' on' : '') + '" data-p1sim="bondType" data-p1pick="pr" data-v="' + k + '">' + q.a + ' + ' + q.b + '</button>';
-      }).join('') + '</div>' + svg +
-      '<div class="result" role="status"><p class="win">' + pr.a + ' + ' + pr.b + ': ' + label[pr.t][isAr ? 0 : 1] + '</p><p>' + pr.txt[isAr ? 0 : 1] + '</p></div></div>';
-  };
-
-  /* ---------- تجربة تفاعلية: بناء ذرة ---------- */
-  window.P1SIM.atomBuild = function (st, isAr) {
-    var p = st.p == null ? 1 : st.p, n = st.n == null ? 0 : st.n;
-    var e = p;
-    var shells = [2, 8, 18, 32], left = e, counts = [];
-    for (var i = 0; i < shells.length; i++) { var c = Math.min(shells[i], left); counts.push(c); left -= c; }
-    var names = { 1: ['هيدروجين', 'Hydrogen'], 2: ['هيليوم', 'Helium'], 3: ['ليثيوم', 'Lithium'], 4: ['بريليوم', 'Beryllium'], 5: ['بورون', 'Boron'], 6: ['كربون', 'Carbon'], 7: ['نيتروجين', 'Nitrogen'], 8: ['أكسجين', 'Oxygen'], 9: ['فلور', 'Fluorine'], 10: ['نيون', 'Neon'], 11: ['صوديوم', 'Sodium'], 12: ['ماغنسيوم', 'Magnesium'], 13: ['ألومنيوم', 'Aluminium'], 14: ['سيليكون', 'Silicon'], 15: ['فوسفور', 'Phosphorus'], 16: ['كبريت', 'Sulphur'], 17: ['كلور', 'Chlorine'], 18: ['أرجون', 'Argon'], 19: ['بوتاسيوم', 'Potassium'], 20: ['كالسيوم', 'Calcium'] };
-    var nm = names[p] ? names[p][isAr ? 0 : 1] : '';
-    var svg = '<svg viewBox="0 0 340 300" role="img"><rect width="340" height="300" fill="#eef7fb" rx="14"/>';
-    svg += '<circle cx="170" cy="150" r="26" fill="#e8554e" opacity=".85"/>';
-    for (var k = 0; k < Math.min(p, 8); k++) { var a = k * Math.PI / 4; svg += '<circle cx="' + (170 + Math.cos(a) * 13).toFixed(1) + '" cy="' + (150 + Math.sin(a) * 13).toFixed(1) + '" r="6" fill="#fff"/>'; }
-    for (var m = 0; m < Math.min(n, 8); m++) { var b = m * Math.PI / 4 + .4; svg += '<circle cx="' + (170 + Math.cos(b) * 13).toFixed(1) + '" cy="' + (150 + Math.sin(b) * 13).toFixed(1) + '" r="6" fill="#19b5a5"/>'; }
-    var radii = [48, 82, 116, 148];
-    counts.forEach(function (c, idx) {
-      if (!c) return;
-      svg += '<circle cx="170" cy="150" r="' + radii[idx] + '" fill="none" stroke="#9bb7c6" stroke-width="1.5" stroke-dasharray="4 5"/>';
-      for (var j = 0; j < c; j++) {
-        var ang = (j * 2 * Math.PI / c) + idx * .6;
-        svg += '<circle cx="' + (170 + Math.cos(ang) * radii[idx]).toFixed(1) + '" cy="' + (150 + Math.sin(ang) * radii[idx]).toFixed(1) + '" r="5.5" fill="#2f8fe0"/>';
+  /* ---------- تجربة تفاعلية: كوّن الرابطة (أيونية أم تساهمية) ---------- */
+  (function () {
+    var PAIRS = [
+      { a: 'Na', b: 'Cl', av: 1, bv: 7, right: 1, t: ['صوديوم + كلور', 'sodium + chlorine'] },
+      { a: 'H', b: 'H', av: 1, bv: 1, right: 2, t: ['هيدروجين + هيدروجين', 'hydrogen + hydrogen'] },
+      { a: 'H', b: 'Cl', av: 1, bv: 7, right: 2, t: ['هيدروجين + كلور', 'hydrogen + chlorine'] }
+    ];
+    function atom(cx, sym, dots, sign, col) {
+      var s = '<circle cx="' + cx + '" cy="80" r="34" fill="' + col + '" stroke="#251f21" stroke-width="2"/>';
+      s += '<text x="' + cx + '" y="87" font-size="20" font-weight="700" text-anchor="middle" fill="#251f21">' + sym + '</text>';
+      for (var i = 0; i < dots; i++) {
+        var ang = -Math.PI / 2 + i * (2 * Math.PI / Math.max(8, dots));
+        s += '<circle cx="' + (cx + Math.cos(ang) * 46).toFixed(1) + '" cy="' + (80 + Math.sin(ang) * 46).toFixed(1) + '" r="3.6" fill="#2f8fe0"/>';
       }
-    });
-    svg += '</svg>';
-    var btnRow = function (key, val, label) { return '<button type="button" class="opt" data-p1sim="atomBuild" data-p1pick="' + key + '" data-v="' + val + '">' + label + '</button>'; };
-    return '<div class="sim"><p class="simtitle">' + (isAr ? 'جرّب: ابنِ ذرة وتعرّف على عددها الذري والكتلي' : 'Try it: build an atom and read its atomic and mass numbers') + '</p>' +
-      '<div class="crow" role="group">' + btnRow('p', Math.max(1, p - 1), isAr ? 'بروتون أقل' : 'Fewer protons') + btnRow('p', Math.min(20, p + 1), isAr ? 'بروتون أكثر' : 'More protons') + '</div>' +
-      '<div class="crow" role="group">' + btnRow('n', Math.max(0, n - 1), isAr ? 'نيوترون أقل' : 'Fewer neutrons') + btnRow('n', Math.min(30, n + 1), isAr ? 'نيوترون أكثر' : 'More neutrons') + '</div>' +
-      '<div class="stage" dir="ltr">' + svg + '</div>' +
-      '<div class="result" role="status"><p class="win">' + (isAr ? 'عدد البروتونات (العدد الذري Z) = ' : 'Protons (atomic number Z) = ') + p + ' • ' + (isAr ? 'عدد النيوترونات = ' : 'Neutrons = ') + n + ' • ' + (isAr ? 'العدد الكتلي A = ' : 'Mass number A = ') + (p + n) + (nm ? ' • ' + nm : '') + '</p><p>' + (isAr ? 'عدد الإلكترونات = عدد البروتونات، لذلك الذرة متعادلة كهربيًا. توزيع الإلكترونات: ' : 'Electrons equal protons, so the atom is neutral. Electron distribution: ') + counts.filter(function (c) { return c; }).join(' , ') + '</p></div></div>';
-  };
+      if (sign) s += '<text x="' + cx + '" y="34" font-size="16" font-weight="700" text-anchor="middle" fill="' + (sign === '+' ? '#e8554e' : '#2f8fe0') + '">' + sign + '</text>';
+      return s;
+    }
+    function view(st, isAr) {
+      var pi = st.p == null ? 0 : st.p, m = st.m || 0, P = PAIRS[pi];
+      var s = '<svg viewBox="0 0 320 170" role="img"><rect width="320" height="170" rx="16" fill="#eef7fb"/>';
+      s += '<defs><marker id="p1ar" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#f08a24"/></marker></defs>';
+      if (m === 1) {
+        s += atom(80, P.a, P.av === 1 ? 0 : P.av - 1, '+', '#ffe0dc');
+        s += atom(240, P.b, P.bv + 1, '-', '#dcecff');
+        s += '<path d="M120 54 Q160 24 200 54" fill="none" stroke="#f08a24" stroke-width="3" stroke-dasharray="6 5" marker-end="url(#p1ar)"/>';
+        s += '<text x="160" y="20" font-size="12" text-anchor="middle" fill="#c46a10">' + (isAr ? 'انتقال إلكترون' : 'electron transfer') + '</text>';
+      } else if (m === 2) {
+        s += atom(110, P.a, P.av, '', '#ffe9f7');
+        s += atom(210, P.b, P.bv, '', '#e6f6fb');
+        s += '<circle cx="160" cy="80" r="26" fill="none" stroke="#f08a24" stroke-width="2.5" stroke-dasharray="5 4"/>';
+        s += '<circle cx="152" cy="80" r="4" fill="#2f8fe0"/><circle cx="168" cy="80" r="4" fill="#2f8fe0"/>';
+        s += '<text x="160" y="145" font-size="12" text-anchor="middle" fill="#c46a10">' + (isAr ? 'زوج إلكترونات مشترك' : 'a shared pair of electrons') + '</text>';
+      } else {
+        s += atom(80, P.a, P.av, '', '#ffe9f7');
+        s += atom(240, P.b, P.bv, '', '#e6f6fb');
+        s += '<text x="160" y="86" font-size="13" text-anchor="middle" fill="#585254">' + (isAr ? 'اختر نوع الرابطة' : 'pick a bond type') + '</text>';
+      }
+      s += '</svg>';
+      return '<div class="stage" dir="ltr">' + s + '</div>';
+    }
+    function out(st, isAr) {
+      var pi = st.p == null ? 0 : st.p, m = st.m || 0, P = PAIRS[pi], head = '<div class="result">';
+      if (!m) return head + '<p class="win">' + (isAr ? 'قرّب الذرتين ثم اختر: نقل إلكترونات أم مشاركتها؟' : 'Bring the two atoms together, then choose: transfer electrons or share them?') + '</p><p>' + (isAr ? 'الفلز يميل إلى فقد إلكترونات واللافلز إلى اكتسابها، أما ذرتا اللافلزين فتشاركان بالإلكترونات.' : 'A metal tends to lose electrons and a nonmetal to gain them; two nonmetal atoms share electrons instead.') + '</p></div>';
+      var ok = m === P.right;
+      if (pi === 0) {
+        return head + '<p class="win">' + (ok ? (isAr ? 'صح: رابطة أيونية' : 'Correct: an ionic bond') : (isAr ? 'مش صح: هنا رابطة أيونية' : 'Not right: this one is ionic')) + '</p>' +
+          '<p>' + (isAr ? 'ذرة الصوديوم (2 , 8 , 1) تفقد إلكترونها الأخير فتكوّن أيون صوديوم موجب توزيعه 2 , 8 مثل النيون، وذرة الكلور (2 , 8 , 7) تكتسب هذا الإلكترون فتكوّن أيون كلوريد سالب توزيعه 2 , 8 , 8 مثل الأرجون.' : 'Sodium (2, 8, 1) loses its outer electron and becomes a positive sodium ion with the 2, 8 distribution of neon, and chlorine (2, 8, 7) gains that electron to become a negative chloride ion with the 2, 8, 8 distribution of argon.') + '</p>' +
+          '<p>' + (isAr ? 'التجاذب الكهربي بين الأيون الموجب والأيون السالب هو الترابط الأيوني، والمركب الناتج متعادل الشحنة.' : 'The electric attraction between the positive and the negative ion is the ionic bond, and the compound formed is neutral overall.') + '</p></div>';
+      }
+      var nm = pi === 1 ? (isAr ? 'جزيء الهيدروجين' : 'the hydrogen molecule') : (isAr ? 'جزيء كلوريد الهيدروجين' : 'the hydrogen chloride molecule');
+      return head + '<p class="win">' + (ok ? (isAr ? 'صح: رابطة تساهمية أحادية' : 'Correct: a single covalent bond') : (isAr ? 'مش صح: هنا رابطة تساهمية' : 'Not right: this one is covalent')) + '</p>' +
+        '<p>' + (isAr ? 'كل ذرة تحتاج إلكترونًا واحدًا لتصل إلى توزيع الغاز النبيل الأقرب، فتشارك كل ذرة بإلكترون التكافؤ المفرد لتكوين ' + nm + '.' : 'Each atom needs one more electron to reach the nearest noble gas distribution, so each shares its single valence electron to form ' + nm + '.') + '</p>' +
+        '<p>' + (isAr ? 'زوج الإلكترونات المكوّن للرابطة يدور حول الذرتين، وتنشأ الرابطة التساهمية بين ذرتي لافلز واحد أو لافلزين مختلفين.' : 'The bonding pair of electrons moves around both atoms, and a covalent bond forms between two atoms of the same nonmetal or of two different nonmetals.') + '</p></div>';
+    }
+    function pb(pi, on, isAr) { return '<button type="button" class="opt' + (on ? ' on' : '') + '" data-p1sim="bondType" data-p1pick="p,m" data-v="' + pi + ',0">' + PAIRS[pi].t[isAr ? 0 : 1] + '</button>'; }
+    function mb(val, on, isAr) { return '<button type="button" class="opt' + (on ? ' on' : '') + '" data-p1sim="bondType" data-p1pick="m" data-v="' + val + '">' + (val === 1 ? (isAr ? 'نقل إلكترونات' : 'transfer electrons') : (isAr ? 'مشاركة إلكترونات' : 'share electrons')) + '</button>'; }
+    var sim = function (st, isAr) {
+      var pi = st.p == null ? 0 : st.p, m = st.m || 0;
+      return '<div class="sim"><p class="simtitle">' + (isAr ? 'جرّب: كوّن رابطة بين ذرتين' : 'Try it: form a bond between two atoms') + '</p>' +
+        '<div class="crow">' + [0, 1, 2].map(function (x) { return pb(x, x === pi, isAr); }).join('') + '</div>' +
+        '<div class="crow">' + [1, 2].map(function (x) { return mb(x, x === m, isAr); }).join('') + '</div>' +
+        '<div data-p1view>' + view(st, isAr) + '</div><div data-p1out>' + out(st, isAr) + '</div></div>';
+    };
+    sim.view = view; sim.out = out;
+    window.P1SIM.bondType = sim;
+  })();
+
+
+  /* ---------- تجربة تفاعلية: بناء الذرة ونظائر الهيدروجين ---------- */
+  (function () {
+    var NM = { 1: ['هيدروجين', 'Hydrogen'], 2: ['هيليوم', 'Helium'], 3: ['ليثيوم', 'Lithium'], 4: ['بريليوم', 'Beryllium'], 5: ['بورون', 'Boron'], 6: ['كربون', 'Carbon'], 7: ['نيتروجين', 'Nitrogen'], 8: ['أكسجين', 'Oxygen'], 9: ['فلور', 'Fluorine'], 10: ['نيون', 'Neon'], 11: ['صوديوم', 'Sodium'], 12: ['ماغنسيوم', 'Magnesium'], 13: ['ألومنيوم', 'Aluminium'], 14: ['سيليكون', 'Silicon'], 15: ['فوسفور', 'Phosphorus'], 16: ['كبريت', 'Sulphur'], 17: ['كلور', 'Chlorine'], 18: ['أرجون', 'Argon'], 19: ['بوتاسيوم', 'Potassium'], 20: ['كالسيوم', 'Calcium'] };
+    function dist(e) { var cap = [2, 8, 18, 32], out = [], left = e; for (var i = 0; i < 4; i++) { var c = Math.min(cap[i], left); out.push(c); left -= c; } return out; }
+    function iso(p, n, isAr) {
+      if (p !== 1) return '';
+      if (n === 0) return isAr ? 'البروتيوم' : 'Protium';
+      if (n === 1) return isAr ? 'الديوتيريوم' : 'Deuterium';
+      if (n === 2) return isAr ? 'التريتيوم' : 'Tritium';
+      return '';
+    }
+    function view(st, isAr) {
+      var p = st.p == null ? 1 : st.p, n = st.n == null ? 0 : st.n, d = dist(p);
+      var s = '<svg viewBox="0 0 320 230" role="img"><rect width="320" height="230" rx="16" fill="#eef7fb"/>';
+      var R = [46, 80, 114, 146];
+      d.forEach(function (c, i) {
+        if (!c) return;
+        s += '<circle cx="160" cy="115" r="' + R[i] + '" fill="none" stroke="#9bb7c6" stroke-width="1.5" stroke-dasharray="4 5"/>';
+        s += '<g class="p1s-spin" style="transform-box:view-box;transform-origin:160px 115px;animation-duration:' + (9 + i * 4) + 's">';
+        for (var j = 0; j < c; j++) {
+          var a = j * 2 * Math.PI / c + i * .5;
+          s += '<circle cx="' + (160 + Math.cos(a) * R[i]).toFixed(1) + '" cy="' + (115 + Math.sin(a) * R[i]).toFixed(1) + '" r="5" fill="#2f8fe0"/>';
+        }
+        s += '</g>';
+        s += '<text x="' + (160 + R[i]) + '" y="' + (115 - R[i] - 4) + '" font-size="11" fill="#585254" text-anchor="middle">' + ['K', 'L', 'M', 'N'][i] + ' ' + c + '</text>';
+      });
+      s += '<circle cx="160" cy="115" r="30" fill="#e8554e" opacity=".9" class="p1s-pulse"/>';
+      var np = Math.min(p, 8), nn = Math.min(n, 8), k;
+      for (k = 0; k < np; k++) { var a1 = k * Math.PI / 4; s += '<circle cx="' + (160 + Math.cos(a1) * 14).toFixed(1) + '" cy="' + (115 + Math.sin(a1) * 14).toFixed(1) + '" r="6.5" fill="#fff"/>'; }
+      for (k = 0; k < nn; k++) { var a2 = k * Math.PI / 4 + .45; s += '<circle cx="' + (160 + Math.cos(a2) * 14).toFixed(1) + '" cy="' + (115 + Math.sin(a2) * 14).toFixed(1) + '" r="6.5" fill="#19b5a5"/>'; }
+      s += '</svg>';
+      return '<div class="stage" dir="ltr">' + s + '</div>' +
+        '<p class="p1s-legend">' + (isAr ? 'أبيض: بروتونات • أخضر: نيوترونات • أزرق: إلكترونات في مستويات الطاقة' : 'White: protons • green: neutrons • blue: electrons in the energy levels') + '</p>';
+    }
+    function out(st, isAr) {
+      var p = st.p == null ? 1 : st.p, n = st.n == null ? 0 : st.n, d = dist(p).filter(function (c) { return c; });
+      var A = p + n, name = NM[p] ? NM[p][isAr ? 0 : 1] : '', is = iso(p, n, isAr);
+      var t = '<div class="result"><p class="win">' + (isAr ? 'عدد البروتونات (العدد الذري) = ' : 'Protons (atomic number) = ') + p +
+        ' • ' + (isAr ? 'النيوترونات = ' : 'Neutrons = ') + n + ' • ' + (isAr ? 'العدد الكتلي = ' : 'Mass number = ') + A + '</p>' +
+        '<p>' + (isAr ? 'عدد الإلكترونات = ' + p + ' لأن الذرة متعادلة كهربيًا، وتوزيعها: ' : 'Electrons = ' + p + ' because the atom is neutral, distributed: ') + d.join(' , ') +
+        (name ? ' • ' + name : '') + (is ? ' • ' + is : '') + '</p>' +
+        '<p>' + (isAr ? 'العدد الكتلي = البروتونات + النيوترونات، وعدد النيوترونات = العدد الكتلي − العدد الذري. إضافة نيوترونات لا تغيّر نوع العنصر بل تعطيك نظيرًا آخر له.' : 'Mass number = protons + neutrons, so neutrons = mass number − atomic number. Adding neutrons keeps the element the same but gives a different isotope.') + '</p></div>';
+      return t;
+    }
+    function b(key, val, label, on) { return '<button type="button" class="opt' + (on ? ' on' : '') + '" data-p1sim="atomBuild" data-p1pick="' + key + '" data-v="' + val + '">' + label + '</button>'; }
+    var sim = function (st, isAr) {
+      var p = st.p == null ? 1 : st.p, n = st.n == null ? 0 : st.n;
+      return '<div class="sim"><p class="simtitle">' + (isAr ? 'جرّب: ابنِ ذرة وشاهد النظائر' : 'Try it: build an atom and see its isotopes') + '</p>' +
+        '<div class="crow">' + b('p', Math.max(1, p - 1), isAr ? 'بروتون أقل' : 'fewer protons') + b('p', Math.min(20, p + 1), isAr ? 'بروتون أكثر' : 'more protons') + '</div>' +
+        '<div class="crow">' + b('n', Math.max(0, n - 1), isAr ? 'نيوترون أقل' : 'fewer neutrons') + b('n', Math.min(30, n + 1), isAr ? 'نيوترون أكثر' : 'more neutrons') + '</div>' +
+        '<div class="crow">' + b('p,n', '1,0', isAr ? 'بروتيوم' : 'protium', p === 1 && n === 0) + b('p,n', '1,1', isAr ? 'ديوتيريوم' : 'deuterium', p === 1 && n === 1) + b('p,n', '1,2', isAr ? 'تريتيوم' : 'tritium', p === 1 && n === 2) + '</div>' +
+        '<div data-p1view>' + view(st, isAr) + '</div><div data-p1out>' + out(st, isAr) + '</div></div>';
+    };
+    sim.view = view; sim.out = out;
+    window.P1SIM.atomBuild = sim;
+  })();
+
 
   /* ---------- أسئلة إضافية: سؤال على كل نقطة في دروس الوحدة الأولى ---------- */
   (function () {
