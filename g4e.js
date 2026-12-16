@@ -5,7 +5,7 @@
     var mq=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)');
     if(!mq||!mq.matches) return;
     var strip=function(){
-      var n=document.querySelectorAll('.sim svg animate,.sim svg animateTransform,.sim svg animateMotion');
+      var n=document.querySelectorAll('.sim[data-g4] svg animate,.sim[data-g4] svg animateTransform,.sim[data-g4] svg animateMotion');
       for(var i=0;i<n.length;i++){ if(n[i].parentNode) n[i].parentNode.removeChild(n[i]); }
     };
     strip();
