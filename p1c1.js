@@ -46,7 +46,7 @@
           {
             h: { ar: 'رموز العناصر والعدد الذري والعدد الكتلي', en: 'Element symbols, atomic number and mass number' },
             p: [
-              { ar: 'اتفق العلماء على التعبير عن العناصر برموز تسهل التعامل معها خاصة في المعادلات الكيميائية. وقد يكون رمز العنصر حرفًا واحدًا يُكتب capital، أو مكونًا من حرفين الأول يُكتب capital والثاني small، ويُعبر رمز العنصر عن اسمه باللغة اللاتينية.', en: 'Scientists agreed to express elements by symbols that make them easy to use, especially in chemical equations. The symbol may be one capital letter, or two letters where the first is capital and the second is small. The symbol comes from the element\'s Latin name.' },
+              { ar: 'اتفق العلماء على التعبير عن العناصر برموز تسهل التعامل معها خاصة في المعادلات الكيميائية. وقد يكون رمز العنصر حرفًا واحدًا يُكتب كبيرًا، أو مكونًا من حرفين الأول يُكتب كبيرًا والثاني يُكتب صغيرًا، ويُعبر رمز العنصر عن اسمه باللغة اللاتينية.', en: 'Scientists agreed to express elements by symbols that make them easy to use, especially in chemical equations. The symbol may be one capital letter, or two letters where the first is capital and the second is small. The symbol comes from the element\'s Latin name.' },
               { ar: 'ويُسمى عدد البروتونات العدد الذري ويُرمز له بالرمز Z ويُكتب أسفل يسار رمز العنصر، أما مجموع أعداد البروتونات والنيوترونات في نواة الذرة فيمثل عدد النيوكلونات ويُسمى العدد الكتلي ويُرمز له بالرمز A ويُكتب أعلى يسار رمز العنصر. والفرق بين العدد الكتلي والعدد الذري يساوي عدد النيوترونات.', en: 'The number of protons is called the atomic number, written Z at the bottom left of the element symbol. The total number of protons and neutrons in the nucleus is called the mass number, written A at the top left of the symbol. The difference between the mass number and the atomic number equals the number of neutrons.' }
             ],
             ul: [
@@ -612,3 +612,4 @@
     ]);
   })();
 })();
+

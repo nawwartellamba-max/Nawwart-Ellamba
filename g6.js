@@ -255,7 +255,7 @@
   document.body.appendChild(xs);
 
   var ss = document.createElement('script');
-  ss.src = 'g6s.js';
+  ss.src = 'g6s.js?v=2';
   ss.onload = function () { try { if (isG6(view)) render(); } catch (e) { } };
   document.body.appendChild(ss);
 
