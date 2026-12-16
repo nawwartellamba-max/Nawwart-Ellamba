@@ -130,7 +130,7 @@
         l.vocab.map(function (v) { return '<span><b>' + esc(v[0]) + '</b> ' + esc(v[1]) + '</span>'; }).join('') + '</div>';
     }
     var backTo = (l.id === 'p1exam') ? 'go:p1' : 'go:p1u' + u.n;
-    return out + '<div class="btns">' + btn(w('العودة إلى الدروس', 'Back to lessons'), backTo) + btn(w('اختبر نفسك', 'Quiz'), 'p1tab:quiz', 'primary') + '</div>';
+    return out + '<div class="btns">' + btn(w('العودة إلى الدروس', 'Back to lessons'), backTo) + '<button type="button" class="btn primary" data-p1tab="quiz">' + esc(w('اختبر نفسك', 'Quiz')) + '</button>' + '</div>';
   }
 
   /* ---------- الأسئلة ---------- */
