@@ -72,6 +72,47 @@
   }
 
   /* ---------- التجارب التفاعلية ---------- */
+  /* أنماط الحركة الخفيفة (transform/opacity فقط) + احترام تقليل الحركة */
+  (function simCss() {
+    if (document.getElementById('p2simcss')) return;
+    var st = document.createElement('style');
+    st.id = 'p2simcss';
+    st.textContent = [
+      '.p2jig{animation:p2jig var(--jd,1.4s) ease-in-out infinite;transform-box:fill-box;transform-origin:center}',
+      '@keyframes p2jig{0%,100%{transform:translate(0,0)}33%{transform:translate(var(--jx,1px),var(--jy,-1px))}66%{transform:translate(calc(var(--jx,1px) * -1),var(--jy,1px))}}',
+      '.p2mv{animation:p2mv .9s cubic-bezier(.3,.8,.4,1) both;transform-box:fill-box;transform-origin:center}',
+      '@keyframes p2mv{from{transform:translate(var(--fx,0px),var(--fy,0px));opacity:var(--fo,1)}to{transform:translate(var(--tx,0px),var(--ty,0px));opacity:var(--to,1)}}',
+      '.p2rise{animation:p2rise 2.2s linear infinite}',
+      '@keyframes p2rise{0%{transform:translate(0,0);opacity:0}12%{opacity:.85}88%{opacity:.85}100%{transform:translate(0,-46px);opacity:0}}',
+      '.p2grow{animation:p2grow .9s ease-out both;transform-box:fill-box;transform-origin:left center}',
+      '@keyframes p2grow{from{transform:scaleX(var(--g0,.08))}to{transform:scaleX(1)}}',
+      '.p2pop{animation:p2pop .55s cubic-bezier(.2,1.4,.5,1) both;transform-box:fill-box;transform-origin:center}',
+      '@keyframes p2pop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}',
+      '.p2fade{animation:p2fade 1.1s ease-out both}',
+      '@keyframes p2fade{from{opacity:var(--o0,1)}to{opacity:var(--o1,0)}}',
+      '.p2beam{animation:p2beam 1.1s ease-in-out infinite alternate}',
+      '@keyframes p2beam{from{opacity:.35}to{opacity:.95}}',
+      '.p2spin{animation:p2spin 6s linear infinite;transform-box:fill-box;transform-origin:center}',
+      '@keyframes p2spin{to{transform:rotate(360deg)}}',
+      '.p2eq{font:700 17px/1 Arial,Tahoma,sans-serif}',
+      '.p2cnt{display:flex;flex-wrap:wrap;gap:6px;font-size:14px}',
+      '.p2cnt b{display:inline-block;min-width:22px;text-align:center;border-radius:8px;padding:1px 6px;background:#eef3ff}',
+      '.p2cnt b.ok{background:#d9f6f1;color:#0f8c80}',
+      '.p2cnt b.no{background:#fdeaec;color:#b3242f}',
+      '@media(prefers-reduced-motion:reduce){.p2jig,.p2mv,.p2rise,.p2grow,.p2pop,.p2fade,.p2beam,.p2spin{animation:none!important}}'
+    ].join('');
+    document.head.appendChild(st);
+  })();
+  /* مساعدات تبني واجهة التجربة نفسها في كل الدروس */
+  window.P2H = {
+    title: function (t) { return '<p class="simtitle">' + esc(t) + '</p>'; },
+    btn: function (sim, key, val, label, on) {
+      return '<button type="button" class="opt' + (on ? ' on' : '') + '" data-p2sim="' + sim + '" data-p2pick="' + key + '" data-v="' + val + '">' + esc(label) + '</button>';
+    },
+    row: function (label, inner) { return '<div class="choice"><span class="clabel">' + esc(label) + '</span><div class="crow">' + inner + '</div></div>'; },
+    res: function (inner) { return '<div class="result" role="status">' + inner + '</div>'; },
+    st: function (inner, h) { return '<div class="stage" dir="ltr"><svg viewBox="0 0 300 ' + (h || 180) + '" role="img">' + inner + '</svg></div>'; }
+  };
   function simState(id) { return ST.sim[id] || (ST.sim[id] = { a: 0 }); }
   function simHtml(id) {
     var f = SIM[id];
@@ -123,16 +164,22 @@
         '<div class="btns">' + btn(w('العودة إلى الدروس', 'Back to lessons'), (l.id === 'p2exam') ? 'go:p2' : 'go:p2u' + u.n) + '</div>';
       return out;
     }
-    if (l.sim) out += simHtml(l.sim);
+    /* التجربة تتحط في وسط الشرح: l.simAt = رقم الجزء اللي بعدها (افتراضي: قبل الشرح) */
+    var simAt = (typeof l.simAt === 'number') ? l.simAt : -1;
+    if (l.sim && simAt < 0) out += simHtml(l.sim);
     out += '<div dir="' + (lang === 'ar' ? 'rtl' : 'ltr') + '">';
-    (l.sec || []).forEach(function (s) { out += secHtml6(s); });
+    (l.sec || []).forEach(function (s, si) {
+      out += secHtml6(s);
+      if (l.sim && si === simAt) out += simHtml(l.sim);
+    });
     out += '</div>';
+    if (l.sim && simAt >= (l.sec || []).length) out += simHtml(l.sim);
     if (l.vocab && l.vocab.length) {
       out += '<h3>' + w('الكلمات (إنجليزي / عربي)', 'Words (English / Arabic)') + '</h3><div class="voc">' +
         l.vocab.map(function (v) { return '<span><b>' + esc(v[0]) + '</b> ' + esc(v[1]) + '</span>'; }).join('') + '</div>';
     }
     var backTo = (l.id === 'p2exam') ? 'go:p2' : 'go:p2u' + u.n;
-    return out + '<div class="btns">' + btn(w('العودة إلى الدروس', 'Back to lessons'), backTo) + '<button type="button" class="btn primary" data-p2tab="quiz">' + esc(w('اختبر نفسك', 'Quiz')) + '</button>' + '</div>';
+    return out + '<div class="btns">' + btn(w('العودة إلى الدروس', 'Back to lessons'), backTo) + btn(w('اختبر نفسك', 'Quiz'), 'p2tab:quiz', 'primary') + '</div>';
   }
 
   /* ---------- الأسئلة ---------- */

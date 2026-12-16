@@ -5,13 +5,16 @@
   U.l.push({
     id: 'p2-4-1',
     t: { ar: 'تغيرات سطح الأرض', en: "Changes in Earth's Surface" },
+    sim: 'plates',
+    simAt: 2,
     sec: [
       {
         h: { ar: 'فرضية الانجراف القاري', en: 'The continental drift hypothesis' },
         p: [
           { ar: 'تغير سطح الأرض على مدى ملايين السنين نتيجة عمليات جيولوجية كثيرة حتى أخذ شكله الحالي.', en: "Earth's surface has changed over millions of years as a result of many geological processes until it took its present shape." },
           { ar: 'في عام 1912 قدّم العالم الألماني فجنر نظريته المعروفة بالانجراف القاري، حيث افترض أن اليابسة كانت قبل 200 مليون سنة قارة واحدة كبيرة تُسمى بانجيا، ثم بدأت تنفصل مع مرور الوقت.', en: 'In 1912 the German scientist Wegener presented his theory of continental drift, assuming that 200 million years ago the land was a single large continent called Pangaea, which then began to drift apart.' },
-          { ar: 'وقبل 135 مليون سنة بدأت قارتا أفريقيا وأمريكا الجنوبية تنفصلان عن بعضهما، وأخذت القارات مع الوقت الشكل الحالي. ولم يستطع فجنر تفسير كيفية حركة القارات أثناء انفصالها، حتى ظهرت نظرية الصفائح التكتونية التي تُعد التطور الحديث لنظرية الانجراف القاري.', en: 'About 135 million years ago Africa and South America started to separate, and over time the continents took their present shape. Wegener could not explain how the continents moved, until the theory of tectonic plates emerged as the modern development of continental drift.' }
+          { ar: 'وقبل 135 مليون سنة بدأت قارتا أفريقيا وأمريكا الجنوبية تنفصلان عن بعضهما، وأخذت القارات مع الوقت الشكل الحالي.', en: 'About 135 million years ago Africa and South America started to separate, and over time the continents took their present shape.' },
+          { ar: 'ولم يستطع فجنر تفسير كيفية حركة القارات أثناء انفصالها، حتى ظهرت نظرية الصفائح التكتونية التي تُعد التطور الحديث لنظرية الانجراف القاري.', en: 'Wegener could not explain how the continents moved, until the theory of tectonic plates emerged as the modern development of continental drift.' }
         ]
       },
       {
@@ -67,7 +70,7 @@
         p: [
           { ar: 'النيازك كتل صخرية تخترق غلاف الأرض الجوي وتسقط على سطحها، وبعضها يُحدث فوهات دائرية ضخمة مثل فوهة أريزونا في الولايات المتحدة وفوهة جبل كامل في الصحراء الغربية بمحافظة الوادي الجديد في مصر. ويعتقد العلماء أن النيازك تسببت في انقراض الديناصورات قبل وجود الإنسان بفترة طويلة.', en: "Meteorites are rock masses that penetrate Earth's atmosphere and fall to the ground; some cause huge circular craters such as the Arizona crater in the USA and the Mount Kamel crater in the Western Desert of Egypt. Scientists believe meteorites caused the extinction of the dinosaurs long before humans existed." }
         ],
-        note: [{ ar: 'تطبيق تكنولوجي', en: 'Technological application' }, { ar: 'طوّرت وكالة ناسا نظام رادار متقدم يُسمى DART لتغيير مدار النيازك وحماية الأرض من الاصطدامات.', en: 'NASA developed an advanced radar system called DART to change the orbit of meteorites and protect Earth from collisions.' }]
+        note: [{ ar: 'تطبيق تكنولوجي', en: 'Technological application' }, { ar: 'طوّرت وكالة ناسا نظام رادار متقدم يُسمى «دارت» لتغيير مدار النيازك وحماية الأرض من الاصطدامات.', en: 'NASA developed an advanced radar system called DART to change the orbit of meteorites and protect Earth from collisions.' }]
       }
     ],
     vocab: [['continental drift', 'الانجراف القاري'], ['Pangaea', 'بانجيا'], ['tectonic plates', 'الصفائح التكتونية'], ['lithosphere', 'الغلاف الصخري'], ['asthenosphere', 'الغلاف الضعيف'], ['divergent', 'تباعدي'], ['convergent', 'تقاربي'], ['transform', 'تحويلي'], ['earthquake', 'زلزال'], ['volcano', 'بركان'], ['meteorite', 'نيزك'], ['tsunami', 'تسونامي']],
@@ -96,13 +99,15 @@
       { q: { ar: 'جزر هاواي تكونت بفعل ..............', en: 'The Hawaiian Islands formed by ..........' }, o: [{ ar: 'البراكين', en: 'volcanoes' }, { ar: 'النيازك', en: 'meteorites' }, { ar: 'الزلازل', en: 'earthquakes' }], r: 0, line: { ar: 'البراكين تكوّن جزرًا بركانية مثل جزر هاواي.', en: 'Volcanoes form volcanic islands such as Hawaii.' } },
       { q: { ar: 'فوهة جبل كامل توجد في ..............', en: 'The Mount Kamel crater is located in ..........' }, o: [{ ar: 'الصحراء الغربية بمحافظة الوادي الجديد في مصر', en: 'the Western Desert of Egypt’s New Valley Governorate' }, { ar: 'ولاية أريزونا بالولايات المتحدة', en: 'Arizona, USA' }, { ar: 'جزر هاواي', en: 'Hawaii' }], r: 0, line: { ar: 'فوهة جبل كامل في مصر، وفوهة أريزونا في الولايات المتحدة، وكلتاهما من أثر النيازك.', en: 'Mount Kamel is in Egypt and the Arizona crater in the USA, both caused by meteorites.' } },
       { q: { ar: 'النيازك يعتقد العلماء أنها تسببت في ..............', en: 'Meteorites are believed to have caused ..........' }, o: [{ ar: 'انقراض الديناصورات', en: 'the extinction of the dinosaurs' }, { ar: 'تكوين البحر الأحمر', en: 'the formation of the Red Sea' }, { ar: 'تكوين الهيمالايا', en: 'the formation of the Himalayas' }], r: 0, line: { ar: 'يعتقد العلماء أن النيازك تسببت في انقراض الديناصورات قبل وجود الإنسان.', en: 'Scientists believe meteorites caused the dinosaurs’ extinction long before humans.' } },
-      { q: { ar: 'نظام DART الذي طورته ناسا يهدف إلى ..............', en: 'NASA’s DART system aims to ..........' }, o: [{ ar: 'تغيير مدار النيازك لحماية الأرض من الاصطدامات', en: 'change the orbit of meteorites to protect Earth from collisions' }, { ar: 'التنبؤ بالزلازل', en: 'predict earthquakes' }, { ar: 'قياس شدة البراكين', en: 'measure volcano intensity' }], r: 0, line: { ar: 'نظام رادار متقدم لتغيير مدار النيازك وحماية الأرض.', en: 'An advanced radar system to change meteorite orbits and protect Earth.' } }
+      { q: { ar: 'نظام «دارت» الذي طورته ناسا يهدف إلى ..............', en: 'NASA’s DART system aims to ..........' }, o: [{ ar: 'تغيير مدار النيازك لحماية الأرض من الاصطدامات', en: 'change the orbit of meteorites to protect Earth from collisions' }, { ar: 'التنبؤ بالزلازل', en: 'predict earthquakes' }, { ar: 'قياس شدة البراكين', en: 'measure volcano intensity' }], r: 0, line: { ar: 'نظام رادار متقدم لتغيير مدار النيازك وحماية الأرض.', en: 'An advanced radar system to change meteorite orbits and protect Earth.' } }
     ]
   });
 
   U.l.push({
     id: 'p2-4-2',
     t: { ar: 'تكوّن المعادن والتربة', en: 'Formation of Minerals and Soil' },
+    sim: 'mineral',
+    simAt: 1,
     sec: [
       {
         h: { ar: 'ما المعدن؟', en: 'What is a mineral?' },
@@ -188,4 +193,98 @@
       { q: { ar: 'المجموعة الأكثر انتشارًا من المعادن في قشرة الأرض هي ..............', en: 'The most widespread group of minerals in Earth’s crust is ..........' }, o: [{ ar: 'السيليكات', en: 'silicates' }, { ar: 'الكربونات', en: 'carbonates' }, { ar: 'الفوسفات', en: 'phosphates' }], r: 0, line: { ar: 'السيليكات هي المجموعة الأكثر انتشارًا في قشرة الأرض.', en: 'Silicates are the most widespread group in Earth’s crust.' } }
     ]
   });
+})();
+
+/* ===== تجارب تفاعلية — الصف الثاني الإعدادي: الوحدة الرابعة (العمليات الجيولوجية) ===== */
+(function () {
+  var S = window.P2SIM, H = window.P2H;
+  function T(isAr, ar, en) { return isAr ? ar : en; }
+
+  /* --- أنواع حركة الصفائح --- */
+  S.plates = function (st, isAr) {
+    var m = st.m || 'away';
+    var s = '<rect width="300" height="190" fill="#eef7fb" rx="14"/>';
+    var line = '', lbl = '';
+    /* الوشاح */
+    s += '<rect x="0" y="150" width="300" height="40" fill="#f6d6a8"/>';
+    s += '<text x="150" y="182" font-size="10" fill="#8a5a1f" text-anchor="middle">' + T(isAr, 'الوشاح العلوي', 'upper mantle') + '</text>';
+    if (m === 'away') {
+      s += '<rect x="18" y="96" width="112" height="54" rx="4" fill="#c9b79a" stroke="#8a7550" stroke-width="2" class="p2mv" style="--fx:26px;--tx:0px"/>';
+      s += '<rect x="170" y="96" width="112" height="54" rx="4" fill="#c9b79a" stroke="#8a7550" stroke-width="2" class="p2mv" style="--fx:-26px;--tx:0px"/>';
+      s += '<rect x="130" y="120" width="40" height="30" fill="#e8554e" opacity=".85" class="p2pop"/>';
+      s += '<path d="M136 150 q14-26 28 0" fill="none" stroke="#e8554e" stroke-width="3" class="p2beam"/>';
+      s += '<path d="M74 120 H40" stroke="#19b5a5" stroke-width="3" marker-end="url(#p2aR)"/>';
+      s += '<path d="M226 120 H260" stroke="#19b5a5" stroke-width="3" marker-end="url(#p2aR)"/>';
+      lbl = T(isAr, 'قشرة جديدة', 'new crust');
+      line = T(isAr, 'في الحركة التباعدية تبتعد الصفائح عن بعضها بسبب تيار الحمل الصاعد، فتتكون قشرة محيطية جديدة مثل البحر الأحمر، وقشرة قارية جديدة مثل الأخدود الأفريقي العظيم.',
+        'In divergent motion the plates move apart above a rising convection current, and new oceanic crust forms, such as the Red Sea, or new continental crust, such as the Great African Rift.');
+    } else if (m === 'toward') {
+      s += '<rect x="18" y="96" width="120" height="54" rx="4" fill="#c9b79a" stroke="#8a7550" stroke-width="2" class="p2mv" style="--fx:-24px;--tx:0px"/>';
+      s += '<path d="M170 96 h112 v54 h-112 z" fill="#a8bfd6" stroke="#6f8ea6" stroke-width="2" class="p2mv" style="--fx:20px;--tx:0px" transform="rotate(10 226 123)"/>';
+      s += '<path d="M104 96 l20-30 l20 30 z" fill="#8a7550" class="p2pop"/>';
+      s += '<path d="M120 150 q10 16 20 0" fill="none" stroke="#6f8ea6" stroke-width="3" stroke-dasharray="4 4"/>';
+      s += '<path d="M40 120 H74" stroke="#19b5a5" stroke-width="3" marker-end="url(#p2aR)"/>';
+      s += '<path d="M260 120 H226" stroke="#19b5a5" stroke-width="3" marker-end="url(#p2aR)"/>';
+      lbl = T(isAr, 'سلسلة جبال', 'mountain range');
+      line = T(isAr, 'في الحركة التقاربية تتقارب الصفائح بسبب تيار الحمل الهابط، وتنزلق إحداهما تحت الأخرى. بين صفيحتين قاريتين تتكون سلسلة جبال مثل الهيمالايا.',
+        'In convergent motion the plates move together above a sinking convection current and one slides under the other. Between two continental plates a mountain range forms, such as the Himalayas.');
+    } else {
+      s += '<rect x="18" y="96" width="128" height="54" rx="4" fill="#c9b79a" stroke="#8a7550" stroke-width="2"/>';
+      s += '<rect x="154" y="96" width="128" height="54" rx="4" fill="#b3a184" stroke="#8a7550" stroke-width="2"/>';
+      s += '<line x1="150" y1="92" x2="150" y2="154" stroke="#e8554e" stroke-width="3" stroke-dasharray="6 4"/>';
+      s += '<path d="M40 122 H100" stroke="#19b5a5" stroke-width="3" marker-end="url(#p2aR)"/>';
+      s += '<path d="M260 122 H200" stroke="#19b5a5" stroke-width="3" marker-end="url(#p2aR)"/>';
+      s += '<circle cx="150" cy="86" r="4" fill="#e8554e" class="p2pop"/><circle cx="140" cy="80" r="3" fill="#e8554e" class="p2pop" style="animation-delay:.1s"/><circle cx="160" cy="80" r="3" fill="#e8554e" class="p2pop" style="animation-delay:.2s"/>';
+      lbl = T(isAr, 'صدع', 'fault');
+      line = T(isAr, 'في الحركة التحويلية تتحرك الصفائح حركة أفقية متوازية لبعضها (جانبًا إلى جانب)، وقد نتج عنها صدوع طويلة مثل صدع سان أندرياس.',
+        'In transform motion the plates slide horizontally past each other side by side, producing long faults such as the San Andreas Fault.');
+    }
+    s += '<defs><marker id="p2aR" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#19b5a5"/></marker>' +
+      '<marker id="p2aL" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto"><path d="M8 0 L0 4 L8 8 z" fill="#19b5a5"/></marker></defs>';
+    s += '<text x="150" y="26" font-size="12" font-weight="700" fill="#0f8c80" text-anchor="middle">' + lbl + '</text>';
+    return '<div class="sim">' + H.title(T(isAr, 'جرّب: حرّك الصفائح وشاهد ما ينتج عن كل نوع حركة', 'Try it: move the plates and see what each type of motion produces')) +
+      H.row(T(isAr, 'نوع الحركة', 'Type of motion'),
+        H.btn('plates', 'm', 'away', T(isAr, 'تباعدية', 'Divergent'), m === 'away') +
+        H.btn('plates', 'm', 'toward', T(isAr, 'تقاربية', 'Convergent'), m === 'toward') +
+        H.btn('plates', 'm', 'slide', T(isAr, 'تحويلية', 'Transform'), m === 'slide')) +
+      H.st(s, 190) + H.res('<p>' + line + '</p>') + '</div>';
+  };
+
+  /* --- شفافية المعادن --- */
+  S.mineral = function (st, isAr) {
+    var m = st.m || 'talc', on = st.go === '1';
+    var D = {
+      talc: { n: [T(isAr, 'التلك', 'Talc'), 'talc'], t: 'opaque', c: '#d8d3c6',
+        ar: 'التلك معتم في بعض صوره: لا يمر الضوء من خلاله.', en: 'Talc is opaque in some of its forms: light does not pass through it.' },
+      mica: { n: [T(isAr, 'الميكا', 'Mica'), 'mica'], t: 'semi', c: '#cfd8c3',
+        ar: 'الميكا شبه شفافة: يمر الضوء من خلالها جزئيًا.', en: 'Mica is semi-transparent: light passes through it partly.' },
+      quartz: { n: [T(isAr, 'الكوارتز النقي', 'Pure quartz'), 'quartz'], t: 'clear', c: '#e8f6ff',
+        ar: 'الكوارتز النقي شفاف: يمر الضوء من خلاله بوضوح.', en: 'Pure quartz is transparent: light passes through it clearly.' }
+    }[m];
+    var op = on ? (D.t === 'clear' ? '.75' : (D.t === 'semi' ? '.35' : '0')) : '0';
+    var s = '<rect width="300" height="190" fill="#eef7fb" rx="14"/>';
+    /* مصدر الضوء */
+    s += '<circle cx="34" cy="96" r="14" fill="#ffc83d"/>';
+    s += '<line x1="52" y1="96" x2="94" y2="96" stroke="#f0a800" stroke-width="4" stroke-linecap="round" opacity="' + (on ? '1' : '.3') + '"/>';
+    /* البلورة */
+    s += '<path d="M120 62 l34 16 v44 l-34 16 l-34-16 v-44 z" fill="' + D.c + '" stroke="#7a8b93" stroke-width="2"/>';
+    s += '<path d="M120 62 v76" stroke="#7a8b93" stroke-width="1.5" opacity=".6"/>';
+    /* شعاع داخل البلورة ثم خارجها */
+    if (on) {
+      if (D.t !== 'opaque') s += '<line x1="120" y1="96" x2="250" y2="96" stroke="#f0a800" stroke-width="4" opacity="' + op + '"/>';
+      if (D.t === 'opaque') s += '<text x="200" y="86" font-size="11" fill="#b3242f" text-anchor="middle">' + T(isAr, 'لا يمر', 'blocked') + '</text>';
+      if (D.t === 'semi') s += '<text x="200" y="86" font-size="11" fill="#8a5a1f" text-anchor="middle">' + T(isAr, 'يمر جزئيًا', 'partly') + '</text>';
+      if (D.t === 'clear') s += '<text x="200" y="86" font-size="11" fill="#0f8c80" text-anchor="middle">' + T(isAr, 'يمر بوضوح', 'clearly') + '</text>';
+    }
+    s += '<text x="150" y="168" font-size="12" font-weight="700" fill="#251f21" text-anchor="middle">' + D.n[0] + '</text>';
+    return '<div class="sim">' + H.title(T(isAr, 'جرّب: سلّط الضوء على المعدن وشاهد هل يمر الضوء أم لا', 'Try it: shine a light on the mineral and see whether the light passes through')) +
+      H.row(T(isAr, 'المعدن', 'Mineral'),
+        H.btn('mineral', 'm', 'talc', T(isAr, 'التلك', 'Talc'), m === 'talc') +
+        H.btn('mineral', 'm', 'mica', T(isAr, 'الميكا', 'Mica'), m === 'mica') +
+        H.btn('mineral', 'm', 'quartz', T(isAr, 'كوارتز نقي', 'Pure quartz'), m === 'quartz')) +
+      H.st(s, 190) +
+      '<div class="btns">' + H.btn('mineral', 'go', on ? '0' : '1', on ? T(isAr, 'أطفئ الضوء', 'Light off') : T(isAr, 'سلّط الضوء', 'Shine the light'), true) + '</div>' +
+      H.res(on ? '<p>' + T(isAr, D.ar, D.en) + '</p>' : '<p>' + T(isAr, 'الشفافية هي قدرة المعدن على تمرير الضوء: شفاف، أو شبه شفاف، أو معتم.', 'Transparency is how well a mineral lets light through: transparent, semi-transparent, or opaque.') + '</p>') +
+      '</div>';
+  };
 })();
