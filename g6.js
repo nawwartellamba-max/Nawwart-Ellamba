@@ -115,7 +115,7 @@
       out += '<h3>' + w('الكلمات (إنجليزي / عربي)', 'Words (English / Arabic)') + '</h3><div class="voc">' +
         l.vocab.map(function (v) { return '<span><b>' + esc(v[0]) + '</b> ' + esc(v[1]) + '</span>'; }).join('') + '</div>';
     }
-    return out + '<div class="btns">' + btn(w('العودة إلى الدروس', 'Back to lessons'), 'go:g6u' + u.n) + btn(w('اختبر نفسك', 'Quiz'), 'g6tab:quiz', 'primary') + '</div>';
+    return out + '<div class="btns">' + btn(w('العودة إلى الدروس', 'Back to lessons'), 'go:g6u' + u.n) + '<button type="button" class="btn primary" data-g6tab="quiz">' + esc(w('اختبر نفسك', 'Quiz')) + '</button>' + '</div>';
   }
 
   /* ---------- الأسئلة ---------- */
