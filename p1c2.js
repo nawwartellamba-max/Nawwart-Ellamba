@@ -135,25 +135,78 @@
     ]
   });
 
-  window.P1SIM.magnetTest = function (st, isAr) {
-    var mats = {
-      fe: { n: ['حديد', 'iron'], m: true }, ni: { n: ['نيكل', 'nickel'], m: true }, co: { n: ['كوبالت', 'cobalt'], m: true },
-      cu: { n: ['نحاس', 'copper'], m: false }, al: { n: ['ألومنيوم', 'aluminium'], m: false }, au: { n: ['ذهب', 'gold'], m: false }, wood: { n: ['خشب', 'wood'], m: false }
+  /* ---------- تجربة تفاعلية: اختبر المواد بالمغناطيس واكسره ---------- */
+  (function () {
+    var OBJ = [
+      { t: ['مسمار حديد', 'iron nail'], m: true },
+      { t: ['مشبك نيكل', 'nickel clip'], m: true },
+      { t: ['سلك نحاس', 'copper wire'], m: false },
+      { t: ['ملعقة ألومنيوم', 'aluminium spoon'], m: false },
+      { t: ['خاتم ذهب', 'gold ring'], m: false }
+    ];
+    function magnet(x, y, w) {
+      var s = '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="34" rx="6" fill="#e8554e"/>';
+      s += '<rect x="' + x + '" y="' + y + '" width="' + (w / 2) + '" height="34" rx="6" fill="#2f8fe0"/>';
+      s += '<text x="' + (x + w * .25) + '" y="' + (y + 23) + '" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">N</text>';
+      s += '<text x="' + (x + w * .75) + '" y="' + (y + 23) + '" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">S</text>';
+      return s;
+    }
+    function objShape(i, x, y) {
+      if (i === 0) return '<rect x="' + (x - 3) + '" y="' + (y - 22) + '" width="6" height="40" fill="#7a7a86"/><circle cx="' + x + '" cy="' + (y - 24) + '" r="9" fill="#9a9aa6"/>';
+      if (i === 1) return '<path d="M' + (x - 12) + ' ' + (y + 12) + ' q0 -26 12 -26 q12 0 12 26" fill="none" stroke="#9a9aa6" stroke-width="6"/>';
+      if (i === 2) return '<path d="M' + (x - 20) + ' ' + y + ' q20 -18 40 0" fill="none" stroke="#c87a3a" stroke-width="6"/>';
+      if (i === 3) return '<ellipse cx="' + x + '" cy="' + y + '" rx="12" ry="20" fill="#cfd3d6"/><rect x="' + (x - 2) + '" y="' + (y + 18) + '" width="4" height="14" fill="#cfd3d6"/>';
+      return '<circle cx="' + x + '" cy="' + y + '" r="13" fill="none" stroke="#e0b32a" stroke-width="6"/>';
+    }
+    function view(st, isAr) {
+      var o = st.o == null ? 0 : st.o, near = st.near || 0, brk = st.brk || 1, isM = OBJ[o].m;
+      var s = '<svg viewBox="0 0 320 170" role="img"><rect width="320" height="170" rx="16" fill="#eef7fb"/>';
+      var pull = near && isM;
+      s += '<g class="p1s-slide" style="transform:translate(' + (pull ? 46 : 0) + 'px,0)">' + objShape(o, 84, 86) + '</g>';
+      s += magnet(186, 68, 96);
+      if (pull) s += '<path d="M120 86 L166 86" stroke="#19b5a5" stroke-width="3" stroke-dasharray="6 4" marker-end="url(#p1ar4)"/>';
+      s += '<defs><marker id="p1ar4" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#19b5a5"/></marker></defs>';
+      s += '<text x="84" y="140" font-size="12" text-anchor="middle" fill="#585254">' + OBJ[o].t[isAr ? 0 : 1] + '</text>';
+      if (brk > 1) {
+        var n = brk, w = Math.floor(120 / n), i;
+        for (i = 0; i < n; i++) {
+          var x = 100 + i * (w + 6);
+          s += '<rect x="' + x + '" y="12" width="' + w + '" height="20" rx="4" fill="#e8554e"/>';
+          s += '<rect x="' + x + '" y="12" width="' + (w / 2) + '" height="20" rx="4" fill="#2f8fe0"/>';
+          s += '<text x="' + (x + w * .25) + '" y="27" font-size="10" fill="#fff" text-anchor="middle">N</text>';
+          s += '<text x="' + (x + w * .75) + '" y="27" font-size="10" fill="#fff" text-anchor="middle">S</text>';
+        }
+      }
+      s += '</svg>';
+      return '<div class="stage" dir="ltr">' + s + '</div>';
+    }
+    function out(st, isAr) {
+      var o = st.o == null ? 0 : st.o, near = st.near || 0, brk = st.brk || 1, isM = OBJ[o].m, head = '<div class="result">';
+      if (brk > 1) {
+        return head + '<p class="win">' + (isAr ? 'كل جزء مغناطيس كامل بقطبين' : 'Every piece is a complete magnet with two poles') + '</p><p>' + (isAr ? 'عند تجزئة المغناطيس إلى عدة أجزاء يُكوّن كل جزء مغناطيسًا جديدًا له قطبان: شمالي وجنوبي.' : 'When a magnet is broken into pieces, each piece becomes a new magnet with a north pole and a south pole.') + '</p>' +
+          '<p>' + (isAr ? 'لا يمكن الحصول على قطب مغناطيسي منفرد مهما صغُر الجزء.' : 'No single magnetic pole can be obtained, however small the piece.') + '</p></div>';
+      }
+      if (!near) {
+        return head + '<p class="win">' + (isAr ? 'اضغط «قرّب المغناطيس» لتعرف هل تنجذب المادة' : 'Press “bring the magnet” to see whether the material is attracted') + '</p><p>' + (isAr ? 'المغناطيس لا يجذب كل المعادن: الحديد والنيكل والكوبالت مواد مغناطيسية، والنحاس والألومنيوم والذهب ليست كذلك.' : 'A magnet does not attract every metal: iron, nickel and cobalt are magnetic, while copper, aluminium and gold are not.') + '</p></div>';
+      }
+      return head + '<p class="win">' + (isM ? (isAr ? 'تنجذب: مادة مغناطيسية' : 'Attracted: a magnetic material') : (isAr ? 'لا تنجذب: مادة غير مغناطيسية' : 'Not attracted: a non-magnetic material')) + '</p>' +
+        '<p>' + (isM ? (isAr ? OBJ[o].t[0] + ' من المواد المغناطيسية التي تنجذب إلى المغناطيس، مثل الحديد والنيكل والكوبالت.' : OBJ[o].t[1] + ' is a magnetic material that is attracted to a magnet, like iron, nickel and cobalt.')
+          : (isAr ? OBJ[o].t[0] + ' من المواد غير المغناطيسية، فالمغناطيس لا يجذب النحاس ولا الألومنيوم ولا الذهب.' : OBJ[o].t[1] + ' is a non-magnetic material: a magnet attracts neither copper, nor aluminium, nor gold.')) + '</p>' +
+        '<p>' + (isAr ? 'قوة جذب المغناطيس أكبر ما تكون عند طرفيه (قطبيه) وتقل عند منتصفه.' : 'The magnetic force is strongest at the two ends (the poles) and weaker at the middle.') + '</p></div>';
+    }
+    function ob(i, on, isAr) { return '<button type="button" class="opt' + (on ? ' on' : '') + '" data-p1sim="magnetTest" data-p1pick="o,near" data-v="' + i + ',0">' + OBJ[i].t[isAr ? 0 : 1] + '</button>'; }
+    var sim = function (st, isAr) {
+      var o = st.o == null ? 0 : st.o, near = st.near || 0, brk = st.brk || 1;
+      return '<div class="sim"><p class="simtitle">' + (isAr ? 'جرّب: قرّب المغناطيس من المواد واكسر المغناطيس' : 'Try it: bring the magnet near materials, and break the magnet') + '</p>' +
+        '<div class="crow">' + [0, 1, 2, 3, 4].map(function (x) { return ob(x, x === o, isAr); }).join('') + '</div>' +
+        '<div class="crow">' + '<button type="button" class="opt' + (near ? ' on' : '') + '" data-p1sim="magnetTest" data-p1pick="near" data-v="' + (near ? 0 : 1) + '">' + (isAr ? 'قرّب المغناطيس' : 'bring the magnet') + '</button>' +
+        '<button type="button" class="opt" data-p1sim="magnetTest" data-p1pick="brk" data-v="' + (brk === 1 ? 2 : brk === 2 ? 4 : 1) + '">' + (isAr ? (brk === 1 ? 'اكسر المغناطيس' : 'أعِد المغناطيس') : (brk === 1 ? 'break the magnet' : 'whole magnet again')) + '</button></div>' +
+        '<div data-p1view>' + view(st, isAr) + '</div><div data-p1out>' + out(st, isAr) + '</div></div>';
     };
-    var key = st.mt || 'fe', m = mats[key] || mats.fe;
-    var svg = '<div class="stage" dir="ltr"><svg viewBox="0 0 320 160" role="img"><rect width="320" height="160" fill="#eef7fb" rx="14"/>' +
-      '<rect x="70" y="60" width="120" height="40" rx="8" fill="#e8554e"/><rect x="70" y="60" width="30" height="40" rx="8" fill="#2f8fe0"/>' +
-      '<text x="85" y="86" font-size="14" fill="#fff" text-anchor="middle">S</text><text x="175" y="86" font-size="14" fill="#fff" text-anchor="middle">N</text>' +
-      '<rect x="230" y="58" width="52" height="44" rx="8" fill="' + (m.m ? '#f08a24' : '#b9c6cf') + '"/>' +
-      '<text x="256" y="85" font-size="12" fill="#fff" text-anchor="middle">' + (isAr ? (m.m ? 'ينجذب' : 'لا ينجذب') : (m.m ? 'attract' : 'no')) + '</text>' +
-      (m.m ? '<path d="M215 80 h-20" stroke="#19b5a5" stroke-width="3" stroke-dasharray="5 4"/>' : '') + '</svg></div>';
-    return '<div class="sim"><p class="simtitle">' + (isAr ? 'جرّب: أي المواد ينجذب إلى المغناطيس؟' : 'Try it: which materials does a magnet attract?') + '</p>' +
-      '<div class="crow" role="group">' + Object.keys(mats).map(function (k) {
-        return '<button type="button" class="opt' + (k === key ? ' on' : '') + '" data-p1sim="magnetTest" data-p1pick="mt" data-v="' + k + '">' + mats[k].n[isAr ? 0 : 1] + '</button>';
-      }).join('') + '</div>' + svg +
-      '<div class="result" role="status"><p class="win">' + m.n[isAr ? 0 : 1] + ': ' + (isAr ? (m.m ? 'مادة مغناطيسية تنجذب إلى المغناطيس.' : 'مادة غير مغناطيسية لا تنجذب إلى المغناطيس.') : (m.m ? 'magnetic material, attracted to the magnet.' : 'non-magnetic material, not attracted.')) + '</p><p>' +
-      (isAr ? 'المواد المغناطيسية: الحديد والنيكل والكوبالت. والمواد غير المغناطيسية: النحاس والألومنيوم والذهب والخشب.' : 'Magnetic: iron, nickel, cobalt. Non-magnetic: copper, aluminium, gold, wood.') + '</p></div></div>';
-  };
+    sim.view = view; sim.out = out;
+    window.P1SIM.magnetTest = sim;
+  })();
+
 
   U.l.push({
     id: 'p1-2-3',
@@ -214,85 +267,124 @@
     ]
   });
 
-  window.P1SIM.gravityCalc = function (st, isAr) {
-    var places = { earth: { n: ['الأرض', 'Earth'], g: 10 }, moon: { n: ['القمر', 'Moon'], g: 1.6 } };
-    var key = st.pl || 'earth', pl = places[key] || places.earth;
-    var m = st.m == null ? 5 : st.m;
-    var w = Math.round(m * pl.g * 10) / 10;
-    var svg = '<div class="stage" dir="ltr"><svg viewBox="0 0 320 170" role="img"><rect width="320" height="170" fill="#eef7fb" rx="14"/>' +
-      '<circle cx="160" cy="150" r="110" fill="' + (key === 'earth' ? '#19b5a5' : '#b9c6cf') + '" opacity=".25"/>' +
-      '<circle cx="160" cy="60" r="20" fill="#f08a24"/><text x="160" y="66" font-size="12" fill="#fff" text-anchor="middle">' + m + 'kg</text>' +
-      '<path d="M160 84 v46" stroke="#e8554e" stroke-width="3" marker-end="url(#a)"/>' +
-      '<defs><marker id="a" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#e8554e"/></marker></defs>' +
-      '<text x="172" y="120" font-size="13" fill="#e8554e">' + w + ' N</text></svg></div>';
-    return '<div class="sim"><p class="simtitle">' + (isAr ? 'جرّب: احسب الوزن من الكتلة' : 'Try it: work out the weight from the mass') + '</p>' +
-      '<div class="crow" role="group">' + Object.keys(places).map(function (k) {
-        return '<button type="button" class="opt' + (k === key ? ' on' : '') + '" data-p1sim="gravityCalc" data-p1pick="pl" data-v="' + k + '">' + places[k].n[isAr ? 0 : 1] + ' (g = ' + places[k].g + ')</button>';
-      }).join('') + '</div>' +
-      '<div class="crow" role="group">' + [1, 2, 5, 10].map(function (x) {
-        return '<button type="button" class="opt' + (x === m ? ' on' : '') + '" data-p1sim="gravityCalc" data-p1pick="m" data-v="' + x + '">' + x + ' kg</button>';
-      }).join('') + '</div>' + svg +
-      '<div class="result" role="status"><p class="win">' + (isAr ? 'الوزن = الكتلة × شدة مجال الجاذبية = ' : 'Weight = mass × field strength = ') + m + ' × ' + pl.g + ' = ' + w + ' N</p><p>' +
-      (isAr ? 'الكتلة لا تتغير، لكن الوزن يتغير بتغير شدة مجال الجاذبية. وشدة مجال جاذبية القمر تعادل 1/6 شدة مجال جاذبية الأرض.' : 'Mass stays the same, but weight changes with field strength. The Moon\'s field strength is about 1/6 of the Earth\'s.') + '</p></div></div>';
-  };
-
-  window.P1SIM.fieldLines = function (st, isAr) {
-    var cfg = {
-      pos: { t: ['شحنة موجبة', 'positive charge'], d: 'pos' },
-      neg: { t: ['شحنة سالبة', 'negative charge'], d: 'neg' },
-      opp: { t: ['شحنتان مختلفتان', 'two opposite charges'], d: 'opp' },
-      same: { t: ['شحنتان متشابهتان', 'two like charges'], d: 'same' },
-      plates: { t: ['لوحان مختلفان', 'two opposite plates'], d: 'plates' }
-    };
-    var key = st.cf || 'pos', c = cfg[key] || cfg.pos;
-    var svg = '<div class="stage" dir="ltr"><svg viewBox="0 0 320 200" role="img"><rect width="320" height="200" fill="#eef7fb" rx="14"/>';
-    function lines(cx, cy, n, len, out) {
-      var s = '';
-      for (var i = 0; i < n; i++) {
-        var a = i * 2 * Math.PI / n;
-        var x1 = cx + Math.cos(a) * 16, y1 = cy + Math.sin(a) * 16;
-        var x2 = cx + Math.cos(a) * len, y2 = cy + Math.sin(a) * len;
-        s += '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="' + out + '" stroke-width="1.6"/>';
+  /* ---------- تجربة تفاعلية: ميزان الوزن بين الأرض والقمر ---------- */
+  (function () {
+    var G_E = 10;
+    function g(pl) { return pl === 1 ? G_E / 6 : G_E; }
+    function r1(n) { return (Math.round(n * 10) / 10).toString(); }
+    function view(st, isAr) {
+      var m = st.m == null ? 5 : st.m, pl = st.pl || 0, W = m * g(pl);
+      var ang = -80 + Math.min(1, W / 100) * 160;
+      var s = '<svg viewBox="0 0 320 190" role="img"><rect width="320" height="190" rx="16" fill="#eef7fb"/>';
+      s += '<circle cx="160" cy="80" r="52" fill="#fff" stroke="#251f21" stroke-width="3"/>';
+      for (var i = 0; i <= 10; i++) {
+        var a = (-90 + i * 18) * Math.PI / 180;
+        s += '<line x1="' + (160 + Math.cos(a) * 42).toFixed(1) + '" y1="' + (80 + Math.sin(a) * 42).toFixed(1) + '" x2="' + (160 + Math.cos(a) * 50).toFixed(1) + '" y2="' + (80 + Math.sin(a) * 50).toFixed(1) + '" stroke="#9bb7c6" stroke-width="2"/>';
       }
+      s += '<g style="transform-box:view-box;transform-origin:160px 80px;transform:rotate(' + ang.toFixed(1) + 'deg);transition:transform .45s ease"><line x1="160" y1="80" x2="160" y2="36" stroke="#e8554e" stroke-width="4" stroke-linecap="round"/></g>';
+      s += '<circle cx="160" cy="80" r="5" fill="#251f21"/>';
+      s += '<text x="160" y="104" font-size="13" font-weight="700" text-anchor="middle" fill="#0f8c80">' + r1(W) + (isAr ? ' نيوتن' : ' N') + '</text>';
+      s += '<text x="160" y="150" font-size="12" text-anchor="middle" fill="#585254">' + (isAr ? 'شدة مجال الجاذبية = ' : 'gravity field strength = ') + r1(g(pl)) + (isAr ? ' نيوتن/كجم' : ' N/kg') + '</text>';
+      s += '<rect x="136" y="158" width="48" height="24" rx="6" fill="#f08a24"/><text x="160" y="175" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">' + m + (isAr ? ' كجم' : ' kg') + '</text>';
+      s += '<text x="40" y="30" font-size="13" font-weight="700" fill="#0f8c80">' + (pl === 1 ? (isAr ? 'على القمر' : 'on the Moon') : (isAr ? 'على الأرض' : 'on Earth')) + '</text>';
+      s += '</svg>';
+      return '<div class="stage" dir="ltr">' + s + '</div>';
+    }
+    function out(st, isAr) {
+      var m = st.m == null ? 5 : st.m, pl = st.pl || 0, We = m * G_E, Wm = m * G_E / 6, W = pl === 1 ? Wm : We;
+      var calc = pl === 1
+        ? (isAr ? 'شدة مجال جاذبية القمر = سُدس شدة مجال جاذبية الأرض، فالوزن = ' + r1(We) + ' ÷ 6 = ' + r1(Wm) + ' نيوتن.' : 'The Moon field strength is one sixth of the Earth field, so the weight = ' + r1(We) + ' ÷ 6 = ' + r1(Wm) + ' N.')
+        : (isAr ? 'الوزن = الكتلة × شدة مجال الجاذبية = ' + m + ' × ' + r1(g(0)) + ' = ' + r1(W) + ' نيوتن.' : 'Weight = mass × gravity field strength = ' + m + ' × ' + r1(g(0)) + ' = ' + r1(W) + ' N.');
+      return '<div class="result"><p class="win">' + (isAr ? 'الكتلة ' + m + ' كجم • الوزن على ' + (pl === 1 ? 'القمر' : 'الأرض') + ' = ' + r1(W) + ' نيوتن' : 'Mass ' + m + ' kg • weight on the ' + (pl === 1 ? 'Moon' : 'Earth') + ' = ' + r1(W) + ' N') + '</p>' +
+        '<p>' + calc + '</p>' +
+        '<p>' + (isAr ? 'نفس الكتلة تزن ' + r1(We) + ' نيوتن على الأرض و' + r1(Wm) + ' نيوتن على القمر، لأن شدة مجال جاذبية القمر تُعادل سُدس شدة مجال جاذبية الأرض: الكتلة لا تتغير أما الوزن فيتغير من مكان لآخر.' : 'The same mass weighs ' + r1(We) + ' N on Earth and ' + r1(Wm) + ' N on the Moon, because the Moon gravity field is one sixth of the Earth field: the mass stays the same while the weight changes from place to place.') + '</p></div>';
+    }
+    function pb(pl, on, isAr) { return '<button type="button" class="opt' + (on ? ' on' : '') + '" data-p1sim="gravityCalc" data-p1pick="pl" data-v="' + pl + '">' + (pl === 1 ? (isAr ? 'على القمر' : 'on the Moon') : (isAr ? 'على الأرض' : 'on Earth')) + '</button>'; }
+    var sim = function (st, isAr) {
+      var m = st.m == null ? 5 : st.m, pl = st.pl || 0;
+      return '<div class="sim"><p class="simtitle">' + (isAr ? 'جرّب: غيّر الكتلة والمكان واقرأ الوزن' : 'Try it: change the mass and the place, and read the weight') + '</p>' +
+        '<label class="p1s-rngrow"><span>' + (isAr ? 'الكتلة (كجم)' : 'mass (kg)') + ': <b data-p1lbl>' + m + '</b></span>' +
+        '<input type="range" class="p1s-rng" min="1" max="10" step="1" value="' + m + '" data-p1sim="gravityCalc" data-p1rng="m" aria-label="' + (isAr ? 'الكتلة بالكيلوجرام' : 'mass in kilograms') + '"></label>' +
+        '<div class="crow">' + pb(0, pl === 0, isAr) + pb(1, pl === 1, isAr) + '</div>' +
+        '<div data-p1view>' + view(st, isAr) + '</div><div data-p1out>' + out(st, isAr) + '</div></div>';
+    };
+    sim.view = view; sim.out = out;
+    sim.lbl = function (st) { return String(st.m == null ? 5 : st.m); };
+    window.P1SIM.gravityCalc = sim;
+  })();
+
+
+  /* ---------- تجربة تفاعلية: دلك الساقين الكهربية الساكنة ---------- */
+  (function () {
+    var MAT = [['أبونيت', 'ebonite'], ['زجاج', 'glass']];
+    function rod(x, mat, charge, isAr, lift) {
+      var s = '<g class="p1s-slide" style="transform:translate(' + (lift ? 0 : 0) + 'px,0)">';
+      s += '<rect x="' + x + '" y="46" width="16" height="96" rx="8" fill="' + (mat === 0 ? '#5b4a3a' : '#bfe8ff') + '" stroke="#251f21" stroke-width="2"/>';
+      if (charge) {
+        for (var i = 0; i < 4; i++) {
+          s += '<text x="' + (x + 8) + '" y="' + (62 + i * 22) + '" font-size="15" font-weight="700" text-anchor="middle" fill="' + (charge === '+' ? '#e8554e' : '#2f8fe0') + '">' + charge + '</text>';
+        }
+      }
+      s += '<text x="' + (x + 8) + '" y="160" font-size="12" text-anchor="middle" fill="#585254">' + MAT[mat][isAr ? 0 : 1] + '</text></g>';
       return s;
     }
-    if (c.d === 'pos' || c.d === 'neg') {
-      var cx = 160, cy = 100, col = c.d === 'pos' ? '#e8554e' : '#2f8fe0';
-      svg += lines(cx, cy, 10, 70, '#7c5cff');
-      svg += '<circle cx="160" cy="100" r="16" fill="' + col + '"/><text x="160" y="106" font-size="18" fill="#fff" text-anchor="middle">' + (c.d === 'pos' ? '+' : '-') + '</text>';
-    } else if (c.d === 'opp') {
-      svg += '<circle cx="90" cy="100" r="16" fill="#e8554e"/><text x="90" y="106" font-size="18" fill="#fff" text-anchor="middle">+</text>';
-      svg += '<circle cx="230" cy="100" r="16" fill="#2f8fe0"/><text x="230" y="106" font-size="18" fill="#fff" text-anchor="middle">-</text>';
-      for (var i = 0; i < 5; i++) {
-        var y = 60 + i * 20;
-        svg += '<path d="M106 ' + y + ' Q160 ' + (y + (y - 100) * .35).toFixed(1) + ' 214 ' + y + '" fill="none" stroke="#7c5cff" stroke-width="1.6"/>';
+    function view(st, isAr) {
+      var a = st.a == null ? 0 : st.a, b = st.b == null ? 0 : st.b, step = st.step || 0, paper = st.paper || 0;
+      var same = a === b, near = step >= 2;
+      var s = '<svg viewBox="0 0 320 180" role="img"><rect width="320" height="180" rx="16" fill="#eef7fb"/>';
+      var chA = step >= 1 ? (same ? '-' : '-') : '', chB = step >= 1 ? (same ? '-' : '+') : '';
+      s += rod(near ? 96 : 78, a, chA, isAr);
+      s += rod(near ? 208 : 226, b, chB, isAr);
+      if (near) {
+        if (same) {
+          s += '<path d="M118 96 L82 96" stroke="#e8554e" stroke-width="3" marker-end="url(#p1ar2)"/><path d="M202 96 L238 96" stroke="#e8554e" stroke-width="3" marker-end="url(#p1ar2)"/>';
+        } else {
+          s += '<path d="M118 96 L156 96" stroke="#19b5a5" stroke-width="3" marker-end="url(#p1ar3)"/><path d="M202 96 L164 96" stroke="#19b5a5" stroke-width="3" marker-end="url(#p1ar3)"/>';
+        }
       }
-    } else if (c.d === 'same') {
-      svg += '<circle cx="90" cy="100" r="16" fill="#e8554e"/><text x="90" y="106" font-size="18" fill="#fff" text-anchor="middle">+</text>';
-      svg += '<circle cx="230" cy="100" r="16" fill="#e8554e"/><text x="230" y="106" font-size="18" fill="#fff" text-anchor="middle">+</text>';
-      svg += lines(90, 100, 8, 60, '#7c5cff') + lines(230, 100, 8, 60, '#7c5cff');
-    } else {
-      svg += '<rect x="50" y="40" width="8" height="120" fill="#e8554e"/><rect x="262" y="40" width="8" height="120" fill="#2f8fe0"/>';
-      for (var j = 0; j < 7; j++) {
-        var yy = 48 + j * 17;
-        svg += '<line x1="60" y1="' + yy + '" x2="260" y2="' + yy + '" stroke="#7c5cff" stroke-width="1.6"/>';
+      if (paper) {
+        var i, px;
+        for (i = 0; i < 7; i++) {
+          px = 30 + i * 8;
+          s += '<rect x="' + px + '" y="' + (112 + (i % 3) * 6) + '" width="7" height="6" rx="1" fill="#fff" stroke="#9bb7c6"/>';
+        }
+        if (step >= 1) s += '<path d="M74 120 L92 118" stroke="#f08a24" stroke-width="2" stroke-dasharray="4 3"/>';
+        s += '<text x="46" y="104" font-size="11" text-anchor="middle" fill="#585254">' + (isAr ? 'قصاصات ورق' : 'paper bits') + '</text>';
       }
-      svg += '<text x="40" y="110" font-size="16" fill="#e8554e" text-anchor="middle">+</text><text x="280" y="110" font-size="16" fill="#2f88e0" text-anchor="middle">-</text>';
+      s += '<defs><marker id="p1ar2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#e8554e"/></marker>' +
+        '<marker id="p1ar3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#19b5a5"/></marker></defs>';
+      s += '</svg>';
+      return '<div class="stage" dir="ltr">' + s + '</div>' +
+        '<p class="p1s-legend">' + (isAr ? 'الإشارة هنا توضح فقط هل الشحنتان من النوع نفسه أم مختلفتان.' : 'The sign here only shows whether the two charges are of the same kind or different.') + '</p>';
     }
-    svg += '</svg></div>';
-    var note = {
-      pos: ['الخطوط تبدأ من الشحنة الموجبة وتتجه إلى الخارج.', 'Lines start at the positive charge and point outward.'],
-      neg: ['الخطوط تتجه إلى الشحنة السالبة من الخارج.', 'Lines point inward to the negative charge.'],
-      opp: ['الخطوط تبدأ من الموجب وتنتهي عند السالب.', 'Lines start at the positive and end at the negative charge.'],
-      same: ['الخطوط تتنافر بين الشحنتين ولا تتقاطع.', 'The lines push apart between the two like charges and never cross.'],
-      plates: ['خطوط متوازية منتظمة بين اللوحين من الموجب إلى السالب.', 'Parallel regular lines run from the positive plate to the negative one.']
-    }[key];
-    return '<div class="sim"><p class="simtitle">' + (isAr ? 'جرّب: شكل خطوط المجال الكهربي' : 'Try it: the shape of the electric field lines') + '</p>' +
-      '<div class="crow" role="group">' + Object.keys(cfg).map(function (k) {
-        return '<button type="button" class="opt' + (k === key ? ' on' : '') + '" data-p1sim="fieldLines" data-p1pick="cf" data-v="' + k + '">' + cfg[k].t[isAr ? 0 : 1] + '</button>';
-      }).join('') + '</div>' + svg +
-      '<div class="result" role="status"><p class="win">' + note[isAr ? 0 : 1] + '</p><p>' + (isAr ? 'خطوط القوى وهمية لا تتقاطع، وتنتهي عند أسطح الأجسام المشحونة ولا تخترقها.' : 'Field lines are imaginary, never cross, and end at charged surfaces without passing through them.') + '</p></div></div>';
-  };
+    function out(st, isAr) {
+      var a = st.a == null ? 0 : st.a, b = st.b == null ? 0 : st.b, step = st.step || 0, paper = st.paper || 0;
+      var same = a === b, head = '<div class="result">';
+      if (step === 0) {
+        return head + '<p class="win">' + (isAr ? 'اضغط «ادلك بالحرير» ثم «قرّب الساقين»' : 'Press “rub with silk”, then “bring the rods together”') + '</p><p>' + (isAr ? 'الدلك ينقل إلكترونات من سطح جسم إلى سطح الجسم الآخر، فيُشحن كل منهما بشحنتين متساويتين في المقدار ومتضادتين في النوع.' : 'Rubbing moves electrons from the surface of one body to the other, so each is charged with equal but opposite charges.') + '</p></div>';
+      }
+      if (step === 1) {
+        return head + '<p class="win">' + (isAr ? 'الساقان مشحونتان بالدلك' : 'Both rods are now charged by rubbing') + '</p><p>' + (isAr ? 'الجسم الذي فقد إلكترونات شُحن موجبًا، والجسم الذي اكتسبها شُحن سالبًا، والشحنتان متساويتان في المقدار.' : 'The body that lost electrons becomes positive and the one that gained them becomes negative, with equal amounts.') + '</p>' +
+          '<p>' + (isAr ? 'الشحنة تستقر على سطح الجزء المدلوك فقط من الجسم ولا تنتقل إلى بقية أجزائه.' : 'The charge stays on the surface of the rubbed part only and does not spread to the rest of the body.') + '</p></div>';
+      }
+      return head + '<p class="win">' + (same ? (isAr ? 'تنافر: الشحنتان من النوع نفسه' : 'Repulsion: the two charges are of the same kind') : (isAr ? 'تجاذب: الشحنتان مختلفتان' : 'Attraction: the two charges are different')) + '</p>' +
+        '<p>' + (same ? (isAr ? 'ساقان من المادة نفسها مدلوكتان بالحرير تحملان شحنتين من النوع نفسه فتتنافران، كما في ساقي الأبونيت وساقي الزجاج.' : 'Two rods of the same material rubbed with silk carry the same kind of charge and repel, as with two ebonite rods or two glass rods.')
+          : (isAr ? 'ساق الأبونيت المدلوكة بالحرير وساق الزجاج المدلوكة بالحرير تحملان شحنتين مختلفتين فتتجاذبان.' : 'An ebonite rod rubbed with silk and a glass rod rubbed with silk carry different charges and attract.')) + '</p>' +
+        (paper ? '<p>' + (isAr ? 'قصاصات الورق غير مشحونة، لكن الجسم المشحون يجذب الأجسام الخفيفة غير المشحونة، مثل انجذاب قصاصات الورق إلى المشط بعد دلكه.' : 'The paper bits are uncharged, yet a charged body attracts light uncharged bodies, like paper bits jumping to a comb after rubbing.') + '</p>' : '') + '</div>';
+    }
+    function mb(key, val, label, on) { return '<button type="button" class="opt' + (on ? ' on' : '') + '" data-p1sim="fieldLines" data-p1pick="' + key + '" data-v="' + val + '">' + label + '</button>'; }
+    var sim = function (st, isAr) {
+      var a = st.a == null ? 0 : st.a, b = st.b == null ? 0 : st.b, step = st.step || 0, paper = st.paper || 0;
+      return '<div class="sim"><p class="simtitle">' + (isAr ? 'جرّب: ادلك الساقين وقرّبهما من بعض' : 'Try it: rub the two rods and bring them together') + '</p>' +
+        '<div class="crow">' + MAT.map(function (m, i) { return mb('a,step', i + ',0', (isAr ? 'الأولى: ' : 'first: ') + m[isAr ? 0 : 1], a === i); }).join('') + '</div>' +
+        '<div class="crow">' + MAT.map(function (m, i) { return mb('b,step', i + ',0', (isAr ? 'الثانية: ' : 'second: ') + m[isAr ? 0 : 1], b === i); }).join('') + '</div>' +
+        '<div class="crow">' + mb('step', 1, isAr ? 'ادلك بالحرير' : 'rub with silk', step === 1) + mb('step', 2, isAr ? 'قرّب الساقين' : 'bring them together', step === 2) + mb('paper', paper ? 0 : 1, isAr ? 'قصاصات ورق' : 'paper bits', !!paper) + '</div>' +
+        '<div data-p1view>' + view(st, isAr) + '</div><div data-p1out>' + out(st, isAr) + '</div></div>';
+    };
+    sim.view = view; sim.out = out;
+    window.P1SIM.fieldLines = sim;
+  })();
+
 
 
   /* ---------- أسئلة إضافية: سؤال على كل نقطة في دروس الوحدة الثانية ---------- */
