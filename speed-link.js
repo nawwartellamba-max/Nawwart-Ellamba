@@ -29,7 +29,7 @@
   function html() {
     var ar = (document.documentElement.lang || "ar") !== "en";
     var title = ar ? "تحدي السرعة" : "Speed Challenge";
-    var sub = ar ? "رابعة ابتدائي • عربي وإنجليزي" : "Grade 4 • Arabic & English";
+    var sub = ar ? "كل الصفوف • عربي وإنجليزي" : "All grades • Arabic & English";
     return (
       '<a class="spdbanner" href="speed.html" aria-label="' + title + '">' +
       '<b class="spdbolt">' + BOLT + "</b>" +

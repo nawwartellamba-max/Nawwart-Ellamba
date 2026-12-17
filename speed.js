@@ -1,13 +1,27 @@
 /* تحدي السرعة — نوّرت اللمبة
-   لعبة أسئلة سريعة لرابعة ابتدائي (عربي وإنجليزي).
-   ملف مستقل تمامًا: مش بيلمس أي حاجة في التطبيق الأساسي. */
+   لعبة أسئلة سريعة لكل صفوف الموقع: رابعة وخامسة وسادسة ابتدائي، وأولى وتانية وتالتة إعدادي (عربي وإنجليزي).
+   ملف مستقل تمامًا: مش بيلمس أي حاجة في التطبيق الأساسي.
+   بنك كل صف في ملف لوحده (spdg5.js / spdg6.js / spdp1.js / spdp2.js / spdp3.js)
+   وبيتحمّل أول ما الطالب يختار الصف. بنك رابعة ابتدائي هو نفسه ملفات spd_ar*.js و spd_en*.js. */
 (function () {
   "use strict";
 
   var ROUND = 10;   /* عدد أسئلة الجولة */
   var SECS = 10;    /* ثواني السؤال */
 
-  var RAW = window.SPD || { ar: [], en: [] };
+  /* ---------- الصفوف ---------- */
+  var GRADES = [
+    { k: "g4", st: "primary", ar: "رابعة ابتدائي", en: "Grade 4", sa: "رابعة", se: "Grade 4" },
+    { k: "g5", st: "primary", ar: "خامسة ابتدائي", en: "Grade 5", sa: "خامسة", se: "Grade 5" },
+    { k: "g6", st: "primary", ar: "سادسة ابتدائي", en: "Grade 6", sa: "سادسة", se: "Grade 6" },
+    { k: "p1", st: "prep", ar: "أولى إعدادي", en: "Prep 1", sa: "أولى", se: "Prep 1" },
+    { k: "p2", st: "prep", ar: "تانية إعدادي", en: "Prep 2", sa: "تانية", se: "Prep 2" },
+    { k: "p3", st: "prep", ar: "تالتة إعدادي", en: "Prep 3", sa: "تالتة", se: "Prep 3" }
+  ];
+  /* ملف بنك كل صف. رابعة ابتدائي ملفاته متحمّلة أصلًا في speed.html */
+  var BANK_FILE = { g5: "spdg5.js", g6: "spdg6.js", p1: "spdp1.js", p2: "spdp2.js", p3: "spdp3.js" };
+  var GKEY = "spd-grade";
+  var RAW4 = window.SPD || { ar: [], en: [] };
 
   /* أيقونات صغيرة بدل الإيموجي عشان تطلع زي ما هي على كل الأجهزة */
   var I_BOLT =
@@ -21,10 +35,17 @@
   var TXT = {
     ar: {
       title: "تحدي السرعة",
-      tag: "رابعة ابتدائي",
+      pickTitle: "اختار صفك",
+      pickLead: "الأسئلة عربي وإنجليزي، وهنفتكر اختيارك المرة الجاية.",
+      stPrimary: "المرحلة الابتدائية",
+      stPrep: "المرحلة الإعدادية",
+      loading: "بنجهز الأسئلة…",
+      loadFail: "مش عارف أحمّل أسئلة الصف ده. اتأكد من النت وجرّب تاني.",
+      change: "تغيير الصف",
+      noQ: "الصف ده لسه من غير أسئلة باللغة دي",
       lead: "جاوب بسرعة قبل ما الوقت يخلص",
       time: "الوقت",
-      r1: "أسئلة من منهج رابعة ابتدائي",
+      r1: "أسئلة من منهج {g}",
       r2: "10 ثواني لكل سؤال",
       r3: "لو الوقت خلص، الإجابة الصح بتظهر",
       start: "يلا نبدأ",
@@ -40,13 +61,14 @@
       done: "خلصت التحدي!",
       best: "أفضل نتيجة: {b} من {n}",
       newbest: "رقم قياسي جديد!",
+      firstbest: "دي أول نتيجة ليك!",
       again: "العب تاني",
       say10: "أسطورة السرعة!",
       say8: "ممتاز جدًا!",
       say6: "كويس، تقدر أحسن",
       say4: "محتاج تدريب شوية",
       say0: "يلا نجرب تاني",
-      foot: "الأسئلة من منهج العلوم — رابعة ابتدائي • نوّرت اللمبة",
+      foot: "الأسئلة من منهج العلوم — {g} • نوّرت اللمبة",
       bname: "نوّرت اللمبة",
       bteach: "أ/إيمان فؤاد",
       btag: "العلوم حولك في كل مكان!",
@@ -54,10 +76,17 @@
     },
     en: {
       title: "Speed Challenge",
-      tag: "Grade 4",
+      pickTitle: "Choose your grade",
+      pickLead: "Questions come in Arabic and English, and we'll remember your choice next time.",
+      stPrimary: "Primary stage",
+      stPrep: "Preparatory stage",
+      loading: "Getting the questions…",
+      loadFail: "Couldn't load this grade's questions. Check your connection and try again.",
+      change: "Change grade",
+      noQ: "No questions for this grade in this language yet",
       lead: "Answer fast before the time runs out",
       time: "Time",
-      r1: "Questions from the Grade 4 curriculum",
+      r1: "Questions from the {g} curriculum",
       r2: "10 seconds for every question",
       r3: "If time runs out, the right answer shows",
       start: "Let's go",
@@ -73,13 +102,14 @@
       done: "Challenge finished!",
       best: "Best score: {b} of {n}",
       newbest: "New record!",
+      firstbest: "That's your first score!",
       again: "Play again",
       say10: "Speed legend!",
       say8: "Excellent!",
       say6: "Good, you can do better",
       say4: "Needs a little practice",
       say0: "Let's try again",
-      foot: "Questions from the Grade 4 science curriculum • Nawwart El-Lamba",
+      foot: "Questions from the {g} science curriculum • Nawwart El-Lamba",
       bname: "Nawwart El-Lamba",
       bteach: "Ms/Eman Fouad",
       btag: "Science is all around you!",
@@ -109,10 +139,49 @@
     });
     return out;
   }
-  var DB = { ar: parse(RAW.ar), en: parse(RAW.en) };
 
-  /* ---------- حالة اللعبة ---------- */
-  var state = "start";
+  /* بنك كل صف: بيتحول مرة واحدة وبعدين يتخزن */
+  var DBC = {};
+  function rawBank(g) {
+    if (g === "g4") return RAW4;
+    var all = window.SPDG;
+    return all && all[g] ? all[g] : null;
+  }
+  function db(g) {
+    if (DBC[g]) return DBC[g];
+    var raw = rawBank(g);
+    if (!raw) return null;
+    DBC[g] = { ar: parse(raw.ar), en: parse(raw.en) };
+    return DBC[g];
+  }
+
+  /* ---------- تحميل ملف بنك الصف ---------- */
+  var waiting = {};
+  function needFile(g) {
+    return !!(BANK_FILE[g] && !rawBank(g));
+  }
+  function loadBank(g, cb) {
+    if (!needFile(g)) { cb(true); return; }
+    if (waiting[g]) { waiting[g].push(cb); return; }
+    waiting[g] = [cb];
+    var s = document.createElement("script");
+    s.src = BANK_FILE[g];
+    s.async = true;
+    function done(ok) {
+      var list = waiting[g] || [];
+      waiting[g] = null;
+      var good = ok && !!rawBank(g);
+      list.forEach(function (f) { f(good); });
+    }
+    s.onload = function () { done(true); };
+    s.onerror = function () { done(false); };
+    document.head.appendChild(s);
+  }
+
+  /* ---------- الحالة ---------- */
+  var state = "pick";
+  var grade = "";
+  var loadFail = false;
   var round = [];
   var idx = 0;
   var score = 0;
@@ -132,6 +201,14 @@
     }
     return s;
   }
+  function gdef(k) {
+    for (var i = 0; i < GRADES.length; i++) if (GRADES[i].k === k) return GRADES[i];
+    return null;
+  }
+  function gname() {
+    var d = gdef(grade);
+    return d ? d[lang] : "";
+  }
   function esc(s) {
     return String(s)
       .replace(/&/g, "&amp;")
@@ -149,9 +226,51 @@
     return a;
   }
 
+  /* ---------- الصف المختار ---------- */
+  function saveGrade(g) {
+    try { localStorage.setItem(GKEY, g); } catch (e) {}
+  }
+  function savedGrade() {
+    try {
+      var g = localStorage.getItem(GKEY);
+      return gdef(g) ? g : "";
+    } catch (e) {
+      return "";
+    }
+  }
+  function pickGrade(g) {
+    if (!gdef(g)) return;
+    grade = g;
+    saveGrade(g);
+    loadFail = false;
+    if (needFile(g)) {
+      state = "loading";
+      render();
+      loadBank(g, function (ok) {
+        loadFail = !ok;
+        state = ok ? "start" : "pick";
+        render();
+      });
+      return;
+    }
+    state = "start";
+    render();
+  }
+  function toPick() {
+    clearTimeout(autoNext);
+    stopTimer();
+    state = "pick";
+    loadFail = false;
+    render();
+  }
+
   /* ---------- الجولة ---------- */
+  function bank() {
+    var d = db(grade);
+    return d ? d[lang] : [];
+  }
   function newRound() {
-    var pool = shuffle(DB[lang].slice());
+    var pool = shuffle(bank().slice());
     var n = Math.min(ROUND, pool.length);
     round = pool.slice(0, n).map(function (item) {
       var opts = item.o.map(function (txt, i) {
@@ -177,12 +296,63 @@
       "</span><h1>" +
       esc(t("title")) +
       '</h1><span class="stage-tag">' +
-      esc(t("tag")) +
+      esc(gname()) +
       "</span></div>"
     );
   }
 
+  function pickHtml() {
+    var html =
+      '<div class="spdhead"><span class="bolt">' +
+      I_BOLT +
+      "</span><h1>" +
+      esc(t("pickTitle")) +
+      "</h1></div>" +
+      '<p class="picklead">' +
+      esc(t("pickLead")) +
+      "</p>";
+    ["primary", "prep"].forEach(function (st) {
+      html +=
+        '<h2 class="stageh">' +
+        esc(st === "primary" ? t("stPrimary") : t("stPrep")) +
+        '</h2><div class="ggrid">';
+      GRADES.forEach(function (g) {
+        if (g.st !== st) return;
+        html +=
+          '<button type="button" class="gbtn' +
+          (g.k === grade ? " on" : "") +
+          '" data-act="grade" data-g="' +
+          g.k +
+          '" aria-label="' +
+          esc(g[lang]) +
+          '"><b>' +
+          esc(lang === "ar" ? g.sa : g.se) +
+          "</b></button>";
+      });
+      html += "</div>";
+    });
+    if (loadFail) html += '<p class="loaderr">' + esc(t("loadFail")) + "</p>";
+    html += '<a class="homelink" href="index.html">' + esc(t("home")) + "</a>";
+    return html;
+  }
+
+  function loadingHtml() {
+    return (
+      '<div class="spdhead"><span class="bolt">' +
+      I_BOLT +
+      "</span><h1>" +
+      esc(t("title")) +
+      '</h1><span class="stage-tag">' +
+      esc(gname()) +
+      "</span></div>" +
+      '<div class="spdload"><i class="spin"></i><p>' +
+      esc(t("loading")) +
+      "</p></div>"
+    );
+  }
+
   function startHtml() {
+    var empty = !bank().length;
     return (
       headHtml() +
       '<p class="intro" style="text-align:center;margin:10px 0 4px">' +
@@ -190,7 +360,7 @@
       "</p>" +
       '<div class="rules pop">' +
       '<div class="rule"><b>10</b><span>' +
-      esc(t("r1")) +
+      esc(t("r1", { g: gname() })) +
       "</span></div>" +
       '<div class="rule"><b class="ic">' +
       I_CLOCK +
@@ -203,11 +373,16 @@
       esc(t("r3")) +
       "</span></div>" +
       "</div>" +
-      '<button type="button" class="startbtn" data-act="start">' +
-      esc(t("start")) +
-      '<span class="bb">' +
-      I_BOLT +
-      "</span></button>" +
+      (empty
+        ? '<p class="loaderr">' + esc(t("noQ")) + "</p>"
+        : '<button type="button" class="startbtn" data-act="start">' +
+          esc(t("start")) +
+          '<span class="bb">' +
+          I_BOLT +
+          "</span></button>") +
+      '<a class="changelink" href="#" data-act="change">' +
+      esc(t("change")) +
+      "</a>" +
       '<a class="homelink" href="index.html">' +
       esc(t("home")) +
       "</a>"
@@ -254,10 +429,11 @@
     var pct = n ? score / n : 0;
     var stars = pct === 1 ? 5 : pct >= 0.8 ? 4 : pct >= 0.6 ? 3 : pct >= 0.4 ? 2 : 1;
     var say = pct === 1 ? "say10" : pct >= 0.8 ? "say8" : pct >= 0.6 ? "say6" : pct >= 0.4 ? "say4" : "say0";
-    var best = bestScore();
-    var isNew = score > best && score > 0;
-    if (isNew) saveBest(score);
-    best = Math.max(best, score);
+    var prev = bestScore();
+    var isNew = prev > 0 && score > prev;   /* رقم قياسي = أعلى من نتيجة محفوظة قبل كده */
+    var first = prev === 0 && score > 0;    /* أول مرة يلعب */
+    if (score > prev) saveBest(score);
+    var best = Math.max(prev, score);
     return (
       '<div class="finish pop">' +
       '<div class="brandline"><img src="' +
@@ -277,7 +453,11 @@
       '<p class="say">' +
       esc(t(say)) +
       "</p>" +
-      (isNew ? '<p class="say" style="color:#f08a24">' + esc(t("newbest")) + "</p>" : "") +
+      (isNew
+        ? '<p class="say" style="color:#f08a24">' + esc(t("newbest")) + "</p>"
+        : first
+        ? '<p class="say" style="color:#0f8c80">' + esc(t("firstbest")) + "</p>"
+        : "") +
       '<div><span class="best">' +
       esc(t("best", { b: best, n: n })) +
       "</span></div>" +
@@ -289,6 +469,9 @@
       "</span></button>" +
       '<a class="again2" href="index.html">' +
       esc(t("home")) +
+      "</a>" +
+      '<a class="changelink" href="#" data-act="change">' +
+      esc(t("change")) +
       "</a></div></div>"
     );
   }
@@ -300,11 +483,15 @@
     document.getElementById("bname").textContent = t("bname");
     document.getElementById("bteach").textContent = t("bteach");
     document.getElementById("btag").textContent = t("btag");
-    document.getElementById("foot").textContent = t("foot");
+    document.getElementById("foot").textContent = grade && state !== "pick"
+      ? t("foot", { g: gname() })
+      : t("btag");
     Array.prototype.forEach.call(document.querySelectorAll("#lang button"), function (b) {
       b.className = b.getAttribute("data-lang") === lang ? "on" : "";
     });
-    if (state === "start") game.innerHTML = startHtml();
+    if (state === "pick") game.innerHTML = pickHtml();
+    else if (state === "loading") game.innerHTML = loadingHtml();
+    else if (state === "start") game.innerHTML = startHtml();
     else if (state === "play") {
       game.innerHTML = playHtml();
       startTimer();
@@ -407,16 +594,21 @@
     startTimer();
   }
 
-  /* ---------- أفضل نتيجة ---------- */
+  /* ---------- أفضل نتيجة (لكل صف ولغة) ---------- */
   function bestKey() {
-    return "spd-best-" + lang;
+    return "spd-best-" + grade + "-" + lang;
   }
   function bestScore() {
+    var v = 0;
     try {
-      return parseInt(localStorage.getItem(bestKey()), 10) || 0;
-    } catch (e) {
-      return 0;
-    }
+      v = parseInt(localStorage.getItem(bestKey()), 10) || 0;
+      /* رابعة ابتدائي: نتايج الطلبة القديمة كانت مخزنة باسم اللغة بس */
+      if (grade === "g4") {
+        var old = parseInt(localStorage.getItem("spd-best-" + lang), 10) || 0;
+        if (old > v) v = old;
+      }
+    } catch (e) {}
+    return v;
   }
   function saveBest(v) {
     try {
@@ -449,6 +641,16 @@
     var el = target.closest("[data-act]");
     if (el && !el.disabled) {
       var act = el.getAttribute("data-act");
+      if (act === "grade") {
+        ev.preventDefault();
+        pickGrade(el.getAttribute("data-g"));
+        return;
+      }
+      if (act === "change") {
+        ev.preventDefault();
+        toPick();
+        return;
+      }
       if (act === "start") {
         newRound();
         render();
@@ -473,7 +675,7 @@
         } catch (e) {}
         clearTimeout(autoNext);
         stopTimer();
-        state = "start";
+        if (state === "play" || state === "done") state = grade ? "start" : "pick";
         render();
       }
     }
@@ -494,5 +696,12 @@
     }
   });
 
-  render();
+  /* ---------- البداية ---------- */
+  var keep = savedGrade();
+  if (keep) {
+    pickGrade(keep);
+  } else {
+    state = "pick";
+    render();
+  }
 })();
