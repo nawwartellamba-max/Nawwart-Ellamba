@@ -611,9 +611,38 @@
 
   initAdjust();
 
+  // رقم النسخة الظاهر تحت (وبيتأكد من الـservice worker نفسه لو اختلف)
+  var APP_VERSION = '2.1';
+  var verEl = $('#ver');
+  if (verEl) verEl.textContent = 'v' + APP_VERSION;
+
   if ('serviceWorker' in navigator) {
+    var hadController = !!navigator.serviceWorker.controller;
+    var reloaded = false;
+    // أي تحديث مستقبلي: الـsw الجديد بياخد السيطرة -> الصفحة تعمل reload مرة واحدة
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (!hadController || reloaded) return;
+      reloaded = true;
+      location.reload();
+    });
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('sw.js').catch(function () {});
+      navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (reg) {
+        reg.update().catch(function () {});
+        // الرقم الظاهر بياخده من الـworker الشغّال نفسه — مصدر الحقيقة للنسخة
+        var ask = function () {
+          var w = navigator.serviceWorker.controller || reg.active || reg.installing || reg.waiting;
+          if (w) w.postMessage({ type: 'version' });
+        };
+        ask();
+        setTimeout(ask, 1200);
+        setTimeout(ask, 3000);
+        navigator.serviceWorker.addEventListener('controllerchange', ask);
+      }).catch(function () {});
+      navigator.serviceWorker.addEventListener('message', function (e) {
+        if (e.data && e.data.type === 'version' && verEl) {
+          verEl.textContent = 'v' + e.data.version;
+        }
+      });
     });
   }
 
