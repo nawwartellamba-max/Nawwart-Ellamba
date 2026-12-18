@@ -70,14 +70,22 @@
     var step = Math.max(1, Math.ceil(Math.max(W, H) / maxSide));
     var w = Math.floor(W / step), h = Math.floor(H / step);
     var g = new Float32Array(w * h);
+    var sc = new Float32Array(w * h);
     for (var y = 0; y < h; y++) {
       var sy = y * step;
       for (var x = 0; x < w; x++) {
         var i = (sy * W + x * step) * 4;
-        g[y * w + x] = src[i] * 0.299 + src[i + 1] * 0.587 + src[i + 2] * 0.114;
+        var r = src[i], gg = src[i + 1], b = src[i + 2];
+        var lum = r * 0.299 + gg * 0.587 + b * 0.114;
+        var mx = r > gg ? (r > b ? r : b) : (gg > b ? gg : b);
+        var mn = r < gg ? (r < b ? r : b) : (gg < b ? gg : b);
+        var sat = mx > 8 ? (mx - mn) / mx : 0;
+        g[y * w + x] = lum;
+        // paper is bright AND desaturated: coloured backgrounds are penalised
+        sc[y * w + x] = lum * (1 - 0.85 * sat);
       }
     }
-    return { g: g, w: w, h: h, step: step };
+    return { g: g, score: sc, w: w, h: h, step: step };
   }
 
   function boxBlur(src, w, h, r) {
@@ -235,6 +243,7 @@
   }
 
   // corners of a blob: extreme points, then refined by fitted edge lines
+  // returns { quad, conf } — conf is 0..1 (how page-like the shape is)
   function quadFromBlob(lab, w, h, id, bbox) {
     var pts = boundaryPoints(lab, w, h, id);
     if (pts.length < 8) return null;
@@ -253,18 +262,19 @@
     var quad = [tl, tr, br, bl];
     if (!tl || !tr || !br || !bl || !isConvex(quad)) return null;
 
-    // refine each edge with a total-least-squares fit
     var diag = Math.sqrt((bbox.maxx - bbox.minx) * (bbox.maxx - bbox.minx) + (bbox.maxy - bbox.miny) * (bbox.maxy - bbox.miny));
     var band = Math.max(2, diag * 0.035);
-    var edges = [], k;
+    var edges = [], resid = 0, rcount = 0, k, j;
     for (k = 0; k < 4; k++) {
       var p0 = quad[k], p1 = quad[(k + 1) % 4];
       var l0 = lineFromPoints([p0, p1]);
       var sel = [];
-      for (var j = 0; j < hull.length; j++) {
-        if (pointLineDist(hull[j], l0) < band) sel.push(hull[j]);
-      }
-      edges.push(sel.length >= 6 ? lineFromPoints(sel) : l0);
+      for (j = 0; j < hull.length; j++) if (pointLineDist(hull[j], l0) < band) sel.push(hull[j]);
+      if (sel.length >= 6) {
+        var lf = lineFromPoints(sel);
+        edges.push(lf);
+        for (j = 0; j < sel.length; j++) { var dd = pointLineDist(sel[j], lf); resid += dd * dd; rcount++; }
+      } else edges.push(l0);
     }
     var refined = [
       intersect(edges[3], edges[0]),
@@ -272,133 +282,320 @@
       intersect(edges[1], edges[2]),
       intersect(edges[2], edges[3])
     ];
-    for (k = 0; k < 4; k++) if (!refined[k]) return quad;
-    if (!isConvex(refined)) return quad;
-    var ar = quadArea(refined), ar0 = quadArea(quad);
-    if (ar < ar0 * 0.6 || ar > ar0 * 1.6) return quad;
-    return refined;
+    var out = quad;
+    for (k = 0; k < 4; k++) if (!refined[k]) { refined = null; break; }
+    if (refined && isConvex(refined)) {
+      var ar = quadArea(refined), ar0 = quadArea(quad);
+      if (ar > ar0 * 0.55 && ar < ar0 * 1.8) out = refined;
+    }
+
+    // straightness of the four sides
+    var rms = rcount ? Math.sqrt(resid / rcount) / Math.max(1, diag) : 0.2;
+    var conf = 1 - clamp((rms - 0.004) / 0.05, 0, 1) * 0.8;
+
+    // corner angles: a page has four roughly right angles
+    var minAng = 180;
+    for (k = 0; k < 4; k++) {
+      var a1 = out[(k + 3) % 4], c0 = out[k], b1 = out[(k + 1) % 4];
+      var v1 = [a1[0] - c0[0], a1[1] - c0[1]], v2 = [b1[0] - c0[0], b1[1] - c0[1]];
+      var l1 = Math.hypot(v1[0], v1[1]) || 1, l2 = Math.hypot(v2[0], v2[1]) || 1;
+      var cosA = clamp((v1[0] * v2[0] + v1[1] * v2[1]) / (l1 * l2), -1, 1);
+      var ang = Math.acos(cosA) * 180 / Math.PI;
+      if (ang < minAng) minAng = ang;
+    }
+    conf *= clamp((minAng - 25) / 25, 0, 1) * 0.5 + 0.5;
+
+    return { quad: out, conf: clamp(conf, 0, 1), rms: rms, minAng: minAng };
+  }
+
+  // darkest column inside a blob (the book's gutter)
+  function findGutter(sc, w, bbox, y0, y1) {
+    var best = 1e9, bestX = -1, cols = [];
+    var x0 = Math.max(0, bbox.minx + 2), x1 = Math.min(w - 1, bbox.maxx - 2);
+    for (var x = x0; x <= x1; x++) {
+      var s = 0, n = 0;
+      for (var y = y0; y < y1; y += 2) { s += sc[y * w + x]; n++; }
+      var v = s / Math.max(1, n);
+      cols.push(v);
+      if (v < best) { best = v; bestX = x; }
+    }
+    if (!cols.length) return null;
+    var sorted = cols.slice().sort(function (a, b) { return a - b; });
+    var med = sorted[sorted.length >> 1] || 1;
+    return { x: bestX, ratio: best / Math.max(1, med) };
   }
 
   /* ================= detection ================= */
 
-  function detect(src, W, H, forceMode) {
-    var t0 = now();
-    var ds = grayDownsample(src, W, H, DETECT_SIDE);
-    var g = ds.g, w = ds.w, h = ds.h;
-    g = boxBlur(g, w, h, 1);
-
-    var thr = otsu(g);
+  // cue A: bright + desaturated pixels (paper on a darker or coloured desk)
+  function maskBright(sc, w, h) {
     var mn = 255, mx = 0, i;
-    for (i = 0; i < w * h; i++) { if (g[i] < mn) mn = g[i]; if (g[i] > mx) mx = g[i]; }
-    if (thr < mn + (mx - mn) * 0.25) thr = mn + (mx - mn) * 0.42;
+    for (i = 0; i < w * h; i++) { if (sc[i] < mn) mn = sc[i]; if (sc[i] > mx) mx = sc[i]; }
+    var thr = otsu(sc), cov = 0;
+    for (i = 0; i < w * h; i++) if (sc[i] > thr) cov++;
+    if (cov > w * h * 0.86) {
+      thr = mn + (mx - mn) * 0.66;
+      cov = 0;
+      for (i = 0; i < w * h; i++) if (sc[i] > thr) cov++;
+    }
+    if (thr < mn + (mx - mn) * 0.2) thr = mn + (mx - mn) * 0.3;
 
-    // hysteresis: strong paper seeds, then grow through dimmer (shadowed) paper
     var mask = new Uint8Array(w * h);
-    var lo = Math.max(mn + 18, thr * 0.55);
+    var lo = Math.max(mn + 6, thr * 0.72);
     var stack = new Int32Array(w * h), sp = 0;
-    for (i = 0; i < w * h; i++) if (g[i] > thr) { mask[i] = 1; stack[sp++] = i; }
+    for (i = 0; i < w * h; i++) if (sc[i] > thr) { mask[i] = 1; stack[sp++] = i; }
     while (sp) {
-      var p = stack[--sp];
-      var px = p % w, py = (p - px) / w;
-      if (px > 0 && !mask[p - 1] && g[p - 1] > lo) { mask[p - 1] = 1; stack[sp++] = p - 1; }
-      if (px < w - 1 && !mask[p + 1] && g[p + 1] > lo) { mask[p + 1] = 1; stack[sp++] = p + 1; }
-      if (py > 0 && !mask[p - w] && g[p - w] > lo) { mask[p - w] = 1; stack[sp++] = p - w; }
-      if (py < h - 1 && !mask[p + w] && g[p + w] > lo) { mask[p + w] = 1; stack[sp++] = p + w; }
+      var p = stack[--sp], px = p % w, py = (p - px) / w;
+      if (px > 0 && !mask[p - 1] && sc[p - 1] > lo) { mask[p - 1] = 1; stack[sp++] = p - 1; }
+      if (px < w - 1 && !mask[p + 1] && sc[p + 1] > lo) { mask[p + 1] = 1; stack[sp++] = p + 1; }
+      if (py > 0 && !mask[p - w] && sc[p - w] > lo) { mask[p - w] = 1; stack[sp++] = p - w; }
+      if (py < h - 1 && !mask[p + w] && sc[p + w] > lo) { mask[p + w] = 1; stack[sp++] = p + w; }
+    }
+    return mask;
+  }
+
+  // cue B: where the fine detail is (a page in focus is full of text edges,
+  // the desk / wall behind it is usually smooth or out of focus)
+  function maskDetail(g, w, h) {
+    var mag = new Float32Array(w * h), x, y, i;
+    for (y = 1; y < h - 1; y++) {
+      for (x = 1; x < w - 1; x++) {
+        i = y * w + x;
+        var gx = (g[i - w + 1] + 2 * g[i + 1] + g[i + w + 1]) - (g[i - w - 1] + 2 * g[i - 1] + g[i + w - 1]);
+        var gy = (g[i + w - 1] + 2 * g[i + w] + g[i + w + 1]) - (g[i - w - 1] + 2 * g[i - w] + g[i - w + 1]);
+        mag[i] = Math.abs(gx) + Math.abs(gy);
+      }
+    }
+    var hist = new Float64Array(1024), total = 0;
+    for (i = 0; i < w * h; i++) { var b = mag[i] > 1023 ? 1023 : mag[i] | 0; hist[b]++; total++; }
+    var acc = 0, cut = 0;
+    for (i = 0; i < 1024; i++) { acc += hist[i]; if (acc >= total * 0.90) { cut = i; break; } }
+    cut = Math.max(cut, 18);
+    var e = new Float32Array(w * h);
+    for (i = 0; i < w * h; i++) e[i] = mag[i] > cut ? 1 : 0;
+    var r = Math.max(3, Math.round(w * 0.022));
+    var dens = boxBlur(e, w, h, r);
+    for (i = 0; i < w * h; i++) dens[i] *= 255;
+    return dens;
+  }
+
+  function norm255(arr, w, h, loFrac, hiFrac) {
+    var hist = new Float64Array(256), i, n = w * h;
+    for (i = 0; i < n; i++) hist[clamp(arr[i] | 0, 0, 255)]++;
+    var lo = percentile(hist, n, loFrac), hi = percentile(hist, n, hiFrac);
+    if (hi <= lo) hi = lo + 1;
+    var out = new Float32Array(n);
+    for (i = 0; i < n; i++) out[i] = clamp((arr[i] - lo) * 255 / (hi - lo), 0, 255);
+    return out;
+  }
+
+  // both cues together: paper is bright AND carries the fine detail
+  function maskCombined(sc, dens, w, h) {
+    var bright = norm255(sc, w, h, 0.08, 0.95);
+    var detail = norm255(dens, w, h, 0.05, 0.98);
+    var comb = new Float32Array(w * h), i;
+    for (i = 0; i < w * h; i++) comb[i] = bright[i] * (0.28 + 0.72 * detail[i] / 255);
+
+    var mn = 255, mx = 0;
+    for (i = 0; i < w * h; i++) { if (comb[i] < mn) mn = comb[i]; if (comb[i] > mx) mx = comb[i]; }
+    var thr = otsu(comb), cov = 0;
+    for (i = 0; i < w * h; i++) if (comb[i] > thr) cov++;
+    if (cov > w * h * 0.8 || cov < w * h * 0.03) thr = mn + (mx - mn) * 0.5;
+
+    var mask = new Uint8Array(w * h);
+    var lo = thr * 0.62;
+    var stack = new Int32Array(w * h), sp = 0;
+    for (i = 0; i < w * h; i++) if (comb[i] > thr) { mask[i] = 1; stack[sp++] = i; }
+    while (sp) {
+      var p = stack[--sp], px = p % w, py = (p - px) / w;
+      if (px > 0 && !mask[p - 1] && comb[p - 1] > lo) { mask[p - 1] = 1; stack[sp++] = p - 1; }
+      if (px < w - 1 && !mask[p + 1] && comb[p + 1] > lo) { mask[p + 1] = 1; stack[sp++] = p + 1; }
+      if (py > 0 && !mask[p - w] && comb[p - w] > lo) { mask[p - w] = 1; stack[sp++] = p - w; }
+      if (py < h - 1 && !mask[p + w] && comb[p + w] > lo) { mask[p + w] = 1; stack[sp++] = p + w; }
+    }
+    return mask;
+  }
+
+  // one blob that is a spread: find the gutter and split the mask there
+  function splitByGutter(mask, sc, w, h, main, W, H, forceMode) {
+    var bw = main.maxx - main.minx, bh = main.maxy - main.miny;
+    var y0 = Math.floor(main.miny + bh * 0.12), y1 = Math.ceil(main.maxy - bh * 0.12);
+    var gut = findGutter(sc, w, main, y0, y1);
+    if (!gut || bw < 20) return null;
+    if (gut.x <= main.minx + bw * 0.04 || gut.x >= main.maxx - bw * 0.04) return null;
+    if (forceMode !== 'book' && gut.ratio > 0.74) return null;
+    if (forceMode !== 'book' && bw / Math.max(1, bh) < 0.9) return null;
+
+    var gw = Math.max(2, Math.round(bw * 0.012));
+    var m2 = new Uint8Array(mask);
+    for (var yy = 0; yy < h; yy++) {
+      for (var xx = Math.max(0, gut.x - gw); xx <= Math.min(w - 1, gut.x + gw); xx++) m2[yy * w + xx] = 0;
+    }
+    var cc2 = components(m2, w, h);
+    var halves = cc2.comps.filter(function (c) { return c.area > w * h * 0.015; })
+      .sort(function (p1, p2) { return p1.minx - p2.minx; });
+    if (halves.length < 2) return null;
+    var L = halves[0], R = halves[halves.length - 1];
+    if ((R.maxx - R.minx) < bw * 0.12 || (L.maxx - L.minx) < bw * 0.12) return null;
+    var qL = quadFromBlob(cc2.lab, w, h, L.id, L);
+    var qR = quadFromBlob(cc2.lab, w, h, R.id, R);
+    if (!qL || !qR) return null;
+
+    var sx = W / w, sy = H / h;
+    function toFull(q) { return q.map(function (p) { return [p[0] * sx, p[1] * sy]; }); }
+
+    var ratio = Math.min(L.area, R.area) / Math.max(1, Math.max(L.area, R.area));
+    if (ratio < 0.45) {
+      // one side is only a sliver (the other page is cut off by the frame or badly blurred):
+      // keep the real page instead of emitting a 200px strip
+      var win = L.area > R.area ? qL : qR;
+      return {
+        mode: forceMode === 'book' ? 'book' : 'flat', quads: [toFull(win.quad)], seam: 0.5, confidence: win.conf,
+        debug: { split: 'sliver', single: true, gutterRatio: +gut.ratio.toFixed(3), ratio: +ratio.toFixed(2) }
+      };
     }
 
+    return {
+      mode: 'book',
+      quads: [toFull(qL.quad), toFull(qR.quad)],
+      seam: clamp((gut.x - main.minx) / bw, 0.02, 0.98),
+      confidence: Math.min(qL.conf, qR.conf),
+      debug: { split: 'gutter', gutterRatio: +gut.ratio.toFixed(3), ratio: +ratio.toFixed(2) }
+    };
+  }
+
+  function maskFromDensity(dens, w, h) {
+    var t = otsu(dens);
+    if (t < 14) t = 14;
+    var mask = new Uint8Array(w * h);
+    for (var i = 0; i < w * h; i++) mask[i] = dens[i] > t ? 1 : 0;
+    return mask;
+  }
+
+  // a quad that is basically the whole frame means "no crop happened" -> distrust it
+  function cropPenalty(quads, W, H, conf) {
+    var img = W * H;
+    for (var i = 0; i < quads.length; i++) {
+      var a = quadArea(quads[i]) / img;
+      if (a > 0.92) conf = Math.min(conf, 0.12);
+      else if (a > 0.80) conf = Math.min(conf, 0.45);
+    }
+    return conf;
+  }
+
+  function analyseMask(mask, sc, w, h, W, H, forceMode) {
     var cc = components(mask, w, h);
-    var big = cc.comps.filter(function (c) { return c.area > w * h * 0.05; })
+    var big = cc.comps.filter(function (c) { return c.area > w * h * 0.03; })
       .sort(function (a, b) { return b.area - a.area; });
-
-    var scaleX = W / w, scaleY = H / h;
-    function toFull(q) {
-      return q.map(function (p) { return [p[0] * scaleX, p[1] * scaleY]; });
-    }
-
-    var result = { mode: 'flat', quads: [], seam: 0.5, debug: {} };
-
+    var res = { mode: 'flat', quads: [], seam: 0.5, confidence: 0, debug: {} };
+    var FULL = [[0, 0], [W, 0], [W, H], [0, H]];
     if (!big.length) {
-      result.quads = [[[0, 0], [W, 0], [W, H], [0, H]]];
-      result.mode = 'flat';
-      result.debug.fallback = 'no-blob';
-      result.time = now() - t0;
-      return result;
+      res.quads = [FULL];
+      res.debug.fallback = 'no-blob';
+      return res;
     }
+    var sx = W / w, sy = H / h;
+    function toFull(q) { return q.map(function (p) { return [p[0] * sx, p[1] * sy]; }); }
 
-    // two big blobs side by side => open book
+    // two clearly separate pages
     if (big.length >= 2 && forceMode !== 'flat') {
       var a = big[0], b = big[1];
-      var side = (a.maxx < b.minx || b.maxx < a.minx) && a.area > w * h * 0.08 && b.area > w * h * 0.08;
+      var side = (a.maxx < b.minx || b.maxx < a.minx) && a.area > w * h * 0.06 && b.area > w * h * 0.06;
       if (side) {
         var qa = quadFromBlob(cc.lab, w, h, a.id, a);
         var qb = quadFromBlob(cc.lab, w, h, b.id, b);
+        if (qa && qb && Math.min(a.area, b.area) / Math.max(a.area, b.area) < 0.35) {
+          var solo = a.area > b.area ? qa : qb;
+          var sq = [toFull(solo.quad)];
+          return {
+            mode: 'book', quads: sq, seam: 0.5,
+            confidence: cropPenalty(sq, W, H, solo.conf),
+            debug: { twoBlobs: true, single: true, covRatio: (a.area + b.area) / (w * h) }
+          };
+        }
         if (qa && qb) {
           var left = a.minx < b.minx ? qa : qb;
           var right = a.minx < b.minx ? qb : qa;
-          result.mode = 'book';
-          result.quads = [toFull(left), toFull(right)];
-          result.time = now() - t0;
-          result.debug.twoBlobs = true;
-          return result;
+          var tq = [toFull(left.quad), toFull(right.quad)];
+          return {
+            mode: 'book', quads: tq,
+            seam: 0.5, confidence: cropPenalty(tq, W, H, Math.min(left.conf, right.conf)),
+            debug: { twoBlobs: true, covRatio: (a.area + b.area) / (w * h) }
+          };
         }
       }
     }
 
     var main = big[0];
-    var quad = quadFromBlob(cc.lab, w, h, main.id, main);
-    if (!quad) quad = [[main.minx, main.miny], [main.maxx, main.miny], [main.maxx, main.maxy], [main.minx, main.maxy]];
-    var bw = main.maxx - main.minx, bh = main.maxy - main.miny;
-    var fullQuad = toFull(quad);
+    var covRatio = main.area / (w * h);
 
-    if (quadArea(fullQuad) < W * H * 0.04) {
-      result.quads = [[[0, 0], [W, 0], [W, H], [0, H]]];
-      result.debug.fallback = 'tiny-quad';
-      result.time = now() - t0;
-      return result;
+    var book = splitByGutter(mask, sc, w, h, main, W, H, forceMode);
+    if (book) {
+      book.confidence = cropPenalty(book.quads, W, H, book.confidence);
+      book.debug.covRatio = +covRatio.toFixed(3);
+      return book;
     }
 
-    // single blob that looks like a spread: find the gutter
-    var aspect = bw / Math.max(1, bh);
-    if (forceMode === 'book' || (forceMode !== 'flat' && aspect > 1.02)) {
-      var y0 = Math.floor(main.miny + bh * 0.15), y1 = Math.ceil(main.maxy - bh * 0.15);
-      var x0 = Math.floor(main.minx + bw * 0.34), x1 = Math.ceil(main.minx + bw * 0.66);
-      var colMeans = [], best = 1e9, bestX = -1;
-      for (var x = x0; x < x1; x++) {
-        var s = 0, n = 0;
-        for (var y = y0; y < y1; y += 2) { s += g[y * w + x]; n++; }
-        var mv = s / Math.max(1, n);
-        colMeans.push(mv);
-        if (mv < best) { best = mv; bestX = x; }
-      }
-      var ref = [];
-      for (var xr = main.minx + bw * 0.08; xr < main.minx + bw * 0.25; xr += 2) {
-        var s2 = 0, n2 = 0;
-        for (var yr = y0; yr < y1; yr += 2) { s2 += g[yr * w + (xr | 0)]; n2++; }
-        ref.push(s2 / Math.max(1, n2));
-      }
-      ref.sort(function (p, q2) { return p - q2; });
-      var refMed = ref[ref.length >> 1] || 255;
-      var isBook = forceMode === 'book' || (best < refMed * 0.62 && bestX > 0);
-      result.debug.seamRatio = +(best / Math.max(1, refMed)).toFixed(3);
-      if (isBook) {
-        var seam = (bestX - main.minx) / bw;
-        if (forceMode === 'book' && best >= refMed * 0.75) seam = 0.5;
-        seam = clamp(seam, 0.3, 0.7);
-        result.mode = 'book';
-        result.seam = seam;
-        var tl = fullQuad[0], tr = fullQuad[1], br = fullQuad[2], bl = fullQuad[3];
-        var topP = [tl[0] + (tr[0] - tl[0]) * seam, tl[1] + (tr[1] - tl[1]) * seam];
-        var botP = [bl[0] + (br[0] - bl[0]) * seam, bl[1] + (br[1] - bl[1]) * seam];
-        result.quads = [[tl, topP, botP, bl], [topP, tr, br, botP]];
-        result.time = now() - t0;
-        return result;
+    var q = quadFromBlob(cc.lab, w, h, main.id, main);
+    var quad = q ? q.quad : [[main.minx, main.miny], [main.maxx, main.miny], [main.maxx, main.maxy], [main.minx, main.maxy]];
+
+    // a visible crease near one side means a second page is bleeding in: trim it off
+    if (forceMode !== 'book') {
+      var gy0 = Math.floor(main.miny + (main.maxy - main.miny) * 0.12);
+      var gy1 = Math.ceil(main.maxy - (main.maxy - main.miny) * 0.12);
+      var g2 = findGutter(sc, w, main, gy0, gy1);
+      if (g2 && g2.ratio < 0.66) {
+        var tw = quad[1][0] - quad[0][0], bwid = quad[2][0] - quad[3][0];
+        if (Math.abs(tw) > 4 && Math.abs(bwid) > 4) {
+          var tT = (g2.x - quad[0][0]) / tw, tB = (g2.x - quad[3][0]) / bwid;
+          var tAvg = (tT + tB) / 2;
+          if (tAvg > 0.06 && tAvg < 0.42) {
+            quad = [lerpPt(quad[0], quad[1], tT + 0.012), quad[1], quad[2], lerpPt(quad[3], quad[2], tB + 0.012)];
+            res.debug.trim = 'left';
+          } else if (tAvg > 0.58 && tAvg < 0.94) {
+            quad = [quad[0], lerpPt(quad[0], quad[1], tT - 0.012), lerpPt(quad[3], quad[2], tB - 0.012), quad[3]];
+            res.debug.trim = 'right';
+          }
+        }
       }
     }
+    var fq = toFull(quad);
+    var conf = cropPenalty([fq], W, H, q ? q.conf : 0.2);
+    if (covRatio > 0.9) conf = Math.min(conf, 0.15);
+    if (quadArea(fq) < W * H * 0.05) { fq = FULL; conf = Math.min(conf, 0.1); res.debug.fallback = 'tiny-quad'; }
+    res.quads = [fq];
+    res.confidence = conf;
+    res.debug.covRatio = +covRatio.toFixed(3);
+    res.debug.rms = q ? +q.rms.toFixed(4) : null;
+    res.debug.minAng = q ? Math.round(q.minAng) : null;
+    return res;
+  }
 
-    result.mode = 'flat';
-    result.quads = [fullQuad];
-    result.time = now() - t0;
-    return result;
+  function detect(src, W, H, forceMode) {
+    var t0 = now();
+    var ds = grayDownsample(src, W, H, DETECT_SIDE);
+    var w = ds.w, h = ds.h;
+    var g = boxBlur(ds.g, w, h, 1);
+    var sc = boxBlur(ds.score, w, h, 1);
+
+    var maskA = maskBright(sc, w, h);
+    var A = analyseMask(maskA, sc, w, h, W, H, forceMode);
+    A.cue = 'bright';
+    global.Pipeline.lastMask = { mask: maskA, w: w, h: h };
+
+    if (A.confidence >= 0.55 && (A.debug.covRatio || 0) < 0.8) {
+      A.time = now() - t0;
+      return A;
+    }
+    var dens = maskDetail(g, w, h);
+    var maskB = maskFromDensity(dens, w, h);
+    global.Pipeline.lastMask = { mask: maskB, w: w, h: h };
+    var B = analyseMask(maskB, sc, w, h, W, H, forceMode);
+    B.cue = 'combined';
+    var out = (B.confidence > A.confidence || (A.debug.covRatio || 0) > 0.8) ? B : A;
+    out.debug.alt = { bright: +A.confidence.toFixed(2), detail: +B.confidence.toFixed(2) };
+    out.time = now() - t0;
+    return out;
   }
 
   /* ================= perspective warp ================= */
@@ -605,6 +802,76 @@
     return { data: out, w: nw, h: nh, factor: f };
   }
 
+  /* ---- deskew: find the dominant text-line angle, then rotate ---- */
+
+  function deskewAngle(data, w, h) {
+    var k = Math.min(1, 420 / Math.max(w, h));
+    var sw = Math.max(16, Math.round(w * k)), sh = Math.max(16, Math.round(h * k));
+    var g = new Float32Array(sw * sh);
+    var xr = w / sw, yr = h / sh;
+    for (var y = 0; y < sh; y++) {
+      var sy = Math.min(h - 1, (y * yr) | 0);
+      for (var x = 0; x < sw; x++) {
+        var sx = Math.min(w - 1, (x * xr) | 0);
+        var i = (sy * w + sx) * 4;
+        g[y * sw + x] = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+      }
+    }
+    var best = 0, bestScore = -1, zeroScore = 0;
+    for (var a = -5; a <= 5.01; a += 0.5) {
+      var tn = Math.tan(a * Math.PI / 180);
+      var rows = new Float32Array(sh);
+      for (var yy = 0; yy < sh; yy++) {
+        var sum = 0, cnt = 0;
+        for (var xx = 0; xx < sw; xx += 2) {
+          var ys = Math.round(yy + (xx - sw / 2) * tn);
+          if (ys < 0 || ys >= sh) continue;
+          sum += g[ys * sw + xx]; cnt++;
+        }
+        rows[yy] = cnt ? sum / cnt : 255;
+      }
+      var m = 0;
+      for (var r = 0; r < sh; r++) m += rows[r];
+      m /= sh;
+      var v = 0;
+      for (r = 0; r < sh; r++) { var d = rows[r] - m; v += d * d; }
+      if (Math.abs(a) < 0.01) zeroScore = v;
+      if (v > bestScore) { bestScore = v; best = a; }
+    }
+    // only trust a clear peak, otherwise leave the page as it is
+    if (!zeroScore || bestScore < zeroScore * 1.35) return 0;
+    return best;
+  }
+
+  function rotateImg(data, w, h, deg) {
+    var a = deg * Math.PI / 180;
+    var ca = Math.cos(a), sa = Math.sin(a);
+    var out = new Uint8ClampedArray(w * h * 4);
+    var cx = (w - 1) / 2, cy = (h - 1) / 2;
+    for (var y = 0; y < h; y++) {
+      var dy = y - cy;
+      for (var x = 0; x < w; x++) {
+        var dx = x - cx;
+        var sxf = ca * dx + sa * dy + cx;
+        var syf = -sa * dx + ca * dy + cy;
+        if (sxf < 0) sxf = 0; else if (sxf > w - 1) sxf = w - 1;
+        if (syf < 0) syf = 0; else if (syf > h - 1) syf = h - 1;
+        var x0 = sxf | 0, y0 = syf | 0;
+        var x1 = x0 < w - 1 ? x0 + 1 : x0, y1 = y0 < h - 1 ? y0 + 1 : y0;
+        var fx = sxf - x0, fy = syf - y0;
+        var o = (y * w + x) * 4;
+        var p00 = (y0 * w + x0) * 4, p10 = (y0 * w + x1) * 4;
+        var p01 = (y1 * w + x0) * 4, p11 = (y1 * w + x1) * 4;
+        for (var c = 0; c < 3; c++) {
+          out[o + c] = (data[p00 + c] * (1 - fx) + data[p10 + c] * fx) * (1 - fy) +
+                       (data[p01 + c] * (1 - fx) + data[p11 + c] * fx) * fy;
+        }
+        out[o + 3] = 255;
+      }
+    }
+    return out;
+  }
+
   /* ================= full pipeline ================= */
 
   function process(src, W, H, mode) {
@@ -616,12 +883,17 @@
     for (var i = 0; i < det.quads.length; i++) {
       var q = det.quads[i];
       var crop = { l: 0.004, r: 0.004, t: 0.004, b: 0.004 };
+      // a trimmed crease leaves a few dark pixels of the other page at the edge
+      if (det.debug && det.debug.trim === 'left') crop.l = 0.014;
+      if (det.debug && det.debug.trim === 'right') crop.r = 0.014;
       if (det.mode === 'book') {
         // trim a little more on the gutter side so the crease shadow goes away
         if (i === 0) crop.r = 0.012; else crop.l = 0.012;
       }
       var tw = now();
       var wp = warp(src, W, H, q, crop);
+      var ang = deskewAngle(wp.data, wp.w, wp.h);
+      if (Math.abs(ang) >= 0.8) wp.data = rotateImg(wp.data, wp.w, wp.h, ang);
       tWarp += now() - tw;
       var te = now();
       var stats = enhance(wp.data, wp.w, wp.h, {});
@@ -635,15 +907,36 @@
     return {
       pages: pages,
       mode: det.mode,
+      confidence: det.confidence,
       stats: {
+        confidence: det.confidence,
+        srcW: W, srcH: H,
         detect: tDetect, warp: tWarp, enhance: tEnh, total: now() - t0,
         quads: det.quads, seam: det.seam, debug: det.debug
       }
     };
   }
 
+  function processQuad(src, W, H, quad, mode) {
+    var t0 = now();
+    var crop = { l: 0.004, r: 0.004, t: 0.004, b: 0.004 };
+    var wp = warp(src, W, H, quad, crop);
+    var te = now();
+    enhance(wp.data, wp.w, wp.h, {});
+    var tEnh = now() - te;
+    var up = upscale(wp.data, wp.w, wp.h, 1700);
+    return {
+      pages: [{ data: up ? up.data : wp.data, w: up ? up.w : wp.w, h: up ? up.h : wp.h, upscaled: up ? up.factor : 1 }],
+      mode: mode || 'flat',
+      confidence: 1,
+      stats: { confidence: 1, detect: 0, warp: te - t0, enhance: tEnh, total: now() - t0, quads: [quad] }
+    };
+  }
+
   global.Pipeline = {
+    __dbg: { deskewAngle: deskewAngle, rotateImg: rotateImg },
     process: process,
+    processQuad: processQuad,
     detect: detect,
     warp: warp,
     enhance: enhance,

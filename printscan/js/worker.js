@@ -3,7 +3,7 @@ importScripts('pipeline.js');
 
 self.onmessage = function (e) {
   var msg = e.data;
-  if (!msg || msg.type !== 'process') return;
+  if (!msg || (msg.type !== 'process' && msg.type !== 'warp')) return;
   try {
     var bmp = msg.bitmap;
     var k = Math.min(1, Pipeline.MAX_SRC / Math.max(bmp.width, bmp.height));
@@ -20,7 +20,9 @@ self.onmessage = function (e) {
     var img = ctx.getImageData(0, 0, W, H);
     var readMs = performance.now() - t0;
 
-    var res = Pipeline.process(img.data, W, H, msg.mode);
+    var res = msg.type === 'warp'
+      ? Pipeline.processQuad(img.data, W, H, msg.quad, msg.mode)
+      : Pipeline.process(img.data, W, H, msg.mode);
 
     var transfer = [];
     var pages = res.pages.map(function (p) {

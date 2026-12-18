@@ -66,19 +66,28 @@
         });
       })
       .then(function (res) {
-        res.pages.forEach(function (p) {
+        var lowConf = [];
+        res.pages.forEach(function (p, i) {
           var c = document.createElement('canvas');
           c.width = p.w; c.height = p.h;
           var cx = c.getContext('2d');
           cx.putImageData(new ImageData(p.data, p.w, p.h), 0, 0);
-          state.pages.push({
+          var q = res.stats.quads ? res.stats.quads[i] : null;
+          var page = {
             id: 'p' + (++state.seq),
             canvas: c, w: p.w, h: p.h,
             mode: res.mode, ms: res.stats.total, stats: res.stats,
-            upscaled: p.upscaled || 1, undo: []
-          });
+            upscaled: p.upscaled || 1, undo: [],
+            file: file, quad: q ? q.map(function (pt) { return [pt[0], pt[1]]; }) : null,
+            srcW: res.stats.srcW, srcH: res.stats.srcH,
+            conf: res.stats.confidence
+          };
+          state.pages.push(page);
+          if (page.quad && (page.conf < 0.5)) lowConf.push(page);
         });
         renderGrid();
+        if (res.mode === 'book' && res.pages.length === 1) toast('لقيت صفحة واحدة بس في الصورة دي');
+        if (lowConf.length && !adj.page) openAdjust(lowConf[0], true);
       });
   }
 
@@ -169,6 +178,15 @@
         renderGrid();
       });
 
+      var adjBtn = document.createElement('button');
+      adjBtn.setAttribute('aria-label', 'تعديل الأركان');
+      adjBtn.innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8V4h4"/><path d="M16 4h4v4"/><path d="M20 16v4h-4"/><path d="M8 20H4v-4"/></svg>';
+      adjBtn.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        openAdjust(page, false);
+      });
+
+      acts.appendChild(adjBtn);
       acts.appendChild(dl);
       acts.appendChild(del);
       card.appendChild(acts);
@@ -181,6 +199,184 @@
     $('#clearAll').hidden = state.pages.length === 0;
     $('#pdfBar').hidden = state.pages.length === 0;
     $('#pdfLabel').textContent = 'تصدير PDF' + (state.pages.length ? ' · ' + state.pages.length + ' صفحة' : '');
+  }
+
+  /* ---------------- corner adjuster ---------------- */
+
+  var adj = { page: null, quad: null, W: 0, H: 0, drag: -1, scale: 1, busy: false };
+
+  function fitAdjust() {
+    if (!adj.page) return;
+    var wrap = $('#adjWrap');
+    var availW = wrap.clientWidth - 24;
+    var availH = wrap.clientHeight - 16;
+    var s = Math.min(availW / adj.W, availH / adj.H);
+    var stage = $('#adjStage');
+    stage.style.width = Math.max(40, Math.round(adj.W * s)) + 'px';
+    stage.style.height = Math.max(40, Math.round(adj.H * s)) + 'px';
+  }
+
+  function drawAdjust() {
+    var cv = $('#adjCanvas');
+    var ctx = cv.getContext('2d');
+    ctx.drawImage(adj.img, 0, 0, adj.W, adj.H);
+    var q = adj.quad;
+    if (!q) return;
+    var lw = Math.max(2, adj.W / 320);
+    // dim outside the quad
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, adj.W, adj.H);
+    ctx.moveTo(q[0][0], q[0][1]);
+    for (var i = 1; i < 4; i++) ctx.lineTo(q[i][0], q[i][1]);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(8,10,14,.55)';
+    ctx.fill('evenodd');
+    ctx.restore();
+    // outline
+    ctx.beginPath();
+    ctx.moveTo(q[0][0], q[0][1]);
+    for (var j = 1; j < 4; j++) ctx.lineTo(q[j][0], q[j][1]);
+    ctx.closePath();
+    ctx.lineWidth = lw;
+    ctx.strokeStyle = '#39d98a';
+    ctx.stroke();
+    // handles
+    var r = Math.max(14, adj.W / 26);
+    for (var k = 0; k < 4; k++) {
+      ctx.beginPath();
+      ctx.arc(q[k][0], q[k][1], r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(57,217,138,.28)';
+      ctx.fill();
+      ctx.lineWidth = lw * 1.2;
+      ctx.strokeStyle = '#39d98a';
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(q[k][0], q[k][1], r * 0.42, 0, Math.PI * 2);
+      ctx.fillStyle = '#fff';
+      ctx.fill();
+    }
+  }
+
+  function openAdjust(page, auto) {
+    if (!page || !page.file) return;
+    adj.page = page;
+    adj.auto = !!auto;
+    $('#adjTitle').textContent = auto ? 'الأركان تقريبية — ظبطيها' : 'اسحبي الأركان';
+    $('#adjust').hidden = false;
+    createImageBitmap(page.file, { imageOrientation: 'from-image' })
+      .catch(function () { return createImageBitmap(page.file); })
+      .then(function (bmp) {
+        var k = Math.min(1, 3800 / Math.max(bmp.width, bmp.height));
+        adj.W = Math.round(bmp.width * k);
+        adj.H = Math.round(bmp.height * k);
+        adj.img = bmp;
+        var cv = $('#adjCanvas');
+        cv.width = adj.W; cv.height = adj.H;
+        adj.quad = page.quad
+          ? page.quad.map(function (p) { return [p[0], p[1]]; })
+          : [[adj.W * 0.06, adj.H * 0.06], [adj.W * 0.94, adj.H * 0.06], [adj.W * 0.94, adj.H * 0.94], [adj.W * 0.06, adj.H * 0.94]];
+        fitAdjust();
+        drawAdjust();
+      });
+  }
+
+  function adjPoint(ev) {
+    var cv = $('#adjCanvas');
+    var r = cv.getBoundingClientRect();
+    return {
+      x: (ev.clientX - r.left) * (adj.W / r.width),
+      y: (ev.clientY - r.top) * (adj.H / r.height)
+    };
+  }
+
+  function adjHit(p) {
+    var best = -1, bd = Infinity;
+    var tol = adj.W / 14;
+    for (var i = 0; i < 4; i++) {
+      var dx = adj.quad[i][0] - p.x, dy = adj.quad[i][1] - p.y;
+      var d = Math.hypot(dx, dy);
+      if (d < bd) { bd = d; best = i; }
+    }
+    return bd <= tol ? best : -1;
+  }
+
+  function closeAdjust() {
+    $('#adjust').hidden = true;
+    adj.page = null;
+    adj.img = null;
+    adj.quad = null;
+    adj.drag = -1;
+  }
+
+  function applyAdjust() {
+    var page = adj.page;
+    if (!page || !adj.quad || adj.busy) return;
+    adj.busy = true;
+    showBusy('بيصحّح من الأركان…');
+    var quad = adj.quad.map(function (p) { return [p[0], p[1]]; });
+    createImageBitmap(page.file, { imageOrientation: 'from-image' })
+      .catch(function () { return createImageBitmap(page.file); })
+      .then(function (bmp) {
+        var id = ++state.seq;
+        return new Promise(function (resolve, reject) {
+          pending[id] = { resolve: resolve, reject: reject };
+          worker.postMessage({ type: 'warp', id: id, bitmap: bmp, mode: page.mode, quad: quad }, [bmp]);
+        });
+      })
+      .then(function (res) {
+        var p = res.pages[0];
+        var c = document.createElement('canvas');
+        c.width = p.w; c.height = p.h;
+        c.getContext('2d').putImageData(new ImageData(p.data, p.w, p.h), 0, 0);
+        page.canvas = c; page.w = p.w; page.h = p.h;
+        page.quad = quad;
+        page.ms = res.stats.total;
+        page.stats = res.stats;
+        page.undo = [];
+        page.conf = 1;
+        adj.busy = false;
+        hideBusy();
+        closeAdjust();
+        renderGrid();
+        toast('اتظبطت في ' + (res.stats.total / 1000).toFixed(1) + ' ث');
+      })
+      .catch(function (err) {
+        console.error(err);
+        adj.busy = false;
+        hideBusy();
+        toast('مش عرفت أظبط الأركان');
+      });
+  }
+
+  function initAdjust() {
+    var cv = $('#adjCanvas');
+    cv.addEventListener('pointerdown', function (ev) {
+      if (!adj.quad) return;
+      var p = adjPoint(ev);
+      var i = adjHit(p);
+      if (i < 0) return;
+      adj.drag = i;
+      cv.setPointerCapture(ev.pointerId);
+      ev.preventDefault();
+    });
+    cv.addEventListener('pointermove', function (ev) {
+      if (adj.drag < 0) return;
+      var p = adjPoint(ev);
+      p.x = Math.max(0, Math.min(adj.W, p.x));
+      p.y = Math.max(0, Math.min(adj.H, p.y));
+      adj.quad[adj.drag] = [p.x, p.y];
+      drawAdjust();
+      ev.preventDefault();
+    });
+    function up(ev) {
+      if (adj.drag >= 0) { adj.drag = -1; if (ev) ev.preventDefault(); }
+    }
+    cv.addEventListener('pointerup', up);
+    cv.addEventListener('pointercancel', up);
+    $('#adjCancel').addEventListener('click', closeAdjust);
+    $('#adjDone').addEventListener('click', applyAdjust);
+    window.addEventListener('resize', function () { if (adj.page) { fitAdjust(); } });
   }
 
   /* ---------------- editor ---------------- */
@@ -413,6 +609,8 @@
 
   window.addEventListener('resize', function () { if (ed.page) fitEditor(); });
 
+  initAdjust();
+
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
       navigator.serviceWorker.register('sw.js').catch(function () {});
@@ -421,6 +619,7 @@
 
   // test hook
   window.__scan = state;
+  window.__adj = adj;
 
   renderGrid();
 })();
