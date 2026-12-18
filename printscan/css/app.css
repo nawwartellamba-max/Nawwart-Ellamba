@@ -20,6 +20,11 @@ body{
 }
 h1,h2,p{margin:0}
 
+.ver{
+  margin:26px 0 4px; text-align:center; font-size:11px; letter-spacing:.02em;
+  color:#a9a29a; font-variant-numeric:tabular-nums;
+}
+
 /* ---------- top bar ---------- */
 .topbar{
   position:sticky; top:0; z-index:20;
