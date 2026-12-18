@@ -768,11 +768,12 @@ function renderStars(){
 }
 
 function openSection(id){
-  if(id==='sci'){ renderSci(); return; }
-  if(id==='letters'){ renderLetters('ar'); return; }
-  if(id==='harakat'){ renderHarakatPanel(); return; }
+  if(id==='sci'){ renderSci(); setTimeout(function(){ sayUi(SEC_VO.sci); },450); return; }
+  if(id==='letters'){ renderLetters('ar'); setTimeout(function(){ sayUi(SEC_VO.letters); },450); return; }
+  if(id==='harakat'){ renderHarakatPanel(); setTimeout(function(){ sayUi(SEC_VO.harakat); },450); return; }
   cur={key:id, i:0, locked:false, list:QUEUES[id]};
   renderQ();
+  setTimeout(function(){ sayUi(SEC_VO[id]); },450);
 }
 function goBack(){ if(['food','body','colors'].includes(cur.key)) renderSci(); else renderList(); }
 
@@ -1159,8 +1160,14 @@ const VO_TEXT={
   'أحسنت يا محمد':'ui_great','حاول تاني':'ui_try','يلا نلعب':'ui_start','يلا بينا':'ui_start',
   'أهلاً يا محمد':'ui_hello','نطق الحروف':'ui_letters','الفتحة':'ui_fatha','الكسرة':'ui_kasra',
   'الضمة':'ui_damma','السكون':'ui_sukun','عدّ معايا':'ui_count','إنت بطل':'ui_great',
-  'يلا نكمل':'ui_next','تسمع تاني؟':'ui_again','الأشكال':'ui_shape','الألوان':'ui_colors'
+  'يلا نكمل':'ui_next','تسمع تاني؟':'ui_again','الأشكال':'ui_shape','الألوان':'ui_colors',
+  'كمّل كده!':'ui_next','شاطر يا محمد':'ui_stars','مبروك يا بطل':'ui_reward','إنت شاطر!':'ui_great',
+  'اسمع كويس':'ui_listen','يلا نبدأ':'ui_start','تعالى نلعب بالحركات':'ui_harakat',
+  'حيوانات':'ui_ani','أرقام وحساب':'ui_math','أجزاء الجسم':'ui_body','أكل صحي':'ui_food','عكس':'ui_opp'
 };
+const SEC_VO={letters:'ui_letters',harakat:'ui_harakat',ar:'ui_listen',en:'ui_listen',math:'ui_math',
+  shapes:'ui_shape',animals:'ui_ani',opp:'ui_opp',sci:'ui_food',food:'ui_food',body:'ui_body',colors:'ui_colors'};
+function sayUi(key){ if(!key) return; playVo(key, '', 'ar-EG'); }
 function playVo(key, fallbackText, lang){
   if(!key || VO_MISS[key]){ sayText(fallbackText, lang, 0); return; }
   let a=VO_CACHE[key];
@@ -1287,7 +1294,9 @@ function sayHaraka(k){
   if(N) N.textContent=x.name;
   pulseWord();
   document.querySelectorAll('.hbtn').forEach(function(b){ b.classList.toggle('on', +b.dataset.k===k); });
-  playVo('ar'+String(idx).padStart(2,'0')+'_'+x.suf, harakaOf(d.l,x), 'ar-EG');
+  const lk='ar'+String(idx).padStart(2,'0')+'_'+x.suf;
+  const uk={f:'ui_fatha',k:'ui_kasra',d:'ui_damma',s:'ui_sukun'}[x.suf];
+  playClip(uk, x.name, 'ar-EG', function(){ playVo(lk, harakaOf(d.l,x), 'ar-EG'); });
 }
 let REP_TOK=0;
 function pulseWord(){
