@@ -104,6 +104,21 @@
   </footer>
 </div>
 
+<!-- corner adjuster -->
+<div id="adjust" class="editor" hidden>
+  <header class="editor-bar">
+    <button id="adjCancel" class="textbtn">إلغاء</button>
+    <span id="adjTitle">اسحبي الأركان</span>
+    <button id="adjDone" class="textbtn">تمام</button>
+  </header>
+  <div class="canvas-wrap" id="adjWrap">
+    <div class="stage" id="adjStage"><canvas id="adjCanvas"></canvas></div>
+  </div>
+  <footer class="editor-tools">
+    <p class="hint">حرّكي كل دايرة على ركن الصفحة، وبعدها «تمام».</p>
+  </footer>
+</div>
+
 <div id="busy" class="busy" hidden>
   <div class="spinner"></div>
   <p id="busyText">بيظبط…</p>

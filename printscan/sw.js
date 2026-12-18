@@ -1,5 +1,5 @@
 /* sw.js — offline app shell */
-var CACHE = 'printscan-v1';
+var CACHE = 'printscan-v2';
 var ASSETS = [
   './', 'index.html', 'css/app.css',
   'js/app.js', 'js/pipeline.js', 'js/worker.js', 'js/inpaint.js', 'js/pdf.js',
