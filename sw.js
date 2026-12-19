@@ -1,4 +1,4 @@
-var V = 'nl-v7';
+var V = 'nl-v8';
 var SHELL = ['./', 'index.html', 'style.css', 'manifest.webmanifest', 'icon.svg', 'icon-32.png', 'icon-192.png', 'icon-512.png', 'favicon.ico', 'apple-touch-icon.png', 'nl-bulb-think.png', 'nl-bulb-happy.png', 'nl-bulb-sad.png', 'nl-bulb-logo.png', 'downloads.json'];
 for (var i = 1; i <= 29; i++) SHELL.push('s' + (i < 10 ? '0' : '') + i + '.js');
 SHELL.push('ar4q.js');
@@ -14,6 +14,8 @@ self.addEventListener('activate', function (e) {
 self.addEventListener('fetch', function (e) {
   var r = e.request, u = new URL(r.url);
   if (r.method !== 'GET' || u.origin !== location.origin) return;
+  /* أبلكيشنات الأولاد (سوبر محمد وسوبر يحيي) برّه الموقع ده تمامًا: مفيش تدخّل ولا كاش منهم هنا */
+  if (/\/super-mohamed\/|\/super-yahia\//.test(u.pathname)) return;
   e.respondWith(fetch(r).then(function (res) {
     if (res.status === 200) { var cp = res.clone(); caches.open(V).then(function (c) { c.put(r, cp); }); }
     return res;
