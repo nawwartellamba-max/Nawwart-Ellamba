@@ -117,11 +117,17 @@
     }
   };
 
+  function ckLang(){var m=/(?:^|;\s*)nl-lang=(ar|en)/.exec(document.cookie||"");return m?m[1]:null}
+  function saveLang(v){try{if(ckLang()!==v)document.cookie="nl-lang="+v+";path=/;max-age=31536000;SameSite=Lax"}catch(e1){}try{localStorage.setItem("sci-lang",v)}catch(e2){}try{sessionStorage.setItem("sci-lang",v)}catch(e3){}}
   var lang = "ar";
   try {
     var sv = localStorage.getItem("sci-lang");
-    if (sv === "ar" || sv === "en") lang = sv;
-  } catch (e) {}
+    if (sv !== "ar" && sv !== "en") sv = ckLang();
+    if (sv === "ar" || sv === "en") { lang = sv; saveLang(sv); }
+  } catch (e) {
+    var sc = ckLang();
+    if (sc) { lang = sc; saveLang(sc); }
+  }
 
   var game = document.getElementById("game");
 
@@ -670,9 +676,7 @@
       var l = lb.getAttribute("data-lang");
       if (l !== lang) {
         lang = l;
-        try {
-          localStorage.setItem("sci-lang", lang);
-        } catch (e) {}
+        saveLang(lang);
         clearTimeout(autoNext);
         stopTimer();
         if (state === "play" || state === "done") state = grade ? "start" : "pick";

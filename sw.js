@@ -1,4 +1,4 @@
-var V = 'nl-v10';
+var V = 'nl-v11';
 var SHELL = ['./', 'index.html', 'style.css', 'manifest.webmanifest', 'icon.svg', 'icon-32.png', 'icon-192.png', 'icon-512.png', 'favicon.ico', 'apple-touch-icon.png', 'nl-bulb-think.png', 'nl-bulb-happy.png', 'nl-bulb-sad.png', 'nl-bulb-logo.png', 'downloads.json'];
 for (var i = 1; i <= 29; i++) SHELL.push('s' + (i < 10 ? '0' : '') + i + '.js');
 SHELL.push('ar4q.js');
