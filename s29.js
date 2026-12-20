@@ -83,7 +83,7 @@
     if (standalone() || dismissed() || box) return;
     box = document.createElement('div');
     box.className = 'pwa-install';
-    box.style.cssText = 'position:fixed;inset-inline:16px;bottom:14px;z-index:50;display:flex;align-items:center;gap:8px;min-height:52px;border-radius:26px;background:#f08a24;color:#fff;font-weight:800;font-size:17px;box-shadow:0 4px 0 #c46a10,0 6px 18px rgba(0,0,0,.25);padding-inline-start:18px';
+    box.style.cssText = 'position:fixed;inset-inline:16px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:50;display:flex;align-items:center;gap:8px;min-height:52px;border-radius:26px;background:#f08a24;color:#fff;font-weight:800;font-size:17px;box-shadow:0 4px 0 #c46a10,0 6px 18px rgba(0,0,0,.25);padding-inline-start:18px';
     var main = document.createElement('button');
     main.type = 'button';
     main.setAttribute('data-inst', 'main');
@@ -106,6 +106,13 @@
     box.appendChild(main); box.appendChild(x);
     document.body.appendChild(box);
     document.body.style.paddingBottom = '84px';
+    var gone = false;
+    function autoHide() { if (!gone) { gone = true; hide(); } }
+    var y0 = window.pageYOffset || 0;
+    window.addEventListener('scroll', function () {
+      if (Math.abs((window.pageYOffset || 0) - y0) > 120) autoHide();
+    }, { passive: true });
+    setTimeout(autoHide, 10000);
   }
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); ev = e; show(); });
   window.addEventListener('appinstalled', function () { ev = null; hide(); });
