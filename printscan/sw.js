@@ -1,7 +1,7 @@
 /* sw.js — offline app shell.
    الكاش بيتغير اسمه مع كل نسخة (printscan-<version>) عشان المتصفح يحس إن فيه تحديث،
    والتفعيل بيمسح نسخ printscan- القديمة بس (مش أي كاش تاني على نفس الدومين). */
-var VERSION = '3.0';
+var VERSION = '3.1';
 var CACHE = 'printscan-v' + VERSION;
 var PREFIX = 'printscan-';
 var ASSETS = [

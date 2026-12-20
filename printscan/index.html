@@ -203,6 +203,11 @@ button{font-family:inherit}
 }
 [hidden]{display:none !important}
 
+/* live preview of the page inside the corner editor */
+.adjprev{display:flex;justify-content:center;padding:2px 0 6px}
+.adjprev canvas{height:104px;max-width:60%;border-radius:8px;background:#fff;
+  box-shadow:0 2px 10px rgba(0,0,0,.18);border:1px solid #e3ddd2}
+
 </style>
 </head>
 <body>
@@ -313,7 +318,7 @@ button{font-family:inherit}
   <div class="vbody adj" id="adjWrap">
     <div class="stage" id="adjStage"><canvas id="adjCanvas"></canvas></div>
   </div>
-  <footer class="vtools"><p class="vhint">حرّكي كل دايرة على ركن الورقة، وبعدين «تمام».</p></footer>
+  <footer class="vtools"><p class="vhint">حرّكي كل دايرة على ركن الورقة، وبعدين «تمام».</p><div class="adjprev"><canvas id="adjPrev"></canvas></div></footer>
 </div>
 
 <div id="toast" class="toast" hidden></div>
@@ -617,8 +622,149 @@ button{font-family:inherit}
 
   function medianOf(arr) { arr.sort(function (a, b) { return a - b; }); return arr[arr.length >> 1]; }
 
-  function detectQuad(rgba, W, H) {
-    var ds = downsample(rgba, W, H, DETECT_SIDE);
+  /* ---- paper hypothesis: a page is bright and low-saturation ----
+     Used when the colour-contrast mask picks up a coloured cover or the facing
+     page instead of the sheet the user photographed. */
+  function paperQuadFromMask(pmask, w, h, n) {
+    var rr = Math.max(1, Math.round(w * 0.006));
+    var pm = morph(morph(pmask, w, h, rr, true), w, h, rr, false);
+    var comp = largestComponent(pm, w, h);
+    if (!comp || comp.area < n * 0.08 || comp.area > n * 0.97) return null;
+    var solid = fillHoles(comp.lab, comp.id, w, h, comp);
+    return quadFromMask(solid, w, h);
+  }
+
+  /* what a quad actually contains: paper (bright, low sat) or a coloured cover */
+  function quadPaperStats(lum, sat, w, h, quad) {
+    var inL = 0, inS = 0, inN = 0, outL = 0, outS = 0, outN = 0, area = 0;
+    var cx = 0, cy = 0, i;
+    for (i = 0; i < 4; i++) { cx += quad[i][0] / 4; cy += quad[i][1] / 4; }
+    function inside(px, py, k) {
+      var c = false, j = 3;
+      for (var i2 = 0; i2 < 4; i2++) {
+        var xi = cx + (quad[i2][0] - cx) * k, yi = cy + (quad[i2][1] - cy) * k;
+        var xj = cx + (quad[j][0] - cx) * k, yj = cy + (quad[j][1] - cy) * k;
+        if (((yi > py) !== (yj > py)) && (px < (xj - xi) * (py - yi) / (yj - yi) + xi)) c = !c;
+        j = i2;
+      }
+      return c;
+    }
+    var step = Math.max(1, Math.round(Math.min(w, h) / 90)), x, y;
+    for (y = 0; y < h; y += step) {
+      for (x = 0; x < w; x += step) {
+        var i3 = y * w + x;
+        if (inside(x, y, 0.86)) { inL += lum[i3]; inS += sat[i3]; inN++; }
+        else if (inside(x, y, 1.10) && !inside(x, y, 1.0)) { outL += lum[i3]; outS += sat[i3]; outN++; }
+      }
+    }
+    for (i = 0; i < 4; i++) {
+      var k2 = (i + 1) % 4;
+      area += quad[i][0] * quad[k2][1] - quad[k2][0] * quad[i][1];
+    }
+    area = Math.abs(area) / 2 / (w * h);
+    return {
+      lumIn: inN ? inL / inN : 0, satIn: inN ? inS / inN : 999,
+      lumOut: outN ? outL / outN : 0, satOut: outN ? outS / outN : 999,
+      area: area
+    };
+  }
+
+  /* ---- text skew: the projection profile of the ink is sharpest when the
+     text lines are horizontal. Run on a small grayscale, returned in degrees. */
+  function estimateSkew(d, w, h) {
+    var n = w * h, i, x, y;
+    var lum = new Float32Array(n);
+    for (i = 0; i < n; i++) lum[i] = d[i * 4] * 0.299 + d[i * 4 + 1] * 0.587 + d[i * 4 + 2] * 0.114;
+    var hh = hist(lum, n), cut = pct(hh, n, 0.32);
+    var ink = new Uint8Array(n), total = 0;
+    for (i = 0; i < n; i++) if (lum[i] < cut) { ink[i] = 1; total++; }
+    if (total < n * 0.01) return 0;
+
+    var best = 0, bestScore = -1;
+    for (var deg = -30; deg <= 30; deg++) {
+      var t = Math.tan(deg * Math.PI / 180);
+      var prof = new Float32Array(w + 2 * Math.ceil(h * Math.abs(t)) + 2);
+      var off = Math.ceil(h * Math.abs(t)) + 1;
+      for (y = 0; y < h; y++) {
+        var sh = Math.round((y - h / 2) * t) + off;
+        var row = y * w;
+        for (x = 0; x < w; x++) if (ink[row + x]) prof[sh + x]++;
+      }
+      var m = 0, c = 0;
+      for (i = 0; i < prof.length; i++) { m += prof[i]; c++; }
+      m /= Math.max(1, c);
+      var v = 0;
+      for (i = 0; i < prof.length; i++) { var dd = prof[i] - m; v += dd * dd; }
+      if (v > bestScore) { bestScore = v; best = deg; }
+    }
+    return best;
+  }
+
+  /* rotate a small RGBA buffer by -deg into a larger canvas; returns the buffer,
+     its size and the offset of the original centre in the new canvas */
+  function rotateDown(d, w, h, deg) {
+    var a = -deg * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a);
+    var nw = Math.ceil(Math.abs(w * ca) + Math.abs(h * sa)) + 2;
+    var nh = Math.ceil(Math.abs(w * sa) + Math.abs(h * ca)) + 2;
+    var out = new Uint8Array(nw * nh * 4);
+    var cx = w / 2, cy = h / 2, ncx = nw / 2, ncy = nh / 2, x, y;
+    for (y = 0; y < nh; y++) {
+      for (x = 0; x < nw; x++) {
+        var dx = x - ncx, dy = y - ncy;
+        var sx = ca * dx - sa * dy + cx;
+        var sy = sa * dx + ca * dy + cy;
+        var o = (y * nw + x) * 4;
+        if (sx < 0 || sy < 0 || sx > w - 1.001 || sy > h - 1.001) continue;
+        var x0 = sx | 0, y0 = sy | 0, fx = sx - x0, fy = sy - y0;
+        var i00 = (y0 * w + x0) * 4, i10 = i00 + 4, i01 = i00 + w * 4, i11 = i01 + 4;
+        for (var c = 0; c < 3; c++) {
+          out[o + c] = (d[i00 + c] * (1 - fx) * (1 - fy) + d[i10 + c] * fx * (1 - fy) +
+                        d[i01 + c] * (1 - fx) * fy + d[i11 + c] * fx * fy) | 0;
+        }
+        out[o + 3] = 255;
+      }
+    }
+    return { d: out, w: nw, h: nh, cx: cx, cy: cy, ncx: ncx, ncy: ncy, ca: ca, sa: sa };
+  }
+
+  /* map a point from the rotated canvas back to the original small image */
+  function unrotatePoint(pt, R) {
+    var dx = pt[0] - R.ncx, dy = pt[1] - R.ncy;
+    return [R.ca * dx + R.sa * dy + R.cx, -R.sa * dx + R.ca * dy + R.cy];
+  }
+
+  /* a coarse "is this the sheet" score: paper inside, sensible area */
+  function quadScore(lum, sat, w, h, quad) {
+    var st = quadPaperStats(lum, sat, w, h, quad);
+    var sc = 0;
+    if (st.satIn < 45) sc += 2;
+    if (st.lumIn > 150) sc += 2;
+    if (st.area > 0.12 && st.area < 0.95) sc += 1.5;
+    if (st.lumIn - st.lumOut > 8) sc += 1;
+    sc += (1 - Math.min(1, st.area)) * 0.6;
+    return sc;
+  }
+
+  /* how much of the quad's outline lands on a real gradient */
+  function quadEdgeScore(lum, w, h, quad) {
+    var tot = 0, cnt = 0, s;
+    for (s = 0; s < 4; s++) {
+      var a = quad[s], b = quad[(s + 1) % 4];
+      for (var t = 0.06; t < 0.95; t += 0.045) {
+        var x = Math.round(a[0] + (b[0] - a[0]) * t);
+        var y = Math.round(a[1] + (b[1] - a[1]) * t);
+        if (x < 2 || y < 2 || x > w - 3 || y > h - 3) continue;
+        var i = y * w + x;
+        var gx = lum[i + 1] - lum[i - 1], gy = lum[i + w] - lum[i - w];
+        tot += Math.min(1, Math.sqrt(gx * gx + gy * gy) / 45);
+        cnt++;
+      }
+    }
+    return cnt ? tot / cnt : 0;
+  }
+
+  function detectQuad(rgba, W, H, alreadySmall) {
+    var ds = alreadySmall ? { d: rgba, w: W, h: H } : downsample(rgba, W, H, DETECT_SIDE);
     var d = ds.d, w = ds.w, h = ds.h, n = w * h, i, x, y;
 
     var lum = new Float32Array(n);
@@ -690,21 +836,70 @@ button{font-family:inherit}
     var r = Math.max(1, Math.round(w * 0.006));
     mask = morph(morph(mask, w, h, r, true), w, h, r, false);
 
+    // saturation map, for the paper hypothesis and for scoring a quad
+    var sat = new Float32Array(n);
+    for (i = 0; i < n; i++) {
+      var r0 = d[i * 4], g0 = d[i * 4 + 1], b0 = d[i * 4 + 2];
+      sat[i] = Math.max(r0, g0, b0) - Math.min(r0, g0, b0);
+    }
+    var lumHist = hist(lum, n), lumCut = pct(lumHist, n, 0.45);
+    var pmask = new Uint8Array(n);
+    for (i = 0; i < n; i++) pmask[i] = (sat[i] < 52 && lum[i] > lumCut) ? 1 : 0;
+    var pquad = paperQuadFromMask(pmask, w, h, n);
+
     var comp = largestComponent(mask, w, h);
-    if (!comp || comp.area < n * 0.05) return null;
+    if (comp && comp.area < n * 0.05) comp = null;
+    if (!comp && !pquad) return null;
 
     // fill holes inside the blob
-    var solid = fillHoles(comp.lab, comp.id, w, h, comp);
-    var quad = quadFromMask(solid, w, h);
-    if (!quad) return null;
+    var quad = null;
+    if (comp) {
+      var solid = fillHoles(comp.lab, comp.id, w, h, comp);
+      quad = quadFromMask(solid, w, h);
+    }
+    if (!quad && !pquad) return null;
+
+    // which one really is the sheet? a quad full of coloured cover is not it
+    var chosen = quad, sa = null, sb = null, aBad = false, bGood = false;
+    if (quad && pquad) {
+      sa = quadPaperStats(lum, sat, w, h, quad);
+      sb = quadPaperStats(lum, sat, w, h, pquad);
+      aBad = sa.satIn > 42 || sa.lumIn < 150 || sa.area > 0.97 || sa.area < 0.08;
+      bGood = sb.satIn < 42 && sb.lumIn > 140 && sb.area > 0.10 && sb.area < 0.97;
+      if (aBad && bGood) chosen = pquad;
+    } else if (!quad) chosen = pquad;
+    if (!chosen) return null;
+
+    // how sure are we? a page is paper-bright, low-saturation, inside the frame and
+    // its outline sits on a real edge. Anything less and the app asks the user to
+    // place the corners instead of quietly handing back a wrong page.
+    var st = quadPaperStats(lum, sat, w, h, chosen);
+    var hug = 0, v;
+    for (v = 0; v < 4; v++) {
+      var pt = chosen[v];
+      if (pt[0] < w * 0.015 || pt[0] > w * 0.985 || pt[1] < h * 0.015 || pt[1] > h * 0.985) hug++;
+    }
+    // The failure that matters: the quad is the whole frame (every corner on an
+    // edge) while its inside is much darker than the picture's own bright paper —
+    // that is a page lost inside a room, not a page filling the frame.
+    var bright = pct(hist(lum, n), n, 0.92) || 200;
+    var relLum = st.lumIn / Math.max(1, bright);
+    var conf = 1;
+    if (hug >= 3 && relLum < 0.80) conf = 0.2;
+    if (st.area > 0.92) conf = Math.min(conf, 0.3);
+    if (st.area < 0.08) conf = Math.min(conf, 0.3);
+    if (st.satIn > 45) conf = Math.min(conf, 0.25);
+    conf = clamp(conf, 0, 1);
+    if (global.__PSDBG) global.__PSDBG.q = { sa: sa, sb: sb, aBad: aBad, bGood: bGood, st: st, hug: hug, conf: conf };
 
     var scale = W / w;
-    var out = quad.map(function (p) { return [p[0] * scale, p[1] * scale]; });
+    var out = chosen.map(function (p) { return [p[0] * scale, p[1] * scale]; });
 
     // other big blobs: a second sheet on the table is a second page, not noise.
     // A shadow that cuts one sheet in two overlaps the main blob on both axes, so
     // it is ignored here (it stays part of the main blob's problem, as before).
     var extras = [], seenIds = {};
+    if (!comp) return { quad: out, maskArea: 0, conf: conf, extras: [] };
     seenIds[comp.id] = 1;
     for (var g = 0; g < comp.all.length; g++) {
       var c2 = comp.all[g];
@@ -732,7 +927,7 @@ button{font-family:inherit}
       return a.cx - b.cx;
     });
 
-    return { quad: out, maskArea: comp.area / n, extras: extras.map(function (e) { return e.q; }) };
+    return { quad: out, maskArea: comp.area / n, conf: conf, extras: extras.map(function (e) { return e.q; }) };
   }
 
   function largestComponent(mask, w, h) {
@@ -1304,10 +1499,81 @@ button{font-family:inherit}
 
   /* ---------------- main ---------------- */
 
+  /* Try the plain detection and, when the page sits at an angle, the same
+     detection on a deskewed copy. The winner is the quad that actually contains
+     paper. Corners are mapped back, so the full-resolution warp stays sharp. */
+  function detectDeskewed(rgba, W, H, opts) {
+    var plain = detectQuad(rgba, W, H);
+    if (opts && opts.mode === 'manual') return plain;
+    if (plain && plain.conf >= 0.8) return plain;      // clear page: keep it simple and fast
+
+    var ds = downsample(rgba, W, H, 320);
+    var deg = estimateSkew(ds.d, ds.w, ds.h);
+    if (global.__PSDBG) global.__PSDBG.skew = deg;
+    if (Math.abs(deg) < 2.5) return plain;
+
+    var R = rotateDown(ds.d, ds.w, ds.h, deg);
+    var rot = detectQuad(R.d, R.w, R.h, true);
+    if (!rot) return plain;
+
+    // back to full-resolution coordinates of the original photo
+    var sc = W / ds.w;
+    var q = rot.quad.map(function (pt) {
+      var p0 = unrotatePoint(pt, R);
+      return [p0[0] * sc, p0[1] * sc];
+    });
+
+    if (!plain) return { quad: q, maskArea: rot.maskArea, conf: rot.conf, extras: [], skew: deg };
+
+    // compare both on the small unrotated copy
+    var lum = new Float32Array(ds.w * ds.h), sat = new Float32Array(ds.w * ds.h);
+    for (var i = 0; i < ds.w * ds.h; i++) {
+      var r0 = ds.d[i * 4], g0 = ds.d[i * 4 + 1], b0 = ds.d[i * 4 + 2];
+      lum[i] = r0 * 0.299 + g0 * 0.587 + b0 * 0.114;
+      sat[i] = Math.max(r0, g0, b0) - Math.min(r0, g0, b0);
+    }
+    if (global.__PSDBG) global.__PSDBG.deskew = { deg: deg, rot: rot.quad, plain: plain.quad };
+    var qp = plain.quad.map(function (pt) { return [pt[0] / sc, pt[1] / sc]; });
+    var qr = rot.quad.map(function (pt) { return unrotatePoint(pt, R); });
+    var sp = quadScore(lum, sat, ds.w, ds.h, qp);
+    var sr = quadScore(lum, sat, ds.w, ds.h, qr);
+    if (global.__PSDBG) global.__PSDBG.deskew.scores = { sp: sp, sr: sr, ds: [ds.w, ds.h] };
+    if (sr >= sp + 0.01) return { quad: q, maskArea: rot.maskArea, conf: rot.conf, extras: [], skew: deg };
+    return plain;
+  }
+
+  /* Does the chosen quad look like the sheet the user photographed?
+     0..1; the app opens the corner editor below ~0.5 instead of guessing. */
+  function confidenceOf(rgba, W, H, quad) {
+    var ds = downsample(rgba, W, H, 320);
+    var w = ds.w, h = ds.h, n = w * h, i;
+    var lum = new Float32Array(n), sat = new Float32Array(n);
+    for (i = 0; i < n; i++) {
+      var r = ds.d[i * 4], g = ds.d[i * 4 + 1], b = ds.d[i * 4 + 2];
+      lum[i] = r * 0.299 + g * 0.587 + b * 0.114;
+      sat[i] = Math.max(r, g, b) - Math.min(r, g, b);
+    }
+    var sc = W / w;
+    var q = quad.map(function (pt) { return [pt[0] / sc, pt[1] / sc]; });
+    var st = quadPaperStats(lum, sat, w, h, q);
+    var hug = 0;
+    for (i = 0; i < 4; i++) {
+      if (q[i][0] < w * 0.015 || q[i][0] > w * 0.985 || q[i][1] < h * 0.015 || q[i][1] > h * 0.985) hug++;
+    }
+    var bright = pct(hist(lum, n), n, 0.92) || 200;
+    var relLum = st.lumIn / Math.max(1, bright);
+    var conf = 1;
+    if (hug >= 3 && relLum < 0.80) conf = 0.2;
+    if (st.area > 0.92) conf = Math.min(conf, 0.3);
+    if (st.area < 0.08) conf = Math.min(conf, 0.3);
+    if (st.satIn > 45) conf = Math.min(conf, 0.25);
+    return clamp(conf, 0, 1);
+  }
+
   function process(rgba, W, H, opts) {
     opts = opts || {};
     var t0 = now();
-    var det = detectQuad(rgba, W, H);
+    var det = detectDeskewed(rgba, W, H, opts);
     var quad = det ? det.quad : insetQuad(W, H, 0.012);
     if (det) {
       // pull the rough quad onto the real paper edge, twice (it converges fast)
@@ -1332,6 +1598,8 @@ button{font-family:inherit}
         res.stats.sheets = res.pages.length;
       }
     }
+    res.confidence = det ? (typeof det.conf === 'number' ? det.conf : 1) : 0.1;
+    res.stats.conf = res.confidence;
     res.stats.detect = now() - t0 - (res.stats.warp || 0);
     res.stats.total = now() - t0;
     res.stats.found = !!det;
@@ -1433,6 +1701,15 @@ button{font-family:inherit}
     processQuad: processQuad,
     detect: detectQuad,
     warp: warp,
+    previewWarp: function (rgba, W, H, quad, maxSide) {
+      var wTop = dist(quad[0], quad[1]), wBot = dist(quad[3], quad[2]);
+      var hL = dist(quad[0], quad[3]), hR = dist(quad[1], quad[2]);
+      var ratio = Math.max(wTop, wBot) / Math.max(1, Math.max(hL, hR));
+      var ow = Math.round(maxSide), oh = Math.round(maxSide / Math.max(0.25, ratio));
+      if (oh > maxSide * 1.6) oh = Math.round(maxSide * 1.6);
+      return { data: warp(rgba, W, H, quad, ow, oh), w: ow, h: oh };
+    },
+    debugDetect: detectQuad,
     enhance: enhance,
     OUT_W: OUT_W
   };
@@ -1723,6 +2000,11 @@ button{font-family:inherit}
           state.pages = state.pages.concat(pages);
           if (state.mode === 'book' && pages.length === 1) toast('مفيش غير صفحة واحدة في الصورة دي');
           render();
+          var shaky = pages.filter(function (p) { return p.lowConf; })[0];
+          if (shaky && !adj.page) {
+            toast('الورقة مش واضحة — حرّكي الأركان الأربعة', 3000);
+            setTimeout(function () { openAdjust(shaky); }, 240);
+          }
         })
         .catch(function (err) {
           console.error(err);
@@ -1888,7 +2170,7 @@ button{font-family:inherit}
 
   /* ---------------- corner adjuster ---------------- */
 
-  var adj = { page: null, quad: null, W: 0, H: 0, drag: -1, img: null, busy: false };
+  var adj = { page: null, quad: null, W: 0, H: 0, drag: -1, img: null, busy: false, small: null, timer: 0 };
 
   function openAdjust(page) {
     if (!page) return;
@@ -1903,9 +2185,44 @@ button{font-family:inherit}
       adj.quad = page.quad
         ? page.quad.map(function (p) { return [p[0], p[1]]; })
         : [[adj.W * 0.06, adj.H * 0.06], [adj.W * 0.94, adj.H * 0.06], [adj.W * 0.94, adj.H * 0.94], [adj.W * 0.06, adj.H * 0.94]];
+      adj.small = makeSmall(bmp, 460);
       fitAdjust();
       drawAdjust();
+      previewAdjust();
     }).catch(function () { toast('مش عرفت أفتح الصورة'); });
+  }
+
+  function makeSmall(bmp, maxSide) {
+    var k = Math.min(1, maxSide / Math.max(bmp.width, bmp.height));
+    var w = Math.max(1, Math.round(bmp.width * k)), h = Math.max(1, Math.round(bmp.height * k));
+    var cv = document.createElement('canvas');
+    cv.width = w; cv.height = h;
+    var ctx = cv.getContext('2d', { willReadFrequently: true });
+    ctx.drawImage(bmp, 0, 0, w, h);
+    return { data: ctx.getImageData(0, 0, w, h), w: w, h: h };
+  }
+
+  /* the page as it will come out, while the finger is still moving */
+  function previewAdjust() {
+    var cv = $('#adjPrev');
+    if (!cv || !adj.small || !adj.quad) return;
+    var k = adj.small.w / adj.W;
+    var q = adj.quad.map(function (p) { return [p[0] * k, p[1] * k]; });
+    var out;
+    try {
+      out = Pipeline.previewWarp(adj.small.data.data, adj.small.w, adj.small.h, q, 220);
+    } catch (e) { return; }
+    if (!out) return;
+    cv.width = out.w; cv.height = out.h;
+    var ctx = cv.getContext('2d');
+    var img = ctx.createImageData(out.w, out.h);
+    img.data.set(out.data);
+    ctx.putImageData(img, 0, 0);
+  }
+
+  function previewSoon() {
+    if (adj.timer) return;
+    adj.timer = setTimeout(function () { adj.timer = 0; previewAdjust(); }, 90);
   }
 
   function fitAdjust() {
@@ -1995,6 +2312,7 @@ button{font-family:inherit}
       p.y = Math.max(0, Math.min(adj.H, p.y));
       adj.quad[adj.drag] = [p.x, p.y];
       drawAdjust();
+      previewSoon();
       ev.preventDefault();
     });
     function up() { adj.drag = -1; }
