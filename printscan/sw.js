@@ -1,13 +1,14 @@
 /* sw.js — offline app shell.
    الكاش بيتغير اسمه مع كل نسخة (printscan-<version>) عشان المتصفح يحس إن فيه تحديث،
    والتفعيل بيمسح نسخ printscan- القديمة بس (مش أي كاش تاني على نفس الدومين). */
-var VERSION = '2.1';
+var VERSION = '3.0';
 var CACHE = 'printscan-v' + VERSION;
 var PREFIX = 'printscan-';
 var ASSETS = [
   './', 'index.html', 'css/app.css',
-  'js/app.js', 'js/pipeline.js', 'js/worker.js', 'js/inpaint.js', 'js/pdf.js',
-  'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png'
+  'js/app.js', 'js/pipeline.js', 'js/worker.js', 'js/pdf.js',
+  'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png',
+  'icons/icon-maskable-512.png'
 ];
 
 self.addEventListener('install', function (e) {

@@ -4,12 +4,206 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#e8641b">
-<meta name="description" content="تظبيط صور الأوراق قبل الطباعة — قص وتصحيح إضاءة أوتوماتيك، على التليفون من غير نت.">
+<meta name="description" content="ظبّط صور الأوراق قبل الطباعة: قص أوتوماتيك، تبييض، وشيل ظل التصوير — على التليفون ومن غير نت.">
 <title>تظبيط الصور قبل الطباعة</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<link rel="stylesheet" href="css/app.css">
+<style>
+:root{
+  --ink:#191b1f;
+  --ink-2:#5f6673;
+  --line:#e5dfd6;
+  --paper:#f7f4ef;
+  --card:#ffffff;
+  --accent:#e8641b;
+  --accent-d:#c9500f;
+  --ok:#1c7a5e;
+  --shadow:0 2px 12px rgba(30,24,16,.09);
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body.has-pages{padding-bottom:calc(212px + var(--safe-b))}
+body{
+  font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Arabic",Tahoma,sans-serif;
+  background:var(--paper); color:var(--ink);
+  min-height:100dvh; padding-bottom:calc(154px + var(--safe-b));
+  -webkit-font-smoothing:antialiased;
+  overscroll-behavior-y:contain;
+}
+h1,h2,p{margin:0}
+button{font-family:inherit}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky; top:0; z-index:20;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:13px 16px 11px; background:rgba(247,244,239,.94);
+  backdrop-filter:saturate(1.2) blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex; align-items:center; gap:10px}
+.logo{
+  width:38px; height:38px; border-radius:12px; display:grid; place-items:center;
+  background:linear-gradient(160deg,#ffe6d5,#ffd0b0); color:var(--accent-d);
+}
+.titles h1{font-size:17px; font-weight:700; line-height:1.2}
+.titles p{font-size:12px; color:var(--ink-2); line-height:1.4}
+.ghost{
+  border:0; background:transparent; color:var(--ink-2); font-size:13px;
+  padding:9px 10px; border-radius:10px;
+}
+.ghost:active{background:#eee7dd}
+
+/* ---------- empty state ---------- */
+.empty{text-align:center; padding:30px 28px 8px; color:var(--ink-2)}
+.empty-art{color:var(--accent); display:grid; place-items:center; margin-bottom:8px}
+.empty h2{font-size:17px; color:var(--ink); font-weight:700; margin-bottom:7px}
+.empty p{font-size:13.5px; line-height:1.7}
+
+/* ---------- mode chips ---------- */
+.modes{display:flex; gap:8px; padding:14px 16px 6px}
+.chip{
+  flex:1; border:1px solid var(--line); background:#fff; color:var(--ink-2);
+  font-size:13px; font-weight:600; padding:10px 4px; border-radius:12px;
+}
+.chip.is-active{background:var(--ink); color:#fff; border-color:var(--ink)}
+
+/* ---------- page list ---------- */
+.list{display:flex; flex-direction:column; gap:14px; padding:10px 16px 6px}
+.list:empty{display:none}
+
+.card{
+  background:var(--card); border-radius:16px; overflow:hidden;
+  box-shadow:var(--shadow); border:1px solid #efe9e0;
+}
+.shot{
+  position:relative; background:#ece7df; display:flex; align-items:center; justify-content:center;
+  min-height:180px;
+}
+.shot img{display:block; width:100%; height:auto; max-height:62vh; object-fit:contain; background:#fff}
+.shot .num{
+  position:absolute; inset-inline-start:10px; top:10px;
+  min-width:26px; height:26px; padding:0 7px; border-radius:13px;
+  background:rgba(20,22,26,.66); color:#fff; font-size:12.5px; font-weight:700;
+  display:grid; place-items:center; backdrop-filter:blur(4px);
+}
+.shot .ms{
+  position:absolute; inset-inline-end:10px; bottom:10px;
+  background:rgba(28,122,94,.92); color:#fff; font-size:11.5px; font-weight:700;
+  padding:4px 9px; border-radius:20px;
+}
+.shot .flag{
+  position:absolute; inset-inline-start:10px; bottom:10px;
+  background:rgba(232,100,27,.95); color:#fff; font-size:11.5px; font-weight:700;
+  padding:5px 10px; border-radius:20px;
+}
+.row{display:flex; gap:6px; padding:8px 8px 9px; border-top:1px solid #f2ece4}
+.row button{
+  flex:1; border:0; background:#f6f2ec; color:var(--ink);
+  font-size:12.5px; font-weight:600; padding:11px 4px; border-radius:11px;
+  display:flex; align-items:center; justify-content:center; gap:5px;
+}
+.row button:active{background:#ece5db}
+.row button.on{background:var(--ink); color:#fff}
+.row button.warn{background:#fdece1; color:var(--accent-d)}
+
+/* ---------- queue ---------- */
+.queue{
+  display:flex; align-items:center; justify-content:center; gap:10px;
+  margin:4px 16px 12px; padding:14px; border-radius:14px;
+  background:#fff; box-shadow:var(--shadow); font-size:13.5px; color:var(--ink-2);
+}
+.spinner{
+  width:18px; height:18px; border-radius:50%;
+  border:2.5px solid #f0d8c6; border-top-color:var(--accent);
+  animation:spin .8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.ver{margin:18px 0 6px; text-align:center; font-size:11px; color:#aaa39a}
+
+/* ---------- bottom bars ---------- */
+.bottombar{
+  position:fixed; inset-inline:0; bottom:0; z-index:25;
+  display:flex; gap:10px; align-items:center;
+  padding:10px 16px calc(10px + var(--safe-b));
+  background:rgba(247,244,239,.96); border-top:1px solid var(--line);
+  backdrop-filter:saturate(1.2) blur(10px);
+}
+.bottombar .primary{
+  flex:1; border:0; border-radius:16px; padding:15px 12px;
+  background:linear-gradient(180deg,#f0722a,#e05a10); color:#fff;
+  font-size:16px; font-weight:700; display:flex; align-items:center; justify-content:center; gap:8px;
+  box-shadow:0 6px 16px rgba(224,90,16,.28);
+}
+.bottombar .primary:active{transform:translateY(1px)}
+.bottombar .secondary{
+  width:58px; height:54px; border:1px solid var(--line); border-radius:16px;
+  background:#fff; color:var(--ink); display:grid; place-items:center;
+}
+.pdfbar{
+  position:fixed; inset-inline:0; bottom:calc(76px + var(--safe-b)); z-index:24;
+  padding:0 16px 8px; display:flex;
+}
+.pdfbtn{
+  flex:1; border:0; border-radius:16px; padding:14px;
+  background:var(--ink); color:#fff; font-size:15px; font-weight:700;
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  box-shadow:0 6px 18px rgba(20,22,26,.25);
+}
+.pdfbtn:active{transform:translateY(1px)}
+
+/* ---------- viewer ---------- */
+.viewer{
+  position:fixed; inset:0; z-index:40; background:#14161a;
+  display:flex; flex-direction:column;
+}
+.vbar{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px; color:#fff;
+  background:#1b1e23;
+}
+.vbar span{font-size:14px; font-weight:600}
+.textbtn{
+  border:0; background:transparent; color:#fff; font-size:14px; font-weight:600;
+  padding:8px 10px; border-radius:10px;
+}
+.textbtn.strong{color:#ffb27a}
+.textbtn:active{background:rgba(255,255,255,.12)}
+.vbody{flex:1; min-height:0; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:10px}
+.vhint{color:#a9b0ba; font-size:12px; text-align:center; margin:10px 0 4px}
+.vtools{display:flex; gap:10px; padding:10px 14px calc(14px + var(--safe-b))}
+.tool{
+  flex:1; border:0; border-radius:14px; padding:14px; font-size:14px; font-weight:600;
+  background:#2a2f36; color:#fff;
+}
+.tool.danger{background:#3a2323; color:#ff9d9d}
+
+.cmp{position:relative; width:100%; max-width:100%; max-height:70vh; display:flex; align-items:center; justify-content:center; overflow:hidden}
+.cmp img{display:block; width:100%; height:100%; object-fit:contain; border-radius:8px}
+.cmp img.before{position:absolute; inset:0; margin:auto; object-fit:cover; clip-path:inset(0 0 0 50%)}
+.cmp-line{position:absolute; top:0; bottom:0; left:50%; width:3px; background:#ffb27a; box-shadow:0 0 8px rgba(0,0,0,.5)}
+.cmp-line span{
+  position:absolute; top:50%; left:50%; width:34px; height:34px; margin:-17px 0 0 -17px;
+  border-radius:50%; background:#ffb27a; border:3px solid #fff;
+}
+
+/* ---------- adjuster ---------- */
+.vbody.adj{padding:6px}
+.stage{position:relative; touch-action:none}
+.stage canvas{display:block; width:100%; height:100%; border-radius:6px}
+
+/* ---------- toast ---------- */
+.toast{
+  position:fixed; inset-inline:24px; bottom:calc(150px + var(--safe-b)); z-index:60;
+  background:rgba(24,26,30,.94); color:#fff; font-size:13.5px;
+  padding:12px 16px; border-radius:14px; text-align:center;
+}
+[hidden]{display:none !important}
+
+</style>
 </head>
 <body>
 
@@ -32,26 +226,32 @@
 <main id="main">
   <section id="emptyState" class="empty">
     <div class="empty-art" aria-hidden="true">
-      <svg viewBox="0 0 120 120" width="120" height="120" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="30" y="14" width="60" height="80" rx="4" transform="rotate(-8 60 54)" opacity=".35"/>
+      <svg viewBox="0 0 120 120" width="118" height="118" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="30" y="14" width="60" height="80" rx="4" transform="rotate(-8 60 54)" opacity=".3"/>
         <rect x="34" y="18" width="60" height="80" rx="4" fill="#fff"/>
-        <path d="M46 40h36M46 52h36M46 64h26" opacity=".55"/>
+        <path d="M46 40h36M46 52h36M46 64h26" opacity=".5"/>
         <circle cx="88" cy="86" r="18" fill="#fff"/>
         <path d="M80 86.5l5.5 5.5L97 81"/>
       </svg>
     </div>
-    <h2>صوّر أي ورقة أو صفحة كتاب</h2>
-    <p>هتقصّها وتظبّط الإضاءة والميل لوحدها في ثانية، من غير نت.</p>
+    <h2>صوّر الورقة أو صفحة الكتاب</h2>
+    <p>هتقصّها لوحدها، وتبيّضها، وتشيل ظل التصوير — في ثانية.</p>
   </section>
 
   <div class="modes" role="group" aria-label="نوع الصورة">
     <button class="chip is-active" data-mode="auto">تلقائي</button>
-    <button class="chip" data-mode="flat">ورقة</button>
-    <button class="chip" data-mode="book">كتاب</button>
+    <button class="chip" data-mode="flat">ورقة مسطحة</button>
+    <button class="chip" data-mode="book">كتاب مفتوح</button>
   </div>
 
-  <div id="grid" class="grid"></div>
-  <p class="ver" id="ver">v2.1</p>
+  <div id="list" class="list"></div>
+
+  <div id="queue" class="queue" hidden>
+    <div class="spinner"></div>
+    <span id="queueText">بيظبط…</span>
+  </div>
+
+  <p class="ver" id="ver">v3.0</p>
 </main>
 
 <div id="pdfBar" class="pdfbar" hidden>
@@ -72,7 +272,7 @@
     صوّر
   </button>
   <button id="galBtn" class="secondary" aria-label="من المعرض">
-    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
       <rect x="3" y="4.5" width="18" height="15" rx="2.5"/><circle cx="8.5" cy="10" r="1.6"/>
       <path d="M4 17l4.5-4.5 3.5 3.5 3-2.5L20 17"/>
     </svg>
@@ -82,53 +282,1861 @@
 <input id="camInput" type="file" accept="image/*" capture="environment" hidden>
 <input id="galInput" type="file" accept="image/*" hidden multiple>
 
-<!-- editor -->
-<div id="editor" class="editor" hidden>
-  <header class="editor-bar">
-    <button id="edClose" class="textbtn">تم</button>
-    <span id="edTitle">صفحة ١</span>
-    <button id="edUndo" class="textbtn" disabled>تراجع</button>
+<!-- full screen page view -->
+<div id="viewer" class="viewer" hidden>
+  <header class="vbar">
+    <button id="vClose" class="textbtn">إغلاق</button>
+    <span id="vTitle">صفحة ١</span>
+    <button id="vSave" class="textbtn">حفظ</button>
   </header>
-  <div class="canvas-wrap" id="edWrap">
-    <div class="stage" id="edStage">
-      <canvas id="edCanvas"></canvas>
-      <canvas id="edMask"></canvas>
+  <div class="vbody" id="vBody">
+    <div class="cmp" id="cmp">
+      <img id="vAfter" alt="بعد التظبيط">
+      <img id="vBefore" class="before" alt="قبل التظبيط">
+      <div class="cmp-line" id="cmpLine"><span></span></div>
     </div>
-    <div id="brushRing" class="brush-ring" hidden></div>
+    <p class="vhint">اسحبي الخط في النص عشان تقارني قبل وبعد</p>
   </div>
-  <footer class="editor-tools">
-    <label class="size">
-      <span>حجم الفرشاة</span>
-      <input id="brushSize" type="range" min="14" max="150" value="46">
-    </label>
-    <p class="hint">عدّي بإيدك على العلامة المائية وهتتشال.</p>
+  <footer class="vtools">
+    <button id="vCrop" class="tool">ظبط الأركان</button>
+    <button id="vDel" class="tool danger">مسح الصفحة</button>
   </footer>
 </div>
 
 <!-- corner adjuster -->
-<div id="adjust" class="editor" hidden>
-  <header class="editor-bar">
+<div id="adjust" class="viewer" hidden>
+  <header class="vbar">
     <button id="adjCancel" class="textbtn">إلغاء</button>
     <span id="adjTitle">اسحبي الأركان</span>
-    <button id="adjDone" class="textbtn">تمام</button>
+    <button id="adjDone" class="textbtn strong">تمام</button>
   </header>
-  <div class="canvas-wrap" id="adjWrap">
+  <div class="vbody adj" id="adjWrap">
     <div class="stage" id="adjStage"><canvas id="adjCanvas"></canvas></div>
   </div>
-  <footer class="editor-tools">
-    <p class="hint">حرّكي كل دايرة على ركن الصفحة، وبعدها «تمام».</p>
-  </footer>
-</div>
-
-<div id="busy" class="busy" hidden>
-  <div class="spinner"></div>
-  <p id="busyText">بيظبط…</p>
+  <footer class="vtools"><p class="vhint">حرّكي كل دايرة على ركن الورقة، وبعدين «تمام».</p></footer>
 </div>
 
 <div id="toast" class="toast" hidden></div>
 
-<script src="js/inpaint.js"></script>
-<script src="js/pdf.js"></script>
-<script src="js/app.js"></script>
+<script>
+/* pdf.js — tiny A4 PDF writer (JPEG pages, no dependencies) */
+(function (global) {
+  'use strict';
+
+  function Writer() { this.chunks = []; this.len = 0; }
+  Writer.prototype.push = function (b) { this.chunks.push(b); this.len += b.length; };
+  Writer.prototype.ascii = function (s) {
+    var b = new Uint8Array(s.length);
+    for (var i = 0; i < s.length; i++) b[i] = s.charCodeAt(i) & 0xff;
+    this.push(b);
+  };
+
+  function pad(num, size) {
+    var s = String(num);
+    while (s.length < size) s = '0' + s;
+    return s;
+  }
+
+  /* images: [{bytes: Uint8Array (JPEG), w, h}] */
+  function build(images, opts) {
+    opts = opts || {};
+    var A4W = 595.276, A4H = 841.89;
+    var margin = opts.margin != null ? opts.margin : 16;
+    var n = images.length;
+    var w = new Writer();
+    var offsets = {};
+    var objNum = 0;
+
+    function begin() { objNum++; offsets[objNum] = w.len; w.ascii(objNum + ' 0 obj\n'); }
+    function end() { w.ascii('endobj\n'); }
+
+    w.ascii('%PDF-1.4\n');
+    w.push(new Uint8Array([0x25, 0xe2, 0xe3, 0xcf, 0xd3, 0x0a]));
+
+    // 1: catalog
+    begin();
+    w.ascii('<< /Type /Catalog /Pages 2 0 R >>\n');
+    end();
+
+    // 2: page tree
+    var kids = [];
+    for (var i = 0; i < n; i++) kids.push((3 + i * 3) + ' 0 R');
+    begin();
+    w.ascii('<< /Type /Pages /Count ' + n + ' /Kids [' + kids.join(' ') + '] >>\n');
+    end();
+
+    for (var p = 0; p < n; p++) {
+      var img = images[p];
+      var pageNum = 3 + p * 3, contentNum = pageNum + 1, imgNum = pageNum + 2;
+
+      // a wide page gets a wide sheet, so nothing is squashed onto A4 portrait
+      var pageW = A4W, pageH = A4H;
+      if (img.w > img.h * 1.02) { pageW = A4H; pageH = A4W; }
+      var boxW = pageW - margin * 2, boxH = pageH - margin * 2;
+
+      var s = Math.min(boxW / img.w, boxH / img.h);
+      var dw = img.w * s, dh = img.h * s;
+      var x = (pageW - dw) / 2, y = (pageH - dh) / 2;
+
+      // page
+      begin();
+      w.ascii('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + pageW.toFixed(2) + ' ' + pageH.toFixed(2) + ']' +
+        ' /Resources << /XObject << /Im0 ' + imgNum + ' 0 R >> /ProcSet [/PDF /ImageC] >>' +
+        ' /Contents ' + contentNum + ' 0 R >>\n');
+      end();
+
+      // content stream
+      var content = 'q\n' + dw.toFixed(2) + ' 0 0 ' + dh.toFixed(2) + ' ' + x.toFixed(2) + ' ' + y.toFixed(2) + ' cm\n/Im0 Do\nQ\n';
+      begin();
+      w.ascii('<< /Length ' + content.length + ' >>\nstream\n');
+      w.ascii(content);
+      w.ascii('endstream\n');
+      end();
+
+      // image
+      begin();
+      w.ascii('<< /Type /XObject /Subtype /Image /Width ' + img.w + ' /Height ' + img.h +
+        ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + img.bytes.length + ' >>\nstream\n');
+      w.push(img.bytes);
+      w.ascii('\nendstream\n');
+      end();
+    }
+
+    var total = objNum;
+    var xrefPos = w.len;
+    var xref = 'xref\n0 ' + (total + 1) + '\n0000000000 65535 f \n';
+    for (var k = 1; k <= total; k++) xref += pad(offsets[k], 10) + ' 00000 n \n';
+    w.ascii(xref);
+    w.ascii('trailer\n<< /Size ' + (total + 1) + ' /Root 1 0 R >>\nstartxref\n' + xrefPos + '\n%%EOF\n');
+
+    return new Blob(w.chunks, { type: 'application/pdf' });
+  }
+
+  global.PDFBuilder = { build: build };
+})(self);
+
+</script>
+<script id="psPipeline">
+/* pipeline.js — core image algorithms for the paper-scan app (v3).
+   Pure array math: works in a Web Worker, on the main thread, or in Node.
+   Input : RGBA bytes + width/height
+   Output: cleaned page(s) as RGBA bytes, ready for A4 PDF. */
+(function (global) {
+  'use strict';
+
+  var DETECT_SIDE = 820;    // detection working longest side
+  var A4W = 1500;           // A4 @ ~180dpi
+  var A4H = 2121;
+  var OUT_W = 1500;
+
+  /* ---------------- small helpers ---------------- */
+
+  function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+
+  function hist(arr, n) {
+    var h = new Float64Array(256), i;
+    for (i = 0; i < n; i++) { var v = arr[i] | 0; h[v < 0 ? 0 : (v > 255 ? 255 : v)]++; }
+    return h;
+  }
+
+  function pct(h, total, frac) {
+    var acc = 0, target = total * frac;
+    for (var i = 0; i < 256; i++) { acc += h[i]; if (acc >= target) return i; }
+    return 255;
+  }
+
+  function otsu(vals, n) {
+    var h = hist(vals, n), total = n, sum = 0, i;
+    for (i = 0; i < 256; i++) sum += i * h[i];
+    var sumB = 0, wB = 0, best = -1, thr = 128;
+    for (i = 0; i < 256; i++) {
+      wB += h[i]; if (!wB) continue;
+      var wF = total - wB; if (!wF) break;
+      sumB += i * h[i];
+      var mB = sumB / wB, mF = (sum - sumB) / wF;
+      var between = wB * wF * (mB - mF) * (mB - mF);
+      if (between > best) { best = between; thr = i; }
+    }
+    return thr;
+  }
+
+  // separable box blur on Float32, radius r
+  function boxBlur(src, w, h, r) {
+    if (r < 1) return src.slice();
+    var tmp = new Float32Array(w * h), out = new Float32Array(w * h);
+    var d = 2 * r + 1, x, y, sum;
+    for (y = 0; y < h; y++) {
+      var row = y * w;
+      sum = 0;
+      for (x = -r; x <= r; x++) sum += src[row + clamp(x, 0, w - 1)];
+      for (x = 0; x < w; x++) {
+        tmp[row + x] = sum / d;
+        sum += src[row + clamp(x + r + 1, 0, w - 1)] - src[row + clamp(x - r, 0, w - 1)];
+      }
+    }
+    for (x = 0; x < w; x++) {
+      sum = 0;
+      for (y = -r; y <= r; y++) sum += tmp[clamp(y, 0, h - 1) * w + x];
+      for (y = 0; y < h; y++) {
+        out[y * w + x] = sum / d;
+        sum += tmp[clamp(y + r + 1, 0, h - 1) * w + x] - tmp[clamp(y - r, 0, h - 1) * w + x];
+      }
+    }
+    return out;
+  }
+
+  function morph(src, w, h, r, isMax) {
+    var tmp = new Uint8Array(w * h), out = new Uint8Array(w * h), x, y, k, v, best;
+    for (y = 0; y < h; y++) {
+      var row = y * w;
+      for (x = 0; x < w; x++) {
+        best = isMax ? 0 : 1;
+        for (k = -r; k <= r; k++) {
+          v = src[row + clamp(x + k, 0, w - 1)];
+          if (isMax ? v > best : v < best) best = v;
+        }
+        tmp[row + x] = best;
+      }
+    }
+    for (x = 0; x < w; x++) {
+      for (y = 0; y < h; y++) {
+        best = isMax ? 0 : 1;
+        for (k = -r; k <= r; k++) {
+          v = tmp[clamp(y + k, 0, h - 1) * w + x];
+          if (isMax ? v > best : v < best) best = v;
+        }
+        out[y * w + x] = best;
+      }
+    }
+    return out;
+  }
+
+  /* ---------------- geometry ---------------- */
+
+  function solve8(A, b) {
+    var i, j, k;
+    for (k = 0; k < 8; k++) {
+      var p = k;
+      for (i = k + 1; i < 8; i++) if (Math.abs(A[i][k]) > Math.abs(A[p][k])) p = i;
+      if (p !== k) { var t = A[p]; A[p] = A[k]; A[k] = t; var tb = b[p]; b[p] = b[k]; b[k] = tb; }
+      var piv = A[k][k];
+      if (Math.abs(piv) < 1e-12) return null;
+      for (i = k + 1; i < 8; i++) {
+        var f = A[i][k] / piv;
+        if (!f) continue;
+        for (j = k; j < 8; j++) A[i][j] -= f * A[k][j];
+        b[i] -= f * b[k];
+      }
+    }
+    var x = new Float64Array(8);
+    for (k = 7; k >= 0; k--) {
+      var s = b[k];
+      for (j = k + 1; j < 8; j++) s -= A[k][j] * x[j];
+      x[k] = s / A[k][k];
+    }
+    return x;
+  }
+
+  // homography mapping dst -> src (for inverse sampling)
+  function homography(src, dst) {
+    var A = [], b = [], i;
+    for (i = 0; i < 4; i++) {
+      var x = src[i][0], y = src[i][1], u = dst[i][0], v = dst[i][1];
+      A.push([x, y, 1, 0, 0, 0, -u * x, -u * y]); b.push(u);
+      A.push([0, 0, 0, x, y, 1, -v * x, -v * y]); b.push(v);
+    }
+    return solve8(A, b);
+  }
+
+  function quadArea(q) {
+    var s = 0;
+    for (var i = 0; i < 4; i++) {
+      var j = (i + 1) % 4;
+      s += q[i][0] * q[j][1] - q[j][0] * q[i][1];
+    }
+    return Math.abs(s) / 2;
+  }
+
+  function convexHull(pts) {
+    if (pts.length < 3) return pts.slice();
+    var s = pts.slice().sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
+    function cross(o, a, b) { return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]); }
+    var lower = [], upper = [], i;
+    for (i = 0; i < s.length; i++) {
+      while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], s[i]) <= 0) lower.pop();
+      lower.push(s[i]);
+    }
+    for (i = s.length - 1; i >= 0; i--) {
+      while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], s[i]) <= 0) upper.pop();
+      upper.push(s[i]);
+    }
+    lower.pop(); upper.pop();
+    return lower.concat(upper);
+  }
+
+  function fitLine(pts) {
+    var n = pts.length, mx = 0, my = 0, i;
+    for (i = 0; i < n; i++) { mx += pts[i][0]; my += pts[i][1]; }
+    mx /= n; my /= n;
+    var sxx = 0, syy = 0, sxy = 0;
+    for (i = 0; i < n; i++) {
+      var dx = pts[i][0] - mx, dy = pts[i][1] - my;
+      sxx += dx * dx; syy += dy * dy; sxy += dx * dy;
+    }
+    var th = 0.5 * Math.atan2(2 * sxy, sxx - syy);
+    var a = -Math.sin(th), b = Math.cos(th);
+    return [a, b, -(a * mx + b * my)];
+  }
+
+  function intersect(l1, l2) {
+    var det = l1[0] * l2[1] - l2[0] * l1[1];
+    if (Math.abs(det) < 1e-9) return null;
+    return [(l1[1] * l2[2] - l2[1] * l1[2]) / det, (l1[2] * l2[0] - l2[2] * l1[0]) / det];
+  }
+
+  function pld(p, l) { return Math.abs(l[0] * p[0] + l[1] * p[1] + l[2]); }
+
+  /* ---------------- detection ---------------- */
+
+  function downsample(rgba, W, H, maxSide) {
+    var k = Math.min(1, maxSide / Math.max(W, H));
+    if (k >= 1) return { d: rgba, w: W, h: H, k: 1 };
+    var w = Math.max(8, Math.round(W * k)), h = Math.max(8, Math.round(H * k));
+    var out = new Uint8Array(w * h * 4);
+    var sx = W / w, sy = H / h;
+    for (var y = 0; y < h; y++) {
+      var yy = Math.min(H - 1, (y * sy) | 0);
+      for (var x = 0; x < w; x++) {
+        var xx = Math.min(W - 1, (x * sx) | 0);
+        var si = (yy * W + xx) * 4, di = (y * w + x) * 4;
+        out[di] = rgba[si]; out[di + 1] = rgba[si + 1]; out[di + 2] = rgba[si + 2]; out[di + 3] = 255;
+      }
+    }
+    return { d: out, w: w, h: h, k: k };
+  }
+
+  function medianOf(arr) { arr.sort(function (a, b) { return a - b; }); return arr[arr.length >> 1]; }
+
+  function detectQuad(rgba, W, H) {
+    var ds = downsample(rgba, W, H, DETECT_SIDE);
+    var d = ds.d, w = ds.w, h = ds.h, n = w * h, i, x, y;
+
+    var lum = new Float32Array(n);
+    for (i = 0; i < n; i++) {
+      lum[i] = d[i * 4] * 0.299 + d[i * 4 + 1] * 0.587 + d[i * 4 + 2] * 0.114;
+    }
+
+    // background colour: median of a 4px border frame
+    var br = [], bg = [], bb = [];
+    for (y = 0; y < h; y += 2) {
+      for (x = 0; x < w; x += 2) {
+        if (x > 4 && x < w - 5 && y > 4 && y < h - 5) continue;
+        var o = (y * w + x) * 4;
+        br.push(d[o]); bg.push(d[o + 1]); bb.push(d[o + 2]);
+      }
+    }
+    var B = [medianOf(br), medianOf(bg), medianOf(bb)];
+
+    // colour distance from the background
+    var cdist = new Float32Array(n);
+    for (i = 0; i < n; i++) {
+      var dr = d[i * 4] - B[0], dg = d[i * 4 + 1] - B[1], db = d[i * 4 + 2] - B[2];
+      cdist[i] = Math.sqrt(dr * dr + dg * dg + db * db);
+    }
+
+    // fine detail (text edges)
+    var mag = new Float32Array(n);
+    for (y = 1; y < h - 1; y++) {
+      for (x = 1; x < w - 1; x++) {
+        i = y * w + x;
+        var gx = (lum[i - w + 1] + 2 * lum[i + 1] + lum[i + w + 1]) - (lum[i - w - 1] + 2 * lum[i - 1] + lum[i + w - 1]);
+        var gy = (lum[i + w - 1] + 2 * lum[i + w] + lum[i + w + 1]) - (lum[i - w - 1] + 2 * lum[i - w] + lum[i - w + 1]);
+        mag[i] = Math.abs(gx) + Math.abs(gy);
+      }
+    }
+    var hr = hist(mag, n), cut = Math.max(24, pct(hr, n, 0.90));
+    var edge = new Float32Array(n);
+    for (i = 0; i < n; i++) edge[i] = mag[i] > cut ? 255 : 0;
+    var dens = boxBlur(edge, w, h, Math.max(2, Math.round(w * 0.014)));
+
+    function norm255(arr, lo, hi) {
+      var hh = hist(arr, n), l = pct(hh, n, lo), u = pct(hh, n, hi);
+      if (u <= l) u = l + 1;
+      var out = new Float32Array(n);
+      for (var q = 0; q < n; q++) out[q] = clamp((arr[q] - l) * 255 / (u - l), 0, 255);
+      return out;
+    }
+
+    var bn = norm255(lum, 0.04, 0.97);
+    var dn = norm255(cdist, 0.04, 0.97);
+    var tn = norm255(dens, 0.05, 0.98);
+
+    var score = new Float32Array(n);
+    for (i = 0; i < n; i++) {
+      var s1 = 0.50 * bn[i] + 0.30 * dn[i] + 0.20 * tn[i];
+      var s2 = 0.30 * bn[i] + 0.15 * dn[i] + 0.55 * tn[i];   // low-contrast fallback cue
+      score[i] = s1 > s2 ? s1 : s2;
+    }
+
+    var thr = otsu(score, n);
+    var mask = new Uint8Array(n), cov = 0;
+    for (i = 0; i < n; i++) { if (score[i] > thr) { mask[i] = 1; cov++; } }
+    if (cov > n * 0.90 || cov < n * 0.05) {
+      thr = otsu(bn, n);
+      cov = 0;
+      for (i = 0; i < n; i++) { mask[i] = bn[i] > thr ? 1 : 0; if (mask[i]) cov++; }
+    }
+
+    var r = Math.max(1, Math.round(w * 0.006));
+    mask = morph(morph(mask, w, h, r, true), w, h, r, false);
+
+    var comp = largestComponent(mask, w, h);
+    if (!comp || comp.area < n * 0.05) return null;
+
+    // fill holes inside the blob
+    var solid = fillHoles(comp.lab, comp.id, w, h, comp);
+    var quad = quadFromMask(solid, w, h);
+    if (!quad) return null;
+
+    var scale = W / w;
+    var out = quad.map(function (p) { return [p[0] * scale, p[1] * scale]; });
+
+    // other big blobs: a second sheet on the table is a second page, not noise.
+    // A shadow that cuts one sheet in two overlaps the main blob on both axes, so
+    // it is ignored here (it stays part of the main blob's problem, as before).
+    var extras = [], seenIds = {};
+    seenIds[comp.id] = 1;
+    for (var g = 0; g < comp.all.length; g++) {
+      var c2 = comp.all[g];
+      if (seenIds[c2.id]) continue;
+      if (c2.area < n * 0.06 || c2.area < comp.area * 0.30) continue;
+      var ox = Math.min(comp.maxx, c2.maxx) - Math.max(comp.minx, c2.minx) + 1;
+      var oy = Math.min(comp.maxy, c2.maxy) - Math.max(comp.miny, c2.miny) + 1;
+      var wA = comp.maxx - comp.minx + 1, wB = c2.maxx - c2.minx + 1;
+      var hA = comp.maxy - comp.miny + 1, hB = c2.maxy - c2.miny + 1;
+      var fx = ox / Math.max(1, Math.min(wA, wB)), fy = oy / Math.max(1, Math.min(hA, hB));
+      if (fx > 0.35 && fy > 0.35) continue;
+      var s2 = fillHoles(comp.lab, c2.id, w, h, c2);
+      var q2 = quadFromMask(s2, w, h);
+      if (!q2) continue;
+      extras.push({ q: q2.map(function (p) { return [p[0] * scale, p[1] * scale]; }),
+                    cx: (c2.minx + c2.maxx) / 2, cy: (c2.miny + c2.maxy) / 2 });
+      seenIds[c2.id] = 1;
+      if (extras.length >= 4) break;
+    }
+    // reading order: top-to-bottom bands, then left-to-right
+    var band = h / 3;
+    extras.sort(function (a, b) {
+      var ba = Math.floor(a.cy / band), bb = Math.floor(b.cy / band);
+      if (ba !== bb) return ba - bb;
+      return a.cx - b.cx;
+    });
+
+    return { quad: out, maskArea: comp.area / n, extras: extras.map(function (e) { return e.q; }) };
+  }
+
+  function largestComponent(mask, w, h) {
+    var lab = new Int32Array(w * h).fill(-1);
+    var stack = new Int32Array(w * h);
+    var best = null, id = 0, all = [];
+    for (var i = 0; i < w * h; i++) {
+      if (!mask[i] || lab[i] >= 0) continue;
+      var sp = 0; stack[sp++] = i; lab[i] = id;
+      var area = 0, minx = w, maxx = -1, miny = h, maxy = -1;
+      while (sp) {
+        var p = stack[--sp];
+        var px = p % w, py = (p - px) / w;
+        area++;
+        if (px < minx) minx = px; if (px > maxx) maxx = px;
+        if (py < miny) miny = py; if (py > maxy) maxy = py;
+        if (px > 0 && mask[p - 1] && lab[p - 1] < 0) { lab[p - 1] = id; stack[sp++] = p - 1; }
+        if (px < w - 1 && mask[p + 1] && lab[p + 1] < 0) { lab[p + 1] = id; stack[sp++] = p + 1; }
+        if (py > 0 && mask[p - w] && lab[p - w] < 0) { lab[p - w] = id; stack[sp++] = p - w; }
+        if (py < h - 1 && mask[p + w] && lab[p + w] < 0) { lab[p + w] = id; stack[sp++] = p + w; }
+      }
+      all.push({ id: id, area: area, minx: minx, miny: miny, maxx: maxx, maxy: maxy, lab: lab });
+      if (!best || area > best.area) best = all[all.length - 1];
+      id++;
+    }
+    if (best) best.all = all;
+    return best;
+  }
+
+  function fillHoles(lab, id, w, h, bbox) {
+    var out = new Uint8Array(w * h);
+    var x0 = Math.max(0, bbox.minx - 1), x1 = Math.min(w - 1, bbox.maxx + 1);
+    var y0 = Math.max(0, bbox.miny - 1), y1 = Math.min(h - 1, bbox.maxy + 1);
+    var bw = x1 - x0 + 1, bh = y1 - y0 + 1;
+    var seen = new Uint8Array(bw * bh);
+    var stack = new Int32Array(bw * bh), sp = 0;
+    var x, y;
+    for (x = 0; x < bw; x++) {
+      var top = (y0) * w + x0 + x, bot = (y1) * w + x0 + x;
+      if (!seen[x] && lab[top] !== id) { seen[x] = 1; stack[sp++] = x; }
+      var bi = (bh - 1) * bw + x;
+      if (!seen[bi] && lab[bot] !== id) { seen[bi] = 1; stack[sp++] = bi; }
+    }
+    for (y = 0; y < bh; y++) {
+      var lf = y * bw, rf = y * bw + bw - 1;
+      if (!seen[lf] && lab[(y0 + y) * w + x0] !== id) { seen[lf] = 1; stack[sp++] = lf; }
+      if (!seen[rf] && lab[(y0 + y) * w + x1] !== id) { seen[rf] = 1; stack[sp++] = rf; }
+    }
+    while (sp) {
+      var p = stack[--sp], px = p % bw, py = (p - px) / bw;
+      if (px > 0 && !seen[p - 1] && lab[(y0 + py) * w + x0 + px - 1] !== id) { seen[p - 1] = 1; stack[sp++] = p - 1; }
+      if (px < bw - 1 && !seen[p + 1] && lab[(y0 + py) * w + x0 + px + 1] !== id) { seen[p + 1] = 1; stack[sp++] = p + 1; }
+      if (py > 0 && !seen[p - bw] && lab[(y0 + py - 1) * w + x0 + px] !== id) { seen[p - bw] = 1; stack[sp++] = p - bw; }
+      if (py < bh - 1 && !seen[p + bw] && lab[(y0 + py + 1) * w + x0 + px] !== id) { seen[p + bw] = 1; stack[sp++] = p + bw; }
+    }
+    for (y = 0; y < bh; y++) {
+      for (x = 0; x < bw; x++) {
+        var gi = (y0 + y) * w + x0 + x;
+        out[gi] = (lab[gi] === id || !seen[y * bw + x]) ? 1 : 0;
+      }
+    }
+    return out;
+  }
+
+  function quadFromMask(mask, w, h) {
+    // boundary points
+    var pts = [];
+    for (var y = 1; y < h - 1; y++) {
+      for (var x = 1; x < w - 1; x++) {
+        var p = y * w + x;
+        if (!mask[p]) continue;
+        if (!mask[p - 1] || !mask[p + 1] || !mask[p - w] || !mask[p + w]) pts.push([x, y]);
+      }
+    }
+    if (pts.length < 12) return null;
+    var hull = convexHull(pts);
+    if (hull.length < 4) return null;
+
+    // 1) extreme corners
+    var tl = null, tr = null, br = null, bl = null;
+    var aTL = 1e18, aTR = -1e18, aBR = -1e18, aBL = 1e18;
+    for (var i = 0; i < hull.length; i++) {
+      var q = hull[i], s = q[0] + q[1], dd = q[0] - q[1];
+      if (s < aTL) { aTL = s; tl = q; }
+      if (s > aBR) { aBR = s; br = q; }
+      if (dd > aTR) { aTR = dd; tr = q; }
+      if (dd < aBL) { aBL = dd; bl = q; }
+    }
+    var quad = [tl, tr, br, bl];
+
+    // 2) refine each side with a total-least-squares line over hull points near it
+    var diag = Math.hypot(Math.max(1, br[0] - tl[0]), Math.max(1, br[1] - tl[1]));
+    var band = Math.max(2, diag * 0.05);
+    var lines = [];
+    for (var k = 0; k < 4; k++) {
+      var p0 = quad[k], p1 = quad[(k + 1) % 4];
+      var base = fitLine([p0, p1]);
+      var sel = [];
+      for (var j = 0; j < hull.length; j++) if (pld(hull[j], base) < band) sel.push(hull[j]);
+      lines.push(sel.length >= 8 ? fitLine(sel) : base);
+    }
+    var ref = [];
+    for (k = 0; k < 4; k++) {
+      var ip = intersect(lines[(k + 3) % 4], lines[k]);
+      if (!ip || !isFinite(ip[0]) || !isFinite(ip[1])) return quad;
+      ref.push(ip);
+    }
+    // reject a wild refinement
+    var a1 = quadArea(ref), a0 = quadArea(quad);
+    if (a1 > a0 * 0.75 && a1 < a0 * 1.35) return ref;
+    return quad;
+  }
+
+
+  /* ---------------- edge snapping ----------------
+     The blob gives a rough quad. Each side is then pulled onto the real page
+     edge by looking at the median brightness across the page boundary: text
+     lines and print inside the page average out, the page/desk step does not. */
+
+  function sampleBilinear(rgba, W, H, x, y) {
+    if (x < 0 || y < 0 || x > W - 1.001 || y > H - 1.001) return -1;
+    var ix = x | 0, iy = y | 0, fx = x - ix, fy = y - iy;
+    var i00 = (iy * W + ix) * 4, i10 = i00 + 4, i01 = i00 + W * 4, i11 = i01 + 4;
+    var w00 = (1 - fx) * (1 - fy), w10 = fx * (1 - fy), w01 = (1 - fx) * fy, w11 = fx * fy;
+    return (rgba[i00] * 0.299 + rgba[i00 + 1] * 0.587 + rgba[i00 + 2] * 0.114) * w00 +
+           (rgba[i10] * 0.299 + rgba[i10 + 1] * 0.587 + rgba[i10 + 2] * 0.114) * w10 +
+           (rgba[i01] * 0.299 + rgba[i01 + 1] * 0.587 + rgba[i01 + 2] * 0.114) * w01 +
+           (rgba[i11] * 0.299 + rgba[i11 + 1] * 0.587 + rgba[i11 + 2] * 0.114) * w11;
+  }
+
+  function quantile(arr, q) {
+    var a = arr.slice().sort(function (p, r) { return p - r; });
+    return a[Math.min(a.length - 1, Math.floor(a.length * q))];
+  }
+
+  function median(arr) {
+    var a = arr.slice().sort(function (p, q) { return p - q; });
+    return a[a.length >> 1];
+  }
+
+  function snapEdges(rgba, W, H, quad, reach) {
+    var out = quad.map(function (p) { return [p[0], p[1]]; });
+    var lines = [];
+    var k, i;
+    for (k = 0; k < 4; k++) {
+      var a = out[k], b = out[(k + 1) % 4];
+      var ex = b[0] - a[0], ey = b[1] - a[1];
+      var len = Math.hypot(ex, ey) || 1;
+      var nx = -ey / len, ny = ex / len;
+      var steps = Math.max(24, Math.round(len / 14));
+      var R = Math.max(6, Math.round(len * reach));
+      var prof = [];
+      for (var t = -R; t <= R; t++) {
+        var vals = [];
+        for (i = 0; i < steps; i++) {
+          var u = (i + 0.5) / steps;
+          var px = a[0] + ex * u + nx * t, py = a[1] + ey * u + ny * t;
+          var v = sampleBilinear(rgba, W, H, px, py);
+          if (v >= 0) vals.push(v);
+        }
+        // p75 across the strip: paper tone wins over any print or ruling inside it
+        prof.push(vals.length > steps * 0.5 ? quantile(vals, 0.75) : -1);
+      }
+      var bestShift = 0, bestStep = 0;
+      var win = 3;
+      for (i = win * 2; i < prof.length - win * 2; i++) {
+        var lo = 0, hi = 0, c1 = 0, c2 = 0, j;
+        for (j = i - win * 2; j < i - win; j++) { if (prof[j] >= 0) { lo += prof[j]; c1++; } }
+        for (j = i + win; j < i + win * 2; j++) { if (prof[j] >= 0) { hi += prof[j]; c2++; } }
+        if (!c1 || !c2) continue;
+        var step = Math.abs(hi / c2 - lo / c1);
+        var centre = prof.length / 2;
+        var pen = 1 - 0.35 * Math.abs(i - centre) / (prof.length / 2);
+        step *= pen;
+        if (step > bestStep) { bestStep = step; bestShift = i - R; }
+      }
+      if (bestStep < 9 || Math.abs(bestShift) > R * 0.95) {
+        lines.push(fitLine([a, b]));
+      } else {
+        var na = [a[0] + nx * bestShift, a[1] + ny * bestShift];
+        var nb = [b[0] + nx * bestShift, b[1] + ny * bestShift];
+        lines.push(fitLine([na, nb]));
+      }
+    }
+    var res = [];
+    for (k = 0; k < 4; k++) {
+      var ip = intersect(lines[(k + 3) % 4], lines[k]);
+      if (!ip || !isFinite(ip[0]) || !isFinite(ip[1])) return quad;
+      res.push([clamp(ip[0], 0, W - 1), clamp(ip[1], 0, H - 1)]);
+    }
+    var a0 = quadArea(quad), a1 = quadArea(res);
+    if (!(a1 > a0 * 0.45 && a1 < a0 * 2.2)) return quad;
+    for (k = 0; k < 4; k++) {
+      if (res[k][0] < -2 || res[k][1] < -2 || res[k][0] > W + 2 || res[k][1] > H + 2) return quad;
+    }
+    return res;
+  }
+
+  /* ---------------- warping ---------------- */
+
+  function warp(rgba, W, H, quad, outW, outH) {
+    var dst = [[0, 0], [outW - 1, 0], [outW - 1, outH - 1], [0, outH - 1]];
+    var M = homography(dst, quad);   // maps output -> source
+    if (!M) return null;
+    var out = new Uint8ClampedArray(outW * outH * 4);
+    var m0 = M[0], m1 = M[1], m2 = M[2], m3 = M[3], m4 = M[4], m5 = M[5], m6 = M[6], m7 = M[7];
+    var maxX = W - 1.001, maxY = H - 1.001;
+    for (var y = 0; y < outH; y++) {
+      var yv = y + 0.5;
+      var n1 = m1 * yv + m2 + m0 * 0.5;
+      var n2 = m4 * yv + m5 + m3 * 0.5;
+      var den = m7 * yv + 1 + m6 * 0.5;
+      var rowOut = y * outW * 4;
+      for (var x = 0; x < outW; x++) {
+        var inv = 1 / den;
+        var sx = n1 * inv, sy = n2 * inv;
+        n1 += m0; n2 += m3; den += m6;
+        if (sx < 0) sx = 0; else if (sx > maxX) sx = maxX;
+        if (sy < 0) sy = 0; else if (sy > maxY) sy = maxY;
+        var ix = sx | 0, iy = sy | 0;
+        var fx = sx - ix, fy = sy - iy;
+        var i00 = (iy * W + ix) << 2;
+        var i10 = i00 + 4, i01 = i00 + (W << 2), i11 = i01 + 4;
+        var w00 = (1 - fx) * (1 - fy), w10 = fx * (1 - fy);
+        var w01 = (1 - fx) * fy, w11 = fx * fy;
+        var di = rowOut + (x << 2);
+        out[di] = rgba[i00] * w00 + rgba[i10] * w10 + rgba[i01] * w01 + rgba[i11] * w11;
+        out[di + 1] = rgba[i00 + 1] * w00 + rgba[i10 + 1] * w10 + rgba[i01 + 1] * w01 + rgba[i11 + 1] * w11;
+        out[di + 2] = rgba[i00 + 2] * w00 + rgba[i10 + 2] * w10 + rgba[i01 + 2] * w01 + rgba[i11 + 2] * w11;
+        out[di + 3] = 255;
+      }
+    }
+    return out;
+  }
+
+  /* ---------------- enhancement ---------------- */
+
+  // flat-field (removes shadow / uneven light / colour cast) + white stretch + sharpen
+  function enhance(rgba, w, h, opts) {
+    opts = opts || {};
+    var bright = opts.bright != null ? opts.bright : 1;
+    var contrast = opts.contrast != null ? opts.contrast : 1;
+    var sharp = opts.sharp != null ? opts.sharp : 1;
+    var n = w * h, i, x, y;
+
+    var BS = Math.max(12, Math.round(Math.max(w, h) / 72));
+    var bx = Math.ceil(w / BS) + 1, by = Math.ceil(h / BS) + 1;
+    var bgR = new Float32Array(bx * by), bgG = new Float32Array(bx * by), bgB = new Float32Array(bx * by);
+    var byi, bxi, idx;
+
+    // per block: mean colour of the brightest 45% (the paper tone in that block)
+    for (byi = 0; byi < by; byi++) {
+      for (bxi = 0; bxi < bx; bxi++) {
+        var x0 = bxi * BS, y0 = byi * BS;
+        var x1 = Math.min(w, x0 + BS), y1 = Math.min(h, y0 + BS);
+        var sr = 0, sg = 0, sb = 0, cnt = 0;
+        // two passes: first a quick histogram of luminance, then average above the mode
+        var vals = [];
+        for (y = y0; y < y1; y += 3) {
+          var rowOff = (y * w) << 2;
+          for (x = x0; x < x1; x += 3) {
+            var o = rowOff + (x << 2);
+            vals.push(rgba[o] * 0.299 + rgba[o + 1] * 0.587 + rgba[o + 2] * 0.114);
+          }
+        }
+        if (!vals.length) { vals = [255]; }
+        vals.sort(function (p, q) { return p - q; });
+        var cut = vals[Math.floor(vals.length * 0.72)];
+        var cr = 0, cg = 0, cb = 0, cc = 0;
+        for (y = y0; y < y1; y += 3) {
+          var ro = (y * w) << 2;
+          for (x = x0; x < x1; x += 3) {
+            var oo = ro + (x << 2);
+            var l = rgba[oo] * 0.299 + rgba[oo + 1] * 0.587 + rgba[oo + 2] * 0.114;
+            if (l < cut) continue;
+            cr += rgba[oo]; cg += rgba[oo + 1]; cb += rgba[oo + 2]; cc++;
+          }
+        }
+        idx = byi * bx + bxi;
+        if (!cc) { bgR[idx] = bgG[idx] = bgB[idx] = cut; }
+        else { bgR[idx] = cr / cc; bgG[idx] = cg / cc; bgB[idx] = cb / cc; }
+      }
+    }
+
+    function smooth(g) {
+      var t = new Float32Array(g.length);
+      for (var yy = 0; yy < by; yy++) {
+        for (var xx = 0; xx < bx; xx++) {
+          var s = 0, c = 0;
+          for (var dy = -1; dy <= 1; dy++) {
+            for (var dx = -1; dx <= 1; dx++) {
+              var ny = yy + dy, nx = xx + dx;
+              if (ny < 0 || nx < 0 || ny >= by || nx >= bx) continue;
+              s += g[ny * bx + nx]; c++;
+            }
+          }
+          t[yy * bx + xx] = s / c;
+        }
+      }
+      return t;
+    }
+    bgR = smooth(bgR); bgG = smooth(bgG); bgB = smooth(bgB);
+
+    var out = new Uint8ClampedArray(n * 4);
+    var lumArr = new Float32Array(n);
+    var target = 246 * bright;
+    // division is slow on phones: look reciprocals up instead
+    var inv = new Float32Array(256);
+    for (i = 0; i < 256; i++) inv[i] = 1 / (i < 24 ? 24 : i);
+    var rowR = new Float32Array(w), rowG = new Float32Array(w), rowB = new Float32Array(w);
+
+    for (y = 0; y < h; y++) {
+      // bilinear expansion of the block grid along this row
+      var gy = y / BS;
+      var iy = Math.min(by - 1, Math.floor(gy));
+      var jy = Math.min(by - 1, iy + 1);
+      var fy = gy - iy;
+      var baseY = iy * bx, baseY2 = jy * bx;
+      for (x = 0; x < w; x++) {
+        var gx = x / BS;
+        var ix = Math.min(bx - 1, Math.floor(gx));
+        var jx = Math.min(bx - 1, ix + 1);
+        var fx = gx - ix;
+        var a1 = 1 - fx, b1 = fx, c1 = 1 - fy, d1 = fy;
+        rowR[x] = (bgR[baseY + ix] * a1 + bgR[baseY + jx] * b1) * c1 + (bgR[baseY2 + ix] * a1 + bgR[baseY2 + jx] * b1) * d1;
+        rowG[x] = (bgG[baseY + ix] * a1 + bgG[baseY + jx] * b1) * c1 + (bgG[baseY2 + ix] * a1 + bgG[baseY2 + jx] * b1) * d1;
+        rowB[x] = (bgB[baseY + ix] * a1 + bgB[baseY + jx] * b1) * c1 + (bgB[baseY2 + ix] * a1 + bgB[baseY2 + jx] * b1) * d1;
+      }
+      var rowOff2 = y * w;
+      for (x = 0; x < w; x++) {
+        var p = rowOff2 + x;
+        var o2 = p << 2;
+        var kr = target * inv[rowR[x] | 0];
+        var kg = target * inv[rowG[x] | 0];
+        var kb = target * inv[rowB[x] | 0];
+        kr = kr < 0.5 ? 0.5 : (kr > 3.4 ? 3.4 : kr);
+        kg = kg < 0.5 ? 0.5 : (kg > 3.4 ? 3.4 : kg);
+        kb = kb < 0.5 ? 0.5 : (kb > 3.4 ? 3.4 : kb);
+        var r = rgba[o2] * kr, g = rgba[o2 + 1] * kg, b = rgba[o2 + 2] * kb;
+        out[o2] = r; out[o2 + 1] = g; out[o2 + 2] = b; out[o2 + 3] = 255;
+        lumArr[p] = r * 0.299 + g * 0.587 + b * 0.114;
+      }
+    }
+
+    // contrast: paper to white, ink deep
+    var hh = hist(lumArr, n);
+    var lo = pct(hh, n, 0.012), hi = pct(hh, n, 0.985);
+    if (hi < 200) hi = 200;
+    if (hi <= lo) hi = lo + 1;
+    var span = hi - lo;
+    var lut = new Uint8Array(256);
+    for (i = 0; i < 256; i++) {
+      var v = (i - lo) / span;
+      v = v < 0 ? 0 : (v > 1 ? 1 : v);
+      v = Math.pow(v, 1 / (0.92 * contrast)) * 255;
+      lut[i] = v;
+    }
+    var L = new Float32Array(n);
+    for (i = 0; i < n; i++) {
+      var q4 = i * 4;
+      var r2 = lut[out[q4]], g2 = lut[out[q4 + 1]], b2 = lut[out[q4 + 2]];
+      out[q4] = r2; out[q4 + 1] = g2; out[q4 + 2] = b2;
+      L[i] = r2 * 0.299 + g2 * 0.587 + b2 * 0.114;
+    }
+
+    // sharpen luminance only
+    if (sharp > 0.01) {
+      var blurL = boxBlur(L, w, h, 1);
+      var amt = 0.85 * sharp;
+      for (i = 0; i < n; i++) {
+        var add = (L[i] - blurL[i]) * amt;
+        var o3 = i * 4;
+        out[o3] = out[o3] + add; out[o3 + 1] = out[o3 + 1] + add; out[o3 + 2] = out[o3 + 2] + add;
+      }
+    }
+    return out;
+  }
+
+  /* ---------------- gutter (book spread) ---------------- */
+
+  function findGutter(rgba, w, h) {
+    // column brightness profile over the middle band of rows
+    var y0 = Math.round(h * 0.10), y1 = Math.round(h * 0.90);
+    var cols = new Float32Array(w), x, y;
+    for (x = 0; x < w; x++) {
+      var s = 0, c = 0;
+      for (y = y0; y < y1; y += 2) {
+        var i = (y * w + x) * 4;
+        s += rgba[i] * 0.299 + rgba[i + 1] * 0.587 + rgba[i + 2] * 0.114; c++;
+      }
+      cols[x] = s / Math.max(1, c);
+    }
+    var sm = new Float32Array(w);
+    for (x = 0; x < w; x++) {
+      var t = 0, cc = 0;
+      for (var k = -8; k <= 8; k++) { var xx = x + k; if (xx < 0 || xx >= w) continue; t += cols[xx]; cc++; }
+      sm[x] = t / cc;
+    }
+    var lo = Math.round(w * 0.34), hi = Math.round(w * 0.66);
+    var bestX = -1, bestV = 1e9;
+    for (x = lo; x <= hi; x++) if (sm[x] < bestV) { bestV = sm[x]; bestX = x; }
+
+    // the shoulders either side of the gutter: a real spread is bright there
+    var shL = 0, cL = 0, shR = 0, cR = 0;
+    for (x = Math.round(w * 0.18); x < lo; x++) { shL += sm[x]; cL++; }
+    for (x = hi; x < Math.round(w * 0.82); x++) { shR += sm[x]; cR++; }
+    var shoulder = Math.max(shL / Math.max(1, cL), shR / Math.max(1, cR));
+
+    // how wide is the dark valley?
+    var half = bestV + (shoulder - bestV) * 0.5, wide = 0;
+    for (x = bestX; x >= 0 && sm[x] < half; x--) wide++;
+    for (x = bestX + 1; x < w && sm[x] < half; x++) wide++;
+
+    return {
+      x: bestX,
+      frac: bestX / w,
+      depth: shoulder - bestV,          // 0..255, how dark the gutter is
+      width: wide / w,
+      shoulder: shoulder
+    };
+  }
+
+
+  /* trim a dark strip left over at the border of a rectified preview
+     (desk, shadow, or the shadowed edge of a book gutter) */
+  function borderTrim(prev, pw, ph) {
+    var tone = 0, cnt = 0, i, x, y;
+    var vals = [];
+    for (y = Math.round(ph * 0.25); y < Math.round(ph * 0.75); y += 2) {
+      for (x = Math.round(pw * 0.25); x < Math.round(pw * 0.75); x += 2) {
+        var o = (y * pw + x) * 4;
+        vals.push(prev[o] * 0.299 + prev[o + 1] * 0.587 + prev[o + 2] * 0.114);
+      }
+    }
+    vals.sort(function (a, b) { return a - b; });
+    tone = vals[Math.floor(vals.length * 0.75)] || 200;
+    var lim = tone * 0.74;   // only a real dark strip, not a soft shadow gradient
+
+    function colTone(cx) {
+      var arr = [];
+      for (var yy = Math.round(ph * 0.15); yy < Math.round(ph * 0.85); yy += 2) {
+        var oo = (yy * pw + cx) * 4;
+        arr.push(prev[oo] * 0.299 + prev[oo + 1] * 0.587 + prev[oo + 2] * 0.114);
+      }
+      arr.sort(function (a, b) { return a - b; });
+      return arr[Math.floor(arr.length * 0.7)];
+    }
+    function rowTone(cy) {
+      var arr = [];
+      for (var xx = Math.round(pw * 0.15); xx < Math.round(pw * 0.85); xx += 2) {
+        var oo = (cy * pw + xx) * 4;
+        arr.push(prev[oo] * 0.299 + prev[oo + 1] * 0.587 + prev[oo + 2] * 0.114);
+      }
+      arr.sort(function (a, b) { return a - b; });
+      return arr[Math.floor(arr.length * 0.7)];
+    }
+
+    var maxF = 0.16, step = Math.max(1, Math.round(pw * 0.004));
+    var left = 0, right = 0, top = 0, bottom = 0;
+    for (x = 0; x < pw * maxF; x += step) { if (colTone(x) < lim) left = (x + step) / pw; else break; }
+    for (x = pw - 1; x > pw * (1 - maxF); x -= step) { if (colTone(x) < lim) right = (pw - x) / pw; else break; }
+    var stepY = Math.max(1, Math.round(ph * 0.004));
+    for (y = 0; y < ph * maxF; y += stepY) { if (rowTone(y) < lim) top = (y + stepY) / ph; else break; }
+    for (y = ph - 1; y > ph * (1 - maxF); y -= stepY) { if (rowTone(y) < lim) bottom = (ph - y) / ph; else break; }
+
+    // a trim only counts if the paper tone jumps back right after it
+    function okCol(f) { return f <= 0 ? true : colTone(Math.min(pw - 1, Math.round(f * pw) + 3)) > tone * 0.85; }
+    function okRow(f) { return f <= 0 ? true : rowTone(Math.min(ph - 1, Math.round(f * ph) + 3)) > tone * 0.85; }
+    if (!okCol(left)) left = 0;
+    if (!okCol(right)) right = 0;
+    if (!okRow(top)) top = 0;
+    if (!okRow(bottom)) bottom = 0;
+    return { left: Math.min(left, maxF), right: Math.min(right, maxF), top: Math.min(top, maxF), bottom: Math.min(bottom, maxF) };
+  }
+
+  function trimQuad(quad, t) {
+    var tl = quad[0], tr = quad[1], br = quad[2], bl = quad[3];
+    var topL = lerp(tl, tr, t.left), topR = lerp(tl, tr, 1 - t.right);
+    var botL = lerp(bl, br, t.left), botR = lerp(bl, br, 1 - t.right);
+    return [
+      lerp(topL, botL, t.top),
+      lerp(topR, botR, t.top),
+      lerp(topR, botR, 1 - t.bottom),
+      lerp(topL, botL, 1 - t.bottom)
+    ];
+  }
+
+
+  /* last-resort border clean: if a thin strip of desk / deep shadow survived the
+     crop, paint it paper-white instead of printing a dark edge. */
+  function cleanBorder(img, w, h) {
+    var i, x, y;
+    var vals = [];
+    for (y = Math.round(h * 0.3); y < Math.round(h * 0.7); y += 3) {
+      for (x = Math.round(w * 0.3); x < Math.round(w * 0.7); x += 3) {
+        var o = (y * w + x) << 2;
+        vals.push(img[o] * 0.299 + img[o + 1] * 0.587 + img[o + 2] * 0.114);
+      }
+    }
+    vals.sort(function (a, b) { return a - b; });
+    var paper = vals[Math.floor(vals.length * 0.8)] || 240;
+    var lim = paper * 0.72;
+    var maxFrac = 0.055;
+
+    function rowTone(cy) {
+      var a = [];
+      for (var xx = Math.round(w * 0.2); xx < Math.round(w * 0.8); xx += 3) {
+        var oo = (cy * w + xx) << 2;
+        a.push(img[oo] * 0.299 + img[oo + 1] * 0.587 + img[oo + 2] * 0.114);
+      }
+      a.sort(function (p, q) { return p - q; });
+      return a[Math.floor(a.length * 0.7)];
+    }
+    function colTone(cx) {
+      var a = [];
+      for (var yy = Math.round(h * 0.2); yy < Math.round(h * 0.8); yy += 3) {
+        var oo = (yy * w + cx) << 2;
+        a.push(img[oo] * 0.299 + img[oo + 1] * 0.587 + img[oo + 2] * 0.114);
+      }
+      a.sort(function (p, q) { return p - q; });
+      return a[Math.floor(a.length * 0.7)];
+    }
+    function white(px) { img[px] = 255; img[px + 1] = 255; img[px + 2] = 255; }
+
+    var n, c;
+    n = 0;
+    for (y = 0; y < h * maxFrac; y++) { if (rowTone(y) < lim) n = y + 1; else break; }
+    for (y = 0; y < n; y++) { for (x = 0; x < w; x++) white(((y * w + x) << 2)); }
+    n = 0;
+    for (y = h - 1; y > h * (1 - maxFrac); y--) { if (rowTone(y) < lim) n = h - y; else break; }
+    for (y = h - n; y < h; y++) { for (x = 0; x < w; x++) white(((y * w + x) << 2)); }
+    n = 0;
+    for (x = 0; x < w * maxFrac; x++) { if (colTone(x) < lim) n = x + 1; else break; }
+    for (x = 0; x < n; x++) { for (y = 0; y < h; y++) white(((y * w + x) << 2)); }
+    n = 0;
+    for (x = w - 1; x > w * (1 - maxFrac); x--) { if (colTone(x) < lim) n = w - x; else break; }
+    for (x = w - n; x < w; x++) { for (y = 0; y < h; y++) white(((y * w + x) << 2)); }
+
+    /* a dark corner left over from the desk: the column is bright on average but a
+       good share of it is still dark, so whiten the dark pixels inside the band */
+    var band = Math.round(w * maxFrac), bandY = Math.round(h * maxFrac), yy, xx, p, lum;
+    function colDark(cx) {
+      var dk = 0, tt = 0;
+      for (var y2 = 0; y2 < h; y2 += 3) {
+        var p2 = (y2 * w + cx) << 2;
+        if (img[p2] * 0.299 + img[p2 + 1] * 0.587 + img[p2 + 2] * 0.114 < lim) dk++;
+        tt++;
+      }
+      return dk / Math.max(1, tt);
+    }
+    function rowDark(cy) {
+      var dk = 0, tt = 0;
+      for (var x2 = 0; x2 < w; x2 += 3) {
+        var p3 = (cy * w + x2) << 2;
+        if (img[p3] * 0.299 + img[p3 + 1] * 0.587 + img[p3 + 2] * 0.114 < lim) dk++;
+        tt++;
+      }
+      return dk / Math.max(1, tt);
+    }
+    function scrub(px) {
+      if (img[px] * 0.299 + img[px + 1] * 0.587 + img[px + 2] * 0.114 < lim) white(px);
+    }
+    for (xx = 0; xx < band; xx++) { if (colDark(xx) >= 0.15) for (yy = 0; yy < h; yy++) scrub(((yy * w + xx) << 2)); }
+    for (xx = w - band; xx < w; xx++) { if (colDark(xx) >= 0.15) for (yy = 0; yy < h; yy++) scrub(((yy * w + xx) << 2)); }
+    for (yy = 0; yy < bandY; yy++) { if (rowDark(yy) >= 0.15) for (xx = 0; xx < w; xx++) scrub(((yy * w + xx) << 2)); }
+    for (yy = h - bandY; yy < h; yy++) { if (rowDark(yy) >= 0.15) for (xx = 0; xx < w; xx++) scrub(((yy * w + xx) << 2)); }
+    return img;
+  }
+
+  /* ---------------- main ---------------- */
+
+  function process(rgba, W, H, opts) {
+    opts = opts || {};
+    var t0 = now();
+    var det = detectQuad(rgba, W, H);
+    var quad = det ? det.quad : insetQuad(W, H, 0.012);
+    if (det) {
+      // pull the rough quad onto the real paper edge, twice (it converges fast)
+      quad = snapEdges(rgba, W, H, quad, 0.30);
+      quad = snapEdges(rgba, W, H, quad, 0.10);
+    }
+    var res = processQuad(rgba, W, H, quad, opts);
+    if (det && det.extras && det.extras.length) {
+      var extraPages = [];
+      for (var e = 0; e < det.extras.length; e++) {
+        var q2 = snapEdges(rgba, W, H, det.extras[e], 0.30);
+        q2 = snapEdges(rgba, W, H, q2, 0.10);
+        var o2 = {};
+        for (var kk in opts) if (opts.hasOwnProperty(kk)) o2[kk] = opts[kk];
+        o2.mode = 'flat';
+        var r2 = processQuad(rgba, W, H, q2, o2);
+        if (r2 && r2.pages && r2.pages.length) extraPages.push(r2.pages[0]);
+      }
+      if (extraPages.length) {
+        res.pages = res.pages.concat(extraPages);
+        res.mode = 'multi';
+        res.stats.sheets = res.pages.length;
+      }
+    }
+    res.stats.detect = now() - t0 - (res.stats.warp || 0);
+    res.stats.total = now() - t0;
+    res.stats.found = !!det;
+    return res;
+  }
+
+  // same work with a caller-supplied quad (used by the corner adjuster)
+  function processQuad(rgba, W, H, quad, opts) {
+    opts = opts || {};
+    var mode = opts.mode || 'auto';
+    var t0 = now();
+    var stats = {};
+
+    var wTop = dist(quad[0], quad[1]), wBot = dist(quad[3], quad[2]);
+    var hL = dist(quad[0], quad[3]), hR = dist(quad[1], quad[2]);
+    var pw = Math.max(wTop, wBot), ph = Math.max(hL, hR);
+    var ratio = pw / Math.max(1, ph);
+
+    var pages = [];
+    var t1 = now();
+
+    // one small preview drives both the gutter search and the border trim
+    var pvw = 700, pvh = Math.max(120, Math.round(700 / Math.max(0.3, ratio)));
+    var prev = warp(rgba, W, H, quad, pvw, pvh);
+    if (prev) {
+      var tr = borderTrim(prev, pvw, pvh);
+      if (tr.left + tr.right + tr.top + tr.bottom > 0.002) {
+        quad = trimQuad(quad, tr);
+        stats.trim = tr;
+        prev = warp(rgba, W, H, quad, pvw, pvh);
+      }
+    }
+
+    var isSpread = false;
+    if (mode === 'book') isSpread = ratio > 1.10;
+    else if (mode === 'flat') isSpread = false;
+    else isSpread = ratio > 1.28;
+
+    var g = null;
+    if (isSpread) {
+      g = prev ? findGutter(prev, pvw, pvh) : null;
+      // a real spread has a dark valley down the middle; a wide single page does not
+      var centred = g && g.frac > (mode === 'book' ? 0.34 : 0.40) && g.frac < (mode === 'book' ? 0.66 : 0.60);
+      var okGutter = g && centred && g.depth > (mode === 'book' ? 7 : 30) && g.width < (mode === 'book' ? 0.20 : 0.14);
+      if (!okGutter) isSpread = false;
+      stats.gutterInfo = g ? { depth: Math.round(g.depth), width: +g.width.toFixed(3), frac: +g.frac.toFixed(3) } : null;
+    }
+
+    if (isSpread) {
+      var frac = g ? clamp(g.frac, 0.36, 0.64) : 0.5;
+      var leftQuad = [
+        quad[0],
+        lerp(quad[0], quad[1], frac + 0.008),
+        lerp(quad[3], quad[2], frac + 0.008),
+        quad[3]
+      ];
+      var rightQuad = [
+        lerp(quad[0], quad[1], frac - 0.008),
+        quad[1],
+        quad[2],
+        lerp(quad[3], quad[2], frac - 0.008)
+      ];
+      pages.push(makePage(rgba, W, H, leftQuad, opts, true));
+      pages.push(makePage(rgba, W, H, rightQuad, opts, true));
+    } else {
+      pages.push(makePage(rgba, W, H, quad, opts));
+    }
+    stats.warp = now() - t1;
+    stats.total = now() - t0;
+    return { pages: pages, quad: quad, confidence: 1, stats: stats, mode: isSpread ? 'book' : 'flat' };
+  }
+
+  function makePage(rgba, W, H, quad, opts, half) {
+    var wTop = dist(quad[0], quad[1]), wBot = dist(quad[3], quad[2]);
+    var hL = dist(quad[0], quad[3]), hR = dist(quad[1], quad[2]);
+    var ratio = Math.max(wTop, wBot) / Math.max(1, Math.max(hL, hR));
+    // A4 is what goes to the printer: snap to it (a tilted photo foreshortens the
+    // page, so the raw quad ratio is not trustworthy). Landscape only when the sheet is wide.
+    var outW, outH;
+    if (!half && ratio > 1.12) { outW = A4H; outH = A4W; }
+    else { outW = A4W; outH = A4H; }
+
+    var rect = warp(rgba, W, H, quad, outW, outH);
+    var clean = enhance(rect, outW, outH, opts);
+    clean = cleanBorder(clean, outW, outH);
+    return { data: clean, w: outW, h: outH };
+  }
+
+  function lerp(a, b, t) { return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; }
+  function dist(a, b) { return Math.sqrt((a[0] - b[0]) * (a[0] - b[0]) + (a[1] - b[1]) * (a[1] - b[1])); }
+  function insetQuad(W, H, f) {
+    var dx = W * f, dy = H * f;
+    return [[dx, dy], [W - dx, dy], [W - dx, H - dy], [dx, H - dy]];
+  }
+  function now() { return (typeof performance !== 'undefined' ? performance.now() : Date.now()); }
+
+  global.Pipeline = {
+    process: process,
+    processQuad: processQuad,
+    detect: detectQuad,
+    warp: warp,
+    enhance: enhance,
+    OUT_W: OUT_W
+  };
+})(typeof self !== 'undefined' ? self : globalThis);
+
+</script>
+<script id="psWorker">
+/* worker.js — runs the pipeline off the main thread.
+   Also loadable as a plain script: in that case it only exposes Pipeline
+   (the app falls back to running the same code on the main thread). */
+(function () {
+  'use strict';
+
+  var inWorker = (typeof importScripts === 'function' && typeof document === 'undefined');
+  if (!inWorker) return;
+
+  importScripts('pipeline.js');
+
+  var MAX_SRC = 2400;   // source is pre-scaled: plenty for a 180dpi A4 page
+
+  function toCanvas(bmp) {
+    var k = Math.min(1, MAX_SRC / Math.max(bmp.width, bmp.height));
+    var W = Math.max(1, Math.round(bmp.width * k));
+    var H = Math.max(1, Math.round(bmp.height * k));
+    var cv = new OffscreenCanvas(W, H);
+    var ctx = cv.getContext('2d', { willReadFrequently: true });
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(bmp, 0, 0, W, H);
+    if (bmp.close) bmp.close();
+    return { ctx: ctx, W: W, H: H };
+  }
+
+  self.onmessage = function (e) {
+    var msg = e.data || {};
+    if (msg.type !== 'process' && msg.type !== 'warp') return;
+    try {
+      var t0 = Date.now();
+      var c = toCanvas(msg.bitmap);
+      var img = c.ctx.getImageData(0, 0, c.W, c.H);
+      var res = msg.type === 'warp'
+        ? Pipeline.processQuad(img.data, c.W, c.H, msg.quad, msg.opts)
+        : Pipeline.process(img.data, c.W, c.H, msg.opts);
+
+      var transfer = [];
+      var pages = res.pages.map(function (p) {
+        transfer.push(p.data.buffer);
+        return { data: p.data, w: p.w, h: p.h };
+      });
+      self.postMessage({
+        type: 'done', id: msg.id, pages: pages,
+        quad: res.quad, confidence: res.confidence, mode: res.mode,
+        ms: Date.now() - t0, stats: res.stats
+      }, transfer);
+    } catch (err) {
+      self.postMessage({ type: 'error', id: msg.id, message: String((err && err.message) || err) });
+    }
+  };
+})();
+
+</script>
+
+<script>
+/* the worker is built from the code already inlined below, so the whole app is
+   one file: no extra requests, and it still runs off the main thread */
+(function () {
+  try {
+    var src = document.getElementById('psPipeline').textContent + '\n' +
+              document.getElementById('psWorker').textContent.replace("importScripts('pipeline.js');", '');
+    window.PRINTSCAN_WORKER_URL = URL.createObjectURL(new Blob([src], { type: 'text/javascript' }));
+  } catch (e) {}
+})();
+</script>
+<script>
+/* app.js — UI for the paper-scan app (v3) */
+(function () {
+  'use strict';
+
+  var $ = function (s) { return document.querySelector(s); };
+
+  var state = {
+    pages: [],          // {id, w, h, blob, url, thumb, ms, mode, file, quad, lowConf}
+    mode: 'auto',
+    seq: 0,
+    busy: false
+  };
+  var queue = [];
+
+  /* ---------------- worker (with main-thread fallback) ---------------- */
+
+  var proc = (function () {
+    var worker = null, pending = {}, nextId = 0, broken = false;
+
+    try {
+      worker = new Worker(window.PRINTSCAN_WORKER_URL || 'js/worker.js');
+    } catch (e) { worker = null; }
+
+    if (worker) {
+      worker.onmessage = function (ev) {
+        var m = ev.data || {};
+        var p = pending[m.id];
+        if (!p) return;
+        delete pending[m.id];
+        if (m.type === 'error') p.reject(new Error(m.message || 'worker error'));
+        else p.resolve(m);
+      };
+      worker.onerror = function () {
+        broken = true;
+        // everything in flight will be retried on the main thread
+        Object.keys(pending).forEach(function (k) {
+          var p = pending[k];
+          delete pending[k];
+          if (p && p.retry) p.retry();
+        });
+      };
+    }
+
+    function viaWorker(type, bitmap, opts, quad) {
+      return new Promise(function (resolve, reject) {
+        var id = ++nextId;
+        var msg = { type: type, id: id, bitmap: bitmap, opts: opts, quad: quad };
+        pending[id] = { resolve: resolve, reject: reject };
+        try {
+          worker.postMessage(msg, [bitmap]);
+        } catch (err) {
+          delete pending[id];
+          reject(err);
+        }
+      });
+    }
+
+    function viaMain(bitmap, opts, quad, type) {
+      return new Promise(function (resolve, reject) {
+        setTimeout(function () {
+          try {
+            var t0 = Date.now();
+            var MAX = 2400;
+            var k = Math.min(1, MAX / Math.max(bitmap.width, bitmap.height));
+            var W = Math.max(1, Math.round(bitmap.width * k));
+            var H = Math.max(1, Math.round(bitmap.height * k));
+            var cv = document.createElement('canvas');
+            cv.width = W; cv.height = H;
+            var ctx = cv.getContext('2d', { willReadFrequently: true });
+            ctx.drawImage(bitmap, 0, 0, W, H);
+            var img = ctx.getImageData(0, 0, W, H);
+            var res = (type === 'warp')
+              ? Pipeline.processQuad(img.data, W, H, quad, opts)
+              : Pipeline.process(img.data, W, H, opts);
+            resolve({
+              pages: res.pages, quad: res.quad, confidence: res.confidence,
+              mode: res.mode, ms: Date.now() - t0, stats: res.stats
+            });
+          } catch (err) { reject(err); }
+        }, 30);
+      });
+    }
+
+    return function run(type, bitmap, opts, quad) {
+      if (!worker || broken) return viaMain(bitmap, opts, quad, type);
+      return viaWorker(type, bitmap, opts, quad).catch(function () {
+        return viaMain(bitmap, opts, quad, type);
+      });
+    };
+  })();
+
+  /* ---------------- helpers ---------------- */
+
+  function toast(msg, ms) {
+    var el = $('#toast');
+    el.textContent = msg;
+    el.hidden = false;
+    clearTimeout(toast.t);
+    toast.t = setTimeout(function () { el.hidden = true; }, ms || 2400);
+  }
+
+  function download(blob, name) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+  }
+
+  function stamp() {
+    var d = new Date(), p = function (n) { return n < 10 ? '0' + n : '' + n; };
+    return d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '-' + p(d.getHours()) + p(d.getMinutes());
+  }
+
+  function decode(file) {
+    if (window.createImageBitmap) {
+      return createImageBitmap(file, { imageOrientation: 'from-image' })
+        .catch(function () { return createImageBitmap(file); })
+        .catch(function () { return decodeViaImg(file); });
+    }
+    return decodeViaImg(file);
+  }
+
+  function decodeViaImg(file) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file);
+      var im = new Image();
+      im.onload = function () {
+        URL.revokeObjectURL(url);
+        var MAX = 2400;
+        var k = Math.min(1, MAX / Math.max(im.naturalWidth, im.naturalHeight));
+        var cv = document.createElement('canvas');
+        cv.width = Math.round(im.naturalWidth * k);
+        cv.height = Math.round(im.naturalHeight * k);
+        cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height);
+        if (cv.transferToImageBitmap) resolve(cv.transferToImageBitmap());
+        else resolve(cv);
+      };
+      im.onerror = function () { URL.revokeObjectURL(url); reject(new Error('decode')); };
+      im.src = url;
+    });
+  }
+
+  function rgbaToBlob(page) {
+    var cv = document.createElement('canvas');
+    cv.width = page.w; cv.height = page.h;
+    var ctx = cv.getContext('2d');
+    ctx.putImageData(new ImageData(new Uint8ClampedArray(page.data), page.w, page.h), 0, 0);
+    return new Promise(function (resolve) {
+      if (cv.toBlob) cv.toBlob(function (b) { resolve({ blob: b, canvas: cv }); }, 'image/jpeg', 0.9);
+      else {
+        var bin = atob(cv.toDataURL('image/jpeg', 0.9).split(',')[1]);
+        var arr = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+        resolve({ blob: new Blob([arr], { type: 'image/jpeg' }), canvas: cv });
+      }
+    });
+  }
+
+  /* ---------------- processing ---------------- */
+
+  function addFiles(files) {
+    if (!files || !files.length) return;
+    for (var i = 0; i < files.length; i++) {
+      var f = files[i];
+      if (f.type && f.type.indexOf('image/') !== 0) continue;
+      queue.push(f);
+    }
+    pump();
+  }
+
+  function pump() {
+    if (state.busy || !queue.length) return;
+    state.busy = true;
+    var total = queue.length + 1, done = 0;
+    $('#queue').hidden = false;
+
+    function next() {
+      if (!queue.length) {
+        state.busy = false;
+        $('#queue').hidden = true;
+        render();
+        return;
+      }
+      var file = queue.shift();
+      done++;
+      $('#queueText').textContent = queue.length
+        ? ('بيظبط صورة ' + done + ' من ' + total + '…')
+        : 'بيظبط الصورة…';
+
+      decode(file)
+        .then(function (bmp) { return proc('process', bmp, { mode: state.mode }, null); })
+        .then(function (res) {
+          var beforeUrl = URL.createObjectURL(file);
+          return Promise.all(res.pages.map(function (p) {
+            return rgbaToBlob(p).then(function (o) {
+              return {
+                id: 'p' + (++state.seq),
+                w: p.w, h: p.h,
+                blob: o.blob,
+                url: URL.createObjectURL(o.blob),
+                beforeUrl: beforeUrl,
+                ms: res.ms,
+                mode: res.mode,
+                userMode: state.mode,
+                file: file,
+                quad: res.quad,
+                lowConf: res.confidence < 0.5
+              };
+            });
+          }));
+        })
+        .then(function (pages) {
+          state.pages = state.pages.concat(pages);
+          if (state.mode === 'book' && pages.length === 1) toast('مفيش غير صفحة واحدة في الصورة دي');
+          render();
+        })
+        .catch(function (err) {
+          console.error(err);
+          toast('مش عرفت أقرا الصورة دي — جرّبي صورة تانية');
+        })
+        .then(next);
+    }
+    next();
+  }
+
+  /* ---------------- render ---------------- */
+
+  function render() {
+    var list = $('#list');
+    list.innerHTML = '';
+
+    state.pages.forEach(function (page, idx) {
+      var card = document.createElement('div');
+      card.className = 'card';
+      card.dataset.id = page.id;
+
+      var shot = document.createElement('div');
+      shot.className = 'shot';
+
+      var img = document.createElement('img');
+      img.src = page.showBefore ? page.beforeUrl : page.url;
+      img.alt = 'صفحة ' + (idx + 1);
+      img.loading = 'lazy';
+      shot.appendChild(img);
+
+      var num = document.createElement('span');
+      num.className = 'num';
+      num.textContent = idx + 1;
+      shot.appendChild(num);
+
+      if (!page.showBefore && page.ms) {
+        var ms = document.createElement('span');
+        ms.className = 'ms';
+        ms.textContent = (page.ms / 1000).toFixed(1) + ' ث';
+        shot.appendChild(ms);
+      }
+      if (page.lowConf) {
+        var fl = document.createElement('span');
+        fl.className = 'flag';
+        fl.textContent = 'ظبّط الأركان';
+        shot.appendChild(fl);
+      }
+
+      shot.addEventListener('click', function () { openViewer(page); });
+      card.appendChild(shot);
+
+      var row = document.createElement('div');
+      row.className = 'row';
+
+      var bBefore = mkBtn(page.showBefore ? 'بعد' : 'قبل', page.showBefore ? 'on' : '');
+      bBefore.addEventListener('click', function (e) {
+        e.stopPropagation();
+        page.showBefore = !page.showBefore;
+        render();
+      });
+
+      var bCrop = mkBtn('الأركان', page.lowConf ? 'warn' : '');
+      bCrop.addEventListener('click', function (e) { e.stopPropagation(); openAdjust(page); });
+
+      var bSave = mkBtn('حفظ', '');
+      bSave.addEventListener('click', function (e) {
+        e.stopPropagation();
+        download(page.blob, 'scan-' + stamp() + '-' + (idx + 1) + '.jpg');
+      });
+
+      var bDel = mkBtn('مسح', '');
+      bDel.addEventListener('click', function (e) {
+        e.stopPropagation();
+        URL.revokeObjectURL(page.url);
+        state.pages = state.pages.filter(function (p) { return p.id !== page.id; });
+        render();
+      });
+
+      [bBefore, bCrop, bSave, bDel].forEach(function (b) { row.appendChild(b); });
+      card.appendChild(row);
+      list.appendChild(card);
+    });
+
+    document.body.classList.toggle('has-pages', state.pages.length > 0);
+    $('#emptyState').hidden = state.pages.length > 0;
+    $('#clearAll').hidden = state.pages.length === 0;
+    $('#pdfBar').hidden = state.pages.length === 0;
+    $('#pdfLabel').textContent = 'تصدير PDF' + (state.pages.length ? ' · ' + state.pages.length + ' صفحة' : '');
+  }
+
+  function mkBtn(label, cls) {
+    var b = document.createElement('button');
+    b.textContent = label;
+    if (cls) b.className = cls;
+    return b;
+  }
+
+  /* ---------------- viewer ---------------- */
+
+  var vp = { page: null, x: 50 };
+
+  function openViewer(page) {
+    vp.page = page;
+    var i = state.pages.indexOf(page);
+    $('#vTitle').textContent = 'صفحة ' + (i + 1);
+    var after = $('#vAfter'), before = $('#vBefore');
+    $('#cmp').style.aspectRatio = page.w + ' / ' + page.h;
+    after.src = page.url;
+    before.src = page.beforeUrl || page.originalUrl || page.url;
+    setSplit(50);
+    $('#viewer').hidden = false;
+  }
+
+  function setSplit(pct) {
+    vp.x = Math.max(0, Math.min(100, pct));
+    $('#vBefore').style.clipPath = 'inset(0 0 0 ' + vp.x + '%)';
+    $('#cmpLine').style.left = vp.x + '%';
+  }
+
+  function initViewer() {
+    var body = $('#vBody');
+    var dragging = false;
+    function move(ev) {
+      if (!dragging) return;
+      var r = $('#cmp').getBoundingClientRect();
+      var t = ev.touches ? ev.touches[0] : ev;
+      setSplit((t.clientX - r.left) / r.width * 100);
+      ev.preventDefault();
+    }
+    body.addEventListener('pointerdown', function (ev) {
+      if (!vp.page) return;
+      dragging = true;
+      move(ev);
+    });
+    body.addEventListener('pointermove', move);
+    body.addEventListener('pointerup', function () { dragging = false; });
+    body.addEventListener('pointercancel', function () { dragging = false; });
+
+    $('#vClose').addEventListener('click', function () {
+      $('#viewer').hidden = true;
+      vp.page = null;
+    });
+    $('#vSave').addEventListener('click', function () {
+      if (!vp.page) return;
+      download(vp.page.blob, 'scan-' + stamp() + '.jpg');
+    });
+    $('#vDel').addEventListener('click', function () {
+      if (!vp.page) return;
+      var page = vp.page;
+      URL.revokeObjectURL(page.url);
+      state.pages = state.pages.filter(function (p) { return p.id !== page.id; });
+      $('#viewer').hidden = true;
+      vp.page = null;
+      render();
+    });
+    $('#vCrop').addEventListener('click', function () {
+      if (!vp.page) return;
+      var page = vp.page;
+      $('#viewer').hidden = true;
+      openAdjust(page);
+    });
+  }
+
+  /* ---------------- corner adjuster ---------------- */
+
+  var adj = { page: null, quad: null, W: 0, H: 0, drag: -1, img: null, busy: false };
+
+  function openAdjust(page) {
+    if (!page) return;
+    adj.page = page;
+    $('#adjust').hidden = false;
+    $('#adjTitle').textContent = 'ظبطي الأركان';
+    decode(page.file).then(function (bmp) {
+      adj.img = bmp;
+      adj.W = bmp.width; adj.H = bmp.height;
+      var cv = $('#adjCanvas');
+      cv.width = adj.W; cv.height = adj.H;
+      adj.quad = page.quad
+        ? page.quad.map(function (p) { return [p[0], p[1]]; })
+        : [[adj.W * 0.06, adj.H * 0.06], [adj.W * 0.94, adj.H * 0.06], [adj.W * 0.94, adj.H * 0.94], [adj.W * 0.06, adj.H * 0.94]];
+      fitAdjust();
+      drawAdjust();
+    }).catch(function () { toast('مش عرفت أفتح الصورة'); });
+  }
+
+  function fitAdjust() {
+    var wrap = $('#adjWrap');
+    var availW = wrap.clientWidth - 12;
+    var availH = wrap.clientHeight - 12;
+    var s = Math.min(availW / adj.W, availH / adj.H);
+    var st = $('#adjStage');
+    st.style.width = Math.round(adj.W * s) + 'px';
+    st.style.height = Math.round(adj.H * s) + 'px';
+  }
+
+  function drawAdjust() {
+    var cv = $('#adjCanvas');
+    var ctx = cv.getContext('2d');
+    ctx.drawImage(adj.img, 0, 0, adj.W, adj.H);
+    var q = adj.quad;
+    if (!q) return;
+    var lw = Math.max(2, adj.W / 340);
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, adj.W, adj.H);
+    ctx.moveTo(q[0][0], q[0][1]);
+    for (var i = 1; i < 4; i++) ctx.lineTo(q[i][0], q[i][1]);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(8,10,14,.5)';
+    ctx.fill('evenodd');
+    ctx.restore();
+
+    ctx.beginPath();
+    ctx.moveTo(q[0][0], q[0][1]);
+    for (var j = 1; j < 4; j++) ctx.lineTo(q[j][0], q[j][1]);
+    ctx.closePath();
+    ctx.lineWidth = lw;
+    ctx.strokeStyle = '#39d98a';
+    ctx.stroke();
+
+    var r = Math.max(16, adj.W / 24);
+    for (var k = 0; k < 4; k++) {
+      ctx.beginPath();
+      ctx.arc(q[k][0], q[k][1], r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(57,217,138,.25)';
+      ctx.fill();
+      ctx.lineWidth = lw * 1.2;
+      ctx.strokeStyle = '#39d98a';
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(q[k][0], q[k][1], r * 0.4, 0, Math.PI * 2);
+      ctx.fillStyle = '#fff';
+      ctx.fill();
+    }
+  }
+
+  function adjPoint(ev) {
+    var cv = $('#adjCanvas');
+    var r = cv.getBoundingClientRect();
+    var t = ev.touches ? ev.touches[0] : ev;
+    return {
+      x: (t.clientX - r.left) * (adj.W / r.width),
+      y: (t.clientY - r.top) * (adj.H / r.height)
+    };
+  }
+
+  function adjHit(p) {
+    var best = -1, bd = Infinity, tol = adj.W / 12;
+    for (var i = 0; i < 4; i++) {
+      var d = Math.hypot(adj.quad[i][0] - p.x, adj.quad[i][1] - p.y);
+      if (d < bd) { bd = d; best = i; }
+    }
+    return bd <= tol ? best : -1;
+  }
+
+  function initAdjust() {
+    var cv = $('#adjCanvas');
+    cv.addEventListener('pointerdown', function (ev) {
+      if (!adj.quad) return;
+      var i = adjHit(adjPoint(ev));
+      if (i < 0) return;
+      adj.drag = i;
+      try { cv.setPointerCapture(ev.pointerId); } catch (e) {}
+      ev.preventDefault();
+    });
+    cv.addEventListener('pointermove', function (ev) {
+      if (adj.drag < 0) return;
+      var p = adjPoint(ev);
+      p.x = Math.max(0, Math.min(adj.W, p.x));
+      p.y = Math.max(0, Math.min(adj.H, p.y));
+      adj.quad[adj.drag] = [p.x, p.y];
+      drawAdjust();
+      ev.preventDefault();
+    });
+    function up() { adj.drag = -1; }
+    cv.addEventListener('pointerup', up);
+    cv.addEventListener('pointercancel', up);
+    $('#adjCancel').addEventListener('click', function () {
+      $('#adjust').hidden = true;
+      adj.page = null;
+    });
+    $('#adjDone').addEventListener('click', applyAdjust);
+  }
+
+  function applyAdjust() {
+    var page = adj.page;
+    if (!page || !adj.quad || adj.busy) return;
+    adj.busy = true;
+    var quad = adj.quad.map(function (p) { return [p[0], p[1]]; });
+    $('#queue').hidden = false;
+    $('#queueText').textContent = 'بيظبط الأركان…';
+
+    decode(page.file)
+      .then(function (bmp) { return proc('warp', bmp, { mode: page.userMode || state.mode }, quad); })
+      .then(function (res) {
+        return Promise.all(res.pages.map(function (p) {
+          return rgbaToBlob(p).then(function (o) {
+            return { data: p.data, blob: o.blob, w: p.w, h: p.h };
+          });
+        })).then(function (made) {
+          var i = state.pages.indexOf(page);
+          URL.revokeObjectURL(page.url);
+          var first = made[0];
+          page.url = URL.createObjectURL(first.blob);
+          page.blob = first.blob;
+          page.w = first.w; page.h = first.h;
+          page.quad = quad;
+          page.ms = res.ms;
+          page.lowConf = false;
+          page.showBefore = false;
+          // a spread re-cropped by hand can produce two pages: keep the second one too
+          var extra = made.slice(1).map(function (m) {
+            return {
+              id: 'p' + (++state.seq), w: m.w, h: m.h, blob: m.blob,
+              url: URL.createObjectURL(m.blob), ms: res.ms, mode: 'book',
+              file: page.file, quad: quad, lowConf: false
+            };
+          });
+          state.pages = state.pages.slice(0, i + 1).concat(extra, state.pages.slice(i + 1));
+          adj.busy = false;
+          $('#adjust').hidden = true;
+          adj.page = null;
+          $('#queue').hidden = true;
+          render();
+          toast('اتظبطت في ' + (res.ms / 1000).toFixed(1) + ' ث');
+        });
+      })
+      .catch(function (err) {
+        console.error(err);
+        adj.busy = false;
+        $('#queue').hidden = true;
+        toast('مش عرفت أظبط الأركان — جرّبي تاني');
+      });
+  }
+
+  /* ---------------- PDF ---------------- */
+
+  function exportPdf() {
+    if (!state.pages.length) return;
+    var btn = $('#pdfBtn');
+    btn.disabled = true;
+    var label = $('#pdfLabel');
+    label.textContent = 'بيجهّز الـ PDF…';
+
+    var reads = state.pages.map(function (p) {
+      return new Promise(function (resolve, reject) {
+        var fr = new FileReader();
+        fr.onload = function () {
+          resolve({ bytes: new Uint8Array(fr.result), w: p.w, h: p.h });
+        };
+        fr.onerror = reject;
+        fr.readAsArrayBuffer(p.blob);
+      });
+    });
+
+    Promise.all(reads).then(function (imgs) {
+      var blob = PDFBuilder.build(imgs, { margin: 18 });
+      download(blob, 'scan-' + stamp() + '.pdf');
+      btn.disabled = false;
+      render();
+      toast('الـ PDF جاهز (' + state.pages.length + ' صفحة)');
+    }).catch(function (err) {
+      console.error(err);
+      btn.disabled = false;
+      render();
+      toast('مش عرفت أعمل الـ PDF');
+    });
+  }
+
+  /* ---------------- boot ---------------- */
+
+  function init() {
+    $('#camBtn').addEventListener('click', function () { $('#camInput').click(); });
+    $('#galBtn').addEventListener('click', function () { $('#galInput').click(); });
+    $('#camInput').addEventListener('change', function (e) {
+      addFiles(e.target.files);
+      e.target.value = '';
+    });
+    $('#galInput').addEventListener('change', function (e) {
+      addFiles(e.target.files);
+      e.target.value = '';
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll('.chip'), function (chip) {
+      chip.addEventListener('click', function () {
+        Array.prototype.forEach.call(document.querySelectorAll('.chip'), function (c) {
+          c.classList.remove('is-active');
+        });
+        chip.classList.add('is-active');
+        state.mode = chip.getAttribute('data-mode');
+      });
+    });
+
+    $('#clearAll').addEventListener('click', function () {
+      state.pages.forEach(function (p) { URL.revokeObjectURL(p.url); });
+      state.pages = [];
+      render();
+    });
+
+    $('#pdfBtn').addEventListener('click', exportPdf);
+
+    initViewer();
+    initAdjust();
+    render();
+
+    if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+</script>
 </body>
 </html>
