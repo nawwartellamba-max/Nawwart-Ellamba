@@ -6,50 +6,47 @@
   U.l.push({
     id: 'p1-3-1',
     t: { ar: 'الخلايا والحياة', en: 'Cells and Life' },
-    sim: 'cellCompare',
+    sim: 'cellCompare', simAt: 2,
     sec: [
       {
         h: { ar: 'الخلية وحدة بناء الكائن الحي ووظيفته', en: 'The cell is the unit of structure and function' },
-        p: [
+        ul: [
           { ar: 'سبق أن استنتجنا في الوحدة الأولى أن الذرة وحدة بناء وتركيب جميع المواد، وفي الكائنات الحية تكون الخلية هي وحدة البناء والوظيفة: الكائن الحي يتكون من عدة أجهزة، ويتكون كل جهاز من عدة أعضاء، ويتكون كل عضو من عدة أنسجة، وتتكون الأنسجة بدورها من عدة خلايا تقوم بمجموعة من العمليات الحيوية المختلفة كالتغذية والنمو والتنفس.', en: 'In Unit 1 we concluded that the atom is the building unit of all matter. In living organisms the cell is the unit of structure and function: an organism is made of several systems, each system of several organs, each organ of several tissues, and tissues are made of cells that carry out the vital processes such as nutrition, growth and respiration.' }
-        ]
+        ],
       },
       {
         h: { ar: 'تصنيف الكائنات الحية حسب نوع الخلية', en: 'Classifying organisms by cell type' },
-        p: [
-          { ar: 'تُرتب الكائنات الحية في مجموعات حسب أوجه التشابه والاختلاف بينها لسهولة دراستها والتعرف عليها، وهو ما يُعرف بالتصنيف. وتُصنف الكائنات الحية حسب نوع الخلية إلى أوليات النواة وحقيقيات النواة، وتُقسم حقيقيات النواة إلى كائنات وحيدة الخلية وكائنات عديدة الخلايا.', en: 'Living organisms are arranged in groups by their similarities and differences to make them easier to study, which is called classification. By cell type they are classified into prokaryotes and eukaryotes, and eukaryotes are divided into single-celled and multicelled organisms.' }
-        ],
         ul: [
+          { ar: 'تُرتب الكائنات الحية في مجموعات حسب أوجه التشابه والاختلاف بينها لسهولة دراستها والتعرف عليها، وهو ما يُعرف بالتصنيف.', en: 'Living organisms are arranged in groups by their similarities and differences to make them easier to study, which is called classification.' },
+          { ar: 'وتُصنف الكائنات الحية حسب نوع الخلية إلى أوليات النواة وحقيقيات النواة، وتُقسم حقيقيات النواة إلى كائنات وحيدة الخلية وكائنات عديدة الخلايا.', en: 'By cell type they are classified into prokaryotes and eukaryotes, and eukaryotes are divided into single-celled and multicelled organisms.' },
           { ar: 'أوليات النواة: كائنات حية جميعها وحيدة الخلية بسيطة التركيب صغيرة الحجم جدًا، توجد مادتها الوراثية في السيتوبلازم غير محاطة بغشاء نووي، مثل البكتيريا.', en: 'Prokaryotes: all single-celled, simply built and very small; their genetic material lies in the cytoplasm without a nuclear membrane, such as bacteria.' },
           { ar: 'حقيقيات النواة: كائنات حية قد تكون وحيدة الخلية أو عديدة الخلايا، أكثر تعقيدًا ومنها كبير الحجم يُرى بالعين المجردة ومنها صغير جدًا يُرى بالمجهر، وتحتوي على نواة حقيقية تحاط مادتها الوراثية بغشاء نووي يفصلها عن السيتوبلازم.', en: 'Eukaryotes: single-celled or multicelled, more complex, some large enough to see and some visible only with a microscope; they have a true nucleus whose genetic material is enclosed by a nuclear membrane separating it from the cytoplasm.' },
           { ar: 'كائنات وحيدة الخلية: يتكون جسمها من خلية واحدة غير متخصصة تقوم بجميع العمليات الحيوية اللازمة لاستمرار الحياة، وهي مجهرية تُرى بالميكروسكوب الضوئي، وقد تكون من أوليات النواة كالبكتيريا أو من حقيقيات النواة كاليوجلينا والبروتوزوا كالأميبا والبراميسيوم.', en: 'Single-celled organisms: one unspecialised cell carries out all the vital processes; they are microscopic, seen with a light microscope, and may be prokaryotes such as bacteria or eukaryotes such as Euglena and protozoa like Amoeba and Paramecium.' },
           { ar: 'كائنات عديدة الخلايا: يتكون جسمها من العديد من الخلايا التي تتميز وتتخصص في عملها بحيث يؤدي كل منها عمليات حيوية محددة، وهي كبيرة الحجم نسبيًا تُرى بالعين المجردة وجميعها من حقيقيات النواة مثل النباتات والحيوانات.', en: 'Multicelled organisms: many cells become specialised, each carrying out particular vital processes; they are relatively large and all are eukaryotes, such as plants and animals.' }
-        ]
+        ],
       },
       {
         h: { ar: 'مقارنة بين الخلية الحيوانية والنباتية والبكتيرية', en: 'Animal, plant and bacterial cells compared' },
-        p: [
-          { ar: 'الخلية الحيوانية والخلية النباتية من حقيقيات النواة، أما الخلية البكتيرية فمن أوليات النواة. وتختلف الخلايا في التراكيب والعضيات الموجودة فيها، واختلاف التركيب يرتبط باختلاف الوظيفة.', en: 'Animal and plant cells are eukaryotes, while a bacterial cell is a prokaryote. Cells differ in their structures and organelles, and the difference in structure goes with a difference in function.' }
-        ],
         ul: [
+          { ar: 'الخلية الحيوانية والخلية النباتية من حقيقيات النواة، أما الخلية البكتيرية فمن أوليات النواة.', en: 'Animal and plant cells are eukaryotes, while a bacterial cell is a prokaryote.' },
+          { ar: 'وتختلف الخلايا في التراكيب والعضيات الموجودة فيها، واختلاف التركيب يرتبط باختلاف الوظيفة.', en: 'Cells differ in their structures and organelles, and the difference in structure goes with a difference in function.' },
           { ar: 'التراكيب المشتركة بين الخلايا الثلاث: الغشاء البلازمي (غشاء الخلية) والسيتوبلازم والريبوسومات.', en: 'Structures common to all three cells: the plasma membrane, the cytoplasm and the ribosomes.' },
           { ar: 'الجدار الخلوي يوجد في الخلية النباتية والخلية البكتيرية، ولا يوجد في الخلية الحيوانية.', en: 'The cell wall is found in plant and bacterial cells, not in animal cells.' },
           { ar: 'النواة الحقيقية والغشاء النووي يوجدان في الخلية الحيوانية والنباتية، ولا توجد نواة حقيقية في الخلية البكتيرية.', en: 'A true nucleus with a nuclear membrane is found in animal and plant cells; a bacterial cell has no true nucleus.' },
           { ar: 'الميتوكوندريا والشبكة الإندوبلازمية وجهاز جولجي توجد في الخلية الحيوانية والنباتية.', en: 'Mitochondria, endoplasmic reticulum and Golgi apparatus are found in animal and plant cells.' },
           { ar: 'البلاستيدات الخضراء توجد في الخلية النباتية، والجسم المركزي (السنتروسوم) يوجد في الخلية الحيوانية.', en: 'Chloroplasts are found in plant cells, and the centriole (centrosome) in animal cells.' }
-        ]
+        ],
       },
       {
         h: { ar: 'الخلايا الجذعية', en: 'Stem cells' },
-        p: [
-          { ar: 'كما يتحول طين الصلصال في قرية الفخار بمدينة الفسطاط إلى أشكال عديدة من الفخار متعددة الاستخدامات، فإن هناك نوعًا من الخلايا يُعرف بالخلايا الجذعية يمكنها التحول إلى أنواع عديدة من الخلايا في أجسام الحيوانات الراقية والإنسان.', en: 'Just as clay in the pottery village of Fustat is turned into many different pottery forms, stem cells can turn into many kinds of cells in the bodies of higher animals and humans.' }
-        ],
         ul: [
+          { ar: 'كما يتحول طين الصلصال في قرية الفخار بمدينة الفسطاط إلى أشكال عديدة من الفخار متعددة الاستخدامات،', en: 'Just as clay in the pottery village of Fustat is turned into many different pottery forms, stem cells can turn into many kinds of cells in the bodies of higher animals and' },
+          { ar: 'فإن هناك نوعًا من الخلايا يُعرف بالخلايا الجذعية يمكنها التحول إلى أنواع عديدة من الخلايا في أجسام الحيوانات الراقية والإنسان.', en: 'humans.' },
           { ar: 'من خصائص الخلايا الجذعية: قدرتها على تجديد نفسها من خلال الانقسام وإنتاج المزيد من الخلايا الجذعية.', en: 'Stem cells can renew themselves by division and produce more stem cells.' },
           { ar: 'ومن خصائصها: قدرتها على التمايز إلى أنواع متخصصة من الخلايا الموجودة في الجسم، كالخلايا المعوية وخلايا الكبد والخلايا العضلية.', en: 'They can differentiate into specialised cell types in the body, such as intestinal cells, liver cells and muscle cells.' },
           { ar: 'الخلايا الجذعية خلايا غير متمايزة لها القدرة على التحول والتمايز إلى جميع خلايا الجسم المتمايزة التي تؤدي كل منها وظيفة متخصصة.', en: 'Stem cells are undifferentiated cells able to turn into all the differentiated cells of the body, each with its own specialised function.' },
           { ar: 'يأمل الباحثون أن تساعد دراسات الخلايا الجذعية على زيادة فهم كيفية حدوث المرض، وإنتاج خلايا سليمة تحل محل الخلايا المصابة بالأمراض، واختبار الأدوية الجديدة قبل استخدامها لمعرفة مدى سلامتها وفاعليتها.', en: 'Researchers hope stem cell studies will help understand how disease happens, produce healthy cells to replace diseased ones, and test new drugs for safety and effectiveness before use.' }
-        ]
+        ],
       }
     ],
     vocab: [['cell', 'خلية'], ['tissue', 'نسيج'], ['organ', 'عضو'], ['system', 'جهاز'], ['prokaryotes', 'أوليات النواة'], ['eukaryotes', 'حقيقيات النواة'], ['nucleus', 'النواة'], ['cytoplasm', 'السيتوبلازم'], ['cell membrane', 'الغشاء البلازمي'], ['cell wall', 'الجدار الخلوي'], ['stem cells', 'الخلايا الجذعية'], ['differentiation', 'التمايز']],
@@ -68,65 +65,63 @@
   U.l.push({
     id: 'p1-3-2',
     t: { ar: 'الصفات العامة للكائنات الحية', en: 'General Characteristics of Living Organisms' },
-    sim: 'photoResp',
+    sim: 'photoResp', simAt: 1,
     sec: [
       {
         h: { ar: 'ما الذي يجعل الكائن حيًّا؟', en: 'What makes something living?' },
-        p: [
-          { ar: 'ما الذي يجعلك تصف الكرة بأنها مادة غير حية والأرنب بأنه كائن حي، بالرغم من أن كلاهما يتحرك؟ تشترك جميع الكائنات الحية في صفات عامة تميزها عن المواد غير الحية، ومنها: التغذية، والتنفس، والنقل، والإخراج، والحركة، والنمو، والتكاثر، والإحساس، والتكيف.', en: 'Why do you call a ball non-living and a rabbit living, although both move? All living organisms share general characteristics that distinguish them from non-living matter: nutrition, respiration, transport, excretion, movement, growth, reproduction, response and adaptation.' }
-        ]
+        ul: [
+          { ar: 'ما الذي يجعلك تصف الكرة بأنها مادة غير حية والأرنب بأنه كائن حي، بالرغم من أن كلاهما يتحرك؟', en: 'Why do you call a ball non-living and a rabbit living, although both move? All living organisms share general characteristics that distinguish them from non-living matter: nutrition,' },
+          { ar: 'تشترك جميع الكائنات الحية في صفات عامة تميزها عن المواد غير الحية، ومنها: التغذية، والتنفس، والنقل، والإخراج، والحركة، والنمو، والتكاثر، والإحساس، والتكيف.', en: 'respiration, transport, excretion, movement, growth, reproduction, response and adaptation.' }
+        ],
       },
       {
         h: { ar: 'التغذية', en: 'Nutrition' },
-        p: [
-          { ar: 'تحصل الكائنات الحية على غذائها بطرق مختلفة: فقد تكون ذاتية التغذية تصنع غذاءها بنفسها فتُسمى الكائنات المنتجة، أو غير ذاتية التغذية تعتمد على غيرها من الكائنات المنتجة بصورة مباشرة أو غير مباشرة فتُسمى الكائنات المستهلكة.', en: 'Living organisms obtain food in different ways: autotrophs make their own food and are called producers, while heterotrophs depend directly or indirectly on producers and are called consumers.' }
-        ],
         ul: [
+          { ar: 'تحصل الكائنات الحية على غذائها بطرق مختلفة: فقد تكون ذاتية التغذية تصنع غذاءها بنفسها فتُسمى الكائنات المنتجة،', en: 'Living organisms obtain food in different ways: autotrophs make their own food and are called producers, while heterotrophs depend directly or indirectly on producers and are called' },
+          { ar: 'أو غير ذاتية التغذية تعتمد على غيرها من الكائنات المنتجة بصورة مباشرة أو غير مباشرة فتُسمى الكائنات المستهلكة.', en: 'consumers.' },
           { ar: 'البكتيريا بصفتها من أوليات النواة بعضها ذاتية التغذية والبعض الآخر غير ذاتية التغذية.', en: 'Bacteria, being prokaryotes, include both autotrophic and heterotrophic kinds.' },
           { ar: 'حقيقيات النواة كالإنسان والحيوانات تعتمد على غيرها من الكائنات المنتجة بصورة مباشرة أو غير مباشرة، فتُوصف بأنها كائنات غير ذاتية (مستهلكة).', en: 'Eukaryotes such as humans and animals depend on producers directly or indirectly, so they are heterotrophs (consumers).' },
           { ar: 'الطحالب الخضراء والنباتات تصنع غذاءها بنفسها في عملية البناء الضوئي التي تتم في البلاستيدات الخضراء التي تحتوي على مادة الكلوروفيل، لذا تُوصف بأنها كائنات ذاتية التغذية (منتجة).', en: 'Green algae and plants make their own food by photosynthesis in chloroplasts containing chlorophyll, so they are autotrophs (producers).' },
           { ar: 'معادلة البناء الضوئي: ثاني أكسيد الكربون + ماء ← جلوكوز + أكسجين، في وجود الكلوروفيل وطاقة ضوئية. وفيه تتحول الطاقة الضوئية إلى طاقة كيميائية مختزنة في مادة الجلوكوز.', en: 'Photosynthesis: carbon dioxide + water → glucose + oxygen, in the presence of chlorophyll and light. Light energy is converted into chemical energy stored in glucose.' },
           { ar: 'التغذية من صفات الكائنات الحية التي تحصل فيها على الغذاء الذي يمثل المصدر الرئيسي للطاقة وإنتاج مواد تستخدمها في بناء جسمها.', en: 'Nutrition gives the organism the food that is the main source of energy and the material it uses to build its body.' }
-        ]
+        ],
       },
       {
         h: { ar: 'التنفس', en: 'Respiration' },
-        p: [
-          { ar: 'تحصل الكائنات وحيدة الخلية، سواء كانت من أوليات النواة أو حقيقيات النواة، على غاز الأكسجين مباشرة من الوسط المحيط ويخرج غاز ثاني أكسيد الكربون أثناء عملية تبادل الغازات، بينما تختلف طرق الحصول على الأكسجين في الكائنات عديدة الخلايا.', en: 'Single-celled organisms, prokaryote or eukaryote, take oxygen directly from the surrounding medium and release carbon dioxide in gas exchange, while multicelled organisms obtain oxygen in different ways.' }
-        ],
         ul: [
+          { ar: 'تحصل الكائنات وحيدة الخلية، سواء كانت من أوليات النواة أو حقيقيات النواة، على غاز الأكسجين مباشرة من الوسط المحيط ويخرج غاز ثاني أكسيد الكربون أثناء عملية تبادل الغازات،', en: 'Single-celled organisms, prokaryote or eukaryote, take oxygen directly from the surrounding medium and release carbon dioxide in gas exchange, while multicelled organisms obtain oxygen in' },
+          { ar: 'بينما تختلف طرق الحصول على الأكسجين في الكائنات عديدة الخلايا.', en: 'different ways.' },
           { ar: 'الإنسان: يتنفس بالرئتين ويحصل على الأكسجين من الهواء الجوي.', en: 'Humans breathe with the lungs and take oxygen from the air.' },
           { ar: 'الأسماك: تتنفس بالخياشيم وتحصل على الأكسجين الذائب في الماء.', en: 'Fish breathe with gills and take oxygen dissolved in water.' },
           { ar: 'الحشرات: تتنفس عن طريق القصيبات الهوائية وتحصل على الأكسجين من الهواء.', en: 'Insects breathe through air tubes (tracheae) and take oxygen from the air.' },
           { ar: 'البرمائيات مثل الضفادع البالغة تتنفس عن طريق الرئتين والجلد.', en: 'Amphibians such as adult frogs breathe through the lungs and the skin.' },
           { ar: 'النباتات لا تمتلك جهازًا تنفسيًا متخصصًا، ولكنها تحصل على غاز الأكسجين اللازم لتنفسها من الهواء الجوي من خلال فتحات طبيعية في الأوراق تسمى الثغور.', en: 'Plants have no specialised respiratory system; they take oxygen from the air through natural openings in the leaves called stomata.' },
           { ar: 'التنفس الخلوي: عملية حيوية تحدث في الميتوكوندريا الموجودة بخلايا حقيقيات النواة، يتم فيها هدم المواد الغذائية العضوية خاصة الجلوكوز في وجود غاز الأكسجين لتحرير الطاقة اللازمة للقيام بجميع الأنشطة الحيوية، وتحدث هذه العملية ليلًا ونهارًا.', en: 'Cellular respiration takes place in the mitochondria of eukaryotic cells: organic food, especially glucose, is broken down in the presence of oxygen to release the energy needed for all vital activities. It happens day and night.' }
-        ]
+        ],
       },
       {
         h: { ar: 'النقل والإخراج', en: 'Transport and excretion' },
-        p: [
-          { ar: 'تمتلك الكائنات حقيقيات النواة كالإنسان جهاز نقل متخصص يقوم بنقل الغذاء المهضوم والأكسجين المستخلص من الهواء الجوي عبر الدم ومنه إلى القلب ليصل إلى جميع خلايا الجسم ثم يعود مرة أخرى إلى القلب في دورة، وتوصف هذه العملية بالدوران.', en: 'Eukaryotes such as humans have a specialised transport system: blood carries digested food and oxygen from the air to the heart and then to all the body cells, and returns to the heart in a cycle called circulation.' },
-          { ar: 'وعملية الدوران في الإنسان يقابلها عملية النقل في النبات: نسيج الخشب ينقل الماء والأملاح المعدنية من الجذور إلى باقي أجزاء النبات حتى وصولها إلى الأوراق، ونسيج اللحاء ينقل الغذاء من الأوراق إلى باقي أجزاء النبات.', en: 'Plant transport matches circulation in humans: xylem carries water and mineral salts from the roots up to the leaves, and phloem carries food from the leaves to the rest of the plant.' }
-        ],
         ul: [
+          { ar: 'تمتلك الكائنات حقيقيات النواة كالإنسان جهاز نقل متخصص يقوم بنقل الغذاء المهضوم والأكسجين المستخلص من الهواء الجوي عبر الدم ومنه إلى القلب ليصل إلى جميع خلايا الجسم ثم يعود مرة أخرى إلى القلب في دورة،', en: 'Eukaryotes such as humans have a specialised transport system: blood carries digested food and oxygen from the air to the heart and then to all the body cells, and returns to the heart in a' },
+          { ar: 'وتوصف هذه العملية بالدوران.', en: 'cycle called circulation.' },
+          { ar: 'وعملية الدوران في الإنسان يقابلها عملية النقل في النبات: نسيج الخشب ينقل الماء والأملاح المعدنية من الجذور إلى باقي أجزاء النبات حتى وصولها إلى الأوراق،', en: 'Plant transport matches circulation in humans: xylem carries water and mineral salts from the roots up to the leaves, and phloem carries food from the leaves to the rest of the' },
+          { ar: 'ونسيج اللحاء ينقل الغذاء من الأوراق إلى باقي أجزاء النبات.', en: 'plant.' },
           { ar: 'في الإنسان يتم التخلص من الماء وغاز ثاني أكسيد الكربون عن طريق الرئتين مع هواء الزفير.', en: 'In humans, water and carbon dioxide leave through the lungs in exhaled air.' },
           { ar: 'ويتم التخلص من الماء والأملاح الزائدة واليوريا عن طريق الكليتين في صورة بول، أو عن طريق الغدد العرقية بالجلد في صورة عرق.', en: 'Excess water, salts and urea leave through the kidneys as urine, or through the sweat glands in the skin as sweat.' },
           { ar: 'ويتم التخلص من الماء الزائد وغاز ثاني أكسيد الكربون في النبات عن طريق الثغور التي يتحكم في فتحها وإغلاقها خلايا متخصصة تُعرف بالخلايا الحارسة.', en: 'In plants, excess water and carbon dioxide leave through the stomata, opened and closed by specialised guard cells.' },
           { ar: 'يُستخدم جهاز الغسيل الكلوي للمصابين بالفشل الكلوي، حيث يقوم بدور الكلى في تنقية الدم من السموم عند توقفها عن أداء وظيفتها.', en: 'A dialysis machine is used by patients with kidney failure: it does the kidneys\' job of cleaning the blood of toxins when they stop working.' }
-        ]
+        ],
       },
       {
         h: { ar: 'الحركة', en: 'Movement' },
-        p: [
-          { ar: 'الحركة عملية تمكن الكائن الحي من الانتقال من مكان إلى آخر، والمسؤول عنها في الإنسان الجهاز الحركي (الجهاز العضلي الهيكلي). وحركة النباتات لا تكون انتقالية كالحركة في الحيوانات، ولكنها حركة محدودة تظهر في عدة صور.', en: 'Movement lets an organism go from place to place; in humans the locomotor system (musculoskeletal system) is responsible. Plant movement is not travelling as in animals but a limited movement in several forms.' }
-        ],
         ul: [
+          { ar: 'الحركة عملية تمكن الكائن الحي من الانتقال من مكان إلى آخر، والمسؤول عنها في الإنسان الجهاز الحركي (الجهاز العضلي الهيكلي).', en: 'Movement lets an organism go from place to place; in humans the locomotor system (musculoskeletal system) is responsible.' },
+          { ar: 'وحركة النباتات لا تكون انتقالية كالحركة في الحيوانات، ولكنها حركة محدودة تظهر في عدة صور.', en: 'Plant movement is not travelling as in animals but a limited movement in several forms.' },
           { ar: 'تفتح أزهار نبات الجازانيا نهارًا وغلقها ليلًا.', en: 'Gazania flowers open in the day and close at night.' },
           { ar: 'تدلي وريقات نبات المستحية عند اللمس.', en: 'The leaflets of the sensitive plant droop when touched.' },
           { ar: 'حركة أزهار نبات دوار الشمس مع اتجاه الشمس عند شروقها وغروبها.', en: 'Sunflower flowers follow the sun at sunrise and sunset.' },
           { ar: 'وسائل الحركة في الكائنات وحيدة الخلية: الأميبا تتحرك بالأقدام الكاذبة، واليوجلينا بالسوط، والبراميسيوم بالأهداب.', en: 'Single-celled movement: Amoeba uses pseudopodia, Euglena a flagellum, and Paramecium cilia.' }
-        ]
+        ],
       }
     ],
     vocab: [['nutrition', 'التغذية'], ['photosynthesis', 'البناء الضوئي'], ['chlorophyll', 'الكلوروفيل'], ['respiration', 'التنفس'], ['cellular respiration', 'التنفس الخلوي'], ['transport', 'النقل'], ['excretion', 'الإخراج'], ['stomata', 'الثغور'], ['xylem', 'الخشب'], ['phloem', 'اللحاء'], ['pseudopodia', 'الأقدام الكاذبة'], ['cilia', 'الأهداب']],
@@ -193,37 +188,45 @@
   U.l.push({
     id: 'p1-3-3',
     t: { ar: 'الميكروبات', en: 'Microbes' },
-    sim: 'microbePick',
+    sim: 'microbePick', simAt: 2,
     sec: [
       {
         h: { ar: 'ما الميكروبات؟', en: 'What are microbes?' },
-        p: [
-          { ar: 'تنتشر في الأسواق العديد من المنتجات التي تُستخدم في المنازل والأماكن العامة للقضاء على الميكروبات الضارة، لكن ليس كل الميكروبات ضارة. فالميكروبات كائنات حية دقيقة لا تُرى معظمها بالعين المجردة، وتنتشر في كل مكان حولنا وداخل أجسامنا، وقد تكون نافعة أو ضارة.', en: 'Many products sold for homes and public places kill harmful microbes, but not all microbes are harmful. Microbes are tiny living organisms, mostly invisible to the naked eye, spread everywhere around us and inside our bodies, and they may be useful or harmful.' },
+        ul: [
+          { ar: 'تنتشر في الأسواق العديد من المنتجات التي تُستخدم في المنازل والأماكن العامة للقضاء على الميكروبات الضارة، لكن ليس كل الميكروبات ضارة.', en: 'Many products sold for homes and public places kill harmful microbes, but not all microbes are harmful.' },
+          { ar: 'فالميكروبات كائنات حية دقيقة لا تُرى معظمها بالعين المجردة، وتنتشر في كل مكان حولنا وداخل أجسامنا، وقد تكون نافعة أو ضارة.', en: 'Microbes are tiny living organisms, mostly invisible to the naked eye, spread everywhere around us and inside our bodies, and they may be useful or harmful.' },
           { ar: 'تُصنف الميكروبات إلى أوليات النواة مثل البكتيريا، وحقيقيات النواة مثل البروتوزوا والفطريات.', en: 'Microbes are classified into prokaryotes such as bacteria, and eukaryotes such as protozoa and fungi.' }
-        ]
+        ],
       },
       {
         h: { ar: 'بكتيريا نافعة', en: 'Useful bacteria' },
-        p: [
+        ul: [
           { ar: 'يحتاج النبات الأخضر إلى عناصر الكربون والهيدروجين والأكسجين لتكوين الكربوهيدرات في عملية البناء الضوئي، كما يحتاج إلى عنصر النيتروجين لتكوين البروتينات المستخدمة في نمو خلاياه وأنسجته، لكن النباتات لا يمكنها استخدام النيتروجين الموجود في الهواء أو التربة في صورته الغازية، لذا تقوم أنواع من الميكروبات النافعة في التربة بإمداد النبات بالنيتروجين في صورة مركبات يمكن استخدامها مثل البكتيريا العقدية التي تعيش على جذور النباتات البقولية مثل البرسيم والفول والبسلة في تراكيب خاصة تُعرف بالعقد الجذرية.', en: 'Green plants need carbon, hydrogen and oxygen to make carbohydrates in photosynthesis, and nitrogen to make the proteins used to grow their cells and tissues. Plants cannot use nitrogen gas from the air or soil, so useful soil microbes supply nitrogen in usable compounds: root-nodule bacteria live on the roots of legumes such as clover, broad beans and peas in special structures called root nodules.' },
           { ar: 'ويلجأ المزارعون بعد حصاد النباتات البقولية إلى ترك جذورها في التربة حتى تتحلل بواسطة بكتيريا التحلل إلى مركبات نيتروجينية قابلة للذوبان في الماء، وهو ما يزيد من خصوبة التربة ويحافظ على دورة العناصر في الطبيعة.', en: 'After harvesting legumes, farmers leave the roots in the soil so decomposing bacteria break them down into water-soluble nitrogen compounds, which increases soil fertility and keeps the element cycle going in nature.' }
-        ]
+        ],
       },
       {
         h: { ar: 'الزبادي والمخلل', en: 'Yoghurt and pickles' },
-        p: [
-          { ar: 'الزبادي غذاء غني بالبروتين اللازم لبناء الجسم ونمو العضلات وغني بالكالسيوم اللازم لسلامة العظام والأسنان. وفي صناعته يُسخَّن اللبن مع التقليب المستمر حتى تمام الغليان لمدة 25 دقيقة لقتل أي بكتيريا موجودة به، ثم يُترك ليبرد حتى يصبح دافئًا (42°س)، ثم يُضاف نصف كوب زبادي سابق التحضير يحتوي على بكتيريا اللبن الزبادي، ويُصب في عبوات ويُترك في مكان دافئ (35 : 45°س) مناسب لنمو البكتيريا لمدة 4 : 5 ساعات حتى يتم التخمر، ثم تُنقل العبوات إلى الثلاجة.', en: 'Yoghurt is rich in protein for building the body and muscles and in calcium for healthy bones and teeth. To make it, milk is heated with continuous stirring to the boil for 25 minutes to kill any bacteria, left to cool to about 42°C, then half a cup of previously made yoghurt containing yoghurt bacteria is added; it is poured into containers and kept warm (35-45°C) for 4-5 hours to ferment, then moved to the fridge.' },
-          { ar: 'ويحدث في هذا النشاط أن نوعًا من البكتيريا يحول سكر اللاكتوز (سكر اللبن) إلى حمض اللاكتيك الذي يعطي الزبادي مذاقه وقوامه المميزين. وعدم الاحتفاظ بالزبادي في الثلاجة يؤدي إلى استمرار نشاط بكتيريا اللبن الزبادي، وهو ما يؤدي إلى إنتاج المزيد من حمض اللاكتيك الذي يزيد من حموضة الزبادي فيفسد طعمه.', en: 'A kind of bacterium turns lactose (milk sugar) into lactic acid, which gives yoghurt its special taste and texture. Keeping yoghurt out of the fridge lets the bacteria keep working, producing more lactic acid, so the taste spoils.' },
-          { ar: 'وعند صناعة الزيتون المخلل تضيف بعض الأمهات ملعقة من السكر إلى المحلول الملحي لتقليل مرارة الزيتون وتحسين الطعم، والتفسير العلمي أن السكر يعمل كمصدر غذائي للبكتيريا المفيدة التي تقوم بتحويل السكريات إلى حمض اللاكتيك.', en: 'When pickling olives, some cooks add a spoon of sugar to the brine to reduce bitterness and improve taste: the sugar is food for the useful bacteria that turn sugars into lactic acid.' }
-        ]
+        ul: [
+          { ar: 'الزبادي غذاء غني بالبروتين اللازم لبناء الجسم ونمو العضلات وغني بالكالسيوم اللازم لسلامة العظام والأسنان.', en: 'Yoghurt is rich in protein for building the body and muscles and in calcium for healthy bones and teeth.' },
+          { ar: 'وفي صناعته يُسخَّن اللبن مع التقليب المستمر حتى تمام الغليان لمدة 25 دقيقة لقتل أي بكتيريا موجودة به، ثم يُترك ليبرد حتى يصبح دافئًا (42°س)، ثم يُضاف نصف كوب زبادي سابق التحضير يحتوي على بكتيريا اللبن الزبادي،', en: 'To make it, milk is heated with continuous stirring to the boil for 25 minutes to kill any bacteria, left to cool to about 42°C, then half a cup of previously made yoghurt containing' },
+          { ar: 'ويُصب في عبوات ويُترك في مكان دافئ (35 : 45°س) مناسب لنمو البكتيريا لمدة 4 : 5 ساعات حتى يتم التخمر، ثم تُنقل العبوات إلى الثلاجة.', en: 'yoghurt bacteria is added; it is poured into containers and kept warm (35-45°C) for 4-5 hours to ferment, then moved to the fridge.' },
+          { ar: 'ويحدث في هذا النشاط أن نوعًا من البكتيريا يحول سكر اللاكتوز (سكر اللبن) إلى حمض اللاكتيك الذي يعطي الزبادي مذاقه وقوامه المميزين.', en: 'A kind of bacterium turns lactose (milk sugar) into lactic acid, which gives yoghurt its special taste and texture.' },
+          { ar: 'وعدم الاحتفاظ بالزبادي في الثلاجة يؤدي إلى استمرار نشاط بكتيريا اللبن الزبادي، وهو ما يؤدي إلى إنتاج المزيد من حمض اللاكتيك الذي يزيد من حموضة الزبادي فيفسد طعمه.', en: 'Keeping yoghurt out of the fridge lets the bacteria keep working, producing more lactic acid, so the taste spoils.' },
+          { ar: 'وعند صناعة الزيتون المخلل تضيف بعض الأمهات ملعقة من السكر إلى المحلول الملحي لتقليل مرارة الزيتون وتحسين الطعم،', en: 'When pickling olives, some cooks add a spoon of sugar to the brine to reduce bitterness and improve taste: the sugar is food for the useful bacteria that turn sugars into lactic' },
+          { ar: 'والتفسير العلمي أن السكر يعمل كمصدر غذائي للبكتيريا المفيدة التي تقوم بتحويل السكريات إلى حمض اللاكتيك.', en: 'acid.' }
+        ],
       },
       {
         h: { ar: 'فطريات نافعة', en: 'Useful fungi' },
-        p: [
-          { ar: 'الطعم المميز والألوان المتعددة في جبن الريكفورت سببه فطر يُعرف باسم فطر بنسيليوم ريكفورتي. واكتشف العالم الإنجليزي ألكسندر فلمنج في عام 1928م أن فطر بنسيليوم نوتاتم يفرز مادة توقف نمو وتكاثر أحد أنواع البكتيريا، وقد استخلص من هذه المادة المضاد الحيوي المعروف باسم البنسيلين المستخدم في مقاومة البكتيريا المسببة لبعض الأمراض مثل الدفتريا والتهاب اللوزتين.', en: 'The special taste and colours of Roquefort cheese come from a fungus called Penicillium roqueforti. In 1928 the English scientist Alexander Fleming found that Penicillium notatum releases a substance that stops the growth and reproduction of a kind of bacteria; from it he extracted the antibiotic penicillin, used against bacteria that cause diseases such as diphtheria and tonsillitis.' },
-          { ar: 'وفلمنج عالم اسكتلندي ترجع شهرته إلى اكتشاف البنسيلين الذي يُعد أول مضاد حيوي فعال، وذلك عندما لاحظ تكون فطر أخضر اللون على أحد مزارع البكتيريا في معمله عند تعرضها للهواء، أدى إلى قتل البكتيريا المحيطة بالفطر، وقد حصل على جائزة نوبل في الطب عام 1945م تقديرًا له على هذا الاكتشاف.', en: 'Fleming was a Scottish scientist famous for discovering penicillin, the first effective antibiotic, after noticing a green fungus growing on a bacterial culture in his lab when it was exposed to air, killing the bacteria around it. He received the Nobel Prize in Medicine in 1945 for this discovery.' },
+        ul: [
+          { ar: 'الطعم المميز والألوان المتعددة في جبن الريكفورت سببه فطر يُعرف باسم فطر بنسيليوم ريكفورتي.', en: 'The special taste and colours of Roquefort cheese come from a fungus called Penicillium roqueforti.' },
+          { ar: 'واكتشف العالم الإنجليزي ألكسندر فلمنج في عام 1928م أن فطر بنسيليوم نوتاتم يفرز مادة توقف نمو وتكاثر أحد أنواع البكتيريا،', en: 'In 1928 the English scientist Alexander Fleming found that Penicillium notatum releases a substance that stops the growth and reproduction of a kind of bacteria; from it he extracted the' },
+          { ar: 'وقد استخلص من هذه المادة المضاد الحيوي المعروف باسم البنسيلين المستخدم في مقاومة البكتيريا المسببة لبعض الأمراض مثل الدفتريا والتهاب اللوزتين.', en: 'antibiotic penicillin, used against bacteria that cause diseases such as diphtheria and tonsillitis.' },
+          { ar: 'وفلمنج عالم اسكتلندي ترجع شهرته إلى اكتشاف البنسيلين الذي يُعد أول مضاد حيوي فعال، وذلك عندما لاحظ تكون فطر أخضر اللون على أحد مزارع البكتيريا في معمله عند تعرضها للهواء، أدى إلى قتل البكتيريا المحيطة بالفطر،', en: 'Fleming was a Scottish scientist famous for discovering penicillin, the first effective antibiotic, after noticing a green fungus growing on a bacterial culture in his lab when it was' },
+          { ar: 'وقد حصل على جائزة نوبل في الطب عام 1945م تقديرًا له على هذا الاكتشاف.', en: 'exposed to air, killing the bacteria around it. He received the Nobel Prize in Medicine in 1945 for this discovery.' },
           { ar: 'ويُستخدم فطر الخميرة في صناعة الخبز والكحول الإيثيلي، كما أنه يُعتبر مصدرًا لفيتامين ب المركب وغني بالمركبات المضادة للأكسدة.', en: 'Yeast is used in bread making and in making ethyl alcohol, and it is a source of vitamin B complex and rich in antioxidants.' }
-        ]
+        ],
       },
       {
         h: { ar: 'الميكروبات الضارة', en: 'Harmful microbes' },
@@ -428,3 +431,564 @@
   })();
 })();
 
+
+
+/* ===== ترقية التجارب: حركة مستمرة + صوت + سؤالان لكل تجربة ===== */
+/* ===== محرّك تجارب الإعدادي: حركة مستمرة + صوت + سؤالان لكل تجربة =====
+   نسخة كاملة داخل كل ملف، بحراسة حتى لا يتعرّف المحرّك مرتين. */
+(function () {
+  var NS = 'p1x', PK = 'p1', SIMG = 'P1SIM', XG = 'P1X';
+  if (window[XG]) return;
+  var S = window[SIMG] || {};
+  var SC = {}, ANS = {}, RAF = {};
+  var AC = window.AudioContext || window.webkitAudioContext;
+  var SND = { ctx: null, master: null, hum: null, muted: false, owner: null };
+  try { SND.muted = localStorage.getItem(NS + '-snd') === '0'; } catch (e) {}
+  var RM = false;
+  try { RM = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) {}
+  var C = { ink: '#22303c', line: '#46596a', soft: '#8a97a3', grid: '#e3e8ec', bg: '#f5f7f9', blue: '#2f6f9f', green: '#1f6f5c', warm: '#a05a2c', red: '#9c3b34', paper: '#ffffff' };
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+  /* ---------- الصوت ---------- */
+  function actx() {
+    if (SND.ctx || !AC) return SND.ctx;
+    try { SND.ctx = new AC(); SND.master = SND.ctx.createGain(); SND.master.gain.value = 0.8; SND.master.connect(SND.ctx.destination); } catch (e) { SND.ctx = null; }
+    return SND.ctx;
+  }
+  function wake() { var c = actx(); if (c && c.state === 'suspended' && c.resume) { try { c.resume(); } catch (e) {} } return c; }
+  function tone(f, dur, type, gain, to) {
+    if (SND.muted) return;
+    var c = wake(); if (!c) return;
+    var t0 = c.currentTime + 0.01, o = c.createOscillator(), g = c.createGain();
+    o.type = type || 'sine'; o.frequency.setValueAtTime(f, t0);
+    if (to) o.frequency.exponentialRampToValueAtTime(to, t0 + dur);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(gain || 0.05, t0 + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(SND.master); o.start(t0); o.stop(t0 + dur + 0.05);
+  }
+  function hum(f, gain, owner) {
+    if (SND.muted) return;
+    var c = wake(); if (!c) return;
+    humStop();
+    var o = c.createOscillator(), g = c.createGain();
+    o.type = 'triangle'; o.frequency.value = f || 220;
+    g.gain.value = 0.0001;
+    o.connect(g); g.connect(SND.master); o.start();
+    g.gain.linearRampToValueAtTime(gain || 0.04, c.currentTime + 0.06);
+    SND.hum = { o: o, g: g }; SND.owner = owner || null;
+  }
+  function humLevel(v) { if (!SND.hum || !SND.ctx) return; try { SND.hum.g.gain.setTargetAtTime(Math.max(0.0001, v), SND.ctx.currentTime, 0.04); } catch (e) {} }
+  function humStop() {
+    if (!SND.hum) return;
+    var h = SND.hum, c = SND.ctx; SND.hum = null; SND.owner = null;
+    try { h.g.gain.setTargetAtTime(0.0001, c.currentTime, 0.02); h.o.stop(c.currentTime + 0.14); } catch (e) {}
+  }
+  function muteIcon(off) {
+    return '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3L11 6v12l-4-3.5H4z"/>' + (off ? '<line x1="16" y1="9" x2="21" y2="15"/><line x1="21" y1="9" x2="16" y2="15"/>' : '<path d="M15.5 8.6a5 5 0 0 1 0 6.8"/><path d="M18.3 6.2a8.6 8.6 0 0 1 0 11.6"/>') + '</svg>';
+  }
+
+  /* ---------- أدوات الرسم ---------- */
+  function at(o) { var s = '', k; for (k in o) if (o.hasOwnProperty(k) && o[k] != null) s += ' ' + k + '="' + o[k] + '"'; return s; }
+  function st0(o) {
+    return at({
+      fill: o.fill == null ? 'none' : o.fill,
+      stroke: o.stroke == null ? 'none' : o.stroke,
+      'stroke-width': o.sw == null ? 1.6 : o.sw,
+      'stroke-dasharray': o.dash, 'stroke-linecap': o.cap, opacity: o.op, class: o.cls, transform: o.tr
+    });
+  }
+  var K = {
+    C: C,
+    esc: esc,
+    t: function (x, y, s, o) {
+      o = o || {};
+      return '<text x="' + x + '" y="' + y + '" font-size="' + (o.fs || 11) + '" font-weight="' + (o.fw || 600) + '" fill="' + (o.fill || C.ink) + '" text-anchor="' + (o.anchor || 'middle') + '"' + (o.cls ? ' class="' + o.cls + '"' : '') + (o.op != null ? ' opacity="' + o.op + '"' : '') + (o.style ? ' style="' + o.style + '"' : '') + '>' + esc(s) + '</text>';
+    },
+    ln: function (x1, y1, x2, y2, o) { o = o || {}; return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '"' + st0(o) + (o.cls ? '' : '') + '/>'; },
+    rc: function (x, y, w, h, o) { o = o || {}; return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (o.rx == null ? 2 : o.rx) + '"' + st0(o) + '/>'; },
+    ci: function (cx, cy, r, o) { o = o || {}; return '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '"' + st0(o) + '/>'; },
+    pa: function (d, o) { o = o || {}; return '<path d="' + d + '"' + st0(o) + '/>'; },
+    ar: function (x1, y1, x2, y2, o) {
+      o = o || {};
+      var a = Math.atan2(y2 - y1, x2 - x1), h = o.head || 6, col = o.stroke || C.line, sw = o.sw == null ? 1.8 : o.sw;
+      var bx = x2 - Math.cos(a) * h, by = y2 - Math.sin(a) * h;
+      var p1 = [bx - Math.sin(a) * h * 0.55, by + Math.cos(a) * h * 0.55], p2 = [bx + Math.sin(a) * h * 0.55, by - Math.cos(a) * h * 0.55];
+      return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + bx + '" y2="' + by + '" stroke="' + col + '" stroke-width="' + sw + '"' + (o.dash ? ' stroke-dasharray="' + o.dash + '"' : '') + (o.cls ? ' class="' + o.cls + '"' : '') + '/>' +
+        '<polygon points="' + x2 + ',' + y2 + ' ' + p1[0].toFixed(1) + ',' + p1[1].toFixed(1) + ' ' + p2[0].toFixed(1) + ',' + p2[1].toFixed(1) + '" fill="' + col + '"' + (o.cls ? ' class="' + o.cls + '"' : '') + '/>';
+    },
+    tag: function (x, y, s, o) {
+      o = o || {};
+      var w = o.w || (String(s).length * 5.6 + 12), fs = o.fs || 10.5;
+      return '<g><rect x="' + (x - w / 2) + '" y="' + (y - 9) + '" width="' + w + '" height="18" rx="4" fill="' + (o.fill || '#ffffff') + '" stroke="' + (o.stroke || C.grid) + '" stroke-width="1"/>' +
+        K.t(x, y + 3.6, s, { fs: fs, fw: 700, fill: o.color || C.ink }) + '</g>';
+    },
+    /* صندوق بيانات: عنوان + أسطر */
+    box: function (x, y, w, lines, o) {
+      o = o || {};
+      var h = o.h || (18 + lines.length * 15), s = K.rc(x, y, w, h, { fill: o.fill || '#ffffff', stroke: o.stroke || '#c9d3da', sw: 1.2, rx: 5 });
+      lines.forEach(function (ln, i) {
+        s += K.t(x + 8, y + 17 + i * 15, ln[0], { fs: ln[2] || 10.5, fw: ln[3] == null ? 600 : ln[3], fill: ln[1] || C.ink, anchor: 'start' });
+      });
+      return s;
+    },
+    /* رسم بياني: محوران + شبكة */
+    axes: function (x, y, w, h, o) {
+      o = o || {};
+      var s = '';
+      for (var i = 0; i <= (o.ny || 4); i++) s += K.ln(x, y + h * i / (o.ny || 4), x + w, y + h * i / (o.ny || 4), { stroke: C.grid, sw: 1, dash: '3 4' });
+      s += K.ar(x, y + h, x + w + 4, y + h, { stroke: C.line, sw: 1.6, head: 5 });
+      s += K.ar(x, y + h, x, y - 4, { stroke: C.line, sw: 1.6, head: 5 });
+      if (o.xl) s += K.t(x + w / 2, y + h + 15, o.xl, { fs: 10, fw: 700, fill: C.line });
+      if (o.yl) s += '<text x="' + (x - 6) + '" y="' + (y + h / 2) + '" font-size="10" font-weight="700" fill="' + C.line + '" text-anchor="middle" transform="rotate(-90 ' + (x - 6) + ' ' + (y + h / 2) + ')">' + esc(o.yl) + '</text>';
+      return s;
+    },
+    cl: function (v, a, b) { return v < a ? a : v > b ? b : v; },
+    lp: function (a, b, t) { return a + (b - a) * t; },
+    ease: function (t) { t = K.cl(t, 0, 1); return 1 - (1 - t) * (1 - t); },
+    /* تدرّج 0→1 يبدأ عند start ويستمر dur ثم يثبت عند 1 */
+    seq: function (sec, start, dur) { return K.ease((sec - start) / (dur || 0.6)); },
+    /* نبضة دورية 0..1 */
+    pulse: function (sec, period) { return 0.5 + 0.5 * Math.sin(sec * Math.PI * 2 / (period || 2)); },
+    q: function (el, sel) { return el ? el.querySelectorAll(sel) : []; },
+    at: function (el, sel, attrs) { var n = K.q(el, sel), i, k; for (i = 0; i < n.length; i++) for (k in attrs) if (attrs.hasOwnProperty(k)) n[i].setAttribute(k, attrs[k]); },
+    op: function (el, sel, v) { K.at(el, sel, { opacity: v }); },
+    txt: function (el, sel, v) { var n = K.q(el, sel), i; for (i = 0; i < n.length; i++) n[i].textContent = v; }
+  };
+
+  /* ---------- تنسيقات ---------- */
+  if (!document.getElementById(NS + '-css')) {
+    var stl = document.createElement('style');
+    stl.id = NS + '-css';
+    stl.textContent =
+      '.' + NS + '-bar{display:flex;align-items:center;gap:10px}' +
+      '.' + NS + '-bar .simtitle{flex:1 1 auto;margin:0}' +
+      '.' + NS + '-mute{flex:none;min-height:42px;min-width:44px;padding:0 10px;border-radius:21px;border:2px solid #d3dae0;background:#fff;color:#22303c;font:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}' +
+      '.' + NS + '-mute[aria-pressed="true"]{background:#f4e8e7;border-color:#9c3b34;color:#8d2f28}' +
+      '.' + NS + '-quiz{margin-top:4px;border-top:2px solid #e3e8ec;padding-top:12px;display:grid;gap:14px}' +
+      '.' + NS + '-qh{margin:0;font-weight:800;color:#1f6f5c;font-size:16px}' +
+      '.' + NS + '-qq{margin:0 0 8px;font-weight:700;line-height:1.7;font-size:15.5px}' +
+      '.' + NS + '-fb{margin-top:9px;padding:10px 12px;border-radius:12px;background:#fdf6e3;border:2px solid #e3cf8e;line-height:1.65;font-size:14.5px}' +
+      '.' + NS + '-fb.ok{background:#e6f2ec;border-color:#1f6f5c}' +
+      '.' + NS + '-fb.no{background:#f7e8e6;border-color:#9c3b34}' +
+      '.' + NS + '-fb b{display:block;margin-bottom:2px}' +
+      '.' + NS + '-fb.ok b{color:#1f6f5c}.' + NS + '-fb.no b{color:#8d2f28}' +
+      '.' + NS + '-cap{margin:6px 0 0;font-size:12.5px;color:#46596a;line-height:1.6}' +
+      '.stage svg text{font-family:inherit}';
+    document.head.appendChild(stl);
+  }
+
+  /* ---------- الأسئلة ---------- */
+  function Q(qAr, qEn, a1, e1, a2, e2, a3, e3, r, exAr, exEn) {
+    return { q: [qAr, qEn], o: [[a1, e1], [a2, e2], [a3, e3]], r: r, e: [exAr, exEn] };
+  }
+  function quizHtml(name, ar) {
+    var c = SC[name], qs = c && c.spec.quiz;
+    if (!qs || !qs.length) return '';
+    var out = '<div class="' + NS + '-quiz"><p class="' + NS + '-qh">' + (ar ? 'أسئلة على التجربة' : 'Questions on the experiment') + '</p>';
+    qs.forEach(function (q, qi) {
+      var key = name + '#' + qi, pick = ANS[key];
+      out += '<div class="' + NS + '-q" data-' + NS + '-q="' + qi + '"><p class="' + NS + '-qq">' + (ar ? (qi + 1) + '. ' : 'Q' + (qi + 1) + '. ') + esc(q.q[ar ? 0 : 1]) + '</p><div class="opts">';
+      q.o.forEach(function (op, oi) {
+        var cls = 'qopt';
+        if (pick != null) { if (oi === q.r) cls += ' right'; else if (oi === pick) cls += ' wrong'; }
+        out += '<button type="button" class="' + cls + '" data-' + NS + '-a="1" data-nm="' + name + '" data-q="' + qi + '" data-o="' + oi + '"' + (pick != null ? ' disabled' : '') + '>' + esc(op[ar ? 0 : 1]) + '</button>';
+      });
+      out += '</div>';
+      if (pick != null) {
+        var ok = pick === q.r;
+        out += '<div class="' + NS + '-fb ' + (ok ? 'ok' : 'no') + '"><b>' + (ok ? (ar ? 'إجابة صحيحة' : 'Correct') : (ar ? 'إجابة غير صحيحة' : 'Not correct')) + '</b>' + esc(q.e[ar ? 0 : 1]) + '</div>';
+      } else out += '<div class="' + NS + '-fb" hidden></div>';
+      out += '</div>';
+    });
+    return out + '</div>';
+  }
+  function answer(btn) {
+    var name = btn.getAttribute('data-nm'), qi = +btn.getAttribute('data-q'), oi = +btn.getAttribute('data-o');
+    var c = SC[name]; if (!c) return;
+    var spec = c.spec.quiz[qi], key = name + '#' + qi, ar = c.ar;
+    if (ANS[key] != null) return;
+    ANS[key] = oi;
+    var box = btn.parentNode;
+    while (box && !(box.getAttribute && box.getAttribute('data-' + NS + '-q') != null)) box = box.parentNode;
+    if (!box) return;
+    var opts = box.querySelectorAll('.qopt'), i;
+    for (i = 0; i < opts.length; i++) {
+      opts[i].disabled = true;
+      var o = +opts[i].getAttribute('data-o');
+      if (o === spec.r) opts[i].className = 'qopt right'; else if (o === oi) opts[i].className = 'qopt wrong';
+    }
+    var fb = box.querySelector('.' + NS + '-fb'), ok = oi === spec.r;
+    if (fb) {
+      fb.className = NS + '-fb ' + (ok ? 'ok' : 'no');
+      fb.removeAttribute('hidden');
+      fb.innerHTML = '<b>' + (ok ? (ar ? 'إجابة صحيحة' : 'Correct') : (ar ? 'إجابة غير صحيحة' : 'Not correct')) + '</b>' + esc(spec.e[ar ? 0 : 1]);
+    }
+    if (ok) { tone(700, 0.1, 'sine', 0.05); setTimeout(function () { tone(1050, 0.14, 'sine', 0.045); }, 95); }
+    else tone(190, 0.24, 'triangle', 0.045, 150);
+  }
+
+  /* ---------- تسجيل تجربة ---------- */
+  function resultFrom(old, st, ar) {
+    var h = '';
+    try { h = old(st, ar) || ''; } catch (e) { return ''; }
+    var i = h.indexOf('<div class="result"');
+    if (i < 0) return '';
+    var depth = 0, k = i, end = -1;
+    while (k < h.length) {
+      if (h.substr(k, 4) === '<div') depth++;
+      else if (h.substr(k, 6) === '</div>') { depth--; if (!depth) { end = k + 6; break; } }
+      k++;
+    }
+    return end > 0 ? h.slice(i, end) : '';
+  }
+  function autoRows(old, st, ar) {
+    var h = '';
+    try { h = old(st, ar) || ''; } catch (e) { return ''; }
+    var t = h.indexOf('simtitle');
+    if (t < 0) return '';
+    var a = h.indexOf('</p>', t);
+    if (a < 0) return '';
+    a += 4;
+    var cuts = ['<div data-' + PK + 'view', '<div class="stage"', '<div data-' + PK + 'out'].map(function (k) { var i = h.indexOf(k, a); return i < 0 ? h.length : i; });
+    var b = Math.min.apply(null, cuts);
+    return h.slice(a, b);
+  }
+  function stageHtml(spec, st, ar) {
+    return '<div class="stage" dir="ltr"><svg viewBox="' + (spec.vb || '0 0 320 190') + '" role="img" aria-label="' + esc(spec.alt ? spec.alt[ar ? 0 : 1] : '') + '">' + spec.body(st, ar) + '</svg></div>' + (spec.cap ? '<p class="' + NS + '-cap">' + esc(spec.cap[ar ? 0 : 1]) + '</p>' : '');
+  }
+  function set(name, spec) {
+    var old = S[name];
+    var f = function (st, ar) {
+      SC[name] = { spec: spec, st: st, ar: ar };
+      var out = spec.out ? spec.out(st, ar) : (old ? resultFrom(old, st, ar) : '');
+      return '<div class="sim ' + NS + '-sim" data-' + NS + '="' + name + '">' +
+        '<div class="' + NS + '-bar"><p class="simtitle">' + (ar ? 'تجربة: ' : 'Experiment: ') + esc(spec.title[ar ? 0 : 1]) + '</p>' +
+        '<button type="button" class="' + NS + '-mute" data-' + NS + '-mute="1" aria-pressed="' + (SND.muted ? 'true' : 'false') + '" aria-label="' + (ar ? (SND.muted ? 'تشغيل الصوت' : 'كتم الصوت') : (SND.muted ? 'Sound on' : 'Mute sound')) + '">' + muteIcon(SND.muted) + '</button></div>' +
+        (spec.rows ? spec.rows(st, ar) : (old ? autoRows(old, st, ar) : '')) +
+        '<div data-' + PK + 'view>' + stageHtml(spec, st, ar) + '</div>' +
+        (out ? '<div data-' + PK + 'out>' + out + '</div>' : '') +
+        quizHtml(name, ar) + '</div>';
+    };
+    f.view = function (st, ar) { return stageHtml(spec, st, ar); };
+    if (spec.lbl) f.lbl = spec.lbl;
+    f.out = function (st, ar) { return spec.out ? spec.out(st, ar) : (old ? resultFrom(old, st, ar) : ''); };
+    S[name] = f;
+  }
+
+  /* ---------- التشغيل ---------- */
+  function mount(el) {
+    var name = el.getAttribute('data-' + NS), c = SC[name];
+    if (!c || el.getAttribute('data-' + NS + '-m')) return;
+    el.setAttribute('data-' + NS + '-m', '1');
+    var spec = c.spec;
+    if (RAF[name]) { try { cancelAnimationFrame(RAF[name]); } catch (e) {} RAF[name] = 0; }
+    if (spec.init) { try { spec.init(el, c.st, c.ar); } catch (e) {} }
+    if (!spec.tick) return;
+    if (RM) { try { spec.tick(el, 1.6, c.st, c.ar); } catch (e) {} return; }
+    var t0 = 0, live = true;
+    function frame(ts) {
+      if (!live) return;
+      if (!document.documentElement.contains(el)) { live = false; RAF[name] = 0; if (SND.owner === name) humStop(); return; }
+      if (!t0) t0 = ts;
+      try { spec.tick(el, (ts - t0) / 1000, c.st, c.ar); } catch (e) {}
+      RAF[name] = requestAnimationFrame(frame);
+    }
+    RAF[name] = requestAnimationFrame(frame);
+  }
+  function mountAll() { var n = document.querySelectorAll('.sim[data-' + NS + ']'), i; for (i = 0; i < n.length; i++) mount(n[i]); }
+  if (window.MutationObserver) { try { new MutationObserver(mountAll).observe(document.body, { childList: true, subtree: true }); } catch (e) {} }
+  setTimeout(mountAll, 80); setTimeout(mountAll, 700);
+
+  document.addEventListener('click', function (ev) {
+    var el = ev.target;
+    if (!el || !el.closest) return;
+    var mb = el.closest('[data-' + NS + '-mute]');
+    if (mb) {
+      SND.muted = !SND.muted;
+      try { localStorage.setItem(NS + '-snd', SND.muted ? '0' : '1'); } catch (e) {}
+      if (SND.muted) humStop(); else tone(560, 0.08, 'sine', 0.04);
+      var all = document.querySelectorAll('.' + NS + '-mute'), i;
+      for (i = 0; i < all.length; i++) { all[i].setAttribute('aria-pressed', SND.muted ? 'true' : 'false'); all[i].innerHTML = muteIcon(SND.muted); }
+      ev.preventDefault();
+      return;
+    }
+    var a = el.closest('[data-' + NS + '-a]');
+    if (a) { answer(a); return; }
+    var pk = el.closest('[data-' + PK + 'pick]');
+    if (pk) {
+      var sim = pk.closest('.sim[data-' + NS + ']');
+      var nm = sim ? sim.getAttribute('data-' + NS) : (pk.getAttribute('data-' + PK + 'sim') || '');
+      var c = SC[nm];
+      if (c && c.spec.snd) {
+        var key = pk.getAttribute('data-' + PK + 'pick'), val = pk.getAttribute('data-v');
+        try { c.spec.snd(key, val, c.st, c.ar); } catch (e) {}
+      }
+    }
+  }, false);
+
+  window[XG] = { set: set, K: K, Q: Q, C: C, tone: tone, hum: hum, humLevel: humLevel, humStop: humStop, RM: RM, snd: function () { return { muted: SND.muted, ctx: !!SND.ctx, hum: !!SND.hum }; } };
+})();
+
+(function () {
+  var X = window.P1X;
+  if (!X) return;
+  var K = X.K, C = X.C, Q = X.Q;
+  function dist(e) { var cap = [2, 8, 18, 32], out = [], left = e; for (var i = 0; i < 4; i++) { var c = Math.min(cap[i], left); out.push(c); left -= c; } return out; }
+  function btn(sim, key, val, label, on) { return '<button type="button" class="opt' + (on ? ' on' : '') + '" data-p1sim="' + sim + '" data-p1pick="' + key + '" data-v="' + val + '">' + K.esc(label) + '</button>'; }
+  function row(label, inner) { return '<div class="choice"><span class="clabel">' + K.esc(label) + '</span><div class="crow">' + inner + '</div></div>'; }
+  /* إلكترونات مدارية: الحركة تُحسب في كل إطار من data-* */
+  function orb(cx, cy, r, a0, sp, rad, col) {
+    return '<circle class="p1x-el" data-cx="' + cx + '" data-cy="' + cy + '" data-r="' + r + '" data-a="' + a0.toFixed(3) + '" data-sp="' + sp + '" cx="' + (cx + Math.cos(a0) * r).toFixed(1) + '" cy="' + (cy + Math.sin(a0) * r).toFixed(1) + '" r="' + rad + '" fill="' + col + '"/>';
+  }
+  function spin(el, sec) {
+    var n = el.querySelectorAll('.p1x-el'), i, e, cx, cy, r, a;
+    for (i = 0; i < n.length; i++) {
+      e = n[i]; cx = +e.getAttribute('data-cx'); cy = +e.getAttribute('data-cy'); r = +e.getAttribute('data-r');
+      a = +e.getAttribute('data-a') + (+e.getAttribute('data-sp')) * sec;
+      e.setAttribute('cx', (cx + Math.cos(a) * r).toFixed(2));
+      e.setAttribute('cy', (cy + Math.sin(a) * r).toFixed(2));
+    }
+  }
+  function atomSvg(cx, cy, d, o) {
+    o = o || {};
+    var s = '', i, j, r, c;
+    for (i = 0; i < d.length; i++) {
+      c = d[i]; if (!c) continue;
+      r = (o.r0 || 26) + i * (o.dr || 17);
+      s += K.ci(cx, cy, r, { stroke: '#b9c6cf', sw: 1, dash: '3 4' });
+      for (j = 0; j < Math.min(c, o.maxE || 10); j++) s += orb(cx, cy, r, j * 2 * Math.PI / Math.min(c, o.maxE || 10) + i * 0.7, (o.sp || 0.5) / (i + 1) + 0.07, o.re || 3.2, C.blue);
+    }
+    return s;
+  }
+  function nucleus(cx, cy, p, n, rad) {
+    var pos = [[0, 0], [1, -1], [-1, -1], [1, 1], [-1, 1], [0, -2], [2, 0], [-2, 0], [2, 2], [-2, 2], [0, 2], [2, -2], [-2, -2], [1, 3], [-1, 3], [3, 1], [-3, 1], [0, 3]], s = '';
+    var np = Math.min(p, 9), nn = Math.min(n, 9), k, u = (rad || 6) * 1.45;
+    s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (rad || 6) * 3.1 + '" fill="#eef2f5" stroke="#c9d3da" stroke-width="1"/>';
+    for (k = 0; k < np + nn; k++) {
+      var q = pos[k % pos.length];
+      s += K.ci((cx + q[0] * u).toFixed(1), (cy + q[1] * u).toFixed(1), rad || 6, { fill: k < np ? C.red : '#5b6b78' });
+    }
+    return s;
+  }
+  /* صندوق بيانات: صفوف [عنوان، قيمة] */
+  function infoBox(x, y, w, rows, o) {
+    o = o || {};
+    var lh = o.lh || 16, s = K.rc(x, y, w, 14 + rows.length * lh, { fill: '#fff', stroke: '#c9d3da', sw: 1.1, rx: 4 });
+    rows.forEach(function (r, i) {
+      s += K.t(x + 8, y + 16 + i * lh, r[0], { fs: o.fs || 10, fw: 600, fill: C.line, anchor: 'start' });
+      s += K.t(x + w - 8, y + 16 + i * lh, r[1], { fs: o.fv || 11.5, fw: 800, fill: r[2] || C.ink, anchor: 'end' });
+    });
+    return s;
+  }
+  /* مفتاح ألوان أسفل الرسم: [[لون، نص]] */
+  function legend(items, y, x0) {
+    var x = x0 || 12, s = '';
+    items.forEach(function (it) {
+      s += K.ci(x + 4, y - 3.5, 4, { fill: it[0] });
+      s += K.t(x + 12, y, it[1], { fs: 10, fw: 600, fill: C.line, anchor: 'start' });
+      x += 20 + String(it[1]).length * 7;
+    });
+    return s;
+  }
+  /* شريط بيانات أسفل الرسم: خلايا متساوية */
+  function dataStrip(y, items, w) {
+    var n = items.length, cw = (w || 296) / n, s = '';
+    items.forEach(function (it, i) {
+      var x = 12 + i * cw;
+      s += K.rc(x, y, cw - 4, 38, { fill: '#fff', stroke: '#c9d3da', sw: 1, rx: 4 });
+      s += K.t(x + (cw - 4) / 2, y + 15, it[0], { fs: 9.4, fw: 600, fill: C.line });
+      s += K.t(x + (cw - 4) / 2, y + 31, it[1], { fs: 12, fw: 800, fill: it[2] || C.ink });
+    });
+    return s;
+  }
+  /* ===== p1-3-1 البناء الضوئي ===== */
+  X.set('photoResp', {
+    title: ['البناء الضوئي: الضوء والكلوروفيل', 'Photosynthesis: light and chlorophyll'],
+    vb: '0 0 320 220',
+    alt: ['نبات في وعاء مغلق مع مصباح وفقاعات أكسجين', 'A plant in a closed jar with a lamp and oxygen bubbles'],
+    body: function (st, ar) {
+      var light = st.light ? 1 : 0, chl = st.chl ? 1 : 0, s = '', i;
+      s += K.rc(24, 60, 130, 116, { fill: '#f4f8fb', stroke: '#8a97a3', sw: 1.6, rx: 4 });
+      s += K.ln(24, 150, 154, 150, { stroke: '#c9d3da', sw: 1.2 });
+      s += K.rc(30, 150, 118, 22, { fill: '#dfeef8', stroke: 'none' });
+      s += K.ln(78, 150, 78, 104, { stroke: '#1f6f5c', sw: 2.4 });
+      s += K.pa('M78 118 q-20 -8 -26 -22 q18 -2 26 12', { fill: chl ? '#1f6f5c' : '#8a97a3', op: chl ? .9 : .5 });
+      s += K.pa('M78 106 q22 -8 28 -24 q-20 -2 -28 14', { fill: chl ? '#2b8a70' : '#8a97a3', op: chl ? .9 : .5 });
+      for (i = 0; i < 5; i++) s += K.ci(60 + i * 12, 140, 2.6, { fill: 'none', stroke: C.blue, sw: 1.4, cls: 'p1x-b' });
+      if (light) {
+        for (i = 0; i < 4; i++) s += K.ln(272, 76 + i * 10, 160, 92 + i * 6, { stroke: '#b08a2c', sw: 1.2, dash: '6 5', op: .75, cls: 'p1x-ray' });
+      }
+      s += K.ci(286, 96, 16, { fill: light ? '#e8c45c' : '#d9dee3', stroke: '#a08a2c', sw: 1.4 });
+      s += K.t(286, 132, ar ? 'مصباح' : 'lamp', { fs: 9.6, fw: 700, fill: C.soft });
+      s += K.t(24, 96, 'CO₂', { fs: 11, fw: 800, fill: C.line, anchor: 'end' });
+      s += K.ar(28, 92, 46, 92, { stroke: C.line, sw: 1.2, head: 4 });
+      s += K.t(120, 40, 'O₂', { fs: 11, fw: 800, fill: C.blue, anchor: 'middle' });
+      s += K.ar(88, 100, 120, 52, { stroke: C.blue, sw: 1.3, head: 4 });
+      s += K.t(89, 192, ar ? 'ماء' : 'water', { fs: 9.6, fw: 700, fill: C.line });
+      s += K.t(196, 196, ar ? (chl ? 'كلوروفيل موجود' : 'بدون كلوروفيل') : (chl ? 'chlorophyll present' : 'no chlorophyll'), { fs: 9.6, fw: 700, fill: chl ? C.green : C.soft, anchor: 'start' });
+      return s;
+    },
+    tick: function (el, sec, st) {
+      var on = st.light && st.chl, b = el.querySelectorAll('.p1x-b'), i;
+      for (i = 0; i < b.length; i++) {
+        var ph = ((sec * 0.45 + i * 0.2) % 1);
+        b[i].setAttribute('cy', (144 - ph * 84).toFixed(1));
+        b[i].setAttribute('opacity', on ? (ph < 0.12 ? ph / 0.12 : 1 - ph).toFixed(2) : '0');
+      }
+      var rays = el.querySelectorAll('.p1x-ray');
+      for (i = 0; i < rays.length; i++) rays[i].setAttribute('stroke-dashoffset', (-sec * 18).toFixed(1));
+    },
+    snd: function (key, val) {
+      if (key === 'light') { X.tone(val === '1' ? 620 : 300, 0.12, 'sine', 0.04); if (val === '1') X.hum(240, 0.012, 'photoResp'); else X.humStop(); }
+      else X.tone(420, 0.1, 'triangle', 0.035);
+    },
+    quiz: [
+      Q('وضعت نباتًا أخضر في وعاء مغلق مضاء، فتصاعدت فقاعات. ما الغاز المتصاعد ولماذا؟',
+        'A green plant in a lit closed jar gives off bubbles. Which gas, and why?',
+        'أكسجين ناتج من البناء الضوئي', 'oxygen, produced by photosynthesis',
+        'ثاني أكسيد كربون ناتج من التنفس', 'carbon dioxide, produced by respiration',
+        'بخار ماء فقط', 'water vapour only', 0,
+        'في البناء الضوئي: ثاني أكسيد الكربون + ماء ← جلوكوز + أكسجين في وجود الكلوروفيل والضوء، فالأكسجين هو المتصاعد.',
+        'In photosynthesis carbon dioxide and water give glucose and oxygen in the presence of chlorophyll and light, so oxygen is the gas released.'),
+      Q('أزلت الكلوروفيل من النبات مع بقاء الضوء. ماذا يحدث؟',
+        'The chlorophyll is removed while the light stays on. What happens?',
+        'يتوقف البناء الضوئي لعدم وجود الكلوروفيل', 'photosynthesis stops because there is no chlorophyll',
+        'يستمر البناء الضوئي كما هو', 'photosynthesis carries on as before',
+        'يزداد الأكسجين المتصاعد', 'more oxygen is released', 0,
+        'الكلوروفيل في البلاستيدات الخضراء شرط لحدوث البناء الضوئي، وبدونه لا تُصنع المادة الغذائية.',
+        'Chlorophyll in the chloroplasts is required for photosynthesis; without it the plant makes no food.')
+    ]
+  });
+
+  /* ===== p1-3-2 صناعة الزبادي ===== */
+  X.set('microbePick', {
+    title: ['صناعة الزبادي: الحرارة وبكتيريا اللبن', 'Making yoghurt: heat and the milk bacteria'],
+    vb: '0 0 320 220',
+    alt: ['إناء لبن على مصدر حرارة مع ميزان حرارة', 'A pan of milk on a heater with a thermometer'],
+    lbl: function (st) { return String(st.temp == null ? 42 : st.temp); },
+    body: function (st, ar) {
+      var step = st.step || 0, temp = st.temp == null ? 42 : st.temp, s = '', i;
+      var thick = step >= 3;
+      s += K.pa('M92 56 L228 56 L216 168 Q214 176 204 176 L116 176 Q106 176 104 168 Z', { fill: '#fff', stroke: '#8a97a3', sw: 1.8 });
+      s += K.pa('M97 92 L223 92 L214 164 Q213 170 204 170 L116 170 Q107 170 106 164 Z', { fill: thick ? '#f2edda' : '#fbf9f2', stroke: 'none' });
+      s += '<ellipse cx="160" cy="92" rx="63" ry="7" fill="' + (thick ? '#f4f0e0' : '#fbf9f2') + '" stroke="#8a97a3" stroke-width="1.2"/>';
+      if (step === 0) {
+        for (i = 0; i < 5; i++) s += '<path class="p1x-steam" d="M' + (124 + i * 18) + ' 86 q6 -10 0 -20 q-6 -10 0 -20" fill="none" stroke="#c9d3da" stroke-width="1.4"/>';
+      }
+      if (step === 1) {
+        for (i = 0; i < 5; i++) s += K.ci(120 + i * 18, 130, 3.4, { fill: 'none', stroke: '#8fc7e8', sw: 1.4, cls: 'p1x-b' });
+      }
+      if (step >= 2) {
+        for (i = 0; i < 10; i++) s += K.ci(120 + (i * 37) % 78, 100 + (i * 29) % 56, 1.7, { fill: '#1f6f5c', op: .8, cls: 'p1x-mb' });
+      }
+      if (step >= 3) s += K.rc(240, 100, 58, 64, { fill: '#eef4f8', stroke: '#8a97a3', sw: 1.4, rx: 3 }) + K.ln(269, 114, 269, 154, { stroke: C.line, sw: 2 }) + K.t(269, 94, ar ? 'الثلاجة' : 'fridge', { fs: 9, fw: 700, fill: C.soft });
+      s += K.rc(288, 60, 18, 108, { rx: 9, fill: '#fff', stroke: '#8a97a3', sw: 1.4 });
+      var h = Math.max(0, Math.min(1, (temp - 4) / 46)) * 92;
+      s += '<rect class="p1x-merc" x="291" y="' + (166 - h).toFixed(1) + '" width="12" height="' + h.toFixed(1) + '" rx="6" fill="' + (temp >= 35 && temp <= 45 ? '#a05a2c' : C.blue) + '"/>';
+      s += K.t(297, 52, temp + '°', { fs: 10, fw: 800, fill: (temp >= 35 && temp <= 45) ? C.warm : C.line });
+      var cap = step === 0 ? (ar ? 'اللبن يُغلى مع التقليب 25 دقيقة' : 'milk boiled and stirred 25 minutes')
+        : step === 1 ? (ar ? 'اللبن يبرد إلى 42°س' : 'milk cooling to 42 C')
+          : step === 2 ? (ar ? 'أضيف زبادي سابق' : 'starter yoghurt added')
+            : (ar ? 'تخمير 4 : 5 ساعات في مكان دافئ' : 'fermenting 4 to 5 hours in a warm place');
+      s += K.t(160, 196, cap, { fs: 9.8, fw: 700, fill: C.line });
+      s += K.rc(60, 184, 44, 8, { fill: '#8a97a3', rx: 2 });
+      s += K.ln(104, 176, 100, 184, { stroke: '#8a97a3', sw: 1.2 });
+      if (step === 0) s += '<path class="p1x-flame" d="M160 186 q-7 10 0 16 q7 -6 0 -16" fill="#a05a2c" opacity=".9"/>';
+      return s;
+    },
+    tick: function (el, sec, st) {
+      var i;
+      var stm = el.querySelectorAll('.p1x-steam');
+      for (i = 0; i < stm.length; i++) {
+        var ph = ((sec * 0.5 + i * 0.2) % 1);
+        stm[i].setAttribute('transform', 'translate(0,' + (-ph * 34).toFixed(1) + ')');
+        stm[i].setAttribute('opacity', (1 - ph).toFixed(2));
+      }
+      var b = el.querySelectorAll('.p1x-b');
+      for (i = 0; i < b.length; i++) b[i].setAttribute('cy', (134 - ((sec * 0.5 + i * 0.2) % 1) * 34).toFixed(1));
+      var mb = el.querySelectorAll('.p1x-mb');
+      for (i = 0; i < mb.length; i++) mb[i].setAttribute('transform', 'translate(' + (1.6 * Math.sin(sec * 1.4 + i)).toFixed(2) + ',' + (1.4 * Math.cos(sec * 1.1 + i)).toFixed(2) + ')');
+      var f = el.querySelector('.p1x-flame');
+      if (f) f.setAttribute('transform', 'translate(0,' + (-1.4 * K.pulse(sec, 0.7)).toFixed(2) + ') scale(1,' + (0.92 + 0.12 * K.pulse(sec, 0.9)).toFixed(3) + ')');
+      var merc = el.querySelector('.p1x-merc');
+      if (merc) { var hh = +merc.getAttribute('height'); merc.setAttribute('y', (166 - hh).toFixed(1)); }
+    },
+    snd: function (key, val) {
+      if (key === 'step') { X.tone(val === '1' ? 320 : 520, 0.12, 'triangle', 0.04); if (val === '1') X.hum(150, 0.02, 'microbePick'); else X.humStop(); }
+      else X.tone(440, 0.05, 'sine', 0.025);
+    },
+    quiz: [
+      Q('لماذا يُغلى اللبن 25 دقيقة قبل إضافة الزبادي في صناعة الزبادي؟',
+        'Why is the milk boiled for 25 minutes before the starter is added?',
+        'لقتل البكتيريا الموجودة في اللبن حتى تعمل بكتيريا الزبادي وحدها', 'to kill the bacteria already in the milk so that only the yoghurt bacteria work',
+        'لزيادة نسبة السكر في اللبن', 'to raise the sugar content of the milk',
+        'لتبريد اللبن بسرعة', 'to cool the milk quickly', 0,
+        'الغلي مع التقليب 25 دقيقة يقتل أي بكتيريا موجودة في اللبن، ثم يُضاف الزبادي السابق بعد أن يبرد إلى 42 درجة.',
+        'Boiling with stirring for 25 minutes kills any bacteria in the milk; the starter is added after it cools to 42 degrees.'),
+      Q('تُرك الزبادي خارج الثلاجة بعد تمام التخمر. ما النتيجة؟',
+        'The yoghurt is left out of the fridge after fermenting. What happens?',
+        'تستمر البكتيريا في إنتاج حمض اللاكتيك فيزيد الحمض ويفسد الطعم', 'the bacteria keep making lactic acid, so the acidity rises and the taste spoils',
+        'يتحول الزبادي إلى لبن مرة أخرى', 'the yoghurt turns back into milk',
+        'لا يحدث أي تغيير', 'nothing changes', 0,
+        'التبريد يوقف نشاط بكتيريا اللبن، وعدم حفظه في الثلاجة يجعلها تستمر فتزيد الحموضة ويفسد الطعم.',
+        'Cooling stops the yoghurt bacteria; keeping it warm lets them carry on, so the acidity rises and the taste spoils.')
+    ]
+  });
+
+  /* ===== p1-3-3 مقارنة الخلايا ===== */
+  var CELLN = [['الخلية الحيوانية', 'animal cell'], ['الخلية النباتية', 'plant cell'], ['الخلية البكتيرية', 'bacterial cell']];
+  var STRU = [
+    ['الغشاء البلازمي', 'plasma membrane', [1, 1, 1]], ['السيتوبلازم', 'cytoplasm', [1, 1, 1]], ['الريبوسومات', 'ribosomes', [1, 1, 1]],
+    ['الجدار الخلوي', 'cell wall', [0, 1, 1]], ['النواة الحقيقية', 'true nucleus', [1, 1, 0]], ['الميتوكوندريا', 'mitochondria', [1, 1, 0]],
+    ['الشبكة الإندوبلازمية', 'endoplasmic reticulum', [1, 1, 0]], ['جهاز جولجي', 'Golgi apparatus', [1, 1, 0]], ['البلاستيدات الخضراء', 'chloroplasts', [0, 1, 0]], ['الجسم المركزي', 'centrosome', [1, 0, 0]]
+  ];
+  var SPOS = [[248, 48], [160, 96], [200, 128], [160, 26], [116, 76], [206, 64], [224, 102], [148, 140], [100, 132], [250, 118]];
+  X.set('cellCompare', {
+    title: ['مقارنة الخلايا تحت المجهر', 'Comparing cells under the microscope'],
+    vb: '0 0 320 200',
+    alt: ['ثلاث خلايا بأرقام تدل على تراكيبها', 'Three cells with numbered structures'],
+    body: function (st, ar) {
+      var c = st.c == null ? 0 : st.c, sel = st.sel == null ? -1 : st.sel, s = '', i;
+      if (c === 0) s += '<ellipse cx="160" cy="92" rx="112" ry="70" fill="#fdf3f4" stroke="#9c3b34" stroke-width="2.4"/>';
+      else if (c === 1) s += K.rc(48, 20, 224, 144, { fill: '#f3faf4', stroke: '#1f6f5c', sw: 5, rx: 14 }) + K.rc(56, 28, 208, 128, { fill: 'none', stroke: '#9dc4b4', sw: 1, rx: 10 });
+      else s += K.rc(70, 48, 180, 88, { fill: '#f6f4fb', stroke: '#5b5b8a', sw: 5, rx: 44 });
+      for (i = 0; i < 7; i++) s += K.ci(110 + (i * 43) % 100, 60 + (i * 31) % 62, 1.5, { fill: '#9aa8b3', op: .7, cls: 'p1x-cy' });
+      if (c !== 2) s += '<ellipse class="p1x-nu" cx="160" cy="86" rx="20" ry="16" fill="none" stroke="#6b7785" stroke-width="1.6" stroke-dasharray="3 3"/>';
+      if (c === 1) for (i = 0; i < 4; i++) s += '<ellipse class="p1x-ch" cx="' + (86 + i * 44) + '" cy="' + (44 + (i % 2) * 84) + '" rx="9" ry="5" fill="#1f6f5c" opacity=".8"/>';
+      STRU.forEach(function (t, k) {
+        var has = t[2][c] === 1, x = SPOS[k][0], y = SPOS[k][1], on = sel === k;
+        s += '<circle cx="' + x + '" cy="' + y + '" r="9.5" fill="' + (on ? '#a05a2c' : has ? '#fff' : '#eceff1') + '" stroke="' + (on ? '#a05a2c' : has ? C.line : '#c9d3da') + '" stroke-width="' + (on ? 2 : 1.2) + '"/>';
+        s += K.t(x, y + 3.6, String(k + 1), { fs: 9.2, fw: 800, fill: on ? '#fff' : has ? C.ink : C.soft });
+      });
+      s += K.t(160, 190, ar ? CELLN[c][0] : CELLN[c][1], { fs: 11, fw: 800, fill: C.line });
+      return s;
+    },
+    tick: function (el, sec) {
+      var cy = el.querySelectorAll('.p1x-cy'), i;
+      for (i = 0; i < cy.length; i++) cy[i].setAttribute('transform', 'translate(' + (3 * Math.sin(sec * 0.9 + i)).toFixed(1) + ',' + (2.4 * Math.cos(sec * 0.7 + i * 1.3)).toFixed(1) + ')');
+      var nu = el.querySelector('.p1x-nu');
+      if (nu) nu.setAttribute('opacity', (0.55 + 0.35 * K.pulse(sec, 2.6)).toFixed(2));
+      var ch = el.querySelectorAll('.p1x-ch');
+      for (i = 0; i < ch.length; i++) ch[i].setAttribute('opacity', (0.55 + 0.35 * K.pulse(sec + i * 0.4, 2.2)).toFixed(2));
+    },
+    snd: function (key) { X.tone(key === 'sel' ? 560 : 420, 0.07, 'sine', 0.03); },
+    quiz: [
+      Q('أي تركيب يوجد في الخلية النباتية والبكتيرية ولا يوجد في الخلية الحيوانية؟',
+        'Which structure is in plant and bacterial cells but not in animal cells?',
+        'الجدار الخلوي', 'the cell wall',
+        'الغشاء البلازمي', 'the plasma membrane',
+        'الريبوسومات', 'the ribosomes', 0,
+        'الجدار الخلوي غلاف خارجي يدعم الخلية ويحميها، ويوجد في الخلية النباتية والبكتيرية ولا يوجد في الحيوانية.',
+        'The cell wall is an outer covering that supports and protects the cell; plant and bacterial cells have it, animal cells do not.'),
+      Q('أي تركيب يوجد في الخلية النباتية ولا يوجد في الخلية البكتيرية؟',
+        'Which structure is in a plant cell but not in a bacterial cell?',
+        'النواة الحقيقية ذات الغشاء النووي', 'a true nucleus with a nuclear membrane',
+        'السيتوبلازم', 'the cytoplasm',
+        'الغشاء البلازمي', 'the plasma membrane', 0,
+        'البكتيريا أولية النواة: لا نواة حقيقية ولا غشاء نووي، بينما الخلية النباتية حقيقية النواة.',
+        'Bacteria are prokaryotes: they have no true nucleus and no nuclear membrane, while the plant cell is a eukaryote.')
+    ]
+  });
+
+})();

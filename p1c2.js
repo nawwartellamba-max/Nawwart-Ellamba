@@ -6,48 +6,46 @@
   U.l.push({
     id: 'p1-2-1',
     t: { ar: 'القوى الكهربية', en: 'Electric Forces' },
-    sim: 'fieldLines',
+    sim: 'fieldLines', simAt: 2,
     sec: [
       {
         h: { ar: 'الكهربية الساكنة', en: 'Static electricity' },
-        p: [
-          { ar: 'تسمع صوت طقطقة خفيفة عند خلع الملابس الصوفية في فصل الشتاء، وتشعر بكهربة خفيفة عند لمس مقبض معدني لباب بعد سيرك حافي القدمين على الموكيت. وعند دلك (احتكاك) أجسام من مواد معينة بأخرى مصنوعة من مواد مناسبة، فإنها تكتسب القدرة على جذب الأجسام الخفيفة، لأنها قد شُحنت بشحنات كهربية ساكنة (كهروستاتيكية)، وتستقر هذه الشحنات على سطح الجزء المدلوك فقط من الجسم ولا تنتقل إلى بقية أجزائه.', en: 'You hear a light crackle when you take off woollen clothes in winter, and you feel a small shock when you touch a metal door handle after walking barefoot on a carpet. When bodies of certain materials are rubbed against suitable materials, they gain the ability to attract light objects because they become charged with static electricity. These charges stay on the surface of the rubbed part only and do not spread through the rest of the body.' }
-        ],
         ul: [
+          { ar: 'تسمع صوت طقطقة خفيفة عند خلع الملابس الصوفية في فصل الشتاء، وتشعر بكهربة خفيفة عند لمس مقبض معدني لباب بعد سيرك حافي القدمين على الموكيت.', en: 'You hear a light crackle when you take off woollen clothes in winter, and you feel a small shock when you touch a metal door handle after walking barefoot on a carpet.' },
+          { ar: 'وعند دلك (احتكاك) أجسام من مواد معينة بأخرى مصنوعة من مواد مناسبة، فإنها تكتسب القدرة على جذب الأجسام الخفيفة، لأنها قد شُحنت بشحنات كهربية ساكنة (كهروستاتيكية)،', en: 'When bodies of certain materials are rubbed against suitable materials, they gain the ability to attract light objects because they become charged with static' },
+          { ar: 'وتستقر هذه الشحنات على سطح الجزء المدلوك فقط من الجسم ولا تنتقل إلى بقية أجزائه.', en: 'electricity. These charges stay on the surface of the rubbed part only and do not spread through the rest of the body.' },
           { ar: 'الأجسام التي يمكن شحنها بشحنة كهربية ساكنة قد تكون مصنوعة من مواد غير موصلة للكهرباء مثل الخشب والورق والصوف والحرير والزجاج.', en: 'Bodies that can be charged with static electricity may be made of non-conducting materials such as wood, paper, wool, silk and glass.' },
           { ar: 'وقد تكون مصنوعة من مواد لها قدرة على توصيل الكهرباء، بشرط أن يكون الجزء المشحون منها معزولًا لمنع تسرب الشحنات الكهربية، مثل الفلزات والكربون.', en: 'They may also be made of conducting materials, provided the charged part is insulated to prevent the charges leaking away, such as metals and carbon.' },
           { ar: 'لماذا تتدلى من سيارات نقل الوقود سلاسل معدنية ملامسة للأرض؟ لتسريب الشحنات الكهربية الساكنة المتكونة على السيارة إلى الأرض.', en: 'Why do fuel tankers trail metal chains touching the ground? To leak the static charges that build up on the vehicle into the ground.' }
-        ]
+        ],
       },
       {
         h: { ar: 'كيف تُشحن الأجسام بالدلك؟', en: 'How rubbing charges bodies' },
-        p: [
+        ul: [
           { ar: 'عند دلك جسمين غير مشحونين ببعضهما تنتقل إلكترونات من ذرات سطح أحدهما إلى سطح الجسم الآخر، فيشحن كلاهما بشحنات كهربية متساوية ومتضادة: الجسم الذي يفقد الإلكترونات يشحن بشحنة موجبة، والجسم الذي يكتسب الإلكترونات يشحن بشحنة سالبة.', en: 'When two uncharged bodies are rubbed together, electrons move from the surface atoms of one to the surface of the other, so both become charged with equal and opposite charges: the body that loses electrons becomes positive and the body that gains electrons becomes negative.' },
           { ar: 'ويُلاحظ أن نوع الشحنة التي يكتسبها الجسم المدلوك تختلف باختلاف نوع مادة الدالك، ويوضح الجدول ترتيب بعض مواد السلسلة الكهروستاتيكية حسب سهولة فقدها للإلكترونات، فعند دلك مادة بأخرى تالية لها في السلسلة فإن المتقدمة في الترتيب تشحن بشحنة موجبة والتالية لها تشحن بشحنة سالبة.', en: 'The kind of charge a rubbed body gains depends on the material of the rubbing body. The table orders some materials of the electrostatic series by how easily they lose electrons: when a material is rubbed with one after it in the series, the earlier one becomes positive and the later one negative.' },
           { ar: 'وتُقاس الشحنات الكهربية الضعيفة بجهاز يُعرف باسم كولوم ميتر.', en: 'Weak electric charges are measured with a device called a coulomb meter.' }
-        ]
+        ],
       },
       {
         h: { ar: 'قوى التجاذب والتنافر بين الأجسام المشحونة', en: 'Attraction and repulsion between charged bodies' },
-        p: [
-          { ar: 'تؤثر الأجسام المشحونة على بعضها البعض بقوة متبادلة قد تكون قوة تجاذب أو قوة تنافر، كما ينجذب الجسم غير المشحون إلى الجسم المشحون، مثل انجذاب قصاصات الورق إلى المشط بعد دلكه.', en: 'Charged bodies exert a mutual force on one another that may be attraction or repulsion, and an uncharged body is attracted to a charged one, as paper scraps are attracted to a rubbed comb.' }
-        ],
         ul: [
+          { ar: 'تؤثر الأجسام المشحونة على بعضها البعض بقوة متبادلة قد تكون قوة تجاذب أو قوة تنافر، كما ينجذب الجسم غير المشحون إلى الجسم المشحون،', en: 'Charged bodies exert a mutual force on one another that may be attraction or repulsion, and an uncharged body is attracted to a charged one, as paper scraps are attracted to a rubbed' },
+          { ar: 'مثل انجذاب قصاصات الورق إلى المشط بعد دلكه.', en: 'comb.' },
           { ar: 'ساقان من الأبونيت مدلوكان بالحرير يتنافران، لأن الشحنة المتكونة عليهما من النوع نفسه.', en: 'Two ebonite rods rubbed with silk repel each other because they carry the same kind of charge.' },
           { ar: 'ساقا زجاج مدلوكان بالحرير يتنافران أيضًا.', en: 'Two glass rods rubbed with silk also repel each other.' },
           { ar: 'ساق الأبونيت المدلوكة بالحرير وساق الزجاج المدلوكة بالحرير يتجاذبان، لأن شحنتيهما مختلفتان.', en: 'An ebonite rod and a glass rod, both rubbed with silk, attract each other because their charges are different.' }
-        ]
+        ],
       },
       {
         h: { ar: 'المجال الكهربي وخطوط القوى', en: 'The electric field and field lines' },
-        p: [
-          { ar: 'توصف المنطقة المحيطة بشحنة كهربية ويظهر فيها تأثيرها دون اتصال باسم المجال الكهربي، ويمكن تمثيل المجال الكهربي لشحنة كهربية بخطوط تُعرف باسم خطوط القوى الكهربية أو خطوط المجال الكهربي، وهي خطوط وهمية توضح المسار الذي تتخذه شحنة موجبة صغيرة حرة الحركة موضوعة فيه.', en: 'The region around an electric charge where its effect appears without contact is called the electric field. The field can be represented by lines called electric field lines: imaginary lines showing the path a small free positive charge would take in the field.' }
-        ],
         ul: [
+          { ar: 'توصف المنطقة المحيطة بشحنة كهربية ويظهر فيها تأثيرها دون اتصال باسم المجال الكهربي، ويمكن تمثيل المجال الكهربي لشحنة كهربية بخطوط تُعرف باسم خطوط القوى الكهربية أو خطوط المجال الكهربي،', en: 'The region around an electric charge where its effect appears without contact is called the electric field.' },
+          { ar: 'وهي خطوط وهمية توضح المسار الذي تتخذه شحنة موجبة صغيرة حرة الحركة موضوعة فيه.', en: 'The field can be represented by lines called electric field lines: imaginary lines showing the path a small free positive charge would take in the field.' },
           { ar: 'خطوط القوى الكهربية خطوط وهمية لا تتقاطع مع بعضها البعض.', en: 'Electric field lines are imaginary and never cross one another.' },
           { ar: 'تبدأ من الشحنة الموجبة وتنتهي عند الشحنة السالبة.', en: 'They start at the positive charge and end at the negative charge.' },
           { ar: 'تنتهي خطوط القوى على أسطح الأجسام المشحونة ولا تخترقها.', en: 'Field lines end at the surfaces of charged bodies and do not pass through them.' }
-        ]
+        ],
       },
       {
         h: { ar: 'تطبيقات وأجهزة', en: 'Applications and instruments' },
@@ -77,14 +75,14 @@
   U.l.push({
     id: 'p1-2-2',
     t: { ar: 'القوى المغناطيسية', en: 'Magnetic Forces' },
-    sim: 'magnetTest',
+    sim: 'magnetTest', simAt: 1,
     sec: [
       {
         h: { ar: 'المغناطيس والمواد المغناطيسية', en: 'Magnets and magnetic materials' },
-        p: [
+        ul: [
           { ar: 'يُعتقد أن المغناطيس الطبيعي (حجر المغناطيس) اكتُشف في منطقة مغنيسيا باليونان القديمة، ومن خصائصه المميزة القدرة على جذب بعض الأجسام المعدنية، وابتدأت صناعة المغناطيسات الصناعية في القرن التاسع عشر، ومنها أشكال مختلفة: قضيب مغناطيسي، ومغناطيس على هيئة حرف U، ومغناطيس اسطواني، ومغناطيس على هيئة حدوة حصان.', en: 'The natural magnet (lodestone) is believed to have been discovered in Magnesia in ancient Greece. Its distinctive property is attracting some metal objects, and the manufacture of artificial magnets began in the nineteenth century in different shapes: a bar magnet, a U-shaped magnet, a cylindrical magnet and a horseshoe magnet.' },
           { ar: 'هناك مواد تنجذب إلى المغناطيس تُعرف بالمواد المغناطيسية مثل الحديد والنيكل والكوبالت، وأخرى لا تنجذب إليه تُعرف بالمواد غير المغناطيسية مثل النحاس والألومنيوم والذهب. فالمغناطيس لا يجذب كل المعادن.', en: 'Some materials are attracted to a magnet and are called magnetic materials, such as iron, nickel and cobalt; others are not attracted and are called non-magnetic materials, such as copper, aluminium and gold. A magnet does not attract every metal.' }
-        ]
+        ],
       },
       {
         h: { ar: 'قطبا المغناطيس', en: 'The poles of a magnet' },
@@ -105,10 +103,8 @@
       },
       {
         h: { ar: 'المجال المغناطيسي وخطوطه', en: 'The magnetic field and its lines' },
-        p: [
-          { ar: 'كما أن للشحنة الكهربية مجالًا كهربيًا يمتد خلال الفراغ حولها ويؤثر بقوة على الأجسام المشحونة عن بُعد، فإن للمغناطيس مجالًا مغناطيسيًا يمتد خلال الفراغ من حوله ويؤثر على المواد المغناطيسية الموضوعة فيه عن بُعد بقوة مغناطيسية، ويُعبَّر عن المجال المغناطيسي بخطوط وهمية تُسمى خطوط المجال المغناطيسي.', en: 'Just as an electric charge has an electric field extending through the space around it and acting on charged bodies at a distance, a magnet has a magnetic field extending through the space around it and acting on magnetic materials at a distance. The field is represented by imaginary lines called magnetic field lines.' }
-        ],
         ul: [
+          { ar: 'كما أن للشحنة الكهربية مجالًا كهربيًا يمتد خلال الفراغ حولها ويؤثر بقوة على الأجسام المشحونة عن بُعد، فإن للمغناطيس مجالًا مغناطيسيًا يمتد خلال الفراغ من حوله ويؤثر على المواد المغناطيسية الموضوعة فيه عن بُعد بقوة مغناطيسية، ويُعبَّر عن المجال المغناطيسي بخطوط وهمية تُسمى خطوط المجال المغناطيسي.', en: 'Just as an electric charge has an electric field extending through the space around it and acting on charged bodies at a distance, a magnet has a magnetic field extending through the space around it and acting on magnetic materials at a distance. The field is represented by imaginary lines called magnetic field lines.' },
           { ar: 'خطوط المجال المغناطيسي خطوط وهمية لا تتقاطع مع بعضها البعض.', en: 'Magnetic field lines are imaginary and never cross one another.' },
           { ar: 'تبدأ من القطب الشمالي للمغناطيس وتنتهي عند القطب الجنوبي.', en: 'They start at the north pole of the magnet and end at the south pole.' },
           { ar: 'تتزاحم خطوط المجال عند القطبين وتتباعد عنهما.', en: 'The lines crowd together at the two poles and spread apart away from them.' }
@@ -117,9 +113,10 @@
       },
       {
         h: { ar: 'تطبيق من الحياة', en: 'Everyday application' },
-        p: [
-          { ar: 'يستخدم خبراء الأدلة الجنائية والطب الشرعي في التحقيقات الجنائية فرشاة مغناطيسية وبرادة حديد في الكشف عن البصمات غير الواضحة، حيث تُمرَّر الفرشاة فوق الأسطح التي عليها البصمات غير الواضحة فتلتصق بعض برادة الحديد بآثار البصمات مما يجعلها مرئية.', en: 'Forensic experts use a magnetic brush and iron filings to reveal faint fingerprints: the brush is passed over the surface and iron filings cling to the fingerprint traces, making them visible.' }
-        ]
+        ul: [
+          { ar: 'يستخدم خبراء الأدلة الجنائية والطب الشرعي في التحقيقات الجنائية فرشاة مغناطيسية وبرادة حديد في الكشف عن البصمات غير الواضحة،', en: 'Forensic experts use a magnetic brush and iron filings to reveal faint fingerprints: the brush is passed over the surface and iron filings cling to the fingerprint traces, making them' },
+          { ar: 'حيث تُمرَّر الفرشاة فوق الأسطح التي عليها البصمات غير الواضحة فتلتصق بعض برادة الحديد بآثار البصمات مما يجعلها مرئية.', en: 'visible.' }
+        ],
       }
     ],
     vocab: [['magnet', 'مغناطيس'], ['lodestone', 'حجر المغناطيس'], ['magnetic material', 'مادة مغناطيسية'], ['poles', 'قطبا المغناطيس'], ['attraction', 'تجاذب'], ['repulsion', 'تنافر'], ['magnetic field', 'المجال المغناطيسي'], ['compass', 'بوصلة'], ['iron filings', 'برادة الحديد']],
@@ -211,46 +208,47 @@
   U.l.push({
     id: 'p1-2-3',
     t: { ar: 'قوى الجاذبية', en: 'Gravitational Forces' },
-    sim: 'gravityCalc',
+    sim: 'gravityCalc', simAt: 3,
     sec: [
       {
         h: { ar: 'قوة الجاذبية وقوى المجال', en: 'Gravity and field forces' },
-        p: [
-          { ar: 'القوة التي تسحب (تجذب) جميع الأجسام لأسفل باتجاه مركز الأرض هي قوة الجاذبية الأرضية، وهي التي تجعل الشخص المتزلج على الرمال في وادي الريان يهبط من أعلى الكثبان باتجاه الأرض.', en: 'The force that pulls all bodies downward towards the centre of the Earth is the Earth\'s gravitational force; it is what brings a sand-boarder down the dunes at Wadi El-Rayan.' },
-          { ar: 'والقوى بشكل عام إما أن تكون قوى تلامس تؤثر على الأجسام عند تلامسها ببعضها مثل قوى التصادم وقوى المرونة وقوى الاحتكاك، أو قوى مجال تؤثر على بُعد معين مثل قوى الجاذبية والقوى الكهروستاتيكية والقوى المغناطيسية.', en: 'Forces are either contact forces, which act when bodies touch, such as collision, elastic and friction forces, or field forces, which act at a distance, such as gravitational, electrostatic and magnetic forces.' }
+        ul: [
+          { ar: 'القوة التي تسحب (تجذب) جميع الأجسام لأسفل باتجاه مركز الأرض هي قوة الجاذبية الأرضية،', en: 'The force that pulls all bodies downward towards the centre of the Earth is the Earth\'s gravitational force; it is what brings a sand-boarder down the dunes at Wadi' },
+          { ar: 'وهي التي تجعل الشخص المتزلج على الرمال في وادي الريان يهبط من أعلى الكثبان باتجاه الأرض.', en: 'El-Rayan.' },
+          { ar: 'والقوى بشكل عام إما أن تكون قوى تلامس تؤثر على الأجسام عند تلامسها ببعضها مثل قوى التصادم وقوى المرونة وقوى الاحتكاك،', en: 'Forces are either contact forces, which act when bodies touch, such as collision, elastic and friction forces, or field forces, which act at a distance, such as gravitational, electrostatic' },
+          { ar: 'أو قوى مجال تؤثر على بُعد معين مثل قوى الجاذبية والقوى الكهروستاتيكية والقوى المغناطيسية.', en: 'and magnetic forces.' }
         ],
         note: [{ ar: 'تعريف', en: 'Definition' }, { ar: 'الحيز الذي تؤثر فيه قوة الجاذبية الأرضية على الأجسام المادية الموجودة فيه بقوة جذب نحو مركز الأرض يُعرف بمجال الجاذبية الأرضية.', en: 'The region in which the Earth\'s gravity pulls material bodies towards the Earth\'s centre is called the Earth\'s gravitational field.' }]
       },
       {
         h: { ar: 'قوة الجاذبية بين أي جسمين', en: 'Gravity between any two bodies' },
-        p: [
+        ul: [
           { ar: 'اكتشف العالم نيوتن أن كل الأجسام المادية في الكون تجذب بعضها البعض، وتقديرًا لإسهاماته العلمية أُطلق اسمه على وحدة قياس القوة (النيوتن). وقوة الجاذبية ليست فقط بين الأرض والأجسام الموجودة في مجال جاذبيتها، بل تكون بين أي جسمين.', en: 'Newton discovered that all material bodies in the universe attract one another, and the unit of force (the newton) is named after him. Gravity is not only between the Earth and bodies in its field: it acts between any two bodies.' },
           { ar: 'وقوة الجاذبية قوة متبادلة بين جسمين تؤثر بنفس المقدار على كل منهما في اتجاهين متضادين، وتزداد بزيادة كتلتي الجسمين وتقل بزيادة مربع المسافة بين مركزي الجسمين.', en: 'Gravity is a mutual force between two bodies: it acts with the same magnitude on each of them in opposite directions, increases as the masses of the two bodies increase, and decreases as the square of the distance between their centres increases.' },
-          { ar: 'ورغم ضعف قوة الجاذبية مقارنة بباقي القوى في الكون إلا أن تأثيراتها مهمة جدًا، فهي المسؤولة عن استقرار الأجسام وسقوط الأمطار وكل الأجسام باتجاه الأرض.', en: 'Although gravity is weak compared with the other forces in the universe, its effects matter greatly: it is responsible for the stability of bodies and for rain and all bodies falling towards the Earth.' }
-        ],
-        ul: [
+          { ar: 'ورغم ضعف قوة الجاذبية مقارنة بباقي القوى في الكون إلا أن تأثيراتها مهمة جدًا، فهي المسؤولة عن استقرار الأجسام وسقوط الأمطار وكل الأجسام باتجاه الأرض.', en: 'Although gravity is weak compared with the other forces in the universe, its effects matter greatly: it is responsible for the stability of bodies and for rain and all bodies falling towards the Earth.' },
           { ar: 'ظاهرة المد والجزر من النتائج المترتبة على وجود قوة تجاذب بين القمر والأرض، وتُلاحظ بوضوح في خليج فندي بكندا حيث يصل الفرق بين ارتفاع الماء وانحساره إلى 19 مترًا.', en: 'The tides result from the attraction between the Moon and the Earth, and are very clear in the Bay of Fundy in Canada, where the difference between high and low water reaches 19 metres.' },
           { ar: 'يحدث المد والجزر مرتين كل يوم (مرة كل 12 ساعة)، ويكون في أعلى نشاطه عندما يكون القمر محاقًا أو بدرًا.', en: 'Tides happen twice a day (once every 12 hours) and are strongest at new moon and full moon.' },
           { ar: 'يمكن استخدام ظاهرة المد والجزر في توليد الكهرباء كأحد مصادر الطاقة المتجددة، ويُستفاد منها طبيعيًا في تطهير المسطحات المائية من الشوائب.', en: 'Tides can be used to generate electricity as a renewable source, and they naturally clean water bodies of impurities.' },
           { ar: 'الثقوب السوداء مناطق في الفضاء تتكون عندما ينكمش نجم ضخم في نهاية حياته، وتتميز بجاذبية هائلة لدرجة أن الضوء لا يستطيع الهروب منها.', en: 'Black holes are regions of space formed when a huge star collapses at the end of its life; their gravity is so strong that light cannot escape.' }
-        ]
+        ],
       },
       {
         h: { ar: 'الحركة المدارية', en: 'Orbital motion' },
-        p: [
-          { ar: 'يحدث دوران أي جسم في مسار منحني في الفضاء حول جسم آخر مركزي، وتُعرف هذه الحركة بالحركة المدارية، مثل حركة القمر حول الأرض وحركة الأرض حول الشمس وحركة الأقمار الصناعية حول الأرض، وتعتمد هذه الحركة على قوة الجاذبية.', en: 'A body moving in a curved path in space around a central body performs orbital motion: the Moon around the Earth, the Earth around the Sun, and satellites around the Earth. This motion depends on gravitational force.' }
-        ]
+        ul: [
+          { ar: 'يحدث دوران أي جسم في مسار منحني في الفضاء حول جسم آخر مركزي، وتُعرف هذه الحركة بالحركة المدارية، مثل حركة القمر حول الأرض وحركة الأرض حول الشمس وحركة الأقمار الصناعية حول الأرض،', en: 'A body moving in a curved path in space around a central body performs orbital motion: the Moon around the Earth, the Earth around the Sun, and satellites around the' },
+          { ar: 'وتعتمد هذه الحركة على قوة الجاذبية.', en: 'Earth. This motion depends on gravitational force.' }
+        ],
       },
       {
         h: { ar: 'الكتلة والوزن', en: 'Mass and weight' },
-        p: [
-          { ar: 'كتلة الجسم هي مقدار ما يحتويه من مادة، بينما وزن الجسم هو قوة جذب الأرض له. ووزن الجسم يُحسب من العلاقة: الوزن (نيوتن) = الكتلة (كجم) × شدة مجال الجاذبية (نيوتن/كجم)، وشدة مجال الجاذبية الأرضية تساوي 10 نيوتن/كجم تقريبًا، أي أن كل كتلة مقدارها 1 كجم عند سطح الأرض تجذبها الأرض نحو مركزها بقوة مقدارها 10 نيوتن تقريبًا.', en: 'The mass of a body is the amount of matter it contains, while its weight is the Earth\'s pull on it. Weight (N) = mass (kg) × gravitational field strength (N/kg). The Earth\'s field strength is about 10 N/kg, so each kilogram near the Earth\'s surface is pulled towards the centre with a force of about 10 N.' }
-        ],
         ul: [
+          { ar: 'كتلة الجسم هي مقدار ما يحتويه من مادة، بينما وزن الجسم هو قوة جذب الأرض له.', en: 'The mass of a body is the amount of matter it contains, while its weight is the Earth\'s pull on it.' },
+          { ar: 'ووزن الجسم يُحسب من العلاقة: الوزن (نيوتن) = الكتلة (كجم) × شدة مجال الجاذبية (نيوتن/كجم)، وشدة مجال الجاذبية الأرضية تساوي 10 نيوتن/كجم تقريبًا،', en: 'Weight (N) = mass (kg) × gravitational field strength (N/kg).' },
+          { ar: 'أي أن كل كتلة مقدارها 1 كجم عند سطح الأرض تجذبها الأرض نحو مركزها بقوة مقدارها 10 نيوتن تقريبًا.', en: 'The Earth\'s field strength is about 10 N/kg, so each kilogram near the Earth\'s surface is pulled towards the centre with a force of about 10 N.' },
           { ar: 'الكتلة لا تختلف باختلاف مكان الجسم، أما الوزن فيختلف من مكان لآخر.', en: 'Mass does not change with place, while weight does.' },
           { ar: 'شدة مجال جاذبية القمر عند سطحه تعادل 1/6 شدة مجال جاذبية الأرض عند سطحها، لذلك يكون وزن الجسم على القمر أقل من وزنه على الأرض.', en: 'The Moon\'s surface field strength is about 1/6 of the Earth\'s, so a body weighs less on the Moon.' },
           { ar: 'شدة مجال جاذبية الأرض تقل كلما ابتعدنا عن مركز الأرض، ووزن الجسم يتغير من كوكب إلى آخر نتيجة لتغير شدة مجال جاذبيته.', en: 'The Earth\'s field strength decreases with distance from its centre, and a body\'s weight changes from one planet to another because each has a different field strength.' }
-        ]
+        ],
       }
     ],
     vocab: [['gravity', 'الجاذبية'], ['gravitational field', 'مجال الجاذبية'], ['field strength', 'شدة المجال'], ['mass', 'الكتلة'], ['weight', 'الوزن'], ['newton', 'نيوتن'], ['orbital motion', 'الحركة المدارية'], ['tides', 'المد والجزر'], ['black hole', 'الثقب الأسود']],
@@ -432,3 +430,585 @@
   })();
 })();
 
+
+
+/* ===== ترقية التجارب: حركة مستمرة + صوت + سؤالان لكل تجربة ===== */
+/* ===== محرّك تجارب الإعدادي: حركة مستمرة + صوت + سؤالان لكل تجربة =====
+   نسخة كاملة داخل كل ملف، بحراسة حتى لا يتعرّف المحرّك مرتين. */
+(function () {
+  var NS = 'p1x', PK = 'p1', SIMG = 'P1SIM', XG = 'P1X';
+  if (window[XG]) return;
+  var S = window[SIMG] || {};
+  var SC = {}, ANS = {}, RAF = {};
+  var AC = window.AudioContext || window.webkitAudioContext;
+  var SND = { ctx: null, master: null, hum: null, muted: false, owner: null };
+  try { SND.muted = localStorage.getItem(NS + '-snd') === '0'; } catch (e) {}
+  var RM = false;
+  try { RM = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) {}
+  var C = { ink: '#22303c', line: '#46596a', soft: '#8a97a3', grid: '#e3e8ec', bg: '#f5f7f9', blue: '#2f6f9f', green: '#1f6f5c', warm: '#a05a2c', red: '#9c3b34', paper: '#ffffff' };
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+  /* ---------- الصوت ---------- */
+  function actx() {
+    if (SND.ctx || !AC) return SND.ctx;
+    try { SND.ctx = new AC(); SND.master = SND.ctx.createGain(); SND.master.gain.value = 0.8; SND.master.connect(SND.ctx.destination); } catch (e) { SND.ctx = null; }
+    return SND.ctx;
+  }
+  function wake() { var c = actx(); if (c && c.state === 'suspended' && c.resume) { try { c.resume(); } catch (e) {} } return c; }
+  function tone(f, dur, type, gain, to) {
+    if (SND.muted) return;
+    var c = wake(); if (!c) return;
+    var t0 = c.currentTime + 0.01, o = c.createOscillator(), g = c.createGain();
+    o.type = type || 'sine'; o.frequency.setValueAtTime(f, t0);
+    if (to) o.frequency.exponentialRampToValueAtTime(to, t0 + dur);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(gain || 0.05, t0 + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(SND.master); o.start(t0); o.stop(t0 + dur + 0.05);
+  }
+  function hum(f, gain, owner) {
+    if (SND.muted) return;
+    var c = wake(); if (!c) return;
+    humStop();
+    var o = c.createOscillator(), g = c.createGain();
+    o.type = 'triangle'; o.frequency.value = f || 220;
+    g.gain.value = 0.0001;
+    o.connect(g); g.connect(SND.master); o.start();
+    g.gain.linearRampToValueAtTime(gain || 0.04, c.currentTime + 0.06);
+    SND.hum = { o: o, g: g }; SND.owner = owner || null;
+  }
+  function humLevel(v) { if (!SND.hum || !SND.ctx) return; try { SND.hum.g.gain.setTargetAtTime(Math.max(0.0001, v), SND.ctx.currentTime, 0.04); } catch (e) {} }
+  function humStop() {
+    if (!SND.hum) return;
+    var h = SND.hum, c = SND.ctx; SND.hum = null; SND.owner = null;
+    try { h.g.gain.setTargetAtTime(0.0001, c.currentTime, 0.02); h.o.stop(c.currentTime + 0.14); } catch (e) {}
+  }
+  function muteIcon(off) {
+    return '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3L11 6v12l-4-3.5H4z"/>' + (off ? '<line x1="16" y1="9" x2="21" y2="15"/><line x1="21" y1="9" x2="16" y2="15"/>' : '<path d="M15.5 8.6a5 5 0 0 1 0 6.8"/><path d="M18.3 6.2a8.6 8.6 0 0 1 0 11.6"/>') + '</svg>';
+  }
+
+  /* ---------- أدوات الرسم ---------- */
+  function at(o) { var s = '', k; for (k in o) if (o.hasOwnProperty(k) && o[k] != null) s += ' ' + k + '="' + o[k] + '"'; return s; }
+  function st0(o) {
+    return at({
+      fill: o.fill == null ? 'none' : o.fill,
+      stroke: o.stroke == null ? 'none' : o.stroke,
+      'stroke-width': o.sw == null ? 1.6 : o.sw,
+      'stroke-dasharray': o.dash, 'stroke-linecap': o.cap, opacity: o.op, class: o.cls, transform: o.tr
+    });
+  }
+  var K = {
+    C: C,
+    esc: esc,
+    t: function (x, y, s, o) {
+      o = o || {};
+      return '<text x="' + x + '" y="' + y + '" font-size="' + (o.fs || 11) + '" font-weight="' + (o.fw || 600) + '" fill="' + (o.fill || C.ink) + '" text-anchor="' + (o.anchor || 'middle') + '"' + (o.cls ? ' class="' + o.cls + '"' : '') + (o.op != null ? ' opacity="' + o.op + '"' : '') + (o.style ? ' style="' + o.style + '"' : '') + '>' + esc(s) + '</text>';
+    },
+    ln: function (x1, y1, x2, y2, o) { o = o || {}; return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '"' + st0(o) + (o.cls ? '' : '') + '/>'; },
+    rc: function (x, y, w, h, o) { o = o || {}; return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (o.rx == null ? 2 : o.rx) + '"' + st0(o) + '/>'; },
+    ci: function (cx, cy, r, o) { o = o || {}; return '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '"' + st0(o) + '/>'; },
+    pa: function (d, o) { o = o || {}; return '<path d="' + d + '"' + st0(o) + '/>'; },
+    ar: function (x1, y1, x2, y2, o) {
+      o = o || {};
+      var a = Math.atan2(y2 - y1, x2 - x1), h = o.head || 6, col = o.stroke || C.line, sw = o.sw == null ? 1.8 : o.sw;
+      var bx = x2 - Math.cos(a) * h, by = y2 - Math.sin(a) * h;
+      var p1 = [bx - Math.sin(a) * h * 0.55, by + Math.cos(a) * h * 0.55], p2 = [bx + Math.sin(a) * h * 0.55, by - Math.cos(a) * h * 0.55];
+      return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + bx + '" y2="' + by + '" stroke="' + col + '" stroke-width="' + sw + '"' + (o.dash ? ' stroke-dasharray="' + o.dash + '"' : '') + (o.cls ? ' class="' + o.cls + '"' : '') + '/>' +
+        '<polygon points="' + x2 + ',' + y2 + ' ' + p1[0].toFixed(1) + ',' + p1[1].toFixed(1) + ' ' + p2[0].toFixed(1) + ',' + p2[1].toFixed(1) + '" fill="' + col + '"' + (o.cls ? ' class="' + o.cls + '"' : '') + '/>';
+    },
+    tag: function (x, y, s, o) {
+      o = o || {};
+      var w = o.w || (String(s).length * 5.6 + 12), fs = o.fs || 10.5;
+      return '<g><rect x="' + (x - w / 2) + '" y="' + (y - 9) + '" width="' + w + '" height="18" rx="4" fill="' + (o.fill || '#ffffff') + '" stroke="' + (o.stroke || C.grid) + '" stroke-width="1"/>' +
+        K.t(x, y + 3.6, s, { fs: fs, fw: 700, fill: o.color || C.ink }) + '</g>';
+    },
+    /* صندوق بيانات: عنوان + أسطر */
+    box: function (x, y, w, lines, o) {
+      o = o || {};
+      var h = o.h || (18 + lines.length * 15), s = K.rc(x, y, w, h, { fill: o.fill || '#ffffff', stroke: o.stroke || '#c9d3da', sw: 1.2, rx: 5 });
+      lines.forEach(function (ln, i) {
+        s += K.t(x + 8, y + 17 + i * 15, ln[0], { fs: ln[2] || 10.5, fw: ln[3] == null ? 600 : ln[3], fill: ln[1] || C.ink, anchor: 'start' });
+      });
+      return s;
+    },
+    /* رسم بياني: محوران + شبكة */
+    axes: function (x, y, w, h, o) {
+      o = o || {};
+      var s = '';
+      for (var i = 0; i <= (o.ny || 4); i++) s += K.ln(x, y + h * i / (o.ny || 4), x + w, y + h * i / (o.ny || 4), { stroke: C.grid, sw: 1, dash: '3 4' });
+      s += K.ar(x, y + h, x + w + 4, y + h, { stroke: C.line, sw: 1.6, head: 5 });
+      s += K.ar(x, y + h, x, y - 4, { stroke: C.line, sw: 1.6, head: 5 });
+      if (o.xl) s += K.t(x + w / 2, y + h + 15, o.xl, { fs: 10, fw: 700, fill: C.line });
+      if (o.yl) s += '<text x="' + (x - 6) + '" y="' + (y + h / 2) + '" font-size="10" font-weight="700" fill="' + C.line + '" text-anchor="middle" transform="rotate(-90 ' + (x - 6) + ' ' + (y + h / 2) + ')">' + esc(o.yl) + '</text>';
+      return s;
+    },
+    cl: function (v, a, b) { return v < a ? a : v > b ? b : v; },
+    lp: function (a, b, t) { return a + (b - a) * t; },
+    ease: function (t) { t = K.cl(t, 0, 1); return 1 - (1 - t) * (1 - t); },
+    /* تدرّج 0→1 يبدأ عند start ويستمر dur ثم يثبت عند 1 */
+    seq: function (sec, start, dur) { return K.ease((sec - start) / (dur || 0.6)); },
+    /* نبضة دورية 0..1 */
+    pulse: function (sec, period) { return 0.5 + 0.5 * Math.sin(sec * Math.PI * 2 / (period || 2)); },
+    q: function (el, sel) { return el ? el.querySelectorAll(sel) : []; },
+    at: function (el, sel, attrs) { var n = K.q(el, sel), i, k; for (i = 0; i < n.length; i++) for (k in attrs) if (attrs.hasOwnProperty(k)) n[i].setAttribute(k, attrs[k]); },
+    op: function (el, sel, v) { K.at(el, sel, { opacity: v }); },
+    txt: function (el, sel, v) { var n = K.q(el, sel), i; for (i = 0; i < n.length; i++) n[i].textContent = v; }
+  };
+
+  /* ---------- تنسيقات ---------- */
+  if (!document.getElementById(NS + '-css')) {
+    var stl = document.createElement('style');
+    stl.id = NS + '-css';
+    stl.textContent =
+      '.' + NS + '-bar{display:flex;align-items:center;gap:10px}' +
+      '.' + NS + '-bar .simtitle{flex:1 1 auto;margin:0}' +
+      '.' + NS + '-mute{flex:none;min-height:42px;min-width:44px;padding:0 10px;border-radius:21px;border:2px solid #d3dae0;background:#fff;color:#22303c;font:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}' +
+      '.' + NS + '-mute[aria-pressed="true"]{background:#f4e8e7;border-color:#9c3b34;color:#8d2f28}' +
+      '.' + NS + '-quiz{margin-top:4px;border-top:2px solid #e3e8ec;padding-top:12px;display:grid;gap:14px}' +
+      '.' + NS + '-qh{margin:0;font-weight:800;color:#1f6f5c;font-size:16px}' +
+      '.' + NS + '-qq{margin:0 0 8px;font-weight:700;line-height:1.7;font-size:15.5px}' +
+      '.' + NS + '-fb{margin-top:9px;padding:10px 12px;border-radius:12px;background:#fdf6e3;border:2px solid #e3cf8e;line-height:1.65;font-size:14.5px}' +
+      '.' + NS + '-fb.ok{background:#e6f2ec;border-color:#1f6f5c}' +
+      '.' + NS + '-fb.no{background:#f7e8e6;border-color:#9c3b34}' +
+      '.' + NS + '-fb b{display:block;margin-bottom:2px}' +
+      '.' + NS + '-fb.ok b{color:#1f6f5c}.' + NS + '-fb.no b{color:#8d2f28}' +
+      '.' + NS + '-cap{margin:6px 0 0;font-size:12.5px;color:#46596a;line-height:1.6}' +
+      '.stage svg text{font-family:inherit}';
+    document.head.appendChild(stl);
+  }
+
+  /* ---------- الأسئلة ---------- */
+  function Q(qAr, qEn, a1, e1, a2, e2, a3, e3, r, exAr, exEn) {
+    return { q: [qAr, qEn], o: [[a1, e1], [a2, e2], [a3, e3]], r: r, e: [exAr, exEn] };
+  }
+  function quizHtml(name, ar) {
+    var c = SC[name], qs = c && c.spec.quiz;
+    if (!qs || !qs.length) return '';
+    var out = '<div class="' + NS + '-quiz"><p class="' + NS + '-qh">' + (ar ? 'أسئلة على التجربة' : 'Questions on the experiment') + '</p>';
+    qs.forEach(function (q, qi) {
+      var key = name + '#' + qi, pick = ANS[key];
+      out += '<div class="' + NS + '-q" data-' + NS + '-q="' + qi + '"><p class="' + NS + '-qq">' + (ar ? (qi + 1) + '. ' : 'Q' + (qi + 1) + '. ') + esc(q.q[ar ? 0 : 1]) + '</p><div class="opts">';
+      q.o.forEach(function (op, oi) {
+        var cls = 'qopt';
+        if (pick != null) { if (oi === q.r) cls += ' right'; else if (oi === pick) cls += ' wrong'; }
+        out += '<button type="button" class="' + cls + '" data-' + NS + '-a="1" data-nm="' + name + '" data-q="' + qi + '" data-o="' + oi + '"' + (pick != null ? ' disabled' : '') + '>' + esc(op[ar ? 0 : 1]) + '</button>';
+      });
+      out += '</div>';
+      if (pick != null) {
+        var ok = pick === q.r;
+        out += '<div class="' + NS + '-fb ' + (ok ? 'ok' : 'no') + '"><b>' + (ok ? (ar ? 'إجابة صحيحة' : 'Correct') : (ar ? 'إجابة غير صحيحة' : 'Not correct')) + '</b>' + esc(q.e[ar ? 0 : 1]) + '</div>';
+      } else out += '<div class="' + NS + '-fb" hidden></div>';
+      out += '</div>';
+    });
+    return out + '</div>';
+  }
+  function answer(btn) {
+    var name = btn.getAttribute('data-nm'), qi = +btn.getAttribute('data-q'), oi = +btn.getAttribute('data-o');
+    var c = SC[name]; if (!c) return;
+    var spec = c.spec.quiz[qi], key = name + '#' + qi, ar = c.ar;
+    if (ANS[key] != null) return;
+    ANS[key] = oi;
+    var box = btn.parentNode;
+    while (box && !(box.getAttribute && box.getAttribute('data-' + NS + '-q') != null)) box = box.parentNode;
+    if (!box) return;
+    var opts = box.querySelectorAll('.qopt'), i;
+    for (i = 0; i < opts.length; i++) {
+      opts[i].disabled = true;
+      var o = +opts[i].getAttribute('data-o');
+      if (o === spec.r) opts[i].className = 'qopt right'; else if (o === oi) opts[i].className = 'qopt wrong';
+    }
+    var fb = box.querySelector('.' + NS + '-fb'), ok = oi === spec.r;
+    if (fb) {
+      fb.className = NS + '-fb ' + (ok ? 'ok' : 'no');
+      fb.removeAttribute('hidden');
+      fb.innerHTML = '<b>' + (ok ? (ar ? 'إجابة صحيحة' : 'Correct') : (ar ? 'إجابة غير صحيحة' : 'Not correct')) + '</b>' + esc(spec.e[ar ? 0 : 1]);
+    }
+    if (ok) { tone(700, 0.1, 'sine', 0.05); setTimeout(function () { tone(1050, 0.14, 'sine', 0.045); }, 95); }
+    else tone(190, 0.24, 'triangle', 0.045, 150);
+  }
+
+  /* ---------- تسجيل تجربة ---------- */
+  function resultFrom(old, st, ar) {
+    var h = '';
+    try { h = old(st, ar) || ''; } catch (e) { return ''; }
+    var i = h.indexOf('<div class="result"');
+    if (i < 0) return '';
+    var depth = 0, k = i, end = -1;
+    while (k < h.length) {
+      if (h.substr(k, 4) === '<div') depth++;
+      else if (h.substr(k, 6) === '</div>') { depth--; if (!depth) { end = k + 6; break; } }
+      k++;
+    }
+    return end > 0 ? h.slice(i, end) : '';
+  }
+  function autoRows(old, st, ar) {
+    var h = '';
+    try { h = old(st, ar) || ''; } catch (e) { return ''; }
+    var t = h.indexOf('simtitle');
+    if (t < 0) return '';
+    var a = h.indexOf('</p>', t);
+    if (a < 0) return '';
+    a += 4;
+    var cuts = ['<div data-' + PK + 'view', '<div class="stage"', '<div data-' + PK + 'out'].map(function (k) { var i = h.indexOf(k, a); return i < 0 ? h.length : i; });
+    var b = Math.min.apply(null, cuts);
+    return h.slice(a, b);
+  }
+  function stageHtml(spec, st, ar) {
+    return '<div class="stage" dir="ltr"><svg viewBox="' + (spec.vb || '0 0 320 190') + '" role="img" aria-label="' + esc(spec.alt ? spec.alt[ar ? 0 : 1] : '') + '">' + spec.body(st, ar) + '</svg></div>' + (spec.cap ? '<p class="' + NS + '-cap">' + esc(spec.cap[ar ? 0 : 1]) + '</p>' : '');
+  }
+  function set(name, spec) {
+    var old = S[name];
+    var f = function (st, ar) {
+      SC[name] = { spec: spec, st: st, ar: ar };
+      var out = spec.out ? spec.out(st, ar) : (old ? resultFrom(old, st, ar) : '');
+      return '<div class="sim ' + NS + '-sim" data-' + NS + '="' + name + '">' +
+        '<div class="' + NS + '-bar"><p class="simtitle">' + (ar ? 'تجربة: ' : 'Experiment: ') + esc(spec.title[ar ? 0 : 1]) + '</p>' +
+        '<button type="button" class="' + NS + '-mute" data-' + NS + '-mute="1" aria-pressed="' + (SND.muted ? 'true' : 'false') + '" aria-label="' + (ar ? (SND.muted ? 'تشغيل الصوت' : 'كتم الصوت') : (SND.muted ? 'Sound on' : 'Mute sound')) + '">' + muteIcon(SND.muted) + '</button></div>' +
+        (spec.rows ? spec.rows(st, ar) : (old ? autoRows(old, st, ar) : '')) +
+        '<div data-' + PK + 'view>' + stageHtml(spec, st, ar) + '</div>' +
+        (out ? '<div data-' + PK + 'out>' + out + '</div>' : '') +
+        quizHtml(name, ar) + '</div>';
+    };
+    f.view = function (st, ar) { return stageHtml(spec, st, ar); };
+    if (spec.lbl) f.lbl = spec.lbl;
+    f.out = function (st, ar) { return spec.out ? spec.out(st, ar) : (old ? resultFrom(old, st, ar) : ''); };
+    S[name] = f;
+  }
+
+  /* ---------- التشغيل ---------- */
+  function mount(el) {
+    var name = el.getAttribute('data-' + NS), c = SC[name];
+    if (!c || el.getAttribute('data-' + NS + '-m')) return;
+    el.setAttribute('data-' + NS + '-m', '1');
+    var spec = c.spec;
+    if (RAF[name]) { try { cancelAnimationFrame(RAF[name]); } catch (e) {} RAF[name] = 0; }
+    if (spec.init) { try { spec.init(el, c.st, c.ar); } catch (e) {} }
+    if (!spec.tick) return;
+    if (RM) { try { spec.tick(el, 1.6, c.st, c.ar); } catch (e) {} return; }
+    var t0 = 0, live = true;
+    function frame(ts) {
+      if (!live) return;
+      if (!document.documentElement.contains(el)) { live = false; RAF[name] = 0; if (SND.owner === name) humStop(); return; }
+      if (!t0) t0 = ts;
+      try { spec.tick(el, (ts - t0) / 1000, c.st, c.ar); } catch (e) {}
+      RAF[name] = requestAnimationFrame(frame);
+    }
+    RAF[name] = requestAnimationFrame(frame);
+  }
+  function mountAll() { var n = document.querySelectorAll('.sim[data-' + NS + ']'), i; for (i = 0; i < n.length; i++) mount(n[i]); }
+  if (window.MutationObserver) { try { new MutationObserver(mountAll).observe(document.body, { childList: true, subtree: true }); } catch (e) {} }
+  setTimeout(mountAll, 80); setTimeout(mountAll, 700);
+
+  document.addEventListener('click', function (ev) {
+    var el = ev.target;
+    if (!el || !el.closest) return;
+    var mb = el.closest('[data-' + NS + '-mute]');
+    if (mb) {
+      SND.muted = !SND.muted;
+      try { localStorage.setItem(NS + '-snd', SND.muted ? '0' : '1'); } catch (e) {}
+      if (SND.muted) humStop(); else tone(560, 0.08, 'sine', 0.04);
+      var all = document.querySelectorAll('.' + NS + '-mute'), i;
+      for (i = 0; i < all.length; i++) { all[i].setAttribute('aria-pressed', SND.muted ? 'true' : 'false'); all[i].innerHTML = muteIcon(SND.muted); }
+      ev.preventDefault();
+      return;
+    }
+    var a = el.closest('[data-' + NS + '-a]');
+    if (a) { answer(a); return; }
+    var pk = el.closest('[data-' + PK + 'pick]');
+    if (pk) {
+      var sim = pk.closest('.sim[data-' + NS + ']');
+      var nm = sim ? sim.getAttribute('data-' + NS) : (pk.getAttribute('data-' + PK + 'sim') || '');
+      var c = SC[nm];
+      if (c && c.spec.snd) {
+        var key = pk.getAttribute('data-' + PK + 'pick'), val = pk.getAttribute('data-v');
+        try { c.spec.snd(key, val, c.st, c.ar); } catch (e) {}
+      }
+    }
+  }, false);
+
+  window[XG] = { set: set, K: K, Q: Q, C: C, tone: tone, hum: hum, humLevel: humLevel, humStop: humStop, RM: RM, snd: function () { return { muted: SND.muted, ctx: !!SND.ctx, hum: !!SND.hum }; } };
+})();
+
+(function () {
+  var X = window.P1X;
+  if (!X) return;
+  var K = X.K, C = X.C, Q = X.Q;
+  function dist(e) { var cap = [2, 8, 18, 32], out = [], left = e; for (var i = 0; i < 4; i++) { var c = Math.min(cap[i], left); out.push(c); left -= c; } return out; }
+  function btn(sim, key, val, label, on) { return '<button type="button" class="opt' + (on ? ' on' : '') + '" data-p1sim="' + sim + '" data-p1pick="' + key + '" data-v="' + val + '">' + K.esc(label) + '</button>'; }
+  function row(label, inner) { return '<div class="choice"><span class="clabel">' + K.esc(label) + '</span><div class="crow">' + inner + '</div></div>'; }
+  /* إلكترونات مدارية: الحركة تُحسب في كل إطار من data-* */
+  function orb(cx, cy, r, a0, sp, rad, col) {
+    return '<circle class="p1x-el" data-cx="' + cx + '" data-cy="' + cy + '" data-r="' + r + '" data-a="' + a0.toFixed(3) + '" data-sp="' + sp + '" cx="' + (cx + Math.cos(a0) * r).toFixed(1) + '" cy="' + (cy + Math.sin(a0) * r).toFixed(1) + '" r="' + rad + '" fill="' + col + '"/>';
+  }
+  function spin(el, sec) {
+    var n = el.querySelectorAll('.p1x-el'), i, e, cx, cy, r, a;
+    for (i = 0; i < n.length; i++) {
+      e = n[i]; cx = +e.getAttribute('data-cx'); cy = +e.getAttribute('data-cy'); r = +e.getAttribute('data-r');
+      a = +e.getAttribute('data-a') + (+e.getAttribute('data-sp')) * sec;
+      e.setAttribute('cx', (cx + Math.cos(a) * r).toFixed(2));
+      e.setAttribute('cy', (cy + Math.sin(a) * r).toFixed(2));
+    }
+  }
+  function atomSvg(cx, cy, d, o) {
+    o = o || {};
+    var s = '', i, j, r, c;
+    for (i = 0; i < d.length; i++) {
+      c = d[i]; if (!c) continue;
+      r = (o.r0 || 26) + i * (o.dr || 17);
+      s += K.ci(cx, cy, r, { stroke: '#b9c6cf', sw: 1, dash: '3 4' });
+      for (j = 0; j < Math.min(c, o.maxE || 10); j++) s += orb(cx, cy, r, j * 2 * Math.PI / Math.min(c, o.maxE || 10) + i * 0.7, (o.sp || 0.5) / (i + 1) + 0.07, o.re || 3.2, C.blue);
+    }
+    return s;
+  }
+  function nucleus(cx, cy, p, n, rad) {
+    var pos = [[0, 0], [1, -1], [-1, -1], [1, 1], [-1, 1], [0, -2], [2, 0], [-2, 0], [2, 2], [-2, 2], [0, 2], [2, -2], [-2, -2], [1, 3], [-1, 3], [3, 1], [-3, 1], [0, 3]], s = '';
+    var np = Math.min(p, 9), nn = Math.min(n, 9), k, u = (rad || 6) * 1.45;
+    s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (rad || 6) * 3.1 + '" fill="#eef2f5" stroke="#c9d3da" stroke-width="1"/>';
+    for (k = 0; k < np + nn; k++) {
+      var q = pos[k % pos.length];
+      s += K.ci((cx + q[0] * u).toFixed(1), (cy + q[1] * u).toFixed(1), rad || 6, { fill: k < np ? C.red : '#5b6b78' });
+    }
+    return s;
+  }
+  /* صندوق بيانات: صفوف [عنوان، قيمة] */
+  function infoBox(x, y, w, rows, o) {
+    o = o || {};
+    var lh = o.lh || 16, s = K.rc(x, y, w, 14 + rows.length * lh, { fill: '#fff', stroke: '#c9d3da', sw: 1.1, rx: 4 });
+    rows.forEach(function (r, i) {
+      s += K.t(x + 8, y + 16 + i * lh, r[0], { fs: o.fs || 10, fw: 600, fill: C.line, anchor: 'start' });
+      s += K.t(x + w - 8, y + 16 + i * lh, r[1], { fs: o.fv || 11.5, fw: 800, fill: r[2] || C.ink, anchor: 'end' });
+    });
+    return s;
+  }
+  /* مفتاح ألوان أسفل الرسم: [[لون، نص]] */
+  function legend(items, y, x0) {
+    var x = x0 || 12, s = '';
+    items.forEach(function (it) {
+      s += K.ci(x + 4, y - 3.5, 4, { fill: it[0] });
+      s += K.t(x + 12, y, it[1], { fs: 10, fw: 600, fill: C.line, anchor: 'start' });
+      x += 20 + String(it[1]).length * 7;
+    });
+    return s;
+  }
+  /* شريط بيانات أسفل الرسم: خلايا متساوية */
+  function dataStrip(y, items, w) {
+    var n = items.length, cw = (w || 296) / n, s = '';
+    items.forEach(function (it, i) {
+      var x = 12 + i * cw;
+      s += K.rc(x, y, cw - 4, 38, { fill: '#fff', stroke: '#c9d3da', sw: 1, rx: 4 });
+      s += K.t(x + (cw - 4) / 2, y + 15, it[0], { fs: 9.4, fw: 600, fill: C.line });
+      s += K.t(x + (cw - 4) / 2, y + 31, it[1], { fs: 12, fw: 800, fill: it[2] || C.ink });
+    });
+    return s;
+  }
+  /* ===== p1-2-1 المغناطيسية ===== */
+  var OBJ = [['مسمار حديد', 'iron nail', 1], ['مشبك نيكل', 'nickel clip', 1], ['سلك نحاس', 'copper wire', 0], ['ملعقة ألومنيوم', 'aluminium spoon', 0], ['خاتم ذهب', 'gold ring', 0]];
+  function barMagnet(x, y, w, h, brk) {
+    var s = '', i, ww = brk > 1 ? Math.floor((w - (brk - 1) * 6) / brk) : w;
+    for (i = 0; i < (brk > 1 ? brk : 1); i++) {
+      var xx = x + i * (ww + 6);
+      s += K.rc(xx, y, ww, h / 2, { fill: '#2f6f9f', stroke: '#46596a', sw: 1, rx: 2 });
+      s += K.rc(xx, y + h / 2, ww, h / 2, { fill: '#9c3b34', stroke: '#46596a', sw: 1, rx: 2 });
+      s += K.t(xx + ww / 2, y + h / 2 - 3, 'N', { fs: 10, fw: 800, fill: '#fff' });
+      s += K.t(xx + ww / 2, y + h - 4, 'S', { fs: 10, fw: 800, fill: '#fff' });
+    }
+    return s;
+  }
+  function objShape(i, x, y, col) {
+    if (i === 0) return K.rc(x - 2, y - 16, 4, 30, { fill: col }) + K.ci(x, y - 18, 6, { fill: col });
+    if (i === 1) return K.pa('M' + (x - 9) + ' ' + (y + 10) + ' q0 -20 9 -20 q9 0 9 20', { stroke: col, sw: 4 });
+    if (i === 2) return K.pa('M' + (x - 15) + ' ' + y + ' q15 -13 30 0', { stroke: '#a05a2c', sw: 4 });
+    if (i === 3) return '<ellipse cx="' + x + '" cy="' + y + '" rx="9" ry="15" fill="#8a97a3"/><rect x="' + (x - 1.5) + '" y="' + (y + 14) + '" width="3" height="11" fill="#8a97a3"/>';
+    return K.ci(x, y, 9, { stroke: '#a08a2c', sw: 4 });
+  }
+  X.set('magnetTest', {
+    title: ['المغناطيسية: المواد المغناطيسية وتجزئة المغناطيس', 'Magnetism: magnetic materials and breaking a magnet'],
+    vb: '0 0 320 200',
+    alt: ['مغناطيس قضيبي يقترب من جسم معدني', 'A bar magnet approaching a metal object'],
+    body: function (st, ar) {
+      var o = st.o == null ? 0 : st.o, near = st.near || 0, brk = st.brk || 1, mag = OBJ[o][2], s = '';
+      s += K.ln(16, 150, 304, 150, { stroke: '#c9d3da', sw: 1.4 });
+      s += '<g class="p1x-obj">' + objShape(o, 84, 138, mag ? '#6b7785' : '#8a97a3') + '</g>';
+      s += K.t(84, 176, ar ? OBJ[o][0] : OBJ[o][1], { fs: 10.5, fw: 700, fill: C.ink });
+      if (brk > 1) {
+        s += barMagnet(150, 30, 150, 30, brk);
+        s += '<text class="p1x-ann" x="225" y="80" font-size="10" font-weight="700" fill="' + C.line + '" text-anchor="middle">' + (ar ? 'كل قطعة مغناطيس كامل بقطبين' : 'each piece is a full magnet with two poles') + '</text>';
+        for (var i = 0; i < brk; i++) s += K.ar(160 + i * 45, 92, 160 + i * 45, 114, { stroke: C.soft, sw: 1, head: 4 });
+      } else {
+        s += '<g class="p1x-mag">' + barMagnet(190, 128, 104, 30, 1) + '</g>';
+        if (near && mag) {
+          s += '<path class="p1x-fl" d="M186 120 q-40 -34 -84 -16" fill="none" stroke="' + C.green + '" stroke-width="1.4" stroke-dasharray="5 4"/>';
+          s += '<path class="p1x-fl" d="M186 132 q-40 10 -84 2" fill="none" stroke="' + C.green + '" stroke-width="1.4" stroke-dasharray="5 4"/>';
+        }
+      }
+      s += '<text class="p1x-ann" x="242" y="118" font-size="9.4" font-weight="700" fill="' + C.soft + '">' + (ar ? 'المغناطيس' : 'magnet') + '</text>';
+      return s;
+    },
+    tick: function (el, sec, st) {
+      var near = st.near || 0, mag = OBJ[st.o == null ? 0 : st.o][2], brk = st.brk || 1;
+      var o = el.querySelector('.p1x-obj'), m = el.querySelector('.p1x-mag');
+      var pull = near && mag ? 1 : 0;
+      if (o) o.setAttribute('transform', 'translate(' + (pull ? (46 + 2 * K.pulse(sec, 1.4)).toFixed(1) : (1.2 * Math.sin(sec * 1.6)).toFixed(1)) + ',0)');
+      if (m && brk === 1) m.setAttribute('transform', 'translate(' + (near ? -4 : 3 * Math.sin(sec * 0.9)).toFixed(1) + ',0)');
+      var fl = el.querySelectorAll('.p1x-fl'), i;
+      for (i = 0; i < fl.length; i++) fl[i].setAttribute('stroke-dashoffset', (-sec * 26).toFixed(1));
+      K.op(el, '.p1x-ann', Math.min(1, sec * 2).toFixed(2));
+    },
+    snd: function (key, val) {
+      if (key === 'near') { if (val === '1') X.tone(300, 0.16, 'triangle', 0.05, 220); else X.tone(240, 0.1, 'triangle', 0.03); }
+      else if (key === 'brk') X.tone(520, 0.09, 'square', 0.03, 380);
+      else X.tone(440, 0.06, 'sine', 0.03);
+    },
+    quiz: [
+      Q('قرّبت مغناطيسًا من سلك نحاس وملعقة ألومنيوم فلم ينجذب أي منهما. ما الاستنتاج الصحيح؟',
+        'A magnet was brought near a copper wire and an aluminium spoon and attracted neither. What follows?',
+        'المغناطيس لا يجذب كل المعادن، فالنحاس والألومنيوم غير مغناطيسيين', 'a magnet does not attract every metal: copper and aluminium are not magnetic',
+        'المغناطيس ضعيف فيجب تقريبه أكثر', 'the magnet is weak, so it must be brought closer',
+        'كل المعادن تنجذب إلى المغناطيس', 'all metals are attracted to a magnet', 0,
+        'المواد المغناطيسية هي الحديد والنيكل والكوبالت، أما النحاس والألومنيوم والذهب فلا تنجذب إلى المغناطيس.',
+        'The magnetic materials are iron, nickel and cobalt; copper, aluminium and gold are not attracted.'),
+      Q('كسّرت مغناطيسًا قضيبيًا إلى قطعتين. ماذا يحدث لكل قطعة؟',
+        'A bar magnet is broken into two pieces. What happens to each piece?',
+        'تصبح مغناطيسًا كاملًا له قطبان شمالي وجنوبي', 'each becomes a complete magnet with a north and a south pole',
+        'تحمل كل قطعة قطبًا واحدًا فقط', 'each piece carries a single pole only',
+        'تفقد القطعتان مغناطيسيتهما', 'both pieces lose their magnetism', 0,
+        'عند تجزئة المغناطيس يُكوّن كل جزء مغناطيسًا جديدًا له قطبان، ولا يمكن الحصول على قطب مغناطيسي منفرد.',
+        'Breaking a magnet makes every piece a new magnet with two poles; a single magnetic pole cannot be obtained.')
+    ]
+  });
+
+  /* ===== p1-2-2 الوزن والكتلة ===== */
+  X.set('gravityCalc', {
+    title: ['الوزن والكتلة في مجال الجاذبية', 'Weight and mass in a gravitational field'],
+    vb: '0 0 320 210',
+    alt: ['ميزان نابضي معلق به ثقل ومؤشر يدور', 'A spring balance holding a mass with a turning pointer'],
+    lbl: function (st) { return String(st.m == null ? 5 : st.m); },
+    body: function (st, ar) {
+      var m = st.m == null ? 5 : st.m, pl = st.pl || 0, g = pl === 1 ? 10 / 6 : 10, W = m * g, s = '';
+      var ang = -70 + Math.min(1, W / 100) * 140;
+      s += K.ln(40, 22, 280, 22, { stroke: C.line, sw: 2 });
+      s += K.ln(160, 22, 160, 40, { stroke: C.line, sw: 1.6 });
+      s += K.ci(172, 74, 34, { fill: '#fff', stroke: C.line, sw: 1.6 });
+      for (var i = 0; i <= 10; i++) {
+        var a = (-140 + i * 28) * Math.PI / 180;
+        s += K.ln((172 + Math.cos(a) * 26).toFixed(1), (74 + Math.sin(a) * 26).toFixed(1), (172 + Math.cos(a) * 32).toFixed(1), (74 + Math.sin(a) * 32).toFixed(1), { stroke: C.soft, sw: 1 });
+      }
+      s += '<g class="p1x-nd"><line x1="172" y1="74" x2="172" y2="40" stroke="' + C.red + '" stroke-width="3" stroke-linecap="round"/></g>';
+      s += K.ci(172, 74, 3.6, { fill: C.ink });
+      s += K.t(172, 122, W.toFixed(1) + (ar ? ' نيوتن' : ' N'), { fs: 15, fw: 800, fill: C.green });
+      s += K.rc(150, 132, 44, 26, { fill: '#e8edf1', stroke: C.line, sw: 1.4, rx: 3 });
+      s += K.t(172, 149, m + (ar ? ' كجم' : ' kg'), { fs: 11, fw: 700, fill: C.ink });
+      s += K.ln(172, 158, 172, 184, { stroke: C.red, sw: 1.6 });
+      s += K.ar(172, 172, 172, 196, { stroke: C.red, sw: 1.8, head: 6 });
+      s += K.t(190, 190, ar ? 'الوزن' : 'weight', { fs: 10, fw: 700, fill: C.red, anchor: 'start' });
+      s += infoBox(10, 12, 112, [[ar ? 'شدة المجال' : 'field strength', (pl === 1 ? '1.7' : '10') + (ar ? ' نيوتن/كجم' : ' N/kg')]], { lh: 16, fv: 10.5 });
+      s += K.t(276, 40, pl === 1 ? (ar ? 'القمر' : 'Moon') : (ar ? 'الأرض' : 'Earth'), { fs: 11, fw: 800, fill: C.line, anchor: 'middle' });
+      return s;
+    },
+    tick: function (el, sec, st) {
+      var m = st.m == null ? 5 : st.m, pl = st.pl || 0, W = m * (pl === 1 ? 10 / 6 : 10);
+      var target = -70 + Math.min(1, W / 100) * 140, nd = el.querySelector('.p1x-nd');
+      if (nd) {
+        var cur = nd.getAttribute('data-a');
+        if (cur == null) { cur = -70; }
+        cur = +cur + (target - +cur) * 0.12 + Math.sin(sec * 9) * Math.exp(-sec * 1.2) * 1.2;
+        nd.setAttribute('data-a', cur);
+        nd.setAttribute('transform', 'rotate(' + cur.toFixed(2) + ' 172 74)');
+      }
+      var kg = el.querySelector('.p1x-kg');
+      if (kg) kg.setAttribute('transform', 'translate(0,' + (0.8 * Math.sin(sec * 1.5)).toFixed(2) + ')');
+    },
+    snd: function (key, val) {
+      if (key === 'pl') { X.tone(val === '1' ? 300 : 460, 0.12, 'sine', 0.045); }
+      else X.tone(400, 0.05, 'sine', 0.025);
+    },
+    quiz: [
+      Q('كتلة جسم 6 كجم. ما وزنه على الأرض إذا كانت شدة مجال الجاذبية 10 نيوتن/كجم؟',
+        'A body has a mass of 6 kg. What is its weight on Earth if the field strength is 10 N/kg?',
+        '60 نيوتن', '60 N', '6 نيوتن', '6 N', '16 نيوتن', '16 N', 0,
+        'الوزن = الكتلة × شدة مجال الجاذبية = 6 × 10 = 60 نيوتن.',
+        'Weight = mass × gravitational field strength = 6 × 10 = 60 N.'),
+      Q('ينقل جسم من الأرض إلى القمر. ما الذي يتغير وما الذي يبقى ثابتًا؟',
+        'A body is taken from Earth to the Moon. What changes and what stays the same?',
+        'الوزن يتغير والكتلة تبقى كما هي', 'the weight changes and the mass stays the same',
+        'الكتلة تتغير والوزن يبقى كما هو', 'the mass changes and the weight stays the same',
+        'كلاهما يتغير', 'both change', 0,
+        'شدة مجال جاذبية القمر سُدس شدة مجال جاذبية الأرض، فالوزن يقل إلى السدس أما الكتلة فلا تتغير بتغير المكان.',
+        'The Moon field strength is one sixth of the Earth field, so the weight falls to a sixth while the mass does not change with place.')
+    ]
+  });
+
+  /* ===== p1-2-3 الكهربية الساكنة ===== */
+  function rodShape(x, y, neg) {
+    var s = K.rc(x, y, 22, 96, { fill: '#d9dee3', stroke: '#6b7785', sw: 1.4, rx: 3 });
+    s += K.rc(x + 3, y + 40, 16, 56, { fill: '#eef2f5', stroke: 'none', rx: 2 });
+    s += '<g class="p1x-ch">';
+    for (var i = 0; i < 4; i++) s += K.t(x + 11, y + 52 + i * 13, neg ? '−' : '+', { fs: 12, fw: 800, fill: neg ? C.blue : C.red });
+    s += '</g>';
+    s += K.rc(x + 2, y + 96, 18, 10, { fill: '#8a97a3', rx: 2 });
+    return s;
+  }
+  X.set('fieldLines', {
+    title: ['الكهربية الساكنة: الدلك والتنافر والتجاذب', 'Static electricity: rubbing, repulsion and attraction'],
+    vb: '0 0 320 216',
+    alt: ['ساقان مشحونتان على حاملين وبينهما خطوط قوى', 'Two charged rods on stands with field lines between them'],
+    body: function (st, ar) {
+      var a = st.a == null ? 0 : st.a, b = st.b == null ? 0 : st.b, step = st.step || 0, paper = st.paper || 0;
+      var same = a === b, s = '', i;
+      s += K.ln(12, 152, 308, 152, { stroke: '#c9d3da', sw: 1.4 });
+      s += '<g class="p1x-ra">' + rodShape(0, 46, 1) + '</g>';
+      s += '<g class="p1x-rb">' + rodShape(0, 46, !same) + '</g>';
+      if (step >= 2) {
+        var col = same ? C.red : C.green;
+        for (i = 0; i < 3; i++) {
+          s += '<path class="p1x-fl" d="M' + (128 + i * 6) + ' ' + (64 + i * 14) + ' q' + (32 - i * 4) + ' ' + (same ? -8 : 8) + ' ' + (64 - i * 12) + ' 0" fill="none" stroke="' + col + '" stroke-width="1.3" stroke-dasharray="4 4"/>';
+        }
+        s += K.t(160, 34, same ? (ar ? 'تنافر' : 'repulsion') : (ar ? 'تجاذب' : 'attraction'), { fs: 11.5, fw: 800, fill: col });
+      }
+      if (paper) {
+        s += K.t(46, 176, ar ? 'قصاصات ورق' : 'paper bits', { fs: 9.6, fw: 700, fill: C.soft });
+        for (i = 0; i < 6; i++) s += '<rect class="p1x-pp" x="' + (20 + i * 12) + '" y="182" width="7" height="5" rx="1" fill="#fff" stroke="#8a97a3" stroke-width="1"/>';
+      }
+      s += K.t(56, 210, ar ? 'الساق الأولى' : 'first rod', { fs: 9.6, fw: 600, fill: C.soft });
+      s += K.t(252, 210, ar ? 'الساق الثانية' : 'second rod', { fs: 9.6, fw: 600, fill: C.soft });
+      return s;
+    },
+    tick: function (el, sec, st) {
+      var same = (st.a == null ? 0 : st.a) === (st.b == null ? 0 : st.b), step = st.step || 0;
+      var ra = el.querySelector('.p1x-ra'), rb = el.querySelector('.p1x-rb');
+      var push = step >= 2 ? (same ? -10 - 3 * K.pulse(sec, 1.2) : 9 + 3 * K.pulse(sec, 1.2)) : 0;
+      if (ra) ra.setAttribute('transform', 'translate(' + (step >= 2 ? 66 - push : 84) + ',0)');
+      if (rb) rb.setAttribute('transform', 'translate(' + (step >= 2 ? 214 + push : 196) + ',0)');
+      var fl = el.querySelectorAll('.p1x-fl'), i;
+      for (i = 0; i < fl.length; i++) fl[i].setAttribute('stroke-dashoffset', (-sec * 22).toFixed(1));
+      var pp = el.querySelectorAll('.p1x-pp');
+      for (i = 0; i < pp.length; i++) {
+        var ph = ((sec * 0.7 + i * 0.17) % 1), lift = step >= 1 ? Math.sin(ph * Math.PI) * 22 : 0;
+        pp[i].setAttribute('transform', 'translate(' + (step >= 1 ? Math.sin(ph * Math.PI) * 8 : 0).toFixed(1) + ',' + (-lift).toFixed(1) + ')');
+      }
+      K.op(el, '.p1x-ch', step >= 1 ? '1' : '0.15');
+    },
+    snd: function (key) {
+      if (key === 'step') X.tone(600, 0.12, 'triangle', 0.04, 420);
+      else if (key === 'paper') X.tone(360, 0.08, 'sine', 0.035);
+      else X.tone(500, 0.07, 'sine', 0.03);
+    },
+    quiz: [
+      Q('دلكت ساقًا من الأبونيت بالحرير فصارت سالبة. ماذا حدث للإلكترونات؟',
+        'An ebonite rod rubbed with silk becomes negative. What happened to the electrons?',
+        'انتقلت إلكترونات من الحرير إلى الساق فشُحنت الساق سالبًا', 'electrons moved from the silk to the rod, so the rod became negative',
+        'انتقلت بروتونات من الساق إلى الحرير', 'protons moved from the rod to the silk',
+        'لم تنتقل أي شحنات، والشحنة تخيلية', 'no charge moved at all', 0,
+        'الدلك ينقل إلكترونات من سطح جسم إلى سطح الجسم الآخر: الجسم الذي اكتسبها يشحن سالبًا والذي فقدها يشحن موجبًا بمقدار مساوٍ.',
+        'Rubbing moves electrons from the surface of one body to the other: the gainer becomes negative and the loser positive by an equal amount.'),
+      Q('قرّبت ساقين مشحونتين بالسالب من بعضهما. ما الذي يحدث ولماذا؟',
+        'Two negatively charged rods are brought together. What happens, and why?',
+        'تتنافران لأن الشحنتين من النوع نفسه', 'they repel because the two charges are of the same kind',
+        'تتجاذبان لأن الشحنتين مختلفتان', 'they attract because the charges are different',
+        'لا يحدث شيء لأن الشحنتين متساويتان', 'nothing, because the charges are equal', 0,
+        'الشحنتان المتماثلتان تتنافران، والشحنتان المختلفتان تتجاذبان، وهذا ما يوضحه تقريب الساقين.',
+        'Like charges repel and unlike charges attract, which is what bringing the two rods together shows.')
+    ]
+  });
+
+})();

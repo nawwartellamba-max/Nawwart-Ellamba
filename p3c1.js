@@ -7,12 +7,10 @@
     t: { ar: 'أنواع التفاعلات الكيميائية', en: 'Types of Chemical Reactions' },
     sec: [
       {
-        h: { ar: 'ما هو التفاعل الكيميائي؟', en: 'What is a chemical reaction?' },
-        p: [
-          { ar: 'التفاعل الكيميائي عملية تُكسر فيها الروابط في جزيئات المواد المتفاعلة (المتفاعلات)، وتتكوّن روابط جديدة في جزيئات المواد الناتجة (النواتج)، فتنتج مواد جديدة ذات خصائص مختلفة.', en: 'A chemical reaction is a process in which bonds in the molecules of the reactants are broken and new bonds form in the molecules of the products, giving new substances with different properties.' },
-          { ar: 'ونعرف أن التفاعل حدث عند ملاحظة واحد أو أكثر من الآتي:', en: 'We know a reaction has happened when we observe one or more of these:' }
-        ],
-        ul: [
+        h: { ar: 'ما هو التفاعل الكيميائي؟', en: 'What is a chemical reaction?' },        ul: [
+          { ar: 'التفاعل الكيميائي عملية تُكسر فيها الروابط في جزيئات المواد المتفاعلة (المتفاعلات)، وتتكوّن روابط جديدة في جزيئات المواد الناتجة (النواتج)،', en: 'A chemical reaction is a process in which bonds in the molecules of the reactants are broken and new bonds form in the molecules of the products, giving new substances with different' },
+          { ar: 'فتنتج مواد جديدة ذات خصائص مختلفة.', en: 'properties.' },
+          { ar: 'ونعرف أن التفاعل حدث عند ملاحظة واحد أو أكثر من الآتي:', en: 'We know a reaction has happened when we observe one or more of these:' },
           { ar: 'تغير اللون أو الرائحة.', en: 'A change in colour or smell.' },
           { ar: 'تصاعد غاز.', en: 'A gas escaping.' },
           { ar: 'تكوّن راسب.', en: 'A precipitate forming.' },
@@ -34,17 +32,14 @@
         note: [{ ar: 'فايدة التصنيف', en: 'Why it helps' }, { ar: 'التصنيف يساعد على فهم كيفية حدوث التفاعل، والتنبؤ بنواتج تفاعلات أخرى.', en: 'The classification helps you understand how a reaction happens and predict the products of other reactions.' }]
       },
       {
-        h: { ar: 'تفاعلات الاتحاد المباشر', en: 'Direct combination reactions' },
-        p: [
+        h: { ar: 'تفاعلات الاتحاد المباشر', en: 'Direct combination reactions' },        ul: [
           { ar: 'تفاعلات الاتحاد المباشر هي تفاعلات تتحد فيها مادتان أو أكثر لتكوين مركب جديد.', en: 'Direct combination reactions are reactions in which two or more substances combine to form a new compound.' },
-          { ar: 'نشاط (1): نعرّض شريط ماغنسيوم مصنفر، وقطعة من الصوف الفولاذي، وسلك نحاس، للهب موقد بنزن لمدة دقيقتين.', en: 'Activity (1): we expose a sanded magnesium ribbon, a piece of steel wool and a copper wire to a Bunsen flame for two minutes.' }
-        ],
-        ul: [
+          { ar: 'نشاط (1): نعرّض شريط ماغنسيوم مصنفر، وقطعة من الصوف الفولاذي، وسلك نحاس، للهب موقد بنزن لمدة دقيقتين.', en: 'Activity (1): we expose a sanded magnesium ribbon, a piece of steel wool and a copper wire to a Bunsen flame for two minutes.' },
           { ar: 'الماغنسيوم يشتعل بسرعة ويحترق بلهب أبيض ساطع، وينتج مادة بيضاء هي أكسيد الماغنسيوم: 2Mg(s) + O₂(g) → 2MgO(s)', en: 'Magnesium ignites quickly and burns with a dazzling white flame, giving a white substance, magnesium oxide: 2Mg(s) + O₂(g) → 2MgO(s)' },
           { ar: 'الصوف الفولاذي يحترق بشرر لامع، وينتج أساسًا أكسيد الحديد المغناطيسي: 3Fe(s) + 2O₂(g) → Fe₃O₄(s)', en: 'Steel wool burns with bright sparks and forms mainly magnetic iron oxide: 3Fe(s) + 2O₂(g) → Fe₃O₄(s)' },
           { ar: 'النحاس لا يحترق بلهب مرئي، بل تتكوّن على سطحه طبقة سوداء من أكسيد النحاس: 2Cu(s) + O₂(g) → 2CuO(s)', en: 'Copper shows no visible flame; a black layer of copper oxide forms on its surface: 2Cu(s) + O₂(g) → 2CuO(s)' }
         ],
-        sim: 'p3-1-1',
+        sim: 'p3-1-1', simAt: 2,
         gr: [[{ ar: 'يجب عدم التحديق في ضوء احتراق الماغنسيوم.', en: 'You must not stare at the light of burning magnesium.' }, { ar: 'لأن احتراق الماغنسيوم ينتج ضوءًا شديدًا مصحوبًا بأشعة فوق بنفسجية قد تُتلف شبكية العين، ولذلك تُستخدم نظارة واقية.', en: 'Because burning magnesium gives a very bright light with ultraviolet rays that can damage the retina, so protective goggles are used.' }]],
         note: [{ ar: 'استنتاج', en: 'Conclusion' }, { ar: 'معظم الفلزات تتحد مع الأكسجين عند تسخينها في الهواء، لكنها تختلف في نشاطها الكيميائي: الماغنسيوم أكثر نشاطًا من الحديد، والحديد أكثر نشاطًا من النحاس.', en: 'Most metals combine with oxygen when heated in air, but they differ in chemical activity: magnesium is more active than iron, and iron more active than copper.' }]
       },
@@ -61,7 +56,7 @@
       },
       {
         h: { ar: 'الإحلال البسيط: فلز + حمض', en: 'Single replacement: metal + acid' },
-        p: [
+        ul: [
           { ar: 'تفاعلات الإحلال البسيط هي تفاعلات يحل فيها عنصر محل عنصر آخر في أحد مركباته.', en: 'Single replacement reactions are reactions in which one element takes the place of another element in one of its compounds.' },
           { ar: 'نشاط (2): نضيف حمض الهيدروكلوريك المخفف إلى شريط ماغنسيوم، ثم نقرّب عود ثقاب مشتعل من فوهة الأنبوبة.', en: 'Activity (2): we add dilute hydrochloric acid to a magnesium ribbon, then bring a lit match to the mouth of the tube.' },
           { ar: 'يحدث تفاعل سريع وتتصاعد فقاعات غاز، وعند تقريب العود المشتعل يُحترق الغاز بفرقعة، وهذا يدل على تصاعد غاز الهيدروجين: Mg(s) + 2HCl(aq) → MgCl₂(aq) + H₂(g)', en: 'A fast reaction gives bubbles of gas, and the lit match makes the gas burn with a pop, which shows that hydrogen is escaping: Mg(s) + 2HCl(aq) → MgCl₂(aq) + H₂(g)' },
@@ -93,7 +88,7 @@
       },
       {
         h: { ar: 'إحلال فلز محل فلز آخر في محلول ملحه', en: 'One metal replacing another in its salt solution' },
-        p: [
+        ul: [
           { ar: 'بعض الفلزات يمكنها أن تحل محل الفلزات التي تليها في متسلسلة النشاط الكيميائي في محاليل أملاحها.', en: 'Some metals can replace metals below them in the activity series, in solutions of their salts.' },
           { ar: 'نشاط (6): نغمر قضيب زنك نظيف في محلول كبريتات النحاس الأزرق لمدة 10 دقائق.', en: 'Activity (6): we dip a clean zinc rod in blue copper sulphate solution for 10 minutes.' },
           { ar: 'يبهت لون المحلول الأزرق تدريجيًا ويترسب نحاس أحمر: Zn(s) + CuSO₄(aq) → ZnSO₄(aq) + Cu(s)', en: 'The blue colour fades gradually and red copper is deposited: Zn(s) + CuSO₄(aq) → ZnSO₄(aq) + Cu(s)' },
@@ -112,7 +107,7 @@
       },
       {
         h: { ar: 'حمض + ملح، وتفاعل الترسيب', en: 'Acid + salt, and precipitation' },
-        p: [
+        ul: [
           { ar: 'نشاط (8): نضيف حمض الهيدروكلوريك المخفف تدريجيًا إلى مسحوق كربونات الصوديوم، ونمرر الغاز المتصاعد في ماء الجير الرائق.', en: 'Activity (8): we add dilute hydrochloric acid gradually to sodium carbonate powder and pass the escaping gas through clear limewater.' },
           { ar: 'تتبادل الأيونات مواقعها فينتج كلوريد الصوديوم وحمض الكربونيك الذي يتفكك إلى ماء وثاني أكسيد الكربون، فيتعكر ماء الجير: Na₂CO₃(s) + 2HCl(aq) → 2NaCl(aq) + H₂O(l) + CO₂(g)', en: 'The ions swap places, giving sodium chloride and carbonic acid, which breaks down into water and carbon dioxide, so the limewater turns milky: Na₂CO₃(s) + 2HCl(aq) → 2NaCl(aq) + H₂O(l) + CO₂(g)' },
           { ar: 'نشاط (9): نضيف قطرات من محلول نترات الفضة إلى محلول كلوريد الصوديوم، فيتكوّن راسب أبيض من كلوريد الفضة غير الذائب في الماء، ويتحول إلى البنفسجي عند تعرضه للضوء فترة: AgNO₃(aq) + NaCl(aq) → NaNO₃(aq) + AgCl(s)', en: 'Activity (9): we add drops of silver nitrate solution to sodium chloride solution, giving a white precipitate of silver chloride that does not dissolve in water and turns violet when left in light: AgNO₃(aq) + NaCl(aq) → NaNO₃(aq) + AgCl(s)' },
@@ -121,12 +116,9 @@
         note: [{ ar: 'الخلاصة', en: 'Conclusion' }, { ar: 'في الإحلال المزدوج تتبادل الأيونات مواقعها، ولا يحل عنصر محل عنصر كما في الإحلال البسيط.', en: 'In double replacement the ions swap places; no element replaces another as in single replacement.' }]
       },
       {
-        h: { ar: 'تفاعلات الأكسدة والاختزال', en: 'Oxidation and reduction reactions' },
-        p: [
+        h: { ar: 'تفاعلات الأكسدة والاختزال', en: 'Oxidation and reduction reactions' },        ul: [
           { ar: 'الأكسدة عملية كيميائية تؤدى إلى زيادة نسبة الأكسجين أو نقص نسبة الهيدروجين في المادة، والاختزال عملية تؤدى إلى زيادة نسبة الهيدروجين أو نقص نسبة الأكسجين.', en: 'Oxidation is a chemical process that increases the oxygen or decreases the hydrogen in a substance; reduction increases the hydrogen or decreases the oxygen.' },
-          { ar: 'في تفاعل الزنك مع محلول كبريتات النحاس الأزرق: قبل التفاعل كان الزنك ذرات متعادلة كهربيًا، والنحاس موجودًا في المحلول في صورة أيونات موجبة. ذرة الزنك تفقد إلكترونين وتتحول إلى أيون زنك موجب: Zn → Zn²⁺ + 2e⁻، وهذه العملية هي الأكسدة، والزنك هو العامل المختزل. وأيون النحاس الموجب يكتسب هذين الإلكترونين ويتحول إلى ذرة نحاس متعادلة: Cu²⁺ + 2e⁻ → Cu، وهذه العملية هي الاختزال، وكبريتات النحاس هي العامل المؤكسد.', en: 'In the reaction of zinc with blue copper sulphate solution: before the reaction zinc was neutral atoms and copper was in solution as positive ions. A zinc atom loses two electrons and becomes a positive zinc ion: Zn → Zn²⁺ + 2e⁻. This is oxidation, and zinc is the reducing agent. The positive copper ion gains these two electrons and becomes a neutral copper atom: Cu²⁺ + 2e⁻ → Cu. This is reduction, and copper sulphate is the oxidising agent.' }
-        ],
-        ul: [
+          { ar: 'في تفاعل الزنك مع محلول كبريتات النحاس الأزرق: قبل التفاعل كان الزنك ذرات متعادلة كهربيًا، والنحاس موجودًا في المحلول في صورة أيونات موجبة. ذرة الزنك تفقد إلكترونين وتتحول إلى أيون زنك موجب: Zn → Zn²⁺ + 2e⁻، وهذه العملية هي الأكسدة، والزنك هو العامل المختزل. وأيون النحاس الموجب يكتسب هذين الإلكترونين ويتحول إلى ذرة نحاس متعادلة: Cu²⁺ + 2e⁻ → Cu، وهذه العملية هي الاختزال، وكبريتات النحاس هي العامل المؤكسد.', en: 'In the reaction of zinc with blue copper sulphate solution: before the reaction zinc was neutral atoms and copper was in solution as positive ions. A zinc atom loses two electrons and becomes a positive zinc ion: Zn → Zn²⁺ + 2e⁻. This is oxidation, and zinc is the reducing agent. The positive copper ion gains these two electrons and becomes a neutral copper atom: Cu²⁺ + 2e⁻ → Cu. This is reduction, and copper sulphate is the oxidising agent.' },
           { ar: 'الأكسدة: عملية كيميائية تفقد فيها الذرة أو الأيون إلكترونًا واحدًا أو أكثر.', en: 'Oxidation: a chemical process in which an atom or ion loses one or more electrons.' },
           { ar: 'الاختزال: عملية كيميائية تكتسب فيها الذرة أو الأيون إلكترونًا واحدًا أو أكثر.', en: 'Reduction: a chemical process in which an atom or ion gains one or more electrons.' },
           { ar: 'الأكسدة والاختزال عمليتان متزامنتان تحدثان في الوقت نفسه.', en: 'Oxidation and reduction always happen together at the same time.' }
@@ -209,27 +201,27 @@
         ]
       },
       {
-        h: { ar: 'الاحتراق التام والاحتراق غير التام', en: 'Complete and incomplete combustion' },
-        p: [
+        h: { ar: 'الاحتراق التام والاحتراق غير التام', en: 'Complete and incomplete combustion' },        ul: [
           { ar: 'نشاط (3): نسخّن أنبوبة بها ماء في لهب بنزن الأزرق (صمام الهواء مفتوح تمامًا) دقيقة، ثم في لهب أصفر (بعد إغلاق صمام الهواء جزئيًا) دقيقة.', en: 'Activity (3): we heat a tube of water in the blue Bunsen flame (air hole fully open) for one minute, then in a yellow flame (air hole partly closed) for one minute.' },
           { ar: 'مع اللهب الأزرق يبقى قاع الأنبوبة نظيفًا تمامًا، ومع اللهب الأصفر يتكوّن مسحوق أسود من الكربون غير المحترق (الهباب) على القاع.', en: 'With the blue flame the bottom of the tube stays clean; with the yellow flame a black powder of unburnt carbon (soot) forms on the bottom.' },
-          { ar: 'الغازات المستخدمة في مواقد بنزن ومواقد الغاز المنزلية تنتمي إلى مركبات تُسمى الهيدروكربونات، وتتكون أساسًا من الهيدروجين والكربون. والغاز الطبيعي يتكون أساسًا من الميثان، أما غاز البوتاجاز فيتكون أساسًا من البروبان والبيوتان.', en: 'The gases used in Bunsen burners and home gas stoves are compounds called hydrocarbons, made mainly of hydrogen and carbon. Natural gas is mainly methane, while cooking gas is mainly propane and butane.' },
-          { ar: 'الاحتراق التام للميثان يحدث في وجود كمية وفيرة من الأكسجين، وينتج ثاني أكسيد الكربون وبخار الماء وكمية كبيرة من الطاقة الحرارية: CH₄(g) + 2O₂(g) → CO₂(g) + 2H₂O(v) + حرارة', en: 'Complete combustion of methane happens with plenty of oxygen and gives carbon dioxide, water vapour and a large amount of heat energy: CH₄(g) + 2O₂(g) → CO₂(g) + 2H₂O(v) + heat' },
-          { ar: 'الاحتراق غير التام يحدث عند عدم توفر كمية كافية من الأكسجين، وتعتمد نواتجه على كمية الأكسجين المتاحة:', en: 'Incomplete combustion happens when there is not enough oxygen, and its products depend on how much oxygen is available:' }
-        ],
-        ul: [
+          { ar: 'الغازات المستخدمة في مواقد بنزن ومواقد الغاز المنزلية تنتمي إلى مركبات تُسمى الهيدروكربونات، وتتكون أساسًا من الهيدروجين والكربون.', en: 'The gases used in Bunsen burners and home gas stoves are compounds called hydrocarbons, made mainly of hydrogen and carbon.' },
+          { ar: 'والغاز الطبيعي يتكون أساسًا من الميثان، أما غاز البوتاجاز فيتكون أساسًا من البروبان والبيوتان.', en: 'Natural gas is mainly methane, while cooking gas is mainly propane and butane.' },
+          { ar: 'الاحتراق التام للميثان يحدث في وجود كمية وفيرة من الأكسجين، وينتج ثاني أكسيد الكربون وبخار الماء وكمية كبيرة من الطاقة الحرارية: CH₄(g) + 2O₂(g) → CO₂(g) + 2H₂O(v) +', en: 'Complete combustion of methane happens with plenty of oxygen and gives carbon dioxide, water vapour and a large amount of heat energy: CH₄(g) + 2O₂(g) → CO₂(g) + 2H₂O(v) +' },
+          { ar: 'حرارة', en: 'heat' },
+          { ar: 'الاحتراق غير التام يحدث عند عدم توفر كمية كافية من الأكسجين، وتعتمد نواتجه على كمية الأكسجين المتاحة:', en: 'Incomplete combustion happens when there is not enough oxygen, and its products depend on how much oxygen is available:' },
           { ar: 'قد ينتج أول أكسيد الكربون وبخار الماء: 2CH₄(g) + 3O₂(g) → 2CO(g) + 4H₂O(v) + حرارة', en: 'It may give carbon monoxide and water vapour: 2CH₄(g) + 3O₂(g) → 2CO(g) + 4H₂O(v) + heat' },
           { ar: 'أو ينتج الهباب (صورة من الكربون) وبخار الماء: CH₄(g) + O₂(g) → C(s) + 2H₂O(v) + حرارة', en: 'Or it gives soot (a form of carbon) and water vapour: CH₄(g) + O₂(g) → C(s) + 2H₂O(v) + heat' },
           { ar: 'الاحتراق غير التام لكتلة معينة من وقود هيدروكربوني ينتج طاقة حرارية أقل من الاحتراق التام لنفس الكتلة.', en: 'Incomplete combustion of a given mass of hydrocarbon fuel gives less heat energy than complete combustion of the same mass.' }
         ],
-        sim: 'p3-1-2',
+        sim: 'p3-1-2', simAt: 4,
         note: [{ ar: 'تطبيق حياتي', en: 'Everyday use' }, { ar: 'لون اللهب في موقد الغاز المنزلي يدل على نوع الاحتراق: اللهب الأزرق يعني أكسجينًا كافيًا واحتراقًا تامًا يسرّع الطهي ويقلل استهلاك الغاز، واللهب الأصفر أو البرتقالي يعني احتراقًا غير تام لنقص الأكسجين، فينتج أول أكسيد الكربون السام والهباب، وفي هذه الحالة يجب تنظيف فتحات اللهب أو ضبط فتحة الهواء.', en: 'The flame colour of a home gas stove shows which combustion is happening: a blue flame means enough oxygen and complete combustion, which cooks faster and uses less gas; a yellow or orange flame means incomplete combustion from too little oxygen, giving toxic carbon monoxide and soot, and the burner holes or the air shutter must be cleaned or adjusted.' }]
       },
       {
         h: { ar: 'نواتج الاحتراق وخصائصها', en: 'Products of combustion and their properties' },
-        p: [
+        ul: [
           { ar: 'نشاط (4): نسخّن غاز الميثان ونمرر نواتجه على ماء جير رائق وعلى ورق كلوريد الكوبلت اللامائي، مع تبريد الغاز بتمريره في أنبوبة على شكل حرف U محاطة بالثلج.', en: 'Activity (4): we heat methane and pass its products over clear limewater and anhydrous cobalt chloride paper, cooling the gas in a U-shaped tube surrounded by ice.' },
-          { ar: 'الثلج حول الأنبوبة يساعد على تكثيف بخار الماء الناتج عن الاحتراق، فيتحول ورق كلوريد الكوبلت اللامائي من الأزرق الفاتح إلى الوردي، ويتعكر ماء الجير الرائق نتيجة تفاعله مع ثاني أكسيد الكربون.', en: 'The ice condenses the water vapour from combustion, so the anhydrous cobalt chloride paper turns from pale blue to pink, and the clear limewater turns milky as it reacts with carbon dioxide.' }
+          { ar: 'الثلج حول الأنبوبة يساعد على تكثيف بخار الماء الناتج عن الاحتراق، فيتحول ورق كلوريد الكوبلت اللامائي من الأزرق الفاتح إلى الوردي،', en: 'The ice condenses the water vapour from combustion, so the anhydrous cobalt chloride paper turns from pale blue to pink, and the clear limewater turns milky as it reacts with carbon' },
+          { ar: 'ويتعكر ماء الجير الرائق نتيجة تفاعله مع ثاني أكسيد الكربون.', en: 'dioxide.' }
         ],
         tbl: {
           head: [{ ar: 'الناتج', en: 'Product' }, { ar: 'خصائصه ومصدره', en: 'Properties and source' }],
@@ -253,8 +245,9 @@
       },
       {
         h: { ar: 'التلوث: عادم السيارات', en: 'Pollution: car exhaust' },
-        p: [
-          { ar: 'حرق الوقود داخل محرك السيارة ينتج طاقة حرارية تُولِّد الطاقة الميكانيكية اللازمة لحركة السيارة، وينتج عنه مزيج من الانبعاثات يُعرف بعادم السيارة، ويحتوي على غازات ومواد ضارة مثل أول أكسيد الكربون وثاني أكسيد الكربون والكربون (الهباب) وأكاسيد النيتروجين، وهو من أهم أسباب تلوث الهواء في المدن.', en: 'Burning fuel in a car engine gives heat energy that produces the mechanical energy the car needs to move, and leaves a mix of emissions called exhaust. It holds harmful gases and materials such as carbon monoxide, carbon dioxide, carbon (soot) and nitrogen oxides, and is one of the main causes of city air pollution.' },
+        ul: [
+          { ar: 'حرق الوقود داخل محرك السيارة ينتج طاقة حرارية تُولِّد الطاقة الميكانيكية اللازمة لحركة السيارة، وينتج عنه مزيج من الانبعاثات يُعرف بعادم السيارة،', en: 'Burning fuel in a car engine gives heat energy that produces the mechanical energy the car needs to move, and leaves a mix of emissions called exhaust.' },
+          { ar: 'ويحتوي على غازات ومواد ضارة مثل أول أكسيد الكربون وثاني أكسيد الكربون والكربون (الهباب) وأكاسيد النيتروجين، وهو من أهم أسباب تلوث الهواء في المدن.', en: 'It holds harmful gases and materials such as carbon monoxide, carbon dioxide, carbon (soot) and nitrogen oxides, and is one of the main causes of city air pollution.' },
           { ar: 'وفي بعض الحالات يكون الاحتراق غير تام، إما لقلة الهواء الداخل إلى المحرك أو لضعف كفاءته، فيزيد ذلك الانبعاثات الضارة والتلوث.', en: 'Sometimes combustion is incomplete, either because too little air enters the engine or because the engine is inefficient, which increases harmful emissions and pollution.' },
           { ar: 'يمكن تقليل التلوث الناتج عن عادم السيارات بـ:', en: 'Exhaust pollution can be reduced by:' }
         ],
@@ -266,8 +259,9 @@
       },
       {
         h: { ar: 'التلوث: الاحتراق في الصناعة', en: 'Pollution: combustion in industry' },
-        p: [
-          { ar: 'الاحتراق مصدر أساسي للطاقة في كثير من الصناعات الثقيلة مثل صهر المعادن وإنتاج السيراميك وصناعة الأسمنت والزجاج وتقطير البترول، وتعتمد كثير من محطات توليد الكهرباء على حرق الوقود الحفري (مثل الفحم والغاز الطبيعي) لإنتاج البخار الذي يدير التوربينات ثم المولدات الكهربية.', en: 'Combustion is a main source of energy in heavy industry such as metal smelting, ceramics, cement, glass and oil refining, and many power stations burn fossil fuel (coal and natural gas) to make steam that drives turbines and then generators.' },
+        ul: [
+          { ar: 'الاحتراق مصدر أساسي للطاقة في كثير من الصناعات الثقيلة مثل صهر المعادن وإنتاج السيراميك وصناعة الأسمنت والزجاج وتقطير البترول،', en: 'Combustion is a main source of energy in heavy industry such as metal smelting, ceramics, cement, glass and oil refining, and many power stations burn fossil fuel (coal and natural gas) to' },
+          { ar: 'وتعتمد كثير من محطات توليد الكهرباء على حرق الوقود الحفري (مثل الفحم والغاز الطبيعي) لإنتاج البخار الذي يدير التوربينات ثم المولدات الكهربية.', en: 'make steam that drives turbines and then generators.' },
           { ar: 'ويمكن تقليل التلوث الناتج عن الاحتراق في الصناعة بـ:', en: 'Industrial combustion pollution can be reduced by:' }
         ],
         ul: [
@@ -370,7 +364,7 @@
       },
       {
         h: { ar: 'أضرار التدخين: الجهاز التنفسي', en: 'Harms of smoking: the breathing system' },
-        p: [
+        ul: [
           { ar: 'يتحول لون الرئة من اللون الوردي الطبيعي إلى لون داكن أو أسود نتيجة ترسب القطران ودقائق المواد الكيميائية الدقيقة داخل أنسجة الرئة، ومع الوقت تفقد الرئة مرونتها وتقل سعتها تدريجيًا، فيعاني المدخن من ضيق نفس مزمن وكحة مستمرة وانخفاض ملحوظ في القدرة على بذل النشاط البدني، ويزداد خطر الإصابة بسرطان الرئة.', en: 'The lung turns from its natural pink to a dark or black colour as tar and fine chemical particles settle in its tissue. Over time it loses elasticity and its capacity falls, so the smoker suffers chronic shortness of breath, a lasting cough and a clear drop in physical effort, and the risk of lung cancer rises.' },
           { ar: 'انتفاخ الرئة: عند استنشاق الدخان يتكثف القطران اللزج ويترسب تدريجيًا على الجدران الداخلية للحويصلات الهوائية فتفقد أنسجة الرئة مرونتها، ومع استمرار تراكم القطران تنفجر جدران الحويصلات وتتحول من أكياس صغيرة كثيرة إلى تجاويف كبيرة مترهلة، فتقل مساحة سطح تبادل الغازات انخفاضًا كبيرًا وتقل كمية الأكسجين التي تصل إلى الدم، ويعاني المريض من صعوبة شديدة ومزمنة في التنفس.', en: 'Emphysema: the sticky tar condenses and settles on the inner walls of the air sacs, so lung tissue loses its elasticity. As the tar keeps building up the walls of the sacs burst and turn from many small bags into large flabby cavities, the surface for gas exchange shrinks greatly and less oxygen reaches the blood, so the patient has severe chronic difficulty breathing.' }
         ],
@@ -378,8 +372,9 @@
       },
       {
         h: { ar: 'أضرار التدخين: القلب والجهاز العصبي', en: 'Harms of smoking: heart and nervous system' },
-        p: [
-          { ar: 'الجهاز الدوري (القلب): أول أكسيد الكربون الناتج عن التدخين يرتبط بهيموجلوبين الدم أسرع كثيرًا من الأكسجين، فيقل مقدار الأكسجين المحمول في الدم. والنيكوتين يزيد معدل ضربات القلب ويرفع ضغط الدم ويضيق الأوعية الدموية، فيزداد خطر الإصابة بأمراض القلب وتصلب الشرايين.', en: 'The circulatory system (heart): carbon monoxide from smoke binds to haemoglobin much faster than oxygen, so less oxygen is carried in the blood. Nicotine raises the heart rate and blood pressure and narrows the blood vessels, so the risk of heart disease and hardening of the arteries rises.' }
+        ul: [
+          { ar: 'الجهاز الدوري (القلب): أول أكسيد الكربون الناتج عن التدخين يرتبط بهيموجلوبين الدم أسرع كثيرًا من الأكسجين، فيقل مقدار الأكسجين المحمول في الدم.', en: 'The circulatory system (heart): carbon monoxide from smoke binds to haemoglobin much faster than oxygen, so less oxygen is carried in the blood.' },
+          { ar: 'والنيكوتين يزيد معدل ضربات القلب ويرفع ضغط الدم ويضيق الأوعية الدموية، فيزداد خطر الإصابة بأمراض القلب وتصلب الشرايين.', en: 'Nicotine raises the heart rate and blood pressure and narrows the blood vessels, so the risk of heart disease and hardening of the arteries rises.' }
         ],
         ul: [
           { ar: 'الجهاز العصبي والحواس: سموم التدخين تسبب اضطرابات في الجهاز العصبي، وقد يزيد النيكوتين القلق ويسبب اضطرابات في النوم والرؤية، وعلى المدى الطويل قد يؤثر سلبًا في وظائف المخ والتركيز خاصة لدى المراهقين.', en: 'Nervous system and senses: the poisons cause nervous disturbance; nicotine may increase anxiety and disturb sleep and vision, and over the long term it can harm brain function and concentration, especially in teenagers.' },
@@ -405,11 +400,11 @@
       },
       {
         h: { ar: 'أنواع التدخين وطرق التعرض له', en: 'Types of smoking and exposure' },
-        p: [
+        ul: [
           { ar: 'نشاط (2): تحليل مواقف: شخص يدخن وينفث الدخان في الهواء، وشخص غير مدخن يجلس بجوار مدخن، وشخص يستخدم سيجارة إلكترونية وينفث البخار في الهواء.', en: 'Activity (2): analysing situations: a person smoking and blowing smoke into the air, a non-smoker sitting beside a smoker, and a person using an e-cigarette and blowing out vapour.' },
           { ar: 'الاستنتاج: هناك صور مختلفة للتدخين، وفي كل صورة يستنشق الشخص أو من حوله مواد ضارة (دخان أو بخار) تؤثر سلبًا في صحتهم.', en: 'Conclusion: there are different forms of smoking, and in each one the person or those around them breathe in harmful substances (smoke or vapour) that harm their health.' }
         ],
-        sim: 'p3-1-3'
+        sim: 'p3-1-3', simAt: 7,
       },
       {
         h: { ar: 'التدخين التقليدي والإلكتروني، والنشط والسلبي', en: 'Traditional and electronic, active and passive smoking' },

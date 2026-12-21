@@ -5,7 +5,7 @@
   U.l.push({
         id: 'p1-1-1',
         t: { ar: 'تركيب الذرة', en: 'Structure of the Atom' },
-        sim: 'atomBuild',
+        sim: 'atomBuild', simAt: 2,
         sec: [
           {
             h: { ar: 'الذرة وحدة بناء المادة', en: 'The atom is the building unit of matter' },
@@ -77,44 +77,39 @@
           { q: { ar: 'العدد الذري لأي عنصر يساوي عدد ..............', en: 'The atomic number of an element equals the number of ..........' }, o: [{ ar: 'البروتونات', en: 'protons' }, { ar: 'النيوترونات', en: 'neutrons' }, { ar: 'النيوكلونات', en: 'nucleons' }], r: 0, line: { ar: 'العدد الذري Z هو عدد البروتونات في نواة الذرة.', en: 'The atomic number Z is the number of protons in the nucleus.' } },
           { q: { ar: 'ذرة عنصر عددها الكتلي 23 وعددها الذري 11، فما عدد النيوترونات في نواتها؟', en: 'An atom has mass number 23 and atomic number 11. How many neutrons are in its nucleus?' }, o: [{ ar: '12 نيوترونًا', en: '12 neutrons' }, { ar: '11 نيوترونًا', en: '11 neutrons' }, { ar: '23 نيوترونًا', en: '23 neutrons' }], r: 0, line: { ar: 'عدد النيوترونات = A − Z = 23 − 11 = 12.', en: 'Number of neutrons = A − Z = 23 − 11 = 12.' } },
           { q: { ar: 'نظائر العنصر الواحد تتفق في .............. وتختلف في ..............', en: 'Isotopes of the same element agree in .......... and differ in ..........' }, o: [{ ar: 'العدد الذري ـ العدد الكتلي', en: 'the atomic number — the mass number' }, { ar: 'العدد الكتلي ـ العدد الذري', en: 'the mass number — the atomic number' }, { ar: 'عدد الإلكترونات ـ عدد البروتونات', en: 'the number of electrons — the number of protons' }], r: 0, line: { ar: 'تتفق النظائر في العدد الذري وتختلف في العدد الكتلي لاختلاف عدد النيوترونات.', en: 'Isotopes agree in atomic number and differ in mass number because the number of neutrons differs.' } },
-          { q: { ar: 'أي العناصر التالية يُكتب رمزه بحرفين من اسمه باللاتينية؟', en: 'Which element has a symbol of two letters taken from its Latin name?' }, o: [{ ar: 'الحديد Fe', en: 'Iron, Fe' }, { ar: 'الكربون C', en: 'Carbon, C' }, { ar: 'النيتروجين N', en: 'Nitrogen, N' }], r: 0, line: { ar: 'رمز الحديد Fe مأخوذ من اسمه اللاتيني Ferrum، ويكتب الحرف الأول capital والثاني small.', en: 'The symbol Fe comes from the Latin name Ferrum: first letter capital, second small.' } }
+          { q: { ar: 'أي العناصر التالية يُكتب رمزه بحرفين من اسمه باللاتينية؟', en: 'Which element has a symbol of two letters taken from its Latin name?' }, o: [{ ar: 'الحديد Fe', en: 'Iron, Fe' }, { ar: 'الكربون C', en: 'Carbon, C' }, { ar: 'النيتروجين N', en: 'Nitrogen, N' }], r: 0, line: { ar: 'رمز الحديد Fe مأخوذ من اسمه اللاتيني Ferrum، ويكتب الحرف الأول كبيرًا والثاني صغيرًا.', en: 'The symbol Fe comes from the Latin name Ferrum: first letter capital, second small.' } }
         ]
   });
 
   U.l.push({
     id: 'p1-1-2',
     t: { ar: 'الجدول الدوري لتصنيف العناصر', en: 'The Periodic Table of Elements' },
-    sim: 'periodicPick',
+    sim: 'periodicPick', simAt: 2,
     sec: [
       {
         h: { ar: 'من جدول مندليف إلى الجدول الحديث', en: 'From Mendeleev\'s table to the modern table' },
-        p: [
-          { ar: 'تعددت محاولات العلماء لتصنيف العناصر لتسهيل دراستها واستنباط العلاقات بين العناصر وخواصها الفيزيائية والكيميائية. ويُعد الجدول الدوري لمندليف أول جدول دوري حقيقي لتصنيف العناصر، وقد رتب فيه العناصر تصاعديًا حسب كتلتها الذرية دون تدرج منتظم عند الانتقال من يسار الجدول إلى يمينه في الصفوف الأفقية، واكتشف أن خواصها تتكرر بشكل دوري مع بداية كل صف جديد.', en: 'Scientists made many attempts to classify the elements to make them easier to study and to relate them to their physical and chemical properties. Mendeleev\'s periodic table is the first true periodic table. He arranged the elements in increasing order of their atomic masses, without a regular step when moving from left to right in the horizontal rows, and he found that their properties repeat periodically at the start of each new row.' },
-          { ar: 'وبعد اكتشاف رذرفورد للبروتونات، اكتشف موزلي أن دورية خواص العناصر ترتبط بأعدادها الذرية وليس بكتلها الذرية، فعدّل جدول مندليف ورتب العناصر تصاعديًا حسب أعدادها الذرية، بحيث يزيد العدد الذري لكل عنصر عن العنصر الذي يسبقه في نفس الدورة بمقدار واحد صحيح، وأضاف مجموعة الغازات الخاملة وعناصر أخرى جديدة اكتُشفت بعد إعداد مندليف لجدوله.', en: 'After Rutherford discovered protons, Moseley found that the periodic repetition of element properties is related to atomic numbers, not atomic masses. He modified Mendeleev\'s table, arranging the elements in increasing order of atomic number so that each element has an atomic number one greater than the element before it in the same period, and he added the noble gases and other new elements discovered after Mendeleev made his table.' }
-        ],
         ul: [
+          { ar: 'تعددت محاولات العلماء لتصنيف العناصر لتسهيل دراستها واستنباط العلاقات بين العناصر وخواصها الفيزيائية والكيميائية. ويُعد الجدول الدوري لمندليف أول جدول دوري حقيقي لتصنيف العناصر، وقد رتب فيه العناصر تصاعديًا حسب كتلتها الذرية دون تدرج منتظم عند الانتقال من يسار الجدول إلى يمينه في الصفوف الأفقية، واكتشف أن خواصها تتكرر بشكل دوري مع بداية كل صف جديد.', en: 'Scientists made many attempts to classify the elements to make them easier to study and to relate them to their physical and chemical properties. Mendeleev\'s periodic table is the first true periodic table. He arranged the elements in increasing order of their atomic masses, without a regular step when moving from left to right in the horizontal rows, and he found that their properties repeat periodically at the start of each new row.' },
+          { ar: 'وبعد اكتشاف رذرفورد للبروتونات، اكتشف موزلي أن دورية خواص العناصر ترتبط بأعدادها الذرية وليس بكتلها الذرية، فعدّل جدول مندليف ورتب العناصر تصاعديًا حسب أعدادها الذرية، بحيث يزيد العدد الذري لكل عنصر عن العنصر الذي يسبقه في نفس الدورة بمقدار واحد صحيح، وأضاف مجموعة الغازات الخاملة وعناصر أخرى جديدة اكتُشفت بعد إعداد مندليف لجدوله.', en: 'After Rutherford discovered protons, Moseley found that the periodic repetition of element properties is related to atomic numbers, not atomic masses. He modified Mendeleev\'s table, arranging the elements in increasing order of atomic number so that each element has an atomic number one greater than the element before it in the same period, and he added the noble gases and other new elements discovered after Mendeleev made his table.' },
           { ar: 'ديمترى مندليف عالم روسي نشر جدوله الدوري للعناصر عام 1869 وقام بتنقيحه بعد ذلك، وتم تكريمه بعد 48 سنة من وفاته بإطلاق اسمه على أحد العناصر المكتشفة وهو مندليفيوم Md.', en: 'Dmitri Mendeleev was a Russian scientist who published his periodic table in 1869 and revised it afterwards. He was honoured 48 years after his death by naming a discovered element after him: mendelevium, Md.' }
-        ]
+        ],
       },
       {
         h: { ar: 'عناصر الجدول الدوري الحديث', en: 'The elements of the modern periodic table' },
-        p: [
-          { ar: 'الجدول الدوري الحديث مكوّن من 7 دورات أفقية و18 مجموعة رأسية يشغلها 118 عنصرًا، وقد أُعيد ترتيب العناصر فيه تصاعديًا بتدرج منتظم حسب أعدادها الذرية وطريقة ملء مستويات الطاقة الفرعية بالإلكترونات.', en: 'The modern periodic table has 7 horizontal periods and 18 vertical groups holding 118 elements. The elements are arranged in increasing order of atomic number with a regular step, following the way sublevels are filled with electrons.' }
-        ],
         ul: [
+          { ar: 'الجدول الدوري الحديث مكوّن من 7 دورات أفقية و18 مجموعة رأسية يشغلها 118 عنصرًا،', en: 'The modern periodic table has 7 horizontal periods and 18 vertical groups holding 118 elements.' },
+          { ar: 'وقد أُعيد ترتيب العناصر فيه تصاعديًا بتدرج منتظم حسب أعدادها الذرية وطريقة ملء مستويات الطاقة الفرعية بالإلكترونات.', en: 'The elements are arranged in increasing order of atomic number with a regular step, following the way sublevels are filled with electrons.' },
           { ar: 'الفئة s في يسار الجدول: فلزات الأقلاء في المجموعة 1، وفلزات الأقلاء الأرضية في المجموعة 2.', en: 'The s block on the left: alkali metals in group 1 and alkaline earth metals in group 2.' },
           { ar: 'الفئة p في يمين الجدول: تضم مجموعات عديدة أغلبها لافلزات.', en: 'The p block on the right: several groups, mostly nonmetals.' },
           { ar: 'الفئة d في منتصف الجدول: كلها فلزات وتسمى العناصر الانتقالية.', en: 'The d block in the middle: all metals, called the transition elements.' },
           { ar: 'الفئة f أسفل الجدول: اللانثانيدات والأكتينيدات، وكلها فلزات.', en: 'The f block at the bottom: the lanthanides and actinides, all metals.' },
           { ar: 'المجموعة الأخيرة (18) هي مجموعة الغازات النبيلة، والمجموعة قبل الأخيرة (17) هي مجموعة الهالوجينات.', en: 'The last group (18) is the noble gases, and the group before it (17) is the halogens.' }
-        ]
+        ],
       },
       {
         h: { ar: 'موقع العنصر في الجدول يعكس توزيعه الإلكتروني', en: 'An element position reflects its electron distribution' },
-        p: [
-          { ar: 'الجدول الدوري يعكس التوزيع الإلكتروني وخواص الذرات، وموقع العنصر فيه يحدده عدد مستويات الطاقة المشغولة بالإلكترونات في ذرته (رقم الدورة) وعدد إلكترونات مستوى الطاقة الأخير فيه (رقم المجموعة).', en: 'The periodic table reflects the electron distribution and the properties of atoms. An element position is determined by the number of energy levels occupied by electrons (the period number) and the number of electrons in the outermost energy level (the group number).' }
-        ],
         ul: [
+          { ar: 'الجدول الدوري يعكس التوزيع الإلكتروني وخواص الذرات، وموقع العنصر فيه يحدده عدد مستويات الطاقة المشغولة بالإلكترونات في ذرته (رقم الدورة) وعدد إلكترونات مستوى الطاقة الأخير فيه (رقم المجموعة).', en: 'The periodic table reflects the electron distribution and the properties of atoms. An element position is determined by the number of energy levels occupied by electrons (the period number) and the number of electrons in the outermost energy level (the group number).' },
           { ar: 'ينتهي التوزيع الإلكتروني لمعظم الفلزات بعدد 1 أو 2 أو 3 إلكترون، بينما ينتهي التوزيع الإلكتروني لمعظم اللافلزات بعدد 5 أو 6 أو 7 إلكترونات.', en: 'The electron distribution of most metals ends with 1, 2 or 3 electrons, while that of most nonmetals ends with 5, 6 or 7 electrons.' },
           { ar: 'لا يمكن التعرف على أشباه الفلزات من أعداد إلكترونات مستوى الطاقة الخارجي فيها.', en: 'Metalloids cannot be recognised from the number of electrons in their outermost energy level.' },
           { ar: 'تُسمى إلكترونات مستوى الطاقة الأخير إلكترونات التكافؤ، وتُمثل بنقاط حول رمز العنصر على الجوانب الأربعة فرادى أولًا ثم يبدأ الازدواج، فيما يعرف بتمثيل لويس.', en: 'The electrons of the outermost energy level are called valence electrons. They are shown as dots around the element symbol, single dots first and then pairs, in what is called the Lewis representation.' },
@@ -124,15 +119,14 @@
       },
       {
         h: { ar: 'تدرج الخواص في الجدول', en: 'How properties change across the table' },
-        p: [
-          { ar: 'يزداد النشاط الكيميائي في مجموعة الأقلاء والأقلاء الأرضية بزيادة العدد الذري، ويكون النشاط الكيميائي لفلزات الأقلاء الأرضية أقل من نشاط فلزات الأقلاء النشطة جدًا، بينما يقل النشاط الكيميائي في مجموعة الهالوجينات بزيادة العدد الذري.', en: 'In the alkali and alkaline earth groups, chemical activity increases with atomic number. Alkaline earth metals are less active than the very active alkali metals, while in the halogen group chemical activity decreases as atomic number increases.' }
-        ],
         ul: [
+          { ar: 'يزداد النشاط الكيميائي في مجموعة الأقلاء والأقلاء الأرضية بزيادة العدد الذري، ويكون النشاط الكيميائي لفلزات الأقلاء الأرضية أقل من نشاط فلزات الأقلاء النشطة جدًا،', en: 'In the alkali and alkaline earth groups, chemical activity increases with atomic number.' },
+          { ar: 'بينما يقل النشاط الكيميائي في مجموعة الهالوجينات بزيادة العدد الذري.', en: 'Alkaline earth metals are less active than the very active alkali metals, while in the halogen group chemical activity decreases as atomic number increases.' },
           { ar: 'أنصاف أقطار ذرات عناصر المجموعة الواحدة تزداد بزيادة العدد الذري.', en: 'The atomic radii of elements in the same group increase with atomic number.' },
           { ar: 'درجات انصهار وغليان فلزات الأقلاء تقل بزيادة العدد الذري، بينما درجات انصهار وغليان الهالوجينات تزداد بزيادة العدد الذري.', en: 'Melting and boiling points of alkali metals decrease with atomic number, while those of the halogens increase with atomic number.' },
           { ar: 'معظم العناصر تتواجد في الحالة الصلبة، والعنصران اللذان يوجدان في الحالة السائلة هما الزئبق (فلز) والبروم (لافلز).', en: 'Most elements are solids. The two elements that are liquids are mercury (a metal) and bromine (a nonmetal).' },
           { ar: 'أشباه الفلزات تقع بين الفلزات واللافلزات في الجدول، ومنها: بورون B، سيليكون Si، جرمانيوم Ge، زرنيخ As، أنتيمون Sb، تيلوريوم Te.', en: 'Metalloids lie between metals and nonmetals in the table: boron B, silicon Si, germanium Ge, arsenic As, antimony Sb and tellurium Te.' }
-        ]
+        ],
       }
     ],
     vocab: [['periodic table', 'الجدول الدوري'], ['period', 'دورة'], ['group', 'مجموعة'], ['alkali metals', 'فلزات الأقلاء'], ['alkaline earth metals', 'فلزات الأقلاء الأرضية'], ['transition elements', 'العناصر الانتقالية'], ['noble gases', 'الغازات النبيلة'], ['halogens', 'الهالوجينات'], ['metalloids', 'أشباه الفلزات'], ['valence electrons', 'إلكترونات التكافؤ'], ['valency', 'التكافؤ']],
@@ -217,14 +211,12 @@
   U.l.push({
     id: 'p1-1-3',
     t: { ar: 'المادة وخصائصها', en: 'Matter and Its Properties' },
-    sim: 'matterSort',
+    sim: 'matterSort', simAt: 0,
     sec: [
       {
         h: { ar: 'تصنيف المواد: مخاليط ومواد نقية', en: 'Classifying matter: mixtures and pure substances' },
-        p: [
-          { ar: 'يمكن تصنيف المواد بسؤالين: هل يمكن فصل مكوناتها بطرق فيزيائية؟ وهل يمكن تمييز مكوناتها بالعين المجردة؟ فإذا أمكن فصل مكوناتها بطرق فيزيائية فهي مخلوط، وإن لم يكن فهي مادة نقية، والمواد النقية إما مركبات تُفصل بطرق كيميائية أو عناصر لا يمكن تحليلها إلى ما هو أبسط منها.', en: 'Matter can be classified with two questions: can its components be separated by physical methods, and can they be told apart with the naked eye? If the components can be separated physically, it is a mixture; if not, it is a pure substance, and pure substances are either compounds, separated by chemical methods, or elements that cannot be broken down into anything simpler.' }
-        ],
         ul: [
+          { ar: 'يمكن تصنيف المواد بسؤالين: هل يمكن فصل مكوناتها بطرق فيزيائية؟ وهل يمكن تمييز مكوناتها بالعين المجردة؟ فإذا أمكن فصل مكوناتها بطرق فيزيائية فهي مخلوط، وإن لم يكن فهي مادة نقية، والمواد النقية إما مركبات تُفصل بطرق كيميائية أو عناصر لا يمكن تحليلها إلى ما هو أبسط منها.', en: 'Matter can be classified with two questions: can its components be separated by physical methods, and can they be told apart with the naked eye? If the components can be separated physically, it is a mixture; if not, it is a pure substance, and pure substances are either compounds, separated by chemical methods, or elements that cannot be broken down into anything simpler.' },
           { ar: 'المخاليط مواد مكونة من مادتين أو أكثر غير متحدة كيميائيًا، ويمكن فصل مكوناتها بطرق فيزيائية مثل الترشيح والفصل المغناطيسي والتبخير والتكثيف.', en: 'Mixtures are made of two or more substances that are not chemically combined, and their components can be separated by physical methods such as filtration, magnetic separation, evaporation and condensation.' },
           { ar: 'محلول ملح الطعام في الماء مخلوط متجانس، ويمكن فصل مكوناته بالتبخير والتكثيف.', en: 'Salt solution in water is a homogeneous mixture whose components can be separated by evaporation and condensation.' },
           { ar: 'مخلوط الرمل في الماء مخلوط غير متجانس، ويمكن فصل مكوناته بالترشيح.', en: 'Sand in water is a heterogeneous mixture whose components can be separated by filtration.' },
@@ -235,14 +227,14 @@
       },
       {
         h: { ar: 'جزيئات العناصر وجزيئات المركبات', en: 'Molecules of elements and of compounds' },
-        p: [
-          { ar: 'تتكون جزيئات بعض العناصر من ذرة واحدة (أحادية الذرة)، وبعضها من ذرتين (ثنائية الذرة) مثل جزيء الأكسجين O₂، وبعضها من ثلاث ذرات مثل جزيء الأوزون O₃. أما جزيئات المركبات فتتكون من ذرات عناصر مختلفة، وقد يصل عدد الذرات في الجزيء الواحد من بعض المركبات العضوية إلى عدة آلاف كما في بوليمرات البلاستيك وهيموجلوبين الدم وفيتامين د.', en: 'The molecules of some elements are made of one atom (monatomic), some of two atoms (diatomic) such as the oxygen molecule O₂, and some of three atoms such as ozone O₃. Molecules of compounds are made of atoms of different elements, and in some organic compounds the number of atoms in one molecule may reach several thousand, as in plastic polymers, blood haemoglobin and vitamin D.' }
-        ],
         ul: [
+          { ar: 'تتكون جزيئات بعض العناصر من ذرة واحدة (أحادية الذرة)، وبعضها من ذرتين (ثنائية الذرة) مثل جزيء الأكسجين O₂، وبعضها من ثلاث ذرات مثل جزيء الأوزون O₃.', en: 'The molecules of some elements are made of one atom (monatomic), some of two atoms (diatomic) such as the oxygen molecule O₂, and some of three atoms such as ozone O₃.' },
+          { ar: 'أما جزيئات المركبات فتتكون من ذرات عناصر مختلفة، وقد يصل عدد الذرات في الجزيء الواحد من بعض المركبات العضوية إلى عدة آلاف كما في بوليمرات البلاستيك وهيموجلوبين الدم وفيتامين', en: 'Molecules of compounds are made of atoms of different elements, and in some organic compounds the number of atoms in one molecule may reach several thousand, as in plastic polymers, blood' },
+          { ar: 'د.', en: 'haemoglobin and vitamin D.' },
           { ar: 'يُعبَّر عن المركب الكيميائي بصيغة مختصرة تُعرف بالصيغة الجزيئية، وهي صيغة رمزية تعبر عن نوع وعدد ذرات العناصر المكونة للجزيء.', en: 'A compound is expressed by a short formula called the molecular formula, which shows the kind and number of atoms of the elements making up the molecule.' },
           { ar: 'تعرف المركبات العضوية باسم مركبات الكربون، حيث يوجد فيها عنصر الكربون مرتبطًا بذرات هيدروجين، وقد يرتبط بذرات أخرى كالأكسجين والنيتروجين.', en: 'Organic compounds are known as carbon compounds: carbon is bonded to hydrogen atoms, and may also bond to other atoms such as oxygen and nitrogen.' },
           { ar: 'مثال: الأزرق المصري صبغ كيميائي استخدمه قدماء المصريين في تلوين البرديات والتماثيل، ومازال يُستخدم في تلوين واجهات المنازل بقرى النوبة.', en: 'Example: Egyptian blue is a chemical pigment used by the ancient Egyptians to colour papyri and statues, and it is still used on house fronts in the villages of Nubia.' }
-        ]
+        ],
       },
       {
         h: { ar: 'الخواص الفيزيائية والخواص الكيميائية', en: 'Physical and chemical properties' },
@@ -363,14 +355,17 @@
   U.l.push({
     id: 'p1-1-4',
     t: { ar: 'الروابط الكيميائية', en: 'Chemical Bonds' },
-    sim: 'bondType',
+    sim: 'bondType', simAt: 2,
     sec: [
       {
         h: { ar: 'لماذا تختلف خواص المواد؟', en: 'Why do substances differ in their properties?' },
-        p: [
-          { ar: 'تختلف جزيئات المواد من حولنا في نوع وعدد الذرات وطريقة ارتباطها ببعضها، ويؤدي اختلاف ترابط الذرات ببعضها إلى اختلاف الخواص الفيزيائية والكيميائية لجزيئات المواد الناتجة عنه. فمركبا كلوريد الصوديوم NaCl وكلوريد الهيدروجين HCl يحتويان على الكلور، لكن كلوريد الصوديوم صلب لا يتفاعل مع محلول الصودا الكاوية، بينما كلوريد الهيدروجين غاز يتفاعل معه، لأن طريقة الترابط مختلفة.', en: 'The molecules of substances differ in the kind and number of their atoms and in the way those atoms are bonded. Different bonding gives different physical and chemical properties. Sodium chloride NaCl and hydrogen chloride HCl both contain chlorine, yet sodium chloride is a solid that does not react with caustic soda solution while hydrogen chloride is a gas that does react, because the bonding is different.' },
+        ul: [
+          { ar: 'تختلف جزيئات المواد من حولنا في نوع وعدد الذرات وطريقة ارتباطها ببعضها،', en: 'The molecules of substances differ in the kind and number of their atoms and in the way those atoms are bonded.' },
+          { ar: 'ويؤدي اختلاف ترابط الذرات ببعضها إلى اختلاف الخواص الفيزيائية والكيميائية لجزيئات المواد الناتجة عنه.', en: 'Different bonding gives different physical and chemical properties.' },
+          { ar: 'فمركبا كلوريد الصوديوم NaCl وكلوريد الهيدروجين HCl يحتويان على الكلور، لكن كلوريد الصوديوم صلب لا يتفاعل مع محلول الصودا الكاوية، بينما كلوريد الهيدروجين غاز يتفاعل معه،', en: 'Sodium chloride NaCl and hydrogen chloride HCl both contain chlorine, yet sodium chloride is a solid that does not react with caustic soda solution while hydrogen chloride is a gas that' },
+          { ar: 'لأن طريقة الترابط مختلفة.', en: 'does react, because the bonding is different.' },
           { ar: 'ومن أنواع الترابط الكيميائي: الترابط الأيوني والترابط التساهمي.', en: 'The types of chemical bond include the ionic bond and the covalent bond.' }
-        ]
+        ],
       },
       {
         h: { ar: 'الترابط الأيوني', en: 'The ionic bond' },
@@ -387,27 +382,29 @@
       },
       {
         h: { ar: 'الترابط التساهمي', en: 'The covalent bond' },
-        p: [
-          { ar: 'ذرة الهيدروجين تحتاج إلى إلكترون واحد ليكون لها نفس التوزيع الإلكتروني للهيليوم، وذرة الكلور تحتاج إلى إلكترون واحد أيضًا ليكون لها نفس التوزيع الإلكتروني للأرجون، فتشارك كل ذرة منهما بإلكترون التكافؤ المفرد لتكوين رابطة تساهمية أحادية، ويدور زوج الإلكترونات المكون للرابطة حول الذرتين في جزيء المركب التساهمي.', en: 'A hydrogen atom needs one electron to reach the electron distribution of helium, and a chlorine atom also needs one electron to reach that of argon, so each atom shares its single valence electron to form a single covalent bond, and the shared electron pair moves around both atoms in the covalent molecule.' },
-          { ar: 'ينشأ الترابط التساهمي بين ذرتين لعنصر لافلزي واحد، أو بين ذرتين لعنصرين لافلزيين مختلفين، وقد تكون الرابطة التساهمية أحادية أو ثنائية أو ثلاثية، وتُعبِّر الشرطة بين الذرتين عن الرابطة التساهمية.', en: 'A covalent bond arises between two atoms of the same nonmetal element, or between two atoms of different nonmetal elements. The covalent bond may be single, double or triple, and the dash between the two atoms stands for the covalent bond.' }
-        ],
         ul: [
+          { ar: 'ذرة الهيدروجين تحتاج إلى إلكترون واحد ليكون لها نفس التوزيع الإلكتروني للهيليوم، وذرة الكلور تحتاج إلى إلكترون واحد أيضًا ليكون لها نفس التوزيع الإلكتروني للأرجون،', en: 'A hydrogen atom needs one electron to reach the electron distribution of helium, and a chlorine atom also needs one electron to reach that of argon, so each atom shares its single valence' },
+          { ar: 'فتشارك كل ذرة منهما بإلكترون التكافؤ المفرد لتكوين رابطة تساهمية أحادية، ويدور زوج الإلكترونات المكون للرابطة حول الذرتين في جزيء المركب التساهمي.', en: 'electron to form a single covalent bond, and the shared electron pair moves around both atoms in the covalent molecule.' },
+          { ar: 'ينشأ الترابط التساهمي بين ذرتين لعنصر لافلزي واحد، أو بين ذرتين لعنصرين لافلزيين مختلفين، وقد تكون الرابطة التساهمية أحادية أو ثنائية أو ثلاثية،', en: 'A covalent bond arises between two atoms of the same nonmetal element, or between two atoms of different nonmetal elements.' },
+          { ar: 'وتُعبِّر الشرطة بين الذرتين عن الرابطة التساهمية.', en: 'The covalent bond may be single, double or triple, and the dash between the two atoms stands for the covalent bond.' },
           { ar: 'جزيء الهيدروجين H2: رابطة تساهمية أحادية، وجزيء الأكسجين O2: رابطة ثنائية، وجزيء النيتروجين N2: رابطة ثلاثية.', en: 'Hydrogen H2 has a single covalent bond, oxygen O2 a double bond, and nitrogen N2 a triple bond.' },
           { ar: 'في جزيء الماء H2O تشارك ذرة الأكسجين بإلكترونين مع ذرتي هيدروجين، فتتكون رابطان تساهميتان أحاديتان.', en: 'In a water molecule H2O the oxygen atom shares two electrons with two hydrogen atoms, forming two single covalent bonds.' }
-        ]
+        ],
       },
       {
         h: { ar: 'خواص المركبات الأيونية والتساهمية', en: 'Properties of ionic and covalent compounds' },
-        p: [
-          { ar: 'معظم المركبات الأيونية تذوب في الماء، ومحاليلها المائية ومصهوراتها توصل التيار الكهربي، وتكون درجات انصهارها وغليانها مرتفعة. أما المركبات التساهمية فمعظمها لا يذوب في الماء وعادةً لا توصل التيار الكهربي، ودرجات انصهارها وغليانها منخفضة.', en: 'Most ionic compounds dissolve in water, their solutions and melts conduct electricity, and their melting and boiling points are high. Most covalent compounds do not dissolve in water, usually do not conduct electricity, and have low melting and boiling points.' }
-        ]
+        ul: [
+          { ar: 'معظم المركبات الأيونية تذوب في الماء، ومحاليلها المائية ومصهوراتها توصل التيار الكهربي، وتكون درجات انصهارها وغليانها مرتفعة.', en: 'Most ionic compounds dissolve in water, their solutions and melts conduct electricity, and their melting and boiling points are high.' },
+          { ar: 'أما المركبات التساهمية فمعظمها لا يذوب في الماء وعادةً لا توصل التيار الكهربي، ودرجات انصهارها وغليانها منخفضة.', en: 'Most covalent compounds do not dissolve in water, usually do not conduct electricity, and have low melting and boiling points.' }
+        ],
       },
       {
         h: { ar: 'خواص ذرة الكربون', en: 'Properties of the carbon atom' },
-        p: [
-          { ar: 'يحتوي مستوى الطاقة الأخير في ذرة الكربون على 4 إلكترونات مفردة، وتتميز ذرات الكربون عن باقي ذرات العناصر بقدرتها على الارتباط مع بعضها في المركبات العضوية على هيئة سلاسل متصلة أو سلاسل متفرعة أو في شكل حلقي.', en: 'The outermost level of a carbon atom has 4 single electrons. Carbon atoms are distinguished by their ability to bond with one another in organic compounds as straight chains, branched chains or rings.' },
+        ul: [
+          { ar: 'يحتوي مستوى الطاقة الأخير في ذرة الكربون على 4 إلكترونات مفردة،', en: 'The outermost level of a carbon atom has 4 single electrons.' },
+          { ar: 'وتتميز ذرات الكربون عن باقي ذرات العناصر بقدرتها على الارتباط مع بعضها في المركبات العضوية على هيئة سلاسل متصلة أو سلاسل متفرعة أو في شكل حلقي.', en: 'Carbon atoms are distinguished by their ability to bond with one another in organic compounds as straight chains, branched chains or rings.' },
           { ar: 'ويُعتبر جزيء الميثان CH4 أبسط جزيء لمركب عضوي، وفيه ترتبط ذرة كربون بأربع ذرات هيدروجين بروابط تساهمية أحادية.', en: 'The methane molecule CH4 is the simplest organic molecule: one carbon atom bonded to four hydrogen atoms by single covalent bonds.' }
-        ]
+        ],
       }
     ],
     vocab: [['ionic bond', 'الترابط الأيوني'], ['covalent bond', 'الترابط التساهمي'], ['cation', 'أيون موجب (كاتيون)'], ['anion', 'أيون سالب (أنيون)'], ['valence electrons', 'إلكترونات التكافؤ'], ['single bond', 'رابطة أحادية'], ['double bond', 'رابطة ثنائية'], ['triple bond', 'رابطة ثلاثية'], ['ionic compound', 'مركب أيوني'], ['covalent compound', 'مركب تساهمي']],
@@ -613,3 +610,762 @@
   })();
 })();
 
+
+
+/* ===== ترقية التجارب: حركة مستمرة + صوت + سؤالان لكل تجربة ===== */
+/* ===== محرّك تجارب الإعدادي: حركة مستمرة + صوت + سؤالان لكل تجربة =====
+   نسخة كاملة داخل كل ملف، بحراسة حتى لا يتعرّف المحرّك مرتين. */
+(function () {
+  var NS = 'p1x', PK = 'p1', SIMG = 'P1SIM', XG = 'P1X';
+  if (window[XG]) return;
+  var S = window[SIMG] || {};
+  var SC = {}, ANS = {}, RAF = {};
+  var AC = window.AudioContext || window.webkitAudioContext;
+  var SND = { ctx: null, master: null, hum: null, muted: false, owner: null };
+  try { SND.muted = localStorage.getItem(NS + '-snd') === '0'; } catch (e) {}
+  var RM = false;
+  try { RM = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) {}
+  var C = { ink: '#22303c', line: '#46596a', soft: '#8a97a3', grid: '#e3e8ec', bg: '#f5f7f9', blue: '#2f6f9f', green: '#1f6f5c', warm: '#a05a2c', red: '#9c3b34', paper: '#ffffff' };
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+  /* ---------- الصوت ---------- */
+  function actx() {
+    if (SND.ctx || !AC) return SND.ctx;
+    try { SND.ctx = new AC(); SND.master = SND.ctx.createGain(); SND.master.gain.value = 0.8; SND.master.connect(SND.ctx.destination); } catch (e) { SND.ctx = null; }
+    return SND.ctx;
+  }
+  function wake() { var c = actx(); if (c && c.state === 'suspended' && c.resume) { try { c.resume(); } catch (e) {} } return c; }
+  function tone(f, dur, type, gain, to) {
+    if (SND.muted) return;
+    var c = wake(); if (!c) return;
+    var t0 = c.currentTime + 0.01, o = c.createOscillator(), g = c.createGain();
+    o.type = type || 'sine'; o.frequency.setValueAtTime(f, t0);
+    if (to) o.frequency.exponentialRampToValueAtTime(to, t0 + dur);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(gain || 0.05, t0 + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(SND.master); o.start(t0); o.stop(t0 + dur + 0.05);
+  }
+  function hum(f, gain, owner) {
+    if (SND.muted) return;
+    var c = wake(); if (!c) return;
+    humStop();
+    var o = c.createOscillator(), g = c.createGain();
+    o.type = 'triangle'; o.frequency.value = f || 220;
+    g.gain.value = 0.0001;
+    o.connect(g); g.connect(SND.master); o.start();
+    g.gain.linearRampToValueAtTime(gain || 0.04, c.currentTime + 0.06);
+    SND.hum = { o: o, g: g }; SND.owner = owner || null;
+  }
+  function humLevel(v) { if (!SND.hum || !SND.ctx) return; try { SND.hum.g.gain.setTargetAtTime(Math.max(0.0001, v), SND.ctx.currentTime, 0.04); } catch (e) {} }
+  function humStop() {
+    if (!SND.hum) return;
+    var h = SND.hum, c = SND.ctx; SND.hum = null; SND.owner = null;
+    try { h.g.gain.setTargetAtTime(0.0001, c.currentTime, 0.02); h.o.stop(c.currentTime + 0.14); } catch (e) {}
+  }
+  function muteIcon(off) {
+    return '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3L11 6v12l-4-3.5H4z"/>' + (off ? '<line x1="16" y1="9" x2="21" y2="15"/><line x1="21" y1="9" x2="16" y2="15"/>' : '<path d="M15.5 8.6a5 5 0 0 1 0 6.8"/><path d="M18.3 6.2a8.6 8.6 0 0 1 0 11.6"/>') + '</svg>';
+  }
+
+  /* ---------- أدوات الرسم ---------- */
+  function at(o) { var s = '', k; for (k in o) if (o.hasOwnProperty(k) && o[k] != null) s += ' ' + k + '="' + o[k] + '"'; return s; }
+  function st0(o) {
+    return at({
+      fill: o.fill == null ? 'none' : o.fill,
+      stroke: o.stroke == null ? 'none' : o.stroke,
+      'stroke-width': o.sw == null ? 1.6 : o.sw,
+      'stroke-dasharray': o.dash, 'stroke-linecap': o.cap, opacity: o.op, class: o.cls, transform: o.tr
+    });
+  }
+  var K = {
+    C: C,
+    esc: esc,
+    t: function (x, y, s, o) {
+      o = o || {};
+      return '<text x="' + x + '" y="' + y + '" font-size="' + (o.fs || 11) + '" font-weight="' + (o.fw || 600) + '" fill="' + (o.fill || C.ink) + '" text-anchor="' + (o.anchor || 'middle') + '"' + (o.cls ? ' class="' + o.cls + '"' : '') + (o.op != null ? ' opacity="' + o.op + '"' : '') + (o.style ? ' style="' + o.style + '"' : '') + '>' + esc(s) + '</text>';
+    },
+    ln: function (x1, y1, x2, y2, o) { o = o || {}; return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '"' + st0(o) + (o.cls ? '' : '') + '/>'; },
+    rc: function (x, y, w, h, o) { o = o || {}; return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (o.rx == null ? 2 : o.rx) + '"' + st0(o) + '/>'; },
+    ci: function (cx, cy, r, o) { o = o || {}; return '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '"' + st0(o) + '/>'; },
+    pa: function (d, o) { o = o || {}; return '<path d="' + d + '"' + st0(o) + '/>'; },
+    ar: function (x1, y1, x2, y2, o) {
+      o = o || {};
+      var a = Math.atan2(y2 - y1, x2 - x1), h = o.head || 6, col = o.stroke || C.line, sw = o.sw == null ? 1.8 : o.sw;
+      var bx = x2 - Math.cos(a) * h, by = y2 - Math.sin(a) * h;
+      var p1 = [bx - Math.sin(a) * h * 0.55, by + Math.cos(a) * h * 0.55], p2 = [bx + Math.sin(a) * h * 0.55, by - Math.cos(a) * h * 0.55];
+      return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + bx + '" y2="' + by + '" stroke="' + col + '" stroke-width="' + sw + '"' + (o.dash ? ' stroke-dasharray="' + o.dash + '"' : '') + (o.cls ? ' class="' + o.cls + '"' : '') + '/>' +
+        '<polygon points="' + x2 + ',' + y2 + ' ' + p1[0].toFixed(1) + ',' + p1[1].toFixed(1) + ' ' + p2[0].toFixed(1) + ',' + p2[1].toFixed(1) + '" fill="' + col + '"' + (o.cls ? ' class="' + o.cls + '"' : '') + '/>';
+    },
+    tag: function (x, y, s, o) {
+      o = o || {};
+      var w = o.w || (String(s).length * 5.6 + 12), fs = o.fs || 10.5;
+      return '<g><rect x="' + (x - w / 2) + '" y="' + (y - 9) + '" width="' + w + '" height="18" rx="4" fill="' + (o.fill || '#ffffff') + '" stroke="' + (o.stroke || C.grid) + '" stroke-width="1"/>' +
+        K.t(x, y + 3.6, s, { fs: fs, fw: 700, fill: o.color || C.ink }) + '</g>';
+    },
+    /* صندوق بيانات: عنوان + أسطر */
+    box: function (x, y, w, lines, o) {
+      o = o || {};
+      var h = o.h || (18 + lines.length * 15), s = K.rc(x, y, w, h, { fill: o.fill || '#ffffff', stroke: o.stroke || '#c9d3da', sw: 1.2, rx: 5 });
+      lines.forEach(function (ln, i) {
+        s += K.t(x + 8, y + 17 + i * 15, ln[0], { fs: ln[2] || 10.5, fw: ln[3] == null ? 600 : ln[3], fill: ln[1] || C.ink, anchor: 'start' });
+      });
+      return s;
+    },
+    /* رسم بياني: محوران + شبكة */
+    axes: function (x, y, w, h, o) {
+      o = o || {};
+      var s = '';
+      for (var i = 0; i <= (o.ny || 4); i++) s += K.ln(x, y + h * i / (o.ny || 4), x + w, y + h * i / (o.ny || 4), { stroke: C.grid, sw: 1, dash: '3 4' });
+      s += K.ar(x, y + h, x + w + 4, y + h, { stroke: C.line, sw: 1.6, head: 5 });
+      s += K.ar(x, y + h, x, y - 4, { stroke: C.line, sw: 1.6, head: 5 });
+      if (o.xl) s += K.t(x + w / 2, y + h + 15, o.xl, { fs: 10, fw: 700, fill: C.line });
+      if (o.yl) s += '<text x="' + (x - 6) + '" y="' + (y + h / 2) + '" font-size="10" font-weight="700" fill="' + C.line + '" text-anchor="middle" transform="rotate(-90 ' + (x - 6) + ' ' + (y + h / 2) + ')">' + esc(o.yl) + '</text>';
+      return s;
+    },
+    cl: function (v, a, b) { return v < a ? a : v > b ? b : v; },
+    lp: function (a, b, t) { return a + (b - a) * t; },
+    ease: function (t) { t = K.cl(t, 0, 1); return 1 - (1 - t) * (1 - t); },
+    /* تدرّج 0→1 يبدأ عند start ويستمر dur ثم يثبت عند 1 */
+    seq: function (sec, start, dur) { return K.ease((sec - start) / (dur || 0.6)); },
+    /* نبضة دورية 0..1 */
+    pulse: function (sec, period) { return 0.5 + 0.5 * Math.sin(sec * Math.PI * 2 / (period || 2)); },
+    q: function (el, sel) { return el ? el.querySelectorAll(sel) : []; },
+    at: function (el, sel, attrs) { var n = K.q(el, sel), i, k; for (i = 0; i < n.length; i++) for (k in attrs) if (attrs.hasOwnProperty(k)) n[i].setAttribute(k, attrs[k]); },
+    op: function (el, sel, v) { K.at(el, sel, { opacity: v }); },
+    txt: function (el, sel, v) { var n = K.q(el, sel), i; for (i = 0; i < n.length; i++) n[i].textContent = v; }
+  };
+
+  /* ---------- تنسيقات ---------- */
+  if (!document.getElementById(NS + '-css')) {
+    var stl = document.createElement('style');
+    stl.id = NS + '-css';
+    stl.textContent =
+      '.' + NS + '-bar{display:flex;align-items:center;gap:10px}' +
+      '.' + NS + '-bar .simtitle{flex:1 1 auto;margin:0}' +
+      '.' + NS + '-mute{flex:none;min-height:42px;min-width:44px;padding:0 10px;border-radius:21px;border:2px solid #d3dae0;background:#fff;color:#22303c;font:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}' +
+      '.' + NS + '-mute[aria-pressed="true"]{background:#f4e8e7;border-color:#9c3b34;color:#8d2f28}' +
+      '.' + NS + '-quiz{margin-top:4px;border-top:2px solid #e3e8ec;padding-top:12px;display:grid;gap:14px}' +
+      '.' + NS + '-qh{margin:0;font-weight:800;color:#1f6f5c;font-size:16px}' +
+      '.' + NS + '-qq{margin:0 0 8px;font-weight:700;line-height:1.7;font-size:15.5px}' +
+      '.' + NS + '-fb{margin-top:9px;padding:10px 12px;border-radius:12px;background:#fdf6e3;border:2px solid #e3cf8e;line-height:1.65;font-size:14.5px}' +
+      '.' + NS + '-fb.ok{background:#e6f2ec;border-color:#1f6f5c}' +
+      '.' + NS + '-fb.no{background:#f7e8e6;border-color:#9c3b34}' +
+      '.' + NS + '-fb b{display:block;margin-bottom:2px}' +
+      '.' + NS + '-fb.ok b{color:#1f6f5c}.' + NS + '-fb.no b{color:#8d2f28}' +
+      '.' + NS + '-cap{margin:6px 0 0;font-size:12.5px;color:#46596a;line-height:1.6}' +
+      '.stage svg text{font-family:inherit}';
+    document.head.appendChild(stl);
+  }
+
+  /* ---------- الأسئلة ---------- */
+  function Q(qAr, qEn, a1, e1, a2, e2, a3, e3, r, exAr, exEn) {
+    return { q: [qAr, qEn], o: [[a1, e1], [a2, e2], [a3, e3]], r: r, e: [exAr, exEn] };
+  }
+  function quizHtml(name, ar) {
+    var c = SC[name], qs = c && c.spec.quiz;
+    if (!qs || !qs.length) return '';
+    var out = '<div class="' + NS + '-quiz"><p class="' + NS + '-qh">' + (ar ? 'أسئلة على التجربة' : 'Questions on the experiment') + '</p>';
+    qs.forEach(function (q, qi) {
+      var key = name + '#' + qi, pick = ANS[key];
+      out += '<div class="' + NS + '-q" data-' + NS + '-q="' + qi + '"><p class="' + NS + '-qq">' + (ar ? (qi + 1) + '. ' : 'Q' + (qi + 1) + '. ') + esc(q.q[ar ? 0 : 1]) + '</p><div class="opts">';
+      q.o.forEach(function (op, oi) {
+        var cls = 'qopt';
+        if (pick != null) { if (oi === q.r) cls += ' right'; else if (oi === pick) cls += ' wrong'; }
+        out += '<button type="button" class="' + cls + '" data-' + NS + '-a="1" data-nm="' + name + '" data-q="' + qi + '" data-o="' + oi + '"' + (pick != null ? ' disabled' : '') + '>' + esc(op[ar ? 0 : 1]) + '</button>';
+      });
+      out += '</div>';
+      if (pick != null) {
+        var ok = pick === q.r;
+        out += '<div class="' + NS + '-fb ' + (ok ? 'ok' : 'no') + '"><b>' + (ok ? (ar ? 'إجابة صحيحة' : 'Correct') : (ar ? 'إجابة غير صحيحة' : 'Not correct')) + '</b>' + esc(q.e[ar ? 0 : 1]) + '</div>';
+      } else out += '<div class="' + NS + '-fb" hidden></div>';
+      out += '</div>';
+    });
+    return out + '</div>';
+  }
+  function answer(btn) {
+    var name = btn.getAttribute('data-nm'), qi = +btn.getAttribute('data-q'), oi = +btn.getAttribute('data-o');
+    var c = SC[name]; if (!c) return;
+    var spec = c.spec.quiz[qi], key = name + '#' + qi, ar = c.ar;
+    if (ANS[key] != null) return;
+    ANS[key] = oi;
+    var box = btn.parentNode;
+    while (box && !(box.getAttribute && box.getAttribute('data-' + NS + '-q') != null)) box = box.parentNode;
+    if (!box) return;
+    var opts = box.querySelectorAll('.qopt'), i;
+    for (i = 0; i < opts.length; i++) {
+      opts[i].disabled = true;
+      var o = +opts[i].getAttribute('data-o');
+      if (o === spec.r) opts[i].className = 'qopt right'; else if (o === oi) opts[i].className = 'qopt wrong';
+    }
+    var fb = box.querySelector('.' + NS + '-fb'), ok = oi === spec.r;
+    if (fb) {
+      fb.className = NS + '-fb ' + (ok ? 'ok' : 'no');
+      fb.removeAttribute('hidden');
+      fb.innerHTML = '<b>' + (ok ? (ar ? 'إجابة صحيحة' : 'Correct') : (ar ? 'إجابة غير صحيحة' : 'Not correct')) + '</b>' + esc(spec.e[ar ? 0 : 1]);
+    }
+    if (ok) { tone(700, 0.1, 'sine', 0.05); setTimeout(function () { tone(1050, 0.14, 'sine', 0.045); }, 95); }
+    else tone(190, 0.24, 'triangle', 0.045, 150);
+  }
+
+  /* ---------- تسجيل تجربة ---------- */
+  function resultFrom(old, st, ar) {
+    var h = '';
+    try { h = old(st, ar) || ''; } catch (e) { return ''; }
+    var i = h.indexOf('<div class="result"');
+    if (i < 0) return '';
+    var depth = 0, k = i, end = -1;
+    while (k < h.length) {
+      if (h.substr(k, 4) === '<div') depth++;
+      else if (h.substr(k, 6) === '</div>') { depth--; if (!depth) { end = k + 6; break; } }
+      k++;
+    }
+    return end > 0 ? h.slice(i, end) : '';
+  }
+  function autoRows(old, st, ar) {
+    var h = '';
+    try { h = old(st, ar) || ''; } catch (e) { return ''; }
+    var t = h.indexOf('simtitle');
+    if (t < 0) return '';
+    var a = h.indexOf('</p>', t);
+    if (a < 0) return '';
+    a += 4;
+    var cuts = ['<div data-' + PK + 'view', '<div class="stage"', '<div data-' + PK + 'out'].map(function (k) { var i = h.indexOf(k, a); return i < 0 ? h.length : i; });
+    var b = Math.min.apply(null, cuts);
+    return h.slice(a, b);
+  }
+  function stageHtml(spec, st, ar) {
+    return '<div class="stage" dir="ltr"><svg viewBox="' + (spec.vb || '0 0 320 190') + '" role="img" aria-label="' + esc(spec.alt ? spec.alt[ar ? 0 : 1] : '') + '">' + spec.body(st, ar) + '</svg></div>' + (spec.cap ? '<p class="' + NS + '-cap">' + esc(spec.cap[ar ? 0 : 1]) + '</p>' : '');
+  }
+  function set(name, spec) {
+    var old = S[name];
+    var f = function (st, ar) {
+      SC[name] = { spec: spec, st: st, ar: ar };
+      var out = spec.out ? spec.out(st, ar) : (old ? resultFrom(old, st, ar) : '');
+      return '<div class="sim ' + NS + '-sim" data-' + NS + '="' + name + '">' +
+        '<div class="' + NS + '-bar"><p class="simtitle">' + (ar ? 'تجربة: ' : 'Experiment: ') + esc(spec.title[ar ? 0 : 1]) + '</p>' +
+        '<button type="button" class="' + NS + '-mute" data-' + NS + '-mute="1" aria-pressed="' + (SND.muted ? 'true' : 'false') + '" aria-label="' + (ar ? (SND.muted ? 'تشغيل الصوت' : 'كتم الصوت') : (SND.muted ? 'Sound on' : 'Mute sound')) + '">' + muteIcon(SND.muted) + '</button></div>' +
+        (spec.rows ? spec.rows(st, ar) : (old ? autoRows(old, st, ar) : '')) +
+        '<div data-' + PK + 'view>' + stageHtml(spec, st, ar) + '</div>' +
+        (out ? '<div data-' + PK + 'out>' + out + '</div>' : '') +
+        quizHtml(name, ar) + '</div>';
+    };
+    f.view = function (st, ar) { return stageHtml(spec, st, ar); };
+    if (spec.lbl) f.lbl = spec.lbl;
+    f.out = function (st, ar) { return spec.out ? spec.out(st, ar) : (old ? resultFrom(old, st, ar) : ''); };
+    S[name] = f;
+  }
+
+  /* ---------- التشغيل ---------- */
+  function mount(el) {
+    var name = el.getAttribute('data-' + NS), c = SC[name];
+    if (!c || el.getAttribute('data-' + NS + '-m')) return;
+    el.setAttribute('data-' + NS + '-m', '1');
+    var spec = c.spec;
+    if (RAF[name]) { try { cancelAnimationFrame(RAF[name]); } catch (e) {} RAF[name] = 0; }
+    if (spec.init) { try { spec.init(el, c.st, c.ar); } catch (e) {} }
+    if (!spec.tick) return;
+    if (RM) { try { spec.tick(el, 1.6, c.st, c.ar); } catch (e) {} return; }
+    var t0 = 0, live = true;
+    function frame(ts) {
+      if (!live) return;
+      if (!document.documentElement.contains(el)) { live = false; RAF[name] = 0; if (SND.owner === name) humStop(); return; }
+      if (!t0) t0 = ts;
+      try { spec.tick(el, (ts - t0) / 1000, c.st, c.ar); } catch (e) {}
+      RAF[name] = requestAnimationFrame(frame);
+    }
+    RAF[name] = requestAnimationFrame(frame);
+  }
+  function mountAll() { var n = document.querySelectorAll('.sim[data-' + NS + ']'), i; for (i = 0; i < n.length; i++) mount(n[i]); }
+  if (window.MutationObserver) { try { new MutationObserver(mountAll).observe(document.body, { childList: true, subtree: true }); } catch (e) {} }
+  setTimeout(mountAll, 80); setTimeout(mountAll, 700);
+
+  document.addEventListener('click', function (ev) {
+    var el = ev.target;
+    if (!el || !el.closest) return;
+    var mb = el.closest('[data-' + NS + '-mute]');
+    if (mb) {
+      SND.muted = !SND.muted;
+      try { localStorage.setItem(NS + '-snd', SND.muted ? '0' : '1'); } catch (e) {}
+      if (SND.muted) humStop(); else tone(560, 0.08, 'sine', 0.04);
+      var all = document.querySelectorAll('.' + NS + '-mute'), i;
+      for (i = 0; i < all.length; i++) { all[i].setAttribute('aria-pressed', SND.muted ? 'true' : 'false'); all[i].innerHTML = muteIcon(SND.muted); }
+      ev.preventDefault();
+      return;
+    }
+    var a = el.closest('[data-' + NS + '-a]');
+    if (a) { answer(a); return; }
+    var pk = el.closest('[data-' + PK + 'pick]');
+    if (pk) {
+      var sim = pk.closest('.sim[data-' + NS + ']');
+      var nm = sim ? sim.getAttribute('data-' + NS) : (pk.getAttribute('data-' + PK + 'sim') || '');
+      var c = SC[nm];
+      if (c && c.spec.snd) {
+        var key = pk.getAttribute('data-' + PK + 'pick'), val = pk.getAttribute('data-v');
+        try { c.spec.snd(key, val, c.st, c.ar); } catch (e) {}
+      }
+    }
+  }, false);
+
+  window[XG] = { set: set, K: K, Q: Q, C: C, tone: tone, hum: hum, humLevel: humLevel, humStop: humStop, RM: RM, snd: function () { return { muted: SND.muted, ctx: !!SND.ctx, hum: !!SND.hum }; } };
+})();
+
+(function () {
+  var X = window.P1X;
+  if (!X) return;
+  var K = X.K, C = X.C, Q = X.Q;
+  function dist(e) { var cap = [2, 8, 18, 32], out = [], left = e; for (var i = 0; i < 4; i++) { var c = Math.min(cap[i], left); out.push(c); left -= c; } return out; }
+  function btn(sim, key, val, label, on) { return '<button type="button" class="opt' + (on ? ' on' : '') + '" data-p1sim="' + sim + '" data-p1pick="' + key + '" data-v="' + val + '">' + K.esc(label) + '</button>'; }
+  function row(label, inner) { return '<div class="choice"><span class="clabel">' + K.esc(label) + '</span><div class="crow">' + inner + '</div></div>'; }
+  /* إلكترونات مدارية: الحركة تُحسب في كل إطار من data-* */
+  function orb(cx, cy, r, a0, sp, rad, col) {
+    return '<circle class="p1x-el" data-cx="' + cx + '" data-cy="' + cy + '" data-r="' + r + '" data-a="' + a0.toFixed(3) + '" data-sp="' + sp + '" cx="' + (cx + Math.cos(a0) * r).toFixed(1) + '" cy="' + (cy + Math.sin(a0) * r).toFixed(1) + '" r="' + rad + '" fill="' + col + '"/>';
+  }
+  function spin(el, sec) {
+    var n = el.querySelectorAll('.p1x-el'), i, e, cx, cy, r, a;
+    for (i = 0; i < n.length; i++) {
+      e = n[i]; cx = +e.getAttribute('data-cx'); cy = +e.getAttribute('data-cy'); r = +e.getAttribute('data-r');
+      a = +e.getAttribute('data-a') + (+e.getAttribute('data-sp')) * sec;
+      e.setAttribute('cx', (cx + Math.cos(a) * r).toFixed(2));
+      e.setAttribute('cy', (cy + Math.sin(a) * r).toFixed(2));
+    }
+  }
+  function atomSvg(cx, cy, d, o) {
+    o = o || {};
+    var s = '', i, j, r, c;
+    for (i = 0; i < d.length; i++) {
+      c = d[i]; if (!c) continue;
+      r = (o.r0 || 26) + i * (o.dr || 17);
+      s += K.ci(cx, cy, r, { stroke: '#b9c6cf', sw: 1, dash: '3 4' });
+      for (j = 0; j < Math.min(c, o.maxE || 10); j++) s += orb(cx, cy, r, j * 2 * Math.PI / Math.min(c, o.maxE || 10) + i * 0.7, (o.sp || 0.5) / (i + 1) + 0.07, o.re || 3.2, C.blue);
+    }
+    return s;
+  }
+  function nucleus(cx, cy, p, n, rad) {
+    var pos = [[0, 0], [1, -1], [-1, -1], [1, 1], [-1, 1], [0, -2], [2, 0], [-2, 0], [2, 2], [-2, 2], [0, 2], [2, -2], [-2, -2], [1, 3], [-1, 3], [3, 1], [-3, 1], [0, 3]], s = '';
+    var np = Math.min(p, 9), nn = Math.min(n, 9), k, u = (rad || 6) * 1.45;
+    s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (rad || 6) * 3.1 + '" fill="#eef2f5" stroke="#c9d3da" stroke-width="1"/>';
+    for (k = 0; k < np + nn; k++) {
+      var q = pos[k % pos.length];
+      s += K.ci((cx + q[0] * u).toFixed(1), (cy + q[1] * u).toFixed(1), rad || 6, { fill: k < np ? C.red : '#5b6b78' });
+    }
+    return s;
+  }
+  /* صندوق بيانات: صفوف [عنوان، قيمة] */
+  function infoBox(x, y, w, rows, o) {
+    o = o || {};
+    var lh = o.lh || 16, s = K.rc(x, y, w, 14 + rows.length * lh, { fill: '#fff', stroke: '#c9d3da', sw: 1.1, rx: 4 });
+    rows.forEach(function (r, i) {
+      s += K.t(x + 8, y + 16 + i * lh, r[0], { fs: o.fs || 10, fw: 600, fill: C.line, anchor: 'start' });
+      s += K.t(x + w - 8, y + 16 + i * lh, r[1], { fs: o.fv || 11.5, fw: 800, fill: r[2] || C.ink, anchor: 'end' });
+    });
+    return s;
+  }
+  /* مفتاح ألوان أسفل الرسم: [[لون، نص]] */
+  function legend(items, y, x0) {
+    var x = x0 || 12, s = '';
+    items.forEach(function (it) {
+      s += K.ci(x + 4, y - 3.5, 4, { fill: it[0] });
+      s += K.t(x + 12, y, it[1], { fs: 10, fw: 600, fill: C.line, anchor: 'start' });
+      x += 20 + String(it[1]).length * 7;
+    });
+    return s;
+  }
+  /* شريط بيانات أسفل الرسم: خلايا متساوية */
+  function dataStrip(y, items, w) {
+    var n = items.length, cw = (w || 296) / n, s = '';
+    items.forEach(function (it, i) {
+      var x = 12 + i * cw;
+      s += K.rc(x, y, cw - 4, 38, { fill: '#fff', stroke: '#c9d3da', sw: 1, rx: 4 });
+      s += K.t(x + (cw - 4) / 2, y + 15, it[0], { fs: 9.4, fw: 600, fill: C.line });
+      s += K.t(x + (cw - 4) / 2, y + 31, it[1], { fs: 12, fw: 800, fill: it[2] || C.ink });
+    });
+    return s;
+  }
+  /* ===== p1-1-1 تركيب الذرة ونظائر الهيدروجين ===== */
+  var NM = { 1: ['هيدروجين', 'Hydrogen'], 2: ['هيليوم', 'Helium'], 3: ['ليثيوم', 'Lithium'], 4: ['بريليوم', 'Beryllium'], 5: ['بورون', 'Boron'], 6: ['كربون', 'Carbon'], 7: ['نيتروجين', 'Nitrogen'], 8: ['أكسجين', 'Oxygen'], 9: ['فلور', 'Fluorine'], 10: ['نيون', 'Neon'], 11: ['صوديوم', 'Sodium'], 12: ['ماغنسيوم', 'Magnesium'], 13: ['ألومنيوم', 'Aluminium'], 14: ['سيليكون', 'Silicon'], 15: ['فوسفور', 'Phosphorus'], 16: ['كبريت', 'Sulphur'], 17: ['كلور', 'Chlorine'], 18: ['أرجون', 'Argon'], 19: ['بوتاسيوم', 'Potassium'], 20: ['كالسيوم', 'Calcium'] };
+  function isoName(p, n, ar) {
+    if (p !== 1) return '';
+    if (n === 0) return ar ? 'بروتيوم' : 'protium';
+    if (n === 1) return ar ? 'ديوتيريوم' : 'deuterium';
+    if (n === 2) return ar ? 'تريتيوم' : 'tritium';
+    return '';
+  }
+  X.set('atomBuild', {
+    title: ['تركيب الذرة ونظائر الهيدروجين', 'Structure of the atom and hydrogen isotopes'],
+    vb: '0 0 320 224',
+    alt: ['مخطط ذرة: النواة ومستويات الطاقة والإلكترونات', 'Atom diagram: nucleus, energy levels and electrons'],
+    body: function (st, ar) {
+      var p = st.p == null ? 1 : st.p, n = st.n == null ? 0 : st.n, d = dist(p), cx = 92, cy = 100, s = '';
+      s += atomSvg(cx, cy, d, { r0: 25, dr: 16, sp: 0.5, maxE: 10, re: 3.1 });
+      s += '<circle class="p1x-halo" cx="' + cx + '" cy="' + cy + '" r="19" fill="none" stroke="' + C.green + '" stroke-width="1.2" opacity=".45"/>';
+      s += '<g class="p1x-nuc">' + nucleus(cx, cy, p, n, 5.2) + '</g>';
+      d.forEach(function (c, i) {
+        if (!c) return;
+        var r = 25 + i * 16;
+        s += '<text class="p1x-ann" x="' + (cx + r * 0.7).toFixed(1) + '" y="' + (cy - r * 0.7 - 2).toFixed(1) + '" font-size="8.4" font-weight="700" fill="' + C.soft + '" text-anchor="start">' + ['K', 'L', 'M', 'N'][i] + ' ' + c + '</text>';
+      });
+      s += infoBox(176, 14, 134, [
+        [ar ? 'العدد الذري Z' : 'atomic no. Z', String(p)],
+        [ar ? 'النيوترونات N' : 'neutrons N', String(n)],
+        [ar ? 'العدد الكتلي A' : 'mass no. A', String(p + n), C.green],
+        [ar ? 'الإلكترونات' : 'electrons', String(p)],
+        [ar ? 'التوزيع' : 'distribution', d.filter(function (x) { return x; }).join(' , ')],
+        [ar ? 'العنصر' : 'element', NM[p] ? NM[p][ar ? 0 : 1] : ''],
+        [ar ? 'النظير' : 'isotope', isoName(p, n, ar) || '—']
+      ], { lh: 15, fv: 11 });
+      s += legend([[C.red, ar ? 'بروتون' : 'proton'], ['#5b6b78', ar ? 'نيوترون' : 'neutron'], [C.blue, ar ? 'إلكترون' : 'electron']], 203, 14);
+      return s;
+    },
+    rows: function (st, ar) {
+      var p = st.p == null ? 1 : st.p, n = st.n == null ? 0 : st.n;
+      return row(ar ? 'البروتونات (تحدد نوع العنصر)' : 'protons (fix the element)',
+        btn('atomBuild', 'p', Math.max(1, p - 1), ar ? 'بروتون أقل' : 'one proton fewer') +
+        btn('atomBuild', 'p', Math.min(20, p + 1), ar ? 'بروتون أكثر' : 'one proton more')) +
+        row(ar ? 'النيوترونات (تحدد النظير)' : 'neutrons (fix the isotope)',
+          btn('atomBuild', 'n', Math.max(0, n - 1), ar ? 'نيوترون أقل' : 'one neutron fewer') +
+          btn('atomBuild', 'n', Math.min(24, n + 1), ar ? 'نيوترون أكثر' : 'one neutron more')) +
+        row(ar ? 'نظائر الهيدروجين' : 'hydrogen isotopes',
+          btn('atomBuild', 'p,n', '1,0', ar ? 'بروتيوم' : 'protium', p === 1 && n === 0) +
+          btn('atomBuild', 'p,n', '1,1', ar ? 'ديوتيريوم' : 'deuterium', p === 1 && n === 1) +
+          btn('atomBuild', 'p,n', '1,2', ar ? 'تريتيوم' : 'tritium', p === 1 && n === 2));
+    },
+    tick: function (el, sec) {
+      spin(el, sec);
+      var nx = el.querySelector('.p1x-nuc');
+      if (nx) nx.setAttribute('transform', 'translate(' + (0.5 * Math.sin(sec * 2.6)).toFixed(2) + ',' + (0.4 * Math.cos(sec * 2.1)).toFixed(2) + ')');
+      var h = el.querySelector('.p1x-halo');
+      if (h) { h.setAttribute('r', (18 + 5 * K.pulse(sec, 2.6)).toFixed(1)); h.setAttribute('opacity', (0.34 - 0.2 * K.pulse(sec, 2.6)).toFixed(2)); }
+      K.op(el, '.p1x-ann', Math.min(1, sec * 2.2).toFixed(2));
+    },
+    snd: function (key) {
+      if (key === 'p') X.tone(520, 0.07, 'sine', 0.045);
+      else if (key === 'n') X.tone(370, 0.07, 'triangle', 0.04);
+      else { X.tone(440, 0.09, 'sine', 0.045); setTimeout(function () { X.tone(660, 0.11, 'sine', 0.04); }, 90); }
+    },
+    quiz: [
+      Q('ذرة عنصر عددها الذري 11 وعدد النيوترونات فيها 12. ما عددها الكتلي وعدد إلكتروناتها؟',
+        'An atom has atomic number 11 and 12 neutrons. What are its mass number and its number of electrons?',
+        'العدد الكتلي 23 وعدد الإلكترونات 11', 'mass number 23 and 11 electrons',
+        'العدد الكتلي 11 وعدد الإلكترونات 12', 'mass number 11 and 12 electrons',
+        'العدد الكتلي 23 وعدد الإلكترونات 12', 'mass number 23 and 12 electrons', 0,
+        'العدد الكتلي = البروتونات + النيوترونات = 11 + 12 = 23، وعدد الإلكترونات يساوي عدد البروتونات لأن الذرة متعادلة كهربيًا.',
+        'Mass number = protons + neutrons = 11 + 12 = 23, and the electrons equal the protons because the atom is neutral.'),
+      Q('ذرات النظائر هي ذرات العنصر نفسه. فيمَ تختلف ذرتا الديوتيريوم والتريتيوم؟',
+        'Isotopes are atoms of the same element. How do deuterium and tritium differ?',
+        'في عدد النيوترونات فقط', 'in the number of neutrons only',
+        'في عدد البروتونات', 'in the number of protons',
+        'في عدد الإلكترونات', 'in the number of electrons', 0,
+        'إضافة نيوترونات لا تغيّر نوع العنصر بل تعطي نظيرًا آخر له، فيختلف العدد الكتلي ويبقى العدد الذري كما هو.',
+        'Adding neutrons does not change the element but gives another isotope of it: the mass number changes while the atomic number stays the same.')
+    ]
+  });
+  /* ===== p1-1-2 موقع العنصر في الجدول الدوري ===== */
+  var ELS = {
+    Li: { z: 3, d: [2, 1], g: 1, v: 1 }, C: { z: 6, d: [2, 4], g: 14, v: 4 }, O: { z: 8, d: [2, 6], g: 16, v: 2 },
+    Na: { z: 11, d: [2, 8, 1], g: 1, v: 1 }, Cl: { z: 17, d: [2, 8, 7], g: 17, v: 1 }, Ar: { z: 18, d: [2, 8, 8], g: 18, v: 0 }
+  };
+  var ELORDER = ['Li', 'C', 'O', 'Na', 'Cl', 'Ar'], GP = [1, 2, 13, 14, 15, 16, 17, 18];
+  X.set('periodicPick', {
+    title: ['موقع العنصر في الجدول الدوري', 'An element\'s place in the periodic table'],
+    vb: '0 0 320 224',
+    alt: ['مخطط ذرة بجانب مربع في الجدول الدوري يحدد الدورة والمجموعة', 'An atom diagram beside a periodic-table cell marking period and group'],
+    body: function (st, ar) {
+      var k = st.el || 'Na', e = ELS[k] || ELS.Na, pd = st.pd || 0, gp = st.gp || 0, s = '', i, j;
+      var cx = 74, cy = 82, d = e.d, outer = d.length - 1;
+      s += atomSvg(cx, cy, d, { r0: 24, dr: 15, sp: 0.42, maxE: 10, re: 3 });
+      s += '<g class="p1x-nuc">' + nucleus(cx, cy, e.z, 0, 4.6) + '</g>';
+      s += '<text class="p1x-ann" x="' + cx + '" y="' + (cy - 24 - 15 * outer - 8) + '" font-size="8.6" font-weight="700" fill="' + C.soft + '">' + (ar ? 'التوزيع ' : 'distribution ') + d.join(' , ') + '</text>';
+      /* جدول مصغّر: 3 دورات × 8 مجموعات */
+      var gx = 168, gy = 40, cw = 17, ch = 17;
+      s += K.rc(gx - 2, gy - 2, cw * 8 + 4, ch * 3 + 4, { fill: '#fff', stroke: '#c9d3da', sw: 1.1, rx: 3 });
+      for (i = 0; i < 3; i++) {
+        for (j = 0; j < 8; j++) {
+          s += K.rc(gx + j * cw, gy + i * ch, cw - 1.5, ch - 1.5, { fill: '#f2f5f7', stroke: '#dfe5ea', sw: 0.8, rx: 1.5 });
+        }
+        s += K.t(gx - 8, gy + i * ch + 12, String(i + 1), { fs: 8.5, fw: 700, fill: C.soft });
+      }
+      for (j = 0; j < 8; j++) s += K.t(gx + j * cw + (cw - 1.5) / 2, gy - 6, String(GP[j]), { fs: 7.6, fw: 700, fill: C.soft });
+      /* نطاقات الاختيار */
+      if (pd) s += '<rect class="p1x-band" x="' + (gx - 1) + '" y="' + (gy + (pd - 1) * ch) + '" width="' + (cw * 8 + 2) + '" height="' + (ch - 1.5) + '" rx="2" fill="' + C.blue + '" opacity=".16"/>';
+      if (gp) {
+        var gi = GP.indexOf(gp);
+        if (gi >= 0) s += '<rect class="p1x-band" x="' + (gx + gi * cw) + '" y="' + (gy - 1) + '" width="' + (cw - 1.5) + '" height="' + (ch * 3 + 2) + '" rx="2" fill="' + C.green + '" opacity=".16"/>';
+      }
+      /* خلية العنصر الحقيقية */
+      var ti = d.length - 1, tj = GP.indexOf(e.g);
+      if (tj >= 0) {
+        s += '<rect class="p1x-cell" x="' + (gx + tj * cw) + '" y="' + (gy + ti * ch) + '" width="' + (cw - 1.5) + '" height="' + (ch - 1.5) + '" rx="2" fill="' + C.green + '" opacity=".9"/>';
+        s += '<text x="' + (gx + tj * cw + (cw - 1.5) / 2) + '" y="' + (gy + ti * ch + 11.5) + '" font-size="8.4" font-weight="800" fill="#fff" text-anchor="middle">' + k + '</text>';
+      }
+      s += K.t(gx + cw * 4, gy + ch * 3 + 15, ar ? 'المجموعة ←' : 'group →', { fs: 9, fw: 700, fill: C.line });
+      s += '<text x="' + (gx - 22) + '" y="' + (gy + ch * 1.5) + '" font-size="9" font-weight="700" fill="' + C.line + '" text-anchor="middle" transform="rotate(-90 ' + (gx - 22) + ' ' + (gy + ch * 1.5) + ')">' + (ar ? 'الدورة' : 'period') + '</text>';
+      /* لوحة أسفل الرسم */
+      s += infoBox(12, 152, 296, [
+        [ar ? 'العنصر' : 'element', k + ' · ' + (ar ? 'العدد الذري ' : 'Z = ') + e.z],
+        [ar ? 'إلكترونات المستوى الأخير' : 'outermost electrons', String(e.d[outer])],
+        [ar ? 'التكافؤ' : 'valency', String(e.v)]
+      ], { lh: 15, fv: 11 });
+      return s;
+    },
+    rows: function (st, ar) {
+      var k = st.el || 'Na', pd = st.pd || 0, gp = st.gp || 0;
+      return row(ar ? 'العنصر' : 'element', ELORDER.map(function (x) { return btn('periodicPick', 'el,pd,gp', x + ',0,0', x, x === k); }).join('')) +
+        row(ar ? 'الدورة' : 'period', [1, 2, 3].map(function (x) { return btn('periodicPick', 'pd', x, ar ? 'الدورة ' + x : 'period ' + x, x === pd); }).join('')) +
+        row(ar ? 'المجموعة' : 'group', GP.map(function (x) { return btn('periodicPick', 'gp', x, String(x), x === gp); }).join(''));
+    },
+    tick: function (el, sec) {
+      spin(el, sec);
+      K.op(el, '.p1x-band', Math.min(1, sec * 1.8).toFixed(2));
+      var c = el.querySelector('.p1x-cell');
+      if (c) c.setAttribute('opacity', (0.62 + 0.34 * K.pulse(sec, 2.4)).toFixed(2));
+      K.op(el, '.p1x-ann', Math.min(1, sec * 2.4).toFixed(2));
+    },
+    snd: function (key) {
+      if (key === 'pd') X.tone(300, 0.08, 'triangle', 0.04);
+      else if (key === 'gp') X.tone(480, 0.08, 'triangle', 0.04);
+      else { X.tone(430, 0.07, 'sine', 0.04); setTimeout(function () { X.tone(640, 0.09, 'sine', 0.035); }, 80); }
+    },
+    quiz: [
+      Q('عنصر توزيعه الإلكتروني 2 , 8 , 7. في أي دورة وأي مجموعة يقع؟',
+        'An element has the distribution 2, 8, 7. Which period and group is it in?',
+        'الدورة 3 والمجموعة 17', 'period 3, group 17',
+        'الدورة 3 والمجموعة 7', 'period 3, group 7',
+        'الدورة 7 والمجموعة 3', 'period 7, group 3', 0,
+        'رقم الدورة = عدد مستويات الطاقة المشغولة = 3، ورقم المجموعة = عدد إلكترونات المستوى الأخير = 7 أي المجموعة 17.',
+        'The period equals the occupied levels, 3, and the group equals the outermost electrons, 7, which is group 17.'),
+      Q('تتشابه عناصر المجموعة الواحدة في الخواص الكيميائية. ما السبب؟',
+        'Elements of one group share chemical properties. Why?',
+        'لتساوي عدد إلكترونات مستوى الطاقة الأخير في ذراتها', 'because their outermost level holds the same number of electrons',
+        'لتساوي عدد النيوترونات في أنويتها', 'because their nuclei hold the same number of neutrons',
+        'لتساوي كتلتها الذرية', 'because their atomic masses are equal', 0,
+        'التكافؤ يعتمد على إلكترونات المستوى الأخير، وتساويها في المجموعة يجعل الخواص الكيميائية متشابهة.',
+        'Valency depends on the outermost electrons; equal numbers of them in a group make the chemical properties similar.')
+    ]
+  });
+  /* ===== p1-1-3 فصل مكونات المخاليط ===== */
+  var MIX = [
+    { ar: 'رمل وماء', en: 'sand and water', right: 1 },
+    { ar: 'ملح وماء', en: 'salt and water', right: 2 },
+    { ar: 'برادة حديد ورمل', en: 'iron filings and sand', right: 3 },
+    { ar: 'أكسيد الزئبق', en: 'mercury oxide', right: 4 }
+  ];
+  var MTH = ['', ['ترشيح', 'filtration'], ['تبخير وتكثيف', 'evaporation'], ['فصل مغناطيسي', 'magnetic separation'], ['تسخين', 'heating']];
+  function beaker(x, y, w, h, fill) {
+    var s = '<path d="M' + x + ' ' + y + ' L' + x + ' ' + (y + h - 10) + ' Q' + x + ' ' + (y + h) + ' ' + (x + 10) + ' ' + (y + h) + ' L' + (x + w - 10) + ' ' + (y + h) + ' Q' + (x + w) + ' ' + (y + h) + ' ' + (x + w) + ' ' + (y + h - 10) + ' L' + (x + w) + ' ' + y + '" fill="#fff" stroke="#9aa8b3" stroke-width="2"/>';
+    if (fill) s += '<path d="M' + (x + 3) + ' ' + (y + 30) + ' L' + (x + 3) + ' ' + (y + h - 11) + ' Q' + (x + 3) + ' ' + (y + h - 3) + ' ' + (x + 13) + ' ' + (y + h - 3) + ' L' + (x + w - 13) + ' ' + (y + h - 3) + ' Q' + (x + w - 3) + ' ' + (y + h - 3) + ' ' + (x + w - 3) + ' ' + (y + h - 11) + ' L' + (x + w - 3) + ' ' + (y + 30) + ' Z" fill="' + fill + '"/>';
+    return s;
+  }
+  function grains(kind, n, x, y, w, h, cls) {
+    var s = '', i;
+    for (i = 0; i < n; i++) {
+      var px = x + ((i * 37) % w), py = y + ((i * 23) % h);
+      if (kind === 'sand') s += K.ci(px, py, 1.9, { fill: '#b08a58', cls: cls });
+      else if (kind === 'iron') s += '<rect class="' + (cls || '') + '" x="' + px + '" y="' + py + '" width="4" height="1.4" fill="#3f4a54"/>';
+      else s += K.ci(px, py, 1.3, { fill: '#ffffff', op: .9, cls: cls });
+    }
+    return s;
+  }
+  X.set('matterSort', {
+    title: ['فصل مكونات المخلوط', 'Separating the parts of a mixture'],
+    vb: '0 0 320 226',
+    alt: ['مخطط: إناء به مخلوط وجهاز الفصل المختار', 'Diagram: a vessel holding the mixture beside the chosen separation apparatus'],
+    body: function (st, ar) {
+      var mi = st.mx == null ? 0 : st.mx, m = st.m || 0, s = '', i;
+      s += K.t(64, 14, ar ? 'المخلوط' : 'the mixture', { fs: 10, fw: 700, fill: C.line });
+      s += beaker(22, 22, 84, 92, mi === 3 ? null : '#e8f1f7');
+      if (mi === 0) s += grains('sand', 22, 30, 74, 68, 32, 'p1x-g1');
+      if (mi === 1) s += grains('salt', 20, 30, 62, 68, 44, 'p1x-g1');
+      if (mi === 2) { s += grains('sand', 16, 30, 76, 68, 30, 'p1x-g1'); s += grains('iron', 12, 32, 70, 62, 34, 'p1x-iron'); }
+      if (mi === 3) s += '<rect x="34" y="96" width="60" height="14" rx="2" fill="#b4432f"/><rect x="34" y="96" width="60" height="5" rx="2" fill="#8d2f28"/>';
+      s += K.t(64, 132, ar ? MIX[mi].ar : MIX[mi].en, { fs: 10.5, fw: 700, fill: C.ink });
+      /* الجهاز على اليمين حسب الطريقة */
+      var lx = 150;
+      s += K.rc(lx - 6, 8, 168, 118, { fill: '#fbfcfd', stroke: '#e0e6ea', sw: 1, rx: 4 });
+      s += K.t(lx + 78, 22, m ? (ar ? 'الطريقة: ' + MTH[m][0] : 'method: ' + MTH[m][1]) : (ar ? 'اختر طريقة الفصل' : 'pick a method'), { fs: 10.5, fw: 700, fill: m ? C.green : C.soft });
+      if (m === 1) {
+        s += K.pa('M' + (lx + 30) + ' 34 L' + (lx + 78) + ' 34 L' + (lx + 62) + ' 70 L' + (lx + 46) + ' 70 Z', { fill: '#eef4f8', stroke: '#8a97a3', sw: 1.6 });
+        s += K.pa('M' + (lx + 34) + ' 38 L' + (lx + 56) + ' 66 L' + (lx + 52) + ' 66 Z', { fill: '#f7fafc', stroke: '#c9d3da', sw: 1 });
+        s += K.rc(lx + 44, 70, 16, 12, { fill: '#eef4f8', stroke: '#8a97a3', sw: 1.4 });
+        s += beaker(lx + 26, 84, 52, 36, '#dfeef8');
+        for (i = 0; i < 4; i++) s += K.ci(lx + 52, 74, 1.8, { fill: C.blue, cls: 'p1x-drop', op: .8 });
+        s += K.t(lx + 52, 108, ar ? 'ماء صافٍ' : 'clear water', { fs: 9, fw: 600, fill: C.line });
+      } else if (m === 2) {
+        s += K.pa('M' + (lx + 30) + ' 58 Q' + (lx + 78) + ' 84 ' + (lx + 126) + ' 58', { fill: 'none', stroke: '#8a97a3', sw: 2 });
+        s += K.pa('M' + (lx + 30) + ' 58 Q' + (lx + 78) + ' 96 ' + (lx + 126) + ' 58 Z', { fill: '#cfe4f2', stroke: '#8a97a3', sw: 1.2, op: .85 });
+        for (i = 0; i < 5; i++) s += K.ci(lx + 46 + i * 16, 80, 1.6, { fill: C.blue, cls: 'p1x-vap', op: .0 });
+        s += K.ln(lx + 62, 96, lx + 94, 96, { stroke: '#8a97a3', sw: 2 });
+        s += '<path class="p1x-flame" d="M' + (lx + 78) + ' 96 q-6 10 0 16 q6 -6 0 -16" fill="#a05a2c" opacity=".85"/>';
+        s += K.t(lx + 78, 124, ar ? 'بخار ثم تكثيف' : 'vapour then condensation', { fs: 9, fw: 600, fill: C.line });
+      } else if (m === 3) {
+        s += '<g class="p1x-mag"><rect x="' + (lx + 46) + '" y="40" width="64" height="18" rx="3" fill="#9c3b34"/><rect x="' + (lx + 46) + '" y="40" width="32" height="18" rx="3" fill="#2f6f9f"/><text x="' + (lx + 62) + '" y="53" font-size="9" fill="#fff" text-anchor="middle">N</text><text x="' + (lx + 94) + '" y="53" font-size="9" fill="#fff" text-anchor="middle">S</text></g>';
+        s += '<g class="p1x-fly">' + grains('iron', 8, lx + 50, 74, 56, 16) + '</g>';
+        s += K.t(lx + 78, 108, ar ? 'الحديد ينجذب والرمل يبقى' : 'iron is pulled out, sand stays', { fs: 9, fw: 600, fill: C.line });
+      } else if (m === 4) {
+        s += K.pa('M' + (lx + 56) + ' 34 L' + (lx + 100) + ' 34 L' + (lx + 100) + ' 84 Q' + (lx + 78) + ' 96 ' + (lx + 56) + ' 84 Z', { fill: '#f0f4f7', stroke: '#8a97a3', sw: 1.6 });
+        s += '<g class="p1x-drop2">' + K.ci(lx + 78, 78, 2.6, { fill: '#b4432f' }) + K.ci(lx + 70, 70, 2.2, { fill: '#b4432f' }) + '</g>';
+        for (i = 0; i < 3; i++) s += K.ci(lx + 66 + i * 12, 58, 1.8, { fill: '#2f6f9f', cls: 'p1x-vap' });
+        s += '<path class="p1x-flame" d="M' + (lx + 78) + ' 100 q-7 11 0 18 q7 -7 0 -18" fill="#a05a2c" opacity=".85"/>';
+        s += K.t(lx + 78, 126, ar ? 'زئبق + أكسجين' : 'mercury + oxygen', { fs: 9, fw: 600, fill: C.line });
+      }
+      s += infoBox(12, 148, 296, [
+        [ar ? 'نوع المخلوط' : 'mixture type', mi === 3 ? (ar ? 'مركب' : 'compound') : (mi === 1 ? (ar ? 'متجانس' : 'homogeneous') : (ar ? 'غير متجانس' : 'heterogeneous'))],
+        [ar ? 'الطريقة المناسبة' : 'suitable method', ar ? MTH[MIX[mi].right][0] : MTH[MIX[mi].right][1], C.green],
+        [ar ? 'الطريقة المختارة' : 'chosen method', m ? (ar ? MTH[m][0] : MTH[m][1]) : '—', m ? (m === MIX[mi].right ? C.green : C.red) : C.soft]
+      ], { lh: 16, fv: 11 });
+      return s;
+    },
+    rows: function (st, ar) {
+      var mi = st.mx == null ? 0 : st.mx, m = st.m || 0;
+      return row(ar ? 'المخلوط' : 'mixture', MIX.map(function (x, i) { return btn('matterSort', 'mx,m', i + ',0', ar ? x.ar : x.en, i === mi); }).join('')) +
+        row(ar ? 'طريقة الفصل' : 'separation method', [1, 2, 3, 4].map(function (x) { return btn('matterSort', 'm', x, ar ? MTH[x][0] : MTH[x][1], x === m); }).join(''));
+    },
+    tick: function (el, sec) {
+      K.at(el, '.p1x-g1', { opacity: (0.75 + 0.2 * K.pulse(sec, 2.2)).toFixed(2) });
+      var d = el.querySelectorAll('.p1x-drop'), i;
+      for (i = 0; i < d.length; i++) {
+        var p = ((sec * 0.5 + i * 0.25) % 1);
+        d[i].setAttribute('cy', (74 + p * 26).toFixed(1));
+        d[i].setAttribute('opacity', (0.85 - p * 0.5).toFixed(2));
+      }
+      var v = el.querySelectorAll('.p1x-vap'), j;
+      for (j = 0; j < v.length; j++) {
+        var q = ((sec * 0.34 + j * 0.2) % 1);
+        v[j].setAttribute('cy', (78 - q * 30).toFixed(1));
+        v[j].setAttribute('opacity', (q < 0.15 ? q / 0.15 : 1 - q).toFixed(2));
+      }
+      var f = el.querySelector('.p1x-flame');
+      if (f) f.setAttribute('transform', 'translate(0,' + (-1.2 * K.pulse(sec, 0.7)).toFixed(2) + ') scale(1,' + (0.94 + 0.1 * K.pulse(sec, 0.9)).toFixed(3) + ')');
+      var mg = el.querySelector('.p1x-mag');
+      if (mg) mg.setAttribute('transform', 'translate(0,' + (6 + 4 * K.pulse(sec, 2)).toFixed(1) + ')');
+      var fly = el.querySelector('.p1x-fly');
+      if (fly) fly.setAttribute('transform', 'translate(0,' + (-6 - 6 * K.pulse(sec, 2)).toFixed(1) + ')');
+      var dp = el.querySelector('.p1x-drop2');
+      if (dp) dp.setAttribute('transform', 'translate(0,' + (2 * K.pulse(sec, 1.4)).toFixed(1) + ')');
+    },
+    snd: function (key, val, st) {
+      if (key === 'm') {
+        if (val === '2') { X.hum(160, 0.03, 'matterSort'); X.tone(520, 0.09, 'sine', 0.03); }
+        else if (val === '1') { X.humStop(); X.tone(600, 0.06, 'sine', 0.03); setTimeout(function () { X.tone(460, 0.08, 'sine', 0.025); }, 130); }
+        else if (val === '3') { X.humStop(); X.tone(240, 0.12, 'triangle', 0.05, 180); }
+        else { X.humStop(); X.tone(200, 0.2, 'triangle', 0.04, 320); }
+      } else { X.humStop(); X.tone(340, 0.06, 'sine', 0.03); }
+    },
+    quiz: [
+      Q('مخلوط الرمل والماء مخلوط غير متجانس. ما الطريقة الفيزيائية المناسبة لفصل مكوناته؟',
+        'Sand in water is a heterogeneous mixture. Which physical method separates it?',
+        'الترشيح', 'filtration',
+        'التبخير والتكثيف', 'evaporation and condensation',
+        'الفصل المغناطيسي', 'magnetic separation', 0,
+        'الرمل لا يذوب في الماء فيبقى على ورقة الترشيح ويمر الماء عبرها، ولهذا يُفصل الترشيح المخاليط غير المتجانسة.',
+        'Sand does not dissolve, so it stays on the filter paper while the water passes through: filtration separates heterogeneous mixtures.'),
+      Q('لماذا لا يُفصل أكسيد الزئبق بالترشيح؟',
+        'Why is mercury oxide not separated by filtration?',
+        'لأنه مركب تُفصل مكوناته بطرق كيميائية مثل التسخين', 'because it is a compound whose parts need a chemical method such as heating',
+        'لأنه مخلوط متجانس', 'because it is a homogeneous mixture',
+        'لأنه مادة مغناطيسية', 'because it is magnetic', 0,
+        'أكسيد الزئبق مركب وليس مخلوطًا: عنصراه متحدان كيميائيًا، ويُفصلان بالتسخين إلى الزئبق والأكسجين.',
+        'Mercury oxide is a compound, not a mixture: its elements are chemically combined and are separated by heating into mercury and oxygen.')
+    ]
+  });
+  /* ===== p1-1-4 الروابط الأيونية والتساهمية ===== */
+  var PAIRS = [
+    { a: 'Na', b: 'Cl', av: 1, bv: 7, right: 1, ar: 'صوديوم + كلور', en: 'sodium + chlorine' },
+    { a: 'H', b: 'H', av: 1, bv: 1, right: 2, ar: 'هيدروجين + هيدروجين', en: 'hydrogen + hydrogen' },
+    { a: 'H', b: 'Cl', av: 1, bv: 7, right: 2, ar: 'هيدروجين + كلور', en: 'hydrogen + chlorine' }
+  ];
+  function ion(cx, cy, sym, dots, r, col) {
+    var s = K.ci(cx, cy, r, { fill: col, stroke: '#6b7785', sw: 1.6 });
+    s += K.t(cx, cy + 6, sym, { fs: 17, fw: 800, fill: C.ink });
+    for (var i = 0; i < dots; i++) {
+      var a = -Math.PI / 2 + i * (2 * Math.PI / Math.max(8, dots));
+      s += K.ci((cx + Math.cos(a) * (r + 11)).toFixed(1), (cy + Math.sin(a) * (r + 11)).toFixed(1), 3, { fill: C.blue });
+    }
+    return s;
+  }
+  X.set('bondType', {
+    title: ['الروابط الأيونية والتساهمية', 'Ionic and covalent bonds'],
+    vb: '0 0 320 222',
+    alt: ['مخطط ذرتين بينهما انتقال إلكترون أو زوج مشترك', 'Diagram of two atoms showing electron transfer or a shared pair'],
+    body: function (st, ar) {
+      var pi = st.p == null ? 0 : st.p, m = st.m || 0, P = PAIRS[pi], s = '';
+      var ax = m === 2 ? 104 : 84, bx = m === 2 ? 216 : 236, cy = 96, r = 30;
+      s += ion(ax, cy, P.a, P.av, r, '#f2e6e3');
+      s += ion(bx, cy, P.b, P.bv, r, '#e4edf4');
+      if (m === 1) {
+        s += '<circle class="p1x-e" cx="' + (ax + r + 11) + '" cy="' + (cy - 11) + '" r="4.4" fill="' + C.green + '"/>';
+        s += K.pa('M' + (ax + 20) + ' ' + (cy - 30) + ' Q160 ' + (cy - 84) + ' ' + (bx - 20) + ' ' + (cy - 30), { stroke: '#b9c6cf', sw: 1, dash: '4 4' });
+        s += '<text class="p1x-ann" x="160" y="26" font-size="10" font-weight="700" fill="' + C.green + '" text-anchor="middle">' + (ar ? 'انتقال إلكترون واحد' : 'one electron transferred') + '</text>';
+        s += '<text class="p1x-ann" x="' + ax + '" y="' + (cy - r - 22) + '" font-size="11" font-weight="800" fill="' + C.red + '" text-anchor="middle">+</text>';
+        s += '<text class="p1x-ann" x="' + bx + '" y="' + (cy - r - 22) + '" font-size="11" font-weight="800" fill="' + C.blue + '" text-anchor="middle">−</text>';
+        s += K.ar(ax + r + 16, cy + 26, bx - r - 16, cy + 26, { stroke: C.line, sw: 1.4, head: 6 });
+        s += '<text class="p1x-ann" x="160" y="' + (cy + 44) + '" font-size="9.4" font-weight="700" fill="' + C.line + '" text-anchor="middle">' + (ar ? 'تجاذب كهربي بين أيونين' : 'electric attraction between two ions') + '</text>';
+      } else if (m === 2) {
+        s += '<ellipse class="p1x-ann" cx="160" cy="' + cy + '" rx="26" ry="13" fill="none" stroke="' + C.green + '" stroke-width="1.2" stroke-dasharray="3 3"/>';
+        s += '<circle class="p1x-e2" cx="160" cy="' + cy + '" r="4.2" fill="' + C.green + '"/>';
+        s += '<circle class="p1x-e3" cx="160" cy="' + cy + '" r="4.2" fill="' + C.green + '"/>';
+        s += '<text class="p1x-ann" x="160" y="26" font-size="10" font-weight="700" fill="' + C.green + '" text-anchor="middle">' + (ar ? 'زوج إلكترونات مشترك' : 'a shared pair of electrons') + '</text>';
+        s += K.ln(ax + r + 12, cy, bx - r - 12, cy, { stroke: C.green, sw: 2, dash: '6 3', op: .8 });
+      } else {
+        s += K.t(160, cy + 5, '?', { fs: 22, fw: 800, fill: C.soft });
+        s += '<text class="p1x-ann" x="160" y="26" font-size="10" font-weight="700" fill="' + C.soft + '" text-anchor="middle">' + (ar ? 'اختر نوع الرابطة' : 'pick a bond type') + '</text>';
+      }
+      s += K.t(ax, cy + r + 24, ar ? P.ar.split(' + ')[0] : P.en.split(' + ')[0], { fs: 10.5, fw: 700, fill: C.ink });
+      s += K.t(bx, cy + r + 24, ar ? P.ar.split(' + ')[1] : P.en.split(' + ')[1], { fs: 10.5, fw: 700, fill: C.ink });
+      s += infoBox(12, 168, 296, [
+        [ar ? 'إلكترونات التكافؤ' : 'valence electrons', P.av + ' + ' + P.bv],
+        [ar ? 'نوع الرابطة' : 'bond type', m === 1 ? (ar ? 'أيونية' : 'ionic') : m === 2 ? (ar ? 'تساهمية أحادية' : 'single covalent') : '—', m === P.right ? C.green : C.soft]
+      ], { lh: 16, fv: 11 });
+      return s;
+    },
+    rows: function (st, ar) {
+      var pi = st.p == null ? 0 : st.p, m = st.m || 0;
+      return row(ar ? 'الذرتان' : 'the two atoms', PAIRS.map(function (x, i) { return btn('bondType', 'p,m', i + ',0', ar ? x.ar : x.en, i === pi); }).join('')) +
+        row(ar ? 'طريقة الارتباط' : 'how they bond',
+          btn('bondType', 'm', 1, ar ? 'انتقال إلكترونات' : 'transfer electrons', m === 1) +
+          btn('bondType', 'm', 2, ar ? 'مشاركة إلكترونات' : 'share electrons', m === 2));
+    },
+    tick: function (el, sec, st) {
+      var m = st.m || 0, e = el.querySelector('.p1x-e');
+      if (e && m === 1) {
+        var t = K.seq(sec, 0.2, 1.1), ax = 84, bx = 236, cy = 96;
+        var x0 = ax + 41, y0 = cy - 11, x1 = bx - 41, y1 = cy - 11, cx = 160, cyy = cy - 84;
+        var u = 1 - t;
+        e.setAttribute('cx', (u * u * x0 + 2 * u * t * cx + t * t * x1).toFixed(1));
+        e.setAttribute('cy', (u * u * y0 + 2 * u * t * cyy + t * t * y1).toFixed(1));
+        e.setAttribute('opacity', t >= 1 ? '0' : '1');
+      }
+      var e2 = el.querySelector('.p1x-e2'), e3 = el.querySelector('.p1x-e3');
+      if (e2 && e3) {
+        var a = sec * 2.2;
+        e2.setAttribute('cx', (160 + Math.cos(a) * 26).toFixed(1));
+        e2.setAttribute('cy', (96 + Math.sin(a) * 13).toFixed(1));
+        e3.setAttribute('cx', (160 - Math.cos(a) * 26).toFixed(1));
+        e3.setAttribute('cy', (96 - Math.sin(a) * 13).toFixed(1));
+      }
+      K.op(el, '.p1x-ann', Math.min(1, sec * 1.8).toFixed(2));
+    },
+    snd: function (key, val) {
+      if (key === 'm') {
+        if (val === '1') X.tone(760, 0.3, 'sine', 0.05, 300);
+        else { X.tone(520, 0.09, 'sine', 0.04); setTimeout(function () { X.tone(780, 0.12, 'sine', 0.035); }, 90); }
+      } else X.tone(420, 0.06, 'sine', 0.03);
+    },
+    quiz: [
+      Q('ذرة الصوديوم (2 , 8 , 1) وذرة الكلور (2 , 8 , 7). أي رابطة تنشأ بينهما؟',
+        'A sodium atom (2, 8, 1) and a chlorine atom (2, 8, 7): what bond forms between them?',
+        'رابطة أيونية: ينتقل إلكترون من الصوديوم إلى الكلور', 'an ionic bond: one electron moves from sodium to chlorine',
+        'رابطة تساهمية أحادية: يتشاركان إلكترونًا واحدًا', 'a single covalent bond: they share one electron',
+        'رابطة تساهمية ثلاثية', 'a triple covalent bond', 0,
+        'الفلز يفقد إلكترون تكافؤه واللافلز يكتسبه، فيتكوّن أيون موجب وأيون سالب يتجاذبان كهربيًا: رابطة أيونية.',
+        'The metal loses its valence electron and the nonmetal gains it, giving a positive and a negative ion that attract: an ionic bond.'),
+      Q('جزيء النيتروجين N2 يحتوي على رابطة ..............',
+        'A nitrogen molecule N2 contains ..........',
+        'تساهمية ثلاثية', 'a triple covalent bond',
+        'تساهمية أحادية', 'a single covalent bond',
+        'أيونية', 'an ionic bond', 0,
+        'كل ذرة نيتروجين تحتاج ثلاثة إلكترونات لتصل إلى توزيع الغاز النبيل، فتشارك بثلاثة أزواج من الإلكترونات.',
+        'Each nitrogen atom needs three electrons to reach a noble-gas distribution, so the two atoms share three pairs.')
+    ]
+  });
+
+})();

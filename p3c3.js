@@ -8,16 +8,18 @@
     sec: [
       {
         h: { ar: 'علم الوراثة والمادة الوراثية', en: 'Heredity and the genetic material' },
-        p: [
-          { ar: 'غالبًا ما يشترك أفراد الأسرة في صفات وراثية معينة ويختلفون في أخرى. وعلم الوراثة هو العلم الذي يهدف إلى تفسير هذه التشابهات والاختلافات بدراسة كيفية انتقال المعلومات الوراثية من الآباء إلى الأبناء.', en: 'Members of a family often share some inherited traits and differ in others. Heredity is the science that explains these similarities and differences by studying how genetic information passes from parents to offspring.' },
+        ul: [
+          { ar: 'غالبًا ما يشترك أفراد الأسرة في صفات وراثية معينة ويختلفون في أخرى.', en: 'Members of a family often share some inherited traits and differ in others.' },
+          { ar: 'وعلم الوراثة هو العلم الذي يهدف إلى تفسير هذه التشابهات والاختلافات بدراسة كيفية انتقال المعلومات الوراثية من الآباء إلى الأبناء.', en: 'Heredity is the science that explains these similarities and differences by studying how genetic information passes from parents to offspring.' },
           { ar: 'تُخزَّن المعلومات الوراثية في خلايا الإنسان في صورة مادة كيميائية تُسمى المادة الوراثية أو الحمض النووي منقوص الأكسجين (DNA).', en: 'Genetic information is stored in human cells as a chemical called the genetic material, or deoxyribonucleic acid (DNA).' },
-          { ar: 'جزيء DNA طويل جدًا، ولذلك يلتف حول جزيئات من البروتين مكوّنًا تراكيب خيطية تُسمى الكروموسومات. وتنقسم المادة الوراثية المكوّنة لكل كروموسوم إلى قطع محددة، كل قطعة تُسمى جينًا.', en: 'A DNA molecule is very long, so it winds around protein molecules to form thread-like structures called chromosomes. The genetic material of each chromosome is divided into definite pieces, each called a gene.' }
+          { ar: 'جزيء DNA طويل جدًا، ولذلك يلتف حول جزيئات من البروتين مكوّنًا تراكيب خيطية تُسمى الكروموسومات.', en: 'A DNA molecule is very long, so it winds around protein molecules to form thread-like structures called chromosomes.' },
+          { ar: 'وتنقسم المادة الوراثية المكوّنة لكل كروموسوم إلى قطع محددة، كل قطعة تُسمى جينًا.', en: 'The genetic material of each chromosome is divided into definite pieces, each called a gene.' }
         ],
         def: { t: { ar: 'الجين', en: 'Gene' }, d: { ar: 'قطعة من المادة الوراثية تحمل المعلومات الوراثية المسؤولة عن صفة وراثية محددة في الإنسان مثل لون العين أو طبيعة الشعر أو طول الجسم.', en: 'A piece of genetic material carrying the information for one specific inherited trait in humans, such as eye colour, hair type or body height.' } }
       },
       {
         h: { ar: 'انتقال المادة الوراثية من الآباء إلى الأبناء', en: 'How genetic material passes to offspring' },
-        p: [
+        ul: [
           { ar: 'تنتقل الصفات الوراثية من الآباء إلى الأبناء عن طريق الجينات التي تحملها الأمشاج.', en: 'Inherited traits pass from parents to offspring through the genes carried by gametes.' },
           { ar: 'ينتج الآباء هذه الأمشاج (الحيوان المنوي في الذكر والبويضة في الأنثى) في المناسل عن طريق الانقسام الاختزالي.', en: 'Parents make these gametes (the sperm in the male and the egg in the female) in the gonads by meiosis.' },
           { ar: 'وعند الإخصاب تتحد نواة الحيوان المنوي بنواة بويضة الأم فينتج فرد جديد يحمل نسختين من كل جين لكل صفة وراثية.', en: 'At fertilisation the sperm nucleus joins the egg nucleus and a new individual forms carrying two copies of every gene for each trait.' }
@@ -29,12 +31,16 @@
       },
       {
         h: { ar: 'الأليلات والسيادة التامة', en: 'Alleles and complete dominance' },
-        p: [
-          { ar: 'نشاط (2): نحلل بيانات جدول يوضح وراثة لون العين في بعض الأفراد: فرد (A) نسختا الجين من الأب والأم بنيتان وصفته بنية، وفرد (D) النسختان زرقاوان وصفته زرقاء، وفردان (B و C) إحدى النسختين بنية والأخرى زرقاء وصفتهما بنية.', en: 'Activity (2): we analyse a table of eye colour inheritance: person (A) has two brown copies and brown eyes, person (D) has two blue copies and blue eyes, and two people (B and C) have one brown and one blue copy and brown eyes.' },
+        ul: [
+          { ar: 'نشاط (2): نحلل بيانات جدول يوضح وراثة لون العين في بعض الأفراد: فرد (A) نسختا الجين من الأب والأم بنيتان وصفته بنية، وفرد (D) النسختان زرقاوان وصفته زرقاء،', en: 'Activity (2): we analyse a table of eye colour inheritance: person (A) has two brown copies and brown eyes, person (D) has two blue copies and blue eyes, and two people (B and C) have one' },
+          { ar: 'وفردان (B و C) إحدى النسختين بنية والأخرى زرقاء وصفتهما بنية.', en: 'brown and one blue copy and brown eyes.' },
           { ar: 'يُستنتج من الجدول أن نسخة الجين البنية سائدة على نسخة الجين الزرقاء.', en: 'The table shows that the brown copy of the gene is dominant over the blue copy.' },
           { ar: 'وجود نسخ مختلفة من الجين نفسه يؤدى إلى تنوع في ظهور الصفة الوراثية، وكل نسخة من الجين نفسه تُسمى أليلًا، وقد يكون للجين أكثر من أليل.', en: 'Different copies of the same gene lead to variation in the trait. Each copy of a gene is called an allele, and a gene may have more than two alleles.' },
-          { ar: 'ولكل صفة وراثية يتلقى الفرد عادة أليلين للجين المسؤول عنها: أحدهما من الأب والآخر من الأم. وإذا كان للفرد أليلان مختلفان فإن الأليل الذي يظهر في الطراز الظاهري يُسمى الأليل السائد، والأليل الذي يُخفى تمامًا يُسمى الأليل المتنحي. وعندما تظهر الصفة السائدة وتخفي الصفة المقابلة لها تمامًا يُعرف ذلك بمبدأ السيادة التامة.', en: 'For each trait a person usually receives two alleles: one from the father and one from the mother. When the two alleles differ, the one that shows is the dominant allele and the hidden one is the recessive allele. When a dominant trait appears and completely hides the opposite one, this is complete dominance.' },
-          { ar: 'وقد يظهر فردان نفس الصفة الوراثية (نفس الطراز الظاهري) مثل العين البنية لكنهما يختلفان في الأليلين اللذين ورثاهما (أي يختلفان في الطراز الجيني): فقد يكون أحدهما متماثل الأليلات والآخر مختلف الأليلات.', en: 'Two people may show the same trait (same phenotype), such as brown eyes, yet carry different allele pairs (different genotypes): one may be homozygous and the other heterozygous.' }
+          { ar: 'ولكل صفة وراثية يتلقى الفرد عادة أليلين للجين المسؤول عنها: أحدهما من الأب والآخر من الأم.', en: 'For each trait a person usually receives two alleles: one from the father and one from the mother.' },
+          { ar: 'وإذا كان للفرد أليلان مختلفان فإن الأليل الذي يظهر في الطراز الظاهري يُسمى الأليل السائد، والأليل الذي يُخفى تمامًا يُسمى الأليل المتنحي.', en: 'When the two alleles differ, the one that shows is the dominant allele and the hidden one is the recessive allele.' },
+          { ar: 'وعندما تظهر الصفة السائدة وتخفي الصفة المقابلة لها تمامًا يُعرف ذلك بمبدأ السيادة التامة.', en: 'When a dominant trait appears and completely hides the opposite one, this is complete dominance.' },
+          { ar: 'وقد يظهر فردان نفس الصفة الوراثية (نفس الطراز الظاهري) مثل العين البنية لكنهما يختلفان في الأليلين اللذين ورثاهما (أي يختلفان في الطراز الجيني): فقد يكون أحدهما متماثل الأليلات والآخر مختلف', en: 'Two people may show the same trait (same phenotype), such as brown eyes, yet carry different allele pairs (different genotypes): one may be homozygous and the other' },
+          { ar: 'الأليلات.', en: 'heterozygous.' }
         ],
         tbl: {
           head: [{ ar: 'الصفة الظاهرة', en: 'Visible trait' }, { ar: 'نوع الأليل', en: 'Alleles' }, { ar: 'الطراز الجيني', en: 'Genotype' }],
@@ -57,8 +63,9 @@
       },
       {
         h: { ar: 'قانون مندل الأول', en: 'Mendel first law' },
-        p: [
-          { ar: 'قانون مندل الأول (قانون انفصال العوامل): عند تزويج فردين نقيين لزوج من الصفات المتضادة تظهر في أفراد الجيل الأول صفة أحد الأبوين فقط (الصفة السائدة) بنسبة 100%، وعند تزويج أفراد الجيل الأول مع بعضهم تظهر الصفتان في أفراد الجيل الثاني بنسبة 3 (سائدة) : 1 (متنحية).', en: 'Mendel first law (the law of segregation): when two pure individuals are crossed for one pair of opposite traits, only one parent trait (the dominant one) appears in the first generation, 100%. When the first generation is crossed together, both traits appear in the second generation in the ratio 3 dominant : 1 recessive.' }
+        ul: [
+          { ar: 'قانون مندل الأول (قانون انفصال العوامل): عند تزويج فردين نقيين لزوج من الصفات المتضادة تظهر في أفراد الجيل الأول صفة أحد الأبوين فقط (الصفة السائدة) بنسبة 100%،', en: 'Mendel first law (the law of segregation): when two pure individuals are crossed for one pair of opposite traits, only one parent trait (the dominant one) appears in the first generation,' },
+          { ar: 'وعند تزويج أفراد الجيل الأول مع بعضهم تظهر الصفتان في أفراد الجيل الثاني بنسبة 3 (سائدة) : 1 (متنحية).', en: '100%. When the first generation is crossed together, both traits appear in the second generation in the ratio 3 dominant : 1 recessive.' }
         ],
         ul: [
           { ar: 'كل صفة وراثية يتحكم فيها زوج من العوامل الوراثية (الأليلات) مثل YY.', en: 'Each trait is controlled by a pair of hereditary factors (alleles), such as YY.' },
@@ -70,8 +77,10 @@
       },
       {
         h: { ar: 'قانون مندل الثاني', en: 'Mendel second law' },
-        p: [
-          { ar: 'قانون مندل الثاني (قانون التوزيع الحر): عند تزويج فردين نقيين يختلفان في زوجين أو أكثر من الصفات المتضادة، فإن كل زوج من الصفات يُورَّث مستقلًا عن الأزواج الأخرى. وتظهر الصفتان السائدتان في 100% من أفراد الجيل الأول، وعند تزويج أفراد الجيل الأول توجد 16 احتمالًا لاتحاد الأمشاج لإنتاج الجيل الثاني، وتكون نسبة الطرز الظاهرية 9 : 3 : 3 : 1.', en: 'Mendel second law (independent assortment): when two pure individuals differ in two or more pairs of opposite traits, each pair is inherited independently of the others. Both dominant traits appear in 100% of the first generation, and crossing the first generation gives 16 possible gamete unions, with phenotypes in the ratio 9 : 3 : 3 : 1.' }
+        ul: [
+          { ar: 'قانون مندل الثاني (قانون التوزيع الحر): عند تزويج فردين نقيين يختلفان في زوجين أو أكثر من الصفات المتضادة، فإن كل زوج من الصفات يُورَّث مستقلًا عن الأزواج الأخرى.', en: 'Mendel second law (independent assortment): when two pure individuals differ in two or more pairs of opposite traits, each pair is inherited independently of the others.' },
+          { ar: 'وتظهر الصفتان السائدتان في 100% من أفراد الجيل الأول، وعند تزويج أفراد الجيل الأول توجد 16 احتمالًا لاتحاد الأمشاج لإنتاج الجيل الثاني،', en: 'Both dominant traits appear in 100% of the first generation, and crossing the first generation gives 16 possible gamete unions, with phenotypes in the ratio 9 : 3 : 3 :' },
+          { ar: 'وتكون نسبة الطرز الظاهرية 9 : 3 : 3 : 1.', en: '1.' }
         ],
         ul: [
           { ar: 'في مثال شكل البذور ولونها: مستدير أصفر 9 من 16.', en: 'For seed shape and colour: round yellow 9 out of 16.' },
@@ -85,7 +94,7 @@
         h: { ar: 'مربع بانيت', en: 'The Punnett square' },
         def: { t: { ar: 'مربع بانيت', en: 'Punnett square' }, d: { ar: 'أداة علمية تُستخدم للتنبؤ بالطرز الجينية والظاهرية المحتملة للنسل الناتج عن تزويج معين.', en: 'A tool used to predict the possible genotypes and phenotypes of the offspring of a given cross.' } },
         note: [{ ar: 'خطوات إنشاء مربع بانيت', en: 'How to build a Punnett square' }, { ar: '(1) تحديد عدد الخلايا بعدد الأمشاج التي ينتجها كل أب. (2) رسم شبكة من صفوف وأعمدة لتمثيل كل احتمالات اتحاد الأمشاج أثناء الإخصاب. (3) كتابة أمشاج أحد الأبوين أفقيًا وأمشاج الآخر رأسيًا، ثم ملء الخلايا بالطرز الجينية الناتجة.', en: '(1) Set the number of cells from the number of gametes each parent makes. (2) Draw a grid of rows and columns for every possible union of gametes at fertilisation. (3) Write one parent gametes across the top and the other down the side, then fill the cells with the resulting genotypes.' }],
-        sim: 'p3-3-1'
+        sim: 'p3-3-1', simAt: 6,
       },
       {
         h: { ar: 'التنوع الوراثي', en: 'Genetic diversity' },
@@ -94,13 +103,13 @@
         ]
       },
       {
-        h: { ar: 'الأمراض الوراثية وانتقالها', en: 'Inherited diseases and how they pass on' },
-        p: [
-          { ar: 'تنتقل الصفات الوراثية من الآباء إلى الأبناء عن طريق الجينات، وفي بعض الحالات قد تحمل هذه الجينات طفرات أو اضطرابات وراثية تؤدى إلى مرض معين في الفرد، وتُسمى الأمراض الوراثية. وقد تظهر هذه الأمراض في الأطفال منذ الولادة أو في مراحل متأخرة من العمر.', en: 'Traits pass from parents to offspring through genes, and sometimes these genes carry mutations or hereditary disorders that cause a disease, called an inherited disease. Such diseases may show at birth or later in life.' },
+        h: { ar: 'الأمراض الوراثية وانتقالها', en: 'Inherited diseases and how they pass on' },        ul: [
+          { ar: 'تنتقل الصفات الوراثية من الآباء إلى الأبناء عن طريق الجينات، وفي بعض الحالات قد تحمل هذه الجينات طفرات أو اضطرابات وراثية تؤدى إلى مرض معين في الفرد،', en: 'Traits pass from parents to offspring through genes, and sometimes these genes carry mutations or hereditary disorders that cause a disease, called an inherited disease.' },
+          { ar: 'وتُسمى الأمراض الوراثية. وقد تظهر هذه الأمراض في الأطفال منذ الولادة أو في مراحل متأخرة من العمر.', en: 'Such diseases may show at birth or later in life.' },
           { ar: 'نشاط (3): حالة أب وأم يبدوان سليمين لكنهما حاملان لاضطراب وراثي، فلكل منهما أليل سليم (R) وأليل مسبب للمرض.', en: 'Activity (3): a father and mother who look healthy both carry a hereditary disorder, each having a healthy allele (R) and a disease-causing allele.' },
-          { ar: 'في كثير من الأمراض الوراثية يكون الأليل المسبب للمرض متنحيًا، فإذا كان لأحد الأبوين نسخة من الأليل المتنحي المسبب للمرض ونسخة سليمة فإنه يبدو سليمًا ظاهريًا، ويُسمى في هذه الحالة حاملًا للمرض. والحامل عمومًا لا تظهر عليه أعراض المرض الوراثي لكنه يستطيع نقل الأليل المسبب للمرض إلى أبنائه، ولا يُصاب الطفل إلا إذا ورث أليلين مسببين للمرض من الأبوين معًا.', en: 'In many inherited diseases the disease-causing allele is recessive. If a parent has one such allele and one healthy allele they look healthy and are called a carrier. A carrier usually shows no symptoms but can pass the allele on, and a child is affected only if two disease-causing alleles are inherited, one from each parent.' }
-        ],
-        ul: [
+          { ar: 'في كثير من الأمراض الوراثية يكون الأليل المسبب للمرض متنحيًا، فإذا كان لأحد الأبوين نسخة من الأليل المتنحي المسبب للمرض ونسخة سليمة فإنه يبدو سليمًا ظاهريًا،', en: 'In many inherited diseases the disease-causing allele is recessive.' },
+          { ar: 'ويُسمى في هذه الحالة حاملًا للمرض.', en: 'If a parent has one such allele and one healthy allele they look healthy and are called a carrier.' },
+          { ar: 'والحامل عمومًا لا تظهر عليه أعراض المرض الوراثي لكنه يستطيع نقل الأليل المسبب للمرض إلى أبنائه، ولا يُصاب الطفل إلا إذا ورث أليلين مسببين للمرض من الأبوين معًا.', en: 'A carrier usually shows no symptoms but can pass the allele on, and a child is affected only if two disease-causing alleles are inherited, one from each parent.' },
           { ar: 'الثلاسيميا (أنيميا البحر المتوسط): مرض وراثي يؤثر في إنتاج الهيموجلوبين ويسبب أنيميا بدرجات متفاوتة.', en: 'Thalassaemia (Mediterranean anaemia): an inherited disease affecting haemoglobin production and causing anaemia of varying severity.' },
           { ar: 'الجالاكتوزيميا: مرض وراثي نادر لا يستطيع الجسم فيه تكسير الجالاكتوز، فيسبب مشكلات صحية للرضع مثل القيء واصفرار الجلد والعين وضعف النمو.', en: 'Galactosaemia: a rare inherited disease in which the body cannot break down galactose, causing health problems for infants such as vomiting, yellowing of skin and eyes, and poor growth.' }
         ],
@@ -147,13 +156,10 @@
     t: { ar: 'الانتخاب الطبيعي والانتخاب الصناعي', en: 'Natural Selection and Artificial Selection' },
     sec: [
       {
-        h: { ar: 'نمو الجماعات الحيوية', en: 'Growth of populations' },
-        p: [
+        h: { ar: 'نمو الجماعات الحيوية', en: 'Growth of populations' },        ul: [
           { ar: 'نشاط (1): نحلل منحنى نمو جماعة من الكائنات الحية الذي يمثل تغير عدد الأفراد مع الزمن، وفيه أربع مراحل رئيسة: مرحلة النمو البطيء (التأخر)، ثم مرحلة النمو الأسي السريع، ثم مرحلة تباطؤ النمو، ثم المرحلة الثابتة (سعة التحمل).', en: 'Activity (1): we analyse a population growth curve showing how the number of individuals changes with time. It has four main stages: slow (lag) growth, then rapid exponential growth, then slowing growth, then a steady stage (the carrying capacity).' },
           { ar: 'في الظروف المثالية يمكن أن يتضاعف عدد أفراد الجماعة بسرعة، ويُسمى ذلك النمو الأسي، حيث يزداد العدد من 2 إلى 4 إلى 8 إلى 16 وهكذا، ويمكن التعبير عنه رياضيًا: 2¹ ثم 2² ثم 2³ ثم 2⁴ وهكذا.', en: 'In ideal conditions a population can double quickly; this is exponential growth, going 2, 4, 8, 16 and so on, written as 2¹, 2², 2³, 2⁴.' },
-          { ar: 'وفي الطبيعة لا يستمر نمو الجماعة إلى ما لا نهاية لأن الموارد البيئية مثل الغذاء والماء والحيز محدودة. وكلما زاد عدد الأفراد ظهرت عوامل بيئية تحد من هذا النمو تُسمى المقاومة البيئية.', en: 'In nature growth does not go on forever because resources such as food, water and space are limited. As numbers rise, environmental factors called environmental resistance limit the growth.' }
-        ],
-        ul: [
+          { ar: 'وفي الطبيعة لا يستمر نمو الجماعة إلى ما لا نهاية لأن الموارد البيئية مثل الغذاء والماء والحيز محدودة. وكلما زاد عدد الأفراد ظهرت عوامل بيئية تحد من هذا النمو تُسمى المقاومة البيئية.', en: 'In nature growth does not go on forever because resources such as food, water and space are limited. As numbers rise, environmental factors called environmental resistance limit the growth.' },
           { ar: 'نضوب الموارد.', en: 'Resources running out.' },
           { ar: 'زيادة التنافس بين الأفراد على الموارد.', en: 'More competition between individuals for resources.' },
           { ar: 'الانتشار السريع للأمراض والطفيليات بين الأفراد.', en: 'Fast spread of diseases and parasites among individuals.' }
@@ -163,7 +169,7 @@
       },
       {
         h: { ar: 'العوامل المؤثرة في نمو الجماعات', en: 'Factors affecting population growth' },
-        p: [
+        ul: [
           { ar: 'نشاط (2): نصنّف مواقف تؤثر في حجم الجماعة: نمو وفير للقمح بعد موسم أمطار غزيرة، ونقص عدد نوع حيواني بسبب انتشار مرض وراثي بينه، وبقاء بعض الطيور وتكاثرها لأن مناقيرها القوية تساعدها على كسر البذور الصلبة، ونقص أعداد الأسماك في بحيرة بسبب تلوث الماء.', en: 'Activity (2): we classify situations that affect population size: abundant wheat growth after heavy rain, a fall in an animal species because of a hereditary disease, birds surviving and breeding because strong beaks crack hard seeds, and fewer fish in a lake because of water pollution.' },
           { ar: 'يتأثر نمو الجماعة بعوامل متنوعة تتحكم في الزيادة أو النقص في عدد الأفراد مع الزمن، وتُصنف إلى عوامل بيئية وعوامل وراثية.', en: 'Population growth is affected by various factors that control the rise or fall in numbers over time; they are classed as environmental and genetic.' },
           { ar: 'العوامل البيئية تشمل كل المكونات الحيوية وغير الحيوية داخل بيئة الكائن، وأهمها الغذاء والماء ودرجة الحرارة والأمراض والمفترسات والحيز المتاح لنشاطه. وتؤثر هذه العوامل مباشرة في حجم الجماعة لأنها احتياجات أساسية للبقاء: فعندما تزدهر البيئة وتتوفر الموارد تزداد فرص البقاء والتكاثر فيزداد حجم الجماعة، وعندما تتدهور البيئة ويقل الموارد أو يزداد الخطر ينخفض حجم الجماعة بسبب انخفاض معدلات التكاثر أو زيادة معدلات الوفاة أو كليهما.', en: 'Environmental factors are all the living and non-living parts of the surroundings, most importantly food, water, temperature, diseases, predators and the space available. They act directly on population size because they are basic needs: when the environment is rich and resources are available, survival and reproduction improve and numbers rise; when it degrades, numbers fall through lower reproduction, higher death rates, or both.' },
@@ -178,19 +184,23 @@
       },
       {
         h: { ar: 'الانتخاب الطبيعي', en: 'Natural selection' },
-        p: [
-          { ar: 'الانتخاب الطبيعي عملية تفسر كيف تتطور الجماعات مع الزمن: فالأفراد الذين يحملون صفات وراثية ملائمة لبيئتهم أكثر احتمالًا للبقاء والتكاثر من الأفراد الذين تفتقر إلى هذه الصفات، وتنتقل هذه الصفات المفيدة إلى الأبناء وتصبح أكثر شيوعًا جيلًا بعد جيل.', en: 'Natural selection explains how populations change over time: individuals with inherited traits that suit their environment are more likely to survive and reproduce than those without them, and these useful traits pass to the offspring and become commoner generation after generation.' },
+        ul: [
+          { ar: 'الانتخاب الطبيعي عملية تفسر كيف تتطور الجماعات مع الزمن: فالأفراد الذين يحملون صفات وراثية ملائمة لبيئتهم أكثر احتمالًا للبقاء والتكاثر من الأفراد الذين تفتقر إلى هذه الصفات،', en: 'Natural selection explains how populations change over time: individuals with inherited traits that suit their environment are more likely to survive and reproduce than those without them,' },
+          { ar: 'وتنتقل هذه الصفات المفيدة إلى الأبناء وتصبح أكثر شيوعًا جيلًا بعد جيل.', en: 'and these useful traits pass to the offspring and become commoner generation after generation.' },
           { ar: 'والانتخاب الطبيعي لا يعني أن البيئة تعطي الكائن صفات جديدة، بل تختار من الصفات التي يمتلكها الأفراد أصلًا تلك التي تساعدهم على البقاء.', en: 'Natural selection does not mean the environment gives an organism new traits; it selects, from the traits the individuals already have, those that help them survive.' },
-          { ar: 'الأفراد ذوو الصفات المفيدة في بيئة معينة يعيشون مدة أطول وتتاح لهم فرصة أكبر للتكاثر فينقلون صفاتهم إلى الجيل التالي، أما الأفراد الأقل تكيفًا فأقل احتمالًا للبقاء. وعند تكرار هذه العملية عبر أجيال متتالية داخل النوع نفسه تزداد نسبة الصفات المفيدة وتقل نسبة الصفات الأقل فائدة.', en: 'Individuals with useful traits live longer and get more chance to breed, so they pass their traits on, while less adapted individuals are less likely to survive. Repeating this over generations raises the share of useful traits and lowers the rest.' }
+          { ar: 'الأفراد ذوو الصفات المفيدة في بيئة معينة يعيشون مدة أطول وتتاح لهم فرصة أكبر للتكاثر فينقلون صفاتهم إلى الجيل التالي، أما الأفراد الأقل تكيفًا فأقل احتمالًا للبقاء.', en: 'Individuals with useful traits live longer and get more chance to breed, so they pass their traits on, while less adapted individuals are less likely to survive.' },
+          { ar: 'وعند تكرار هذه العملية عبر أجيال متتالية داخل النوع نفسه تزداد نسبة الصفات المفيدة وتقل نسبة الصفات الأقل فائدة.', en: 'Repeating this over generations raises the share of useful traits and lowers the rest.' }
         ],
         def: { t: { ar: 'الانتخاب الطبيعي', en: 'Natural selection' }, d: { ar: 'عملية تبقى فيها الأفراد ذات الصفات الوراثية الملائمة للبيئة وتتكاثر أكثر من غيرها، فتنتقل صفاتها المفيدة إلى الأجيال التالية وتزداد شيوعًا مع الزمن.', en: 'A process in which individuals with inherited traits suited to the environment survive and reproduce more than others, so their useful traits pass to later generations and become commoner with time.' } }
       },
       {
         h: { ar: 'نشاط (3): الفراشات وجذوع الأشجار', en: 'Activity (3): moths and tree trunks' },
-        p: [
-          { ar: 'قبل الثورة الصناعية في أوروبا كانت جذوع الأشجار فاتحة اللون ومغطاة بالأشنات، فكانت الفراشات الفاتحة أقل وضوحًا للمفترسات فزادت فرص بقائها. وبعد الثورة الصناعية أدى تلوث الهواء إلى اسوداد جذوع الأشجار واختفاء الأشنات، فصارت الفراشات الفاتحة أكثر وضوحًا وأقل احتمالًا للافتراس من الفراشات الداكنة، وازداد عدد الفراشات الداكنة مع الزمن بينما قل عدد الفراشات الفاتحة.', en: 'Before the industrial revolution in Europe the tree trunks were pale and covered with lichens, so pale moths were less visible to predators and survived better. After it, air pollution blackened the trunks and the lichens disappeared, so pale moths became more visible and were eaten more than dark ones; dark moths increased over time while pale ones decreased.' }
+        ul: [
+          { ar: 'قبل الثورة الصناعية في أوروبا كانت جذوع الأشجار فاتحة اللون ومغطاة بالأشنات، فكانت الفراشات الفاتحة أقل وضوحًا للمفترسات فزادت فرص بقائها.', en: 'Before the industrial revolution in Europe the tree trunks were pale and covered with lichens, so pale moths were less visible to predators and survived better.' },
+          { ar: 'وبعد الثورة الصناعية أدى تلوث الهواء إلى اسوداد جذوع الأشجار واختفاء الأشنات، فصارت الفراشات الفاتحة أكثر وضوحًا وأقل احتمالًا للافتراس من الفراشات الداكنة،', en: 'After it, air pollution blackened the trunks and the lichens disappeared, so pale moths became more visible and were eaten more than dark ones; dark moths increased over time while pale' },
+          { ar: 'وازداد عدد الفراشات الداكنة مع الزمن بينما قل عدد الفراشات الفاتحة.', en: 'ones decreased.' }
         ],
-        sim: 'p3-3-2'
+        sim: 'p3-3-2', simAt: 2,
       },
       {
         h: { ar: 'الأشنات ومثال رياضي', en: 'Lichens and a numerical example' },
@@ -200,12 +210,10 @@
         ]
       },
       {
-        h: { ar: 'الانتخاب الصناعي', en: 'Artificial selection' },
-        p: [
+        h: { ar: 'الانتخاب الصناعي', en: 'Artificial selection' },        ul: [
           { ar: 'الانتخاب الصناعي عملية يختار فيها الإنسان نباتات أو حيوانات ذات صفات مرغوبة ويقوم بتربيتها أو إكثارها لإنتاج نسل تظهر فيه هذه الصفات بصورة أكثر وضوحًا.', en: 'Artificial selection is a process in which people choose plants or animals with wanted traits and breed them to produce offspring that show those traits more clearly.' },
-          { ar: 'فمثلًا إذا اختار المزارع إناث أبقار ذات أعلى إنتاج من اللبن وربّاها، فإن نسلها أكثر احتمالًا لوراثة هذه الصفة، وتكرار ذلك عبر أجيال متتالية يحسّن السلالة ويزيد متوسط إنتاج اللبن.', en: 'For example, if a farmer picks the cows that give the most milk and breeds them, their offspring are more likely to inherit the trait, and repeating this over generations improves the breed and raises average milk yield.' }
-        ],
-        ul: [
+          { ar: 'فمثلًا إذا اختار المزارع إناث أبقار ذات أعلى إنتاج من اللبن وربّاها، فإن نسلها أكثر احتمالًا لوراثة هذه الصفة،', en: 'For example, if a farmer picks the cows that give the most milk and breeds them, their offspring are more likely to inherit the trait, and repeating this over generations improves the breed' },
+          { ar: 'وتكرار ذلك عبر أجيال متتالية يحسّن السلالة ويزيد متوسط إنتاج اللبن.', en: 'and raises average milk yield.' },
           { ar: 'من أمثلة الانتخاب الصناعي: اختيار نباتات تنتج ثمارًا أكبر، واختيار أبقار ذات إنتاج أعلى من اللحم، واختيار دجاج ذي معدلات بيض أعلى، واختيار كلاب ذات صفات جسدية أو سلوكية محددة.', en: 'Examples: choosing plants that give bigger fruits, cattle with more meat, hens with higher egg rates, and dogs with particular physical or behavioural traits.' },
           { ar: 'التقنيات التقليدية: تزويج السلالات الجيدة واختيار أفضل النباتات للزراعة.', en: 'Traditional methods: crossing good breeds and selecting the best plants for planting.' },
           { ar: 'التقنيات الحديثة: حفظ الأمشاج وزراعة الأنسجة. فزراعة الأنسجة تساعد على إنتاج نباتات خالية من الأمراض وتدعم بعض التطبيقات العلاجية والبحثية، وبنوك الجينات تحفظ أمشاجًا وخلايا وسلالات مهمة لدعم العلاج والبحث العلمي وحماية التنوع الحيوي.', en: 'Modern methods: storing gametes and tissue culture, which helps produce disease-free plants and supports some medical and research uses; gene banks keep important gametes, cells and breeds for treatment, research and protecting biodiversity.' }

@@ -8,7 +8,7 @@
     sec: [
       {
         h: { ar: 'الحفريات وتكوّنها', en: 'Fossils and how they form' },
-        p: [
+        ul: [
           { ar: 'نشاط (1): نحلل آثار أقدام محفوظة في الرمل في منطقة معينة، ونستنتج أنواع الكائنات التي تركتها وتسلسل الأحداث الذي تدل عليه والأدلة التي تدعم هذا الاستنتاج.', en: 'Activity (1): we study footprints preserved in sand in a certain area and infer which creatures left them, the sequence of events they show and the evidence for that conclusion.' },
           { ar: 'الحفريات هي بقايا أو آثار كائنات حية مثل النباتات والحيوانات والكائنات الدقيقة عاشت في أزمنة جيولوجية قديمة، وقد حُفظت هذه البقايا بسبب ظروف بيئية خاصة بعد موت الكائن، وفي حالات نادرة يُحفظ الكائن كاملًا سليمًا.', en: 'Fossils are the remains or traces of living things such as plants, animals and microscopic organisms that lived in ancient geologic times. They were preserved by special conditions after death, and in rare cases the whole organism is kept intact.' },
           { ar: 'تتكون الحفريات عادة عندما يُدفن الكائن بسرعة بعد موته في وسط مناسب يحميه من التحلل، ومن هذه الأوساط:', en: 'Fossils usually form when an organism is buried quickly after death in a suitable medium that protects it from decay. These media include:' }
@@ -34,8 +34,9 @@
       },
       {
         h: { ar: 'نشاط: نموذج القالب والصبّة', en: 'Activity: a mould and cast model' },
-        p: [
-          { ar: 'نشاط (2): نصمم نموذج حفرية بالصلصال والجبس: نضغط صدفة في الصلصال لنحصل على انطباعها (نموذج أ = قالب)، ثم نسكب مزيج الجبس في التجويف ونتركه يتصلب ونزيله بعناية (نموذج ب = صبّة).', en: 'Activity (2): we make a fossil model from clay and plaster. We press a shell into the clay to get its impression (model A, a mould), then pour plaster mix into the cavity, let it set and lift it out carefully (model B, a cast).' }
+        ul: [
+          { ar: 'نشاط (2): نصمم نموذج حفرية بالصلصال والجبس: نضغط صدفة في الصلصال لنحصل على انطباعها (نموذج أ = قالب)،', en: 'Activity (2): we make a fossil model from clay and plaster.' },
+          { ar: 'ثم نسكب مزيج الجبس في التجويف ونتركه يتصلب ونزيله بعناية (نموذج ب = صبّة).', en: 'We press a shell into the clay to get its impression (model A, a mould), then pour plaster mix into the cavity, let it set and lift it out carefully (model B, a cast).' }
         ],
         note: [{ ar: 'معلومة إثرائية', en: 'Extra information' }, { ar: 'المتحف الجيولوجي بالقاهرة يحتوي عينات من الصخور النارية والمتحولة والرسوبية وحفريات حيوانات ونباتات عاشت في عصور جيولوجية مختلفة، ومن معروضاته هيكل كامل لحوت قديم، وعينة من صخور القمر، ونيزك من المريخ يُعد من النيازك النادرة في العالم.', en: 'The Geological Museum in Cairo holds samples of igneous, metamorphic and sedimentary rocks and fossils of animals and plants from different geologic ages. Its displays include a complete skeleton of an ancient whale, a sample of Moon rock and a rare meteorite from Mars.' }]
       },
@@ -51,7 +52,7 @@
           { ar: 'استنتاج الظروف البيئية القديمة: يساعد السجل الحفري في بناء صورة دقيقة لتغيرات مناخ الأرض وأنظمتها البيئية. فمثلًا تدل هياكل الحيتان البدائية في وادي الحيتان بالفيوم على أن المنطقة كانت مغطاة ببحر قديم، وتدل الغابة المتحجرة بالقاهرة على أن المنطقة كانت غابة رطبة ثم تغير مناخها من الرطب إلى الجاف.', en: 'Inferring ancient environments: the fossil record builds a picture of past climates and ecosystems. Ancient whale skeletons in Wadi El-Hitan in Fayoum show the area was once covered by an old sea, and the petrified forest in Cairo shows the area was a wet forest before its climate turned dry.' }
         ],
         def: { t: { ar: 'السجل الحفري', en: 'The fossil record' }, d: { ar: 'مجموعة كل الحفريات التي حُفظت طبيعيًا في طبقات الصخور أو أوساط أخرى مثل الجليد والقار والكهرمان ثم اكتُشفت.', en: 'All the fossils naturally preserved in rock layers or other media such as ice, tar and amber, and then discovered.' } },
-        sim: 'p3-4-1',
+        sim: 'p3-4-1', simAt: 3,
         note: [{ ar: 'فرضيات الانقراض الجماعي', en: 'Ideas about mass extinction' }, { ar: 'يقترح العلماء عدة فرضيات لتفسير الانقراضات الجماعية منها: كوارث كونية مثل سقوط النيازك، وتغيرات مناخية شديدة وتحولات في تركيب الغلاف الجوي، ونشاط بركاني هائل، وتغيرات في مستوى سطح البحر وتشكّل القارات عبر الزمن.', en: 'Scientists suggest several ideas to explain mass extinctions: cosmic disasters such as meteorite impacts, severe climate change and shifts in the atmosphere, huge volcanic activity, and changes in sea level and the shaping of continents over time.' }]
       },
       {
@@ -64,13 +65,10 @@
         ]
       },
       {
-        h: { ar: 'التشريح المقارن بين الكائنات', en: 'Comparing anatomy between organisms' },
-        p: [
+        h: { ar: 'التشريح المقارن بين الكائنات', en: 'Comparing anatomy between organisms' },        ul: [
           { ar: 'دراسة التشابه والاختلاف في تراكيب الجسم بين الأنواع المختلفة تُعرف بعلم التشريح المقارن، وتساعد العلماء على استنتاج العلاقات التطورية بين الكائنات.', en: 'Studying how body structures are similar or different between species is comparative anatomy, and it helps scientists infer evolutionary relationships.' },
           { ar: 'نشاط (3): نقارن تراكيب الأطراف الأمامية في الإنسان والخفاش والحوت. هذه الأطراف تشترك في نفس التركيب الأساسي رغم اختلاف وظائفها، وتُسمى التراكيب المتماثلة.', en: 'Activity (3): we compare the front limbs of a human, a bat and a whale. They share the same basic structure despite different jobs, and are called homologous structures.' },
-          { ar: 'أما التراكيب المتشابهة في الوظيفة والمختلفة في التركيب الداخلي فتُسمى تراكيب متشابهة في الوظيفة، مثل تركيب الجناح الداخلي في الزاحف الطائر (التيروصور) والخفاش والفراشة، فوجود الجناح لا يدل على أصل تطوري مشترك بل يدل على التكيف مع بيئات متشابهة.', en: 'Structures alike in function but different inside are called analogous structures, such as the wing of the flying reptile (pterosaur), the bat and the butterfly: a wing does not prove a shared ancestor, it shows adaptation to similar environments.' }
-        ],
-        ul: [
+          { ar: 'أما التراكيب المتشابهة في الوظيفة والمختلفة في التركيب الداخلي فتُسمى تراكيب متشابهة في الوظيفة، مثل تركيب الجناح الداخلي في الزاحف الطائر (التيروصور) والخفاش والفراشة، فوجود الجناح لا يدل على أصل تطوري مشترك بل يدل على التكيف مع بيئات متشابهة.', en: 'Structures alike in function but different inside are called analogous structures, such as the wing of the flying reptile (pterosaur), the bat and the butterfly: a wing does not prove a shared ancestor, it shows adaptation to similar environments.' },
           { ar: 'تحديد الأسلاف المشتركة: كلما زاد تشابه التراكيب الداخلية بين نوعين كان ارتباطهما التطوري أقرب. فالحفريات تُظهر أن الطيور الحديثة تشترك في صفات كثيرة مع مجموعة من الديناصورات آكلة اللحوم تُسمى الثيروبودات، منها العظام المجوفة ووضعية الجسم والريش.', en: 'Finding common ancestors: the more two species share inner structure, the closer their evolutionary link. Fossils show modern birds share many traits with a group of meat-eating dinosaurs called theropods, such as hollow bones, body posture and feathers.' },
           { ar: 'فهم مسارات تطور الأعضاء: يساعد التشريح المقارن على تتبع تطور الأعضاء وتراكيب الجسم عبر الزمن، فمثلًا تطورت عظام الفك في الزواحف إلى عظام الأذن الوسطى في الثدييات.', en: 'Following how organs evolved: comparative anatomy traces the history of organs, for example the jaw bones of reptiles became the middle ear bones of mammals.' },
           { ar: 'إعادة بناء الكائنات المنقرضة: بمقارنة هيكل حيوان منقرض بهياكل حيوانات حية اليوم يستطيع العلماء تصور شكل الحيوان المنقرض وهو حي، ومن أمثلة ذلك إعادة بناء الأركيوبتركس الذي انقرض قبل 150 مليون سنة.', en: 'Rebuilding extinct animals: comparing the skeleton of an extinct animal with living ones lets scientists picture how it looked alive, for example the reconstruction of Archaeopteryx, extinct about 150 million years ago.' }
@@ -128,14 +126,14 @@
       },
       {
         h: { ar: 'مقياس الزمن الجيولوجي', en: 'The geologic time scale' },
-        p: [
+        ul: [
           { ar: 'كما يُقسم الزمن إلى وحدات (سنوات، شهور، أيام، ساعات) قسّم العلماء تاريخ الأرض إلى وحدات زمنية بناءً على أدلة الصخور والحفريات، وهذا التقسيم يُعرف بمقياس الزمن الجيولوجي.', en: 'Just as time is divided into units (years, months, days, hours), scientists divided Earth history into units based on rock and fossil evidence; this is the geologic time scale.' },
           { ar: 'ويساعد المقياس على فهم تسلسل الأحداث الكبرى في تاريخ الأرض، مثل التغيرات الجيولوجية الكبرى التي حدثت على مدى ملايين السنين، وظهور الكائنات الحية المختلفة، والانقراضات الجماعية الكبرى.', en: 'It helps show the order of the great events in Earth history: the major geologic changes over millions of years, the appearance of different organisms and the great mass extinctions.' },
           { ar: 'وتُرتب وحدات مقياس الزمن الجيولوجي من الأكبر إلى الأصغر كما يلي: الدهر ثم الحقبة ثم العصر ثم الحُقبة الصغرى.', en: 'The units of the scale, from largest to smallest, are: eon, then era, then period, then epoch.' },
           { ar: 'الدهر هو أكبر وحدة في الزمن الجيولوجي، وكل دهر يُقسم إلى عدة حقب، فمثلًا دهر الحياة الظاهرة (الفانيروزوي) يُقسم إلى ثلاث حقب: حقبة الحياة القديمة (الباليوزوي)، وحقبة الحياة الوسطى (الميزوزوي)، وحقبة الحياة الحديثة (السينوزوي). وكل حقبة تُقسم إلى عدة عصور جيولوجية لكل منها ظروف مناخية مميزة، وكل عصر يُقسم بدوره إلى عدة حُقب صغرى.', en: 'The eon is the largest unit, and each eon is divided into eras. For example the Phanerozoic eon is divided into three eras: Palaeozoic, Mesozoic and Cenozoic. Each era is divided into periods, each with its own climate, and each period into epochs.' }
         ],
         def: { t: { ar: 'مقياس الزمن الجيولوجي', en: 'The geologic time scale' }, d: { ar: 'تقسيم تاريخ الأرض إلى وحدات زمنية بناءً على أدلة الصخور والحفريات، ليسهل فهم تسلسل الأحداث الكبرى في تاريخ الأرض.', en: 'Dividing Earth history into time units based on rock and fossil evidence so the order of the great events is easy to follow.' } },
-        sim: 'p3-4-2'
+        sim: 'p3-4-2', simAt: 1,
       },
       {
         h: { ar: 'نشاط: خط زمني لتاريخ الأرض', en: 'Activity: a timeline of Earth history' },
@@ -145,8 +143,9 @@
       },
       {
         h: { ar: 'المعالم الجيولوجية وتاريخ الأرض', en: 'Geologic features and Earth history' },
-        p: [
-          { ar: 'نشاط (2): نحلل تكوينات صخرية: جبال البحر الأحمر وجبال العوينات من صخور نارية (جرانيت) ومتحولة، وصخور البازلت التي تغطي الحجر الجيري في أبو رواش، وحفريات بحرية على قمم جبال الهيمالايا، وحفريات كائنات منقرضة مثل الديناصورات في طبقات صخرية معينة في العالم كله.', en: 'Activity (2): we analyse rock formations: the Red Sea mountains and Gebel El-Oweinat are igneous (granite) and metamorphic rocks, basalt covers limestone at Abu Rawash, marine fossils lie on the peaks of the Himalayas, and extinct creatures such as dinosaurs appear in particular rock layers worldwide.' },
+        ul: [
+          { ar: 'نشاط (2): نحلل تكوينات صخرية: جبال البحر الأحمر وجبال العوينات من صخور نارية (جرانيت) ومتحولة، وصخور البازلت التي تغطي الحجر الجيري في أبو رواش، وحفريات بحرية على قمم جبال الهيمالايا،', en: 'Activity (2): we analyse rock formations: the Red Sea mountains and Gebel El-Oweinat are igneous (granite) and metamorphic rocks, basalt covers limestone at Abu Rawash, marine fossils lie' },
+          { ar: 'وحفريات كائنات منقرضة مثل الديناصورات في طبقات صخرية معينة في العالم كله.', en: 'on the peaks of the Himalayas, and extinct creatures such as dinosaurs appear in particular rock layers worldwide.' },
           { ar: 'الصخور والتكوينات الجيولوجية والحفريات تُقدم أدلة على بيئات قديمة أو كوارث أو حركات صفائح تكتونية أعادت تشكيل سطح الكوكب.', en: 'Rocks, formations and fossils give evidence of ancient environments, disasters or plate movements that reshaped the surface.' }
         ],
         ul: [
@@ -157,16 +156,13 @@
         ]
       },
       {
-        h: { ar: 'تحديد عمر الصخور', en: 'Dating rocks' },
-        p: [
+        h: { ar: 'تحديد عمر الصخور', en: 'Dating rocks' },        ul: [
           { ar: 'لا يقتصر علم الأرض على دراسة شكل الصخور وتركيبها، بل يحدد أيضًا زمن تكوّنها. ويستخدم العلماء طريقتين رئيسيتين: تحديد العمر النسبي وتحديد العمر المطلق.', en: 'Earth science does not only study the shape and make-up of rocks; it also dates when they formed. Scientists use two main methods: relative age and absolute age.' },
           { ar: 'العمر النسبي للصخر يحدد هل الصخر أقدم أم أحدث من صخر آخر دون تحديد عمره بالسنوات، ويعتمد هذا التقدير على قانون التراكب وعلى حفريات التمييز.', en: 'The relative age of a rock says whether it is older or younger than another rock without giving its age in years; it rests on the law of superposition and on index fossils.' },
           { ar: 'قانون التراكب: في التعاقب غير المضطرب لطبقات الصخور الرسوبية تكون الطبقات الأقدم في الأسفل والأحدث في الأعلى.', en: 'Law of superposition: in an undisturbed sequence of sedimentary layers the oldest layers are at the bottom and the youngest at the top.' },
           { ar: 'حفريات التمييز: حفريات توجد في بعض طبقات الصخور الرسوبية وتخص كائنات عاشت فترة قصيرة من الزمن وانتشرت جغرافيًا على نطاق واسع قبل أن تنقرض ولا تظهر في العصور الجيولوجية اللاحقة، ومن أمثلتها حفريات التريلوبيت وحفريات الأمونيت.', en: 'Index fossils: fossils found in certain sedimentary layers of organisms that lived for a short time and spread widely before becoming extinct, never appearing in later ages; examples are trilobites and ammonites.' },
           { ar: 'وتُستخدم حفريات التمييز لمطابقة طبقات الصخور في مناطق متباعدة وتحديد أعمارها النسبية: فعندما توجد نفس حفرية التمييز في طبقتين متباعدتين فإن الطبقتين لهما نفس العمر النسبي حتى لو اختلفت الصخور أعلاهما وأدناهما، وتُستخدم الطبقة الحاملة لحفرية التمييز كمرجع داخل التعاقب الصخري، فالطبقة التي تحتها أقدم والتي فوقها أحدث.', en: 'Index fossils match rock layers in distant places and give their relative ages: the same index fossil in two distant layers means the layers share a relative age even if the rocks above and below differ. The layer holding the index fossil is a marker in the sequence: what lies below is older, what lies above is younger.' },
-          { ar: 'العمر المطلق (الحقيقي): يستطيع العلماء تحديد العمر المطلق لبعض الصخور والحفريات باستخدام النشاط الإشعاعي. فبعض المعادن في الصخور تحتوي عناصر مشعة غير مستقرة مثل اليورانيوم-238 والكربون-14 تنبعث من أنويتها إشعاعات وتتحول إلى عناصر أكثر استقرارًا.', en: 'Absolute (actual) age: radioactivity lets scientists date some rocks and fossils. Some minerals hold unstable radioactive elements such as uranium-238 and carbon-14 whose nuclei give out radiation and change into more stable elements.' }
-        ],
-        ul: [
+          { ar: 'العمر المطلق (الحقيقي): يستطيع العلماء تحديد العمر المطلق لبعض الصخور والحفريات باستخدام النشاط الإشعاعي. فبعض المعادن في الصخور تحتوي عناصر مشعة غير مستقرة مثل اليورانيوم-238 والكربون-14 تنبعث من أنويتها إشعاعات وتتحول إلى عناصر أكثر استقرارًا.', en: 'Absolute (actual) age: radioactivity lets scientists date some rocks and fossils. Some minerals hold unstable radioactive elements such as uranium-238 and carbon-14 whose nuclei give out radiation and change into more stable elements.' },
           { ar: 'تتحلل أنوية كل عنصر مشع تدريجيًا بمعدل ثابت يميز ذلك العنصر، ويمكن استخدام هذا المعدل كمقياس للزمن.', en: 'The nuclei of each radioactive element decay steadily at a rate that belongs to that element, and that rate can be used as a clock.' },
           { ar: 'بقياس كمية العنصر المشع المتبقية في الصخر وكمية ناتج تحلله يستطيع العلماء حساب الزمن الذي مضى منذ تكوّن الصخر حتى الآن.', en: 'By measuring the radioactive element left in a rock and the amount of its decay product, scientists can work out how long has passed since the rock formed.' }
         ],
@@ -179,7 +175,7 @@
       { q: { ar: 'كل الحفريات المحفوظة طبيعيًا في طبقات الصخور ثم اكتُشفت تُسمى ..............', en: 'All fossils naturally preserved in rock layers and then discovered are called ..........' }, o: [{ ar: 'السجل الحفري', en: 'the fossil record' }, { ar: 'السجل الصخري', en: 'the rock record' }, { ar: 'مقياس الزمن الجيولوجي', en: 'the geologic time scale' }], r: 0, line: { ar: 'السجل الحفري هو مجموعة الحفريات المحفوظة في الصخور أو الجليد أو الكهرمان.', en: 'The fossil record is the collection of fossils preserved in rock, ice or amber.' } },
       { q: { ar: 'كل طبقات وتكوينات الصخور في القشرة الأرضية تُسمى ..............', en: 'All rock layers and formations in Earth\'s crust are called ..........' }, o: [{ ar: 'السجل الصخري', en: 'the rock record' }, { ar: 'السجل الحفري', en: 'the fossil record' }, { ar: 'حفريات التمييز', en: 'index fossils' }], r: 0, line: { ar: 'السجل الصخري يشمل كل طبقات وتكوينات صخور القشرة الأرضية.', en: 'The rock record includes all rock layers and formations of Earth\'s crust.' } },
       { q: { ar: 'تقسيم تاريخ الأرض إلى وحدات زمنية بناءً على أدلة الصخور والحفريات يسمى ..............', en: 'Dividing Earth\'s history into time units based on rock and fossil evidence is called ..........' }, o: [{ ar: 'مقياس الزمن الجيولوجي', en: 'the geologic time scale' }, { ar: 'قانون التراكب', en: 'the law of superposition' }, { ar: 'النشاط الإشعاعي', en: 'radioactivity' }], r: 0, line: { ar: 'مقياس الزمن الجيولوجي يقسم تاريخ الأرض إلى دهور وحقب وعصور وحُقب صغرى.', en: 'The geologic time scale divides Earth\'s history into eons, eras, periods and epochs.' } },
-      { q: { ar: 'الترتيب الصحيح لوحدات مقياس الزمن الجيولوجي من الأكبر إلى الأصغر هو ..............', en: 'The correct order of geologic time units from largest to smallest is ..........' }, o: [{ ar: 'دهر ثم حقبة ثم عصر ثم حُقبة صغرى', en: 'eon, then era, then period, then epoch' }, { ar: 'حقبة ثم دهر ثم عصر ثم حُقبة صغرى', en: 'era, then eon, then period, then epoch' }, { ar: 'عصر ثم دهر ثم حقبة ثم حُقبة صغرى', en: 'period, then eon, then era, then epoch' }], r: 0, line: { ar: 'الوحدات مرتبة: Eon ثم Era ثم Period ثم Epoch.', en: 'The units are ordered: Eon, Era, Period, Epoch.' } },
+      { q: { ar: 'الترتيب الصحيح لوحدات مقياس الزمن الجيولوجي من الأكبر إلى الأصغر هو ..............', en: 'The correct order of geologic time units from largest to smallest is ..........' }, o: [{ ar: 'دهر ثم حقبة ثم عصر ثم حُقبة صغرى', en: 'eon, then era, then period, then epoch' }, { ar: 'حقبة ثم دهر ثم عصر ثم حُقبة صغرى', en: 'era, then eon, then period, then epoch' }, { ar: 'عصر ثم دهر ثم حقبة ثم حُقبة صغرى', en: 'period, then eon, then era, then epoch' }], r: 0, line: { ar: 'الوحدات مرتبة: الدهر ثم الحقبة ثم العصر ثم الحُقبة الصغرى.', en: 'The units are ordered: Eon, Era, Period, Epoch.' } },
       { q: { ar: 'أكبر وحدة في الزمن الجيولوجي هي ..............', en: 'The largest unit of geologic time is the ..........' }, o: [{ ar: 'الدهر', en: 'eon' }, { ar: 'الحقبة', en: 'era' }, { ar: 'العصر', en: 'period' }], r: 0, line: { ar: 'الدهر أكبر وحدة، وكل دهر يُقسم إلى عدة حقب.', en: 'The eon is the largest unit and is divided into eras.' } },
       { q: { ar: 'دهر الحياة الظاهرة (الفانيروزوي) يُقسم إلى ثلاث حقب هي ..............', en: 'The Phanerozoic Eon is divided into three eras, which are ..........' }, o: [{ ar: 'الباليوزوي والميزوزوي والسينوزوي', en: 'Paleozoic, Mesozoic and Cenozoic' }, { ar: 'الأركي والبروتيروزوي والفانيروزوي', en: 'Archean, Proterozoic and Phanerozoic' }, { ar: 'التريلوبيت والأمونيت والديناصورات', en: 'trilobite, ammonite and dinosaur' }], r: 0, line: { ar: 'حقب دهر الحياة الظاهرة: الحياة القديمة والوسطى والحديثة.', en: 'The Phanerozoic eras are Paleozoic, Mesozoic and Cenozoic.' } },
       { q: { ar: 'كل حقبة تُقسم إلى عدة عصور جيولوجية لكل منها ..............', en: 'Each era is divided into several geologic periods, each with ..........' }, o: [{ ar: 'ظروف مناخية مميزة', en: 'distinct climatic conditions' }, { ar: 'نفس الظروف المناخية تمامًا', en: 'exactly the same climatic conditions' }, { ar: 'عدد ثابت من الحفريات', en: 'a fixed number of fossils' }], r: 0, line: { ar: 'كل عصر له ظروفه المناخية المميزة، وكل عصر يُقسم إلى حُقب صغرى.', en: 'Each period has its own climatic conditions and is subdivided into epochs.' } },

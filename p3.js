@@ -599,3 +599,920 @@
   if (typeof render2 !== 'function') window.render2 = function () { var y = window.scrollY; render(); window.scrollTo(0, y); };
   setTimeout(function () { try { render(); } catch (e) { } }, 0);
 })();
+
+
+/* ===== ترقية التجارب: حركة مستمرة + صوت + سؤالان لكل تجربة ===== */
+/* ===== محرّك تجارب الإعدادي: حركة مستمرة + صوت + سؤالان لكل تجربة =====
+   نسخة كاملة داخل كل ملف، بحراسة حتى لا يتعرّف المحرّك مرتين. */
+(function () {
+  var NS = 'p3x', PK = 'p3', SIMG = 'P3SIM', XG = 'P3X';
+  if (window[XG]) return;
+  var S = window[SIMG] || {};
+  var SC = {}, ANS = {}, RAF = {};
+  var AC = window.AudioContext || window.webkitAudioContext;
+  var SND = { ctx: null, master: null, hum: null, muted: false, owner: null };
+  try { SND.muted = localStorage.getItem(NS + '-snd') === '0'; } catch (e) {}
+  var RM = false;
+  try { RM = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) {}
+  var C = { ink: '#22303c', line: '#46596a', soft: '#8a97a3', grid: '#e3e8ec', bg: '#f5f7f9', blue: '#2f6f9f', green: '#1f6f5c', warm: '#a05a2c', red: '#9c3b34', paper: '#ffffff' };
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+  /* ---------- الصوت ---------- */
+  function actx() {
+    if (SND.ctx || !AC) return SND.ctx;
+    try { SND.ctx = new AC(); SND.master = SND.ctx.createGain(); SND.master.gain.value = 0.8; SND.master.connect(SND.ctx.destination); } catch (e) { SND.ctx = null; }
+    return SND.ctx;
+  }
+  function wake() { var c = actx(); if (c && c.state === 'suspended' && c.resume) { try { c.resume(); } catch (e) {} } return c; }
+  function tone(f, dur, type, gain, to) {
+    if (SND.muted) return;
+    var c = wake(); if (!c) return;
+    var t0 = c.currentTime + 0.01, o = c.createOscillator(), g = c.createGain();
+    o.type = type || 'sine'; o.frequency.setValueAtTime(f, t0);
+    if (to) o.frequency.exponentialRampToValueAtTime(to, t0 + dur);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(gain || 0.05, t0 + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(SND.master); o.start(t0); o.stop(t0 + dur + 0.05);
+  }
+  function hum(f, gain, owner) {
+    if (SND.muted) return;
+    var c = wake(); if (!c) return;
+    humStop();
+    var o = c.createOscillator(), g = c.createGain();
+    o.type = 'triangle'; o.frequency.value = f || 220;
+    g.gain.value = 0.0001;
+    o.connect(g); g.connect(SND.master); o.start();
+    g.gain.linearRampToValueAtTime(gain || 0.04, c.currentTime + 0.06);
+    SND.hum = { o: o, g: g }; SND.owner = owner || null;
+  }
+  function humLevel(v) { if (!SND.hum || !SND.ctx) return; try { SND.hum.g.gain.setTargetAtTime(Math.max(0.0001, v), SND.ctx.currentTime, 0.04); } catch (e) {} }
+  function humStop() {
+    if (!SND.hum) return;
+    var h = SND.hum, c = SND.ctx; SND.hum = null; SND.owner = null;
+    try { h.g.gain.setTargetAtTime(0.0001, c.currentTime, 0.02); h.o.stop(c.currentTime + 0.14); } catch (e) {}
+  }
+  function muteIcon(off) {
+    return '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3L11 6v12l-4-3.5H4z"/>' + (off ? '<line x1="16" y1="9" x2="21" y2="15"/><line x1="21" y1="9" x2="16" y2="15"/>' : '<path d="M15.5 8.6a5 5 0 0 1 0 6.8"/><path d="M18.3 6.2a8.6 8.6 0 0 1 0 11.6"/>') + '</svg>';
+  }
+
+  /* ---------- أدوات الرسم ---------- */
+  function at(o) { var s = '', k; for (k in o) if (o.hasOwnProperty(k) && o[k] != null) s += ' ' + k + '="' + o[k] + '"'; return s; }
+  function st0(o) {
+    return at({
+      fill: o.fill == null ? 'none' : o.fill,
+      stroke: o.stroke == null ? 'none' : o.stroke,
+      'stroke-width': o.sw == null ? 1.6 : o.sw,
+      'stroke-dasharray': o.dash, 'stroke-linecap': o.cap, opacity: o.op, class: o.cls, transform: o.tr
+    });
+  }
+  var K = {
+    C: C,
+    esc: esc,
+    t: function (x, y, s, o) {
+      o = o || {};
+      return '<text x="' + x + '" y="' + y + '" font-size="' + (o.fs || 11) + '" font-weight="' + (o.fw || 600) + '" fill="' + (o.fill || C.ink) + '" text-anchor="' + (o.anchor || 'middle') + '"' + (o.cls ? ' class="' + o.cls + '"' : '') + (o.op != null ? ' opacity="' + o.op + '"' : '') + (o.style ? ' style="' + o.style + '"' : '') + '>' + esc(s) + '</text>';
+    },
+    ln: function (x1, y1, x2, y2, o) { o = o || {}; return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '"' + st0(o) + (o.cls ? '' : '') + '/>'; },
+    rc: function (x, y, w, h, o) { o = o || {}; return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (o.rx == null ? 2 : o.rx) + '"' + st0(o) + '/>'; },
+    ci: function (cx, cy, r, o) { o = o || {}; return '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '"' + st0(o) + '/>'; },
+    pa: function (d, o) { o = o || {}; return '<path d="' + d + '"' + st0(o) + '/>'; },
+    ar: function (x1, y1, x2, y2, o) {
+      o = o || {};
+      var a = Math.atan2(y2 - y1, x2 - x1), h = o.head || 6, col = o.stroke || C.line, sw = o.sw == null ? 1.8 : o.sw;
+      var bx = x2 - Math.cos(a) * h, by = y2 - Math.sin(a) * h;
+      var p1 = [bx - Math.sin(a) * h * 0.55, by + Math.cos(a) * h * 0.55], p2 = [bx + Math.sin(a) * h * 0.55, by - Math.cos(a) * h * 0.55];
+      return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + bx + '" y2="' + by + '" stroke="' + col + '" stroke-width="' + sw + '"' + (o.dash ? ' stroke-dasharray="' + o.dash + '"' : '') + (o.cls ? ' class="' + o.cls + '"' : '') + '/>' +
+        '<polygon points="' + x2 + ',' + y2 + ' ' + p1[0].toFixed(1) + ',' + p1[1].toFixed(1) + ' ' + p2[0].toFixed(1) + ',' + p2[1].toFixed(1) + '" fill="' + col + '"' + (o.cls ? ' class="' + o.cls + '"' : '') + '/>';
+    },
+    tag: function (x, y, s, o) {
+      o = o || {};
+      var w = o.w || (String(s).length * 5.6 + 12), fs = o.fs || 10.5;
+      return '<g><rect x="' + (x - w / 2) + '" y="' + (y - 9) + '" width="' + w + '" height="18" rx="4" fill="' + (o.fill || '#ffffff') + '" stroke="' + (o.stroke || C.grid) + '" stroke-width="1"/>' +
+        K.t(x, y + 3.6, s, { fs: fs, fw: 700, fill: o.color || C.ink }) + '</g>';
+    },
+    /* صندوق بيانات: عنوان + أسطر */
+    box: function (x, y, w, lines, o) {
+      o = o || {};
+      var h = o.h || (18 + lines.length * 15), s = K.rc(x, y, w, h, { fill: o.fill || '#ffffff', stroke: o.stroke || '#c9d3da', sw: 1.2, rx: 5 });
+      lines.forEach(function (ln, i) {
+        s += K.t(x + 8, y + 17 + i * 15, ln[0], { fs: ln[2] || 10.5, fw: ln[3] == null ? 600 : ln[3], fill: ln[1] || C.ink, anchor: 'start' });
+      });
+      return s;
+    },
+    /* رسم بياني: محوران + شبكة */
+    axes: function (x, y, w, h, o) {
+      o = o || {};
+      var s = '';
+      for (var i = 0; i <= (o.ny || 4); i++) s += K.ln(x, y + h * i / (o.ny || 4), x + w, y + h * i / (o.ny || 4), { stroke: C.grid, sw: 1, dash: '3 4' });
+      s += K.ar(x, y + h, x + w + 4, y + h, { stroke: C.line, sw: 1.6, head: 5 });
+      s += K.ar(x, y + h, x, y - 4, { stroke: C.line, sw: 1.6, head: 5 });
+      if (o.xl) s += K.t(x + w / 2, y + h + 15, o.xl, { fs: 10, fw: 700, fill: C.line });
+      if (o.yl) s += '<text x="' + (x - 6) + '" y="' + (y + h / 2) + '" font-size="10" font-weight="700" fill="' + C.line + '" text-anchor="middle" transform="rotate(-90 ' + (x - 6) + ' ' + (y + h / 2) + ')">' + esc(o.yl) + '</text>';
+      return s;
+    },
+    cl: function (v, a, b) { return v < a ? a : v > b ? b : v; },
+    lp: function (a, b, t) { return a + (b - a) * t; },
+    ease: function (t) { t = K.cl(t, 0, 1); return 1 - (1 - t) * (1 - t); },
+    /* تدرّج 0→1 يبدأ عند start ويستمر dur ثم يثبت عند 1 */
+    seq: function (sec, start, dur) { return K.ease((sec - start) / (dur || 0.6)); },
+    /* نبضة دورية 0..1 */
+    pulse: function (sec, period) { return 0.5 + 0.5 * Math.sin(sec * Math.PI * 2 / (period || 2)); },
+    q: function (el, sel) { return el ? el.querySelectorAll(sel) : []; },
+    at: function (el, sel, attrs) { var n = K.q(el, sel), i, k; for (i = 0; i < n.length; i++) for (k in attrs) if (attrs.hasOwnProperty(k)) n[i].setAttribute(k, attrs[k]); },
+    op: function (el, sel, v) { K.at(el, sel, { opacity: v }); },
+    txt: function (el, sel, v) { var n = K.q(el, sel), i; for (i = 0; i < n.length; i++) n[i].textContent = v; }
+  };
+
+  /* ---------- تنسيقات ---------- */
+  if (!document.getElementById(NS + '-css')) {
+    var stl = document.createElement('style');
+    stl.id = NS + '-css';
+    stl.textContent =
+      '.' + NS + '-bar{display:flex;align-items:center;gap:10px}' +
+      '.' + NS + '-bar .simtitle{flex:1 1 auto;margin:0}' +
+      '.' + NS + '-mute{flex:none;min-height:42px;min-width:44px;padding:0 10px;border-radius:21px;border:2px solid #d3dae0;background:#fff;color:#22303c;font:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}' +
+      '.' + NS + '-mute[aria-pressed="true"]{background:#f4e8e7;border-color:#9c3b34;color:#8d2f28}' +
+      '.' + NS + '-quiz{margin-top:4px;border-top:2px solid #e3e8ec;padding-top:12px;display:grid;gap:14px}' +
+      '.' + NS + '-qh{margin:0;font-weight:800;color:#1f6f5c;font-size:16px}' +
+      '.' + NS + '-qq{margin:0 0 8px;font-weight:700;line-height:1.7;font-size:15.5px}' +
+      '.' + NS + '-fb{margin-top:9px;padding:10px 12px;border-radius:12px;background:#fdf6e3;border:2px solid #e3cf8e;line-height:1.65;font-size:14.5px}' +
+      '.' + NS + '-fb.ok{background:#e6f2ec;border-color:#1f6f5c}' +
+      '.' + NS + '-fb.no{background:#f7e8e6;border-color:#9c3b34}' +
+      '.' + NS + '-fb b{display:block;margin-bottom:2px}' +
+      '.' + NS + '-fb.ok b{color:#1f6f5c}.' + NS + '-fb.no b{color:#8d2f28}' +
+      '.' + NS + '-cap{margin:6px 0 0;font-size:12.5px;color:#46596a;line-height:1.6}' +
+      '.stage svg text{font-family:inherit}';
+    document.head.appendChild(stl);
+  }
+
+  /* ---------- الأسئلة ---------- */
+  function Q(qAr, qEn, a1, e1, a2, e2, a3, e3, r, exAr, exEn) {
+    return { q: [qAr, qEn], o: [[a1, e1], [a2, e2], [a3, e3]], r: r, e: [exAr, exEn] };
+  }
+  function quizHtml(name, ar) {
+    var c = SC[name], qs = c && c.spec.quiz;
+    if (!qs || !qs.length) return '';
+    var out = '<div class="' + NS + '-quiz"><p class="' + NS + '-qh">' + (ar ? 'أسئلة على التجربة' : 'Questions on the experiment') + '</p>';
+    qs.forEach(function (q, qi) {
+      var key = name + '#' + qi, pick = ANS[key];
+      out += '<div class="' + NS + '-q" data-' + NS + '-q="' + qi + '"><p class="' + NS + '-qq">' + (ar ? (qi + 1) + '. ' : 'Q' + (qi + 1) + '. ') + esc(q.q[ar ? 0 : 1]) + '</p><div class="opts">';
+      q.o.forEach(function (op, oi) {
+        var cls = 'qopt';
+        if (pick != null) { if (oi === q.r) cls += ' right'; else if (oi === pick) cls += ' wrong'; }
+        out += '<button type="button" class="' + cls + '" data-' + NS + '-a="1" data-nm="' + name + '" data-q="' + qi + '" data-o="' + oi + '"' + (pick != null ? ' disabled' : '') + '>' + esc(op[ar ? 0 : 1]) + '</button>';
+      });
+      out += '</div>';
+      if (pick != null) {
+        var ok = pick === q.r;
+        out += '<div class="' + NS + '-fb ' + (ok ? 'ok' : 'no') + '"><b>' + (ok ? (ar ? 'إجابة صحيحة' : 'Correct') : (ar ? 'إجابة غير صحيحة' : 'Not correct')) + '</b>' + esc(q.e[ar ? 0 : 1]) + '</div>';
+      } else out += '<div class="' + NS + '-fb" hidden></div>';
+      out += '</div>';
+    });
+    return out + '</div>';
+  }
+  function answer(btn) {
+    var name = btn.getAttribute('data-nm'), qi = +btn.getAttribute('data-q'), oi = +btn.getAttribute('data-o');
+    var c = SC[name]; if (!c) return;
+    var spec = c.spec.quiz[qi], key = name + '#' + qi, ar = c.ar;
+    if (ANS[key] != null) return;
+    ANS[key] = oi;
+    var box = btn.parentNode;
+    while (box && !(box.getAttribute && box.getAttribute('data-' + NS + '-q') != null)) box = box.parentNode;
+    if (!box) return;
+    var opts = box.querySelectorAll('.qopt'), i;
+    for (i = 0; i < opts.length; i++) {
+      opts[i].disabled = true;
+      var o = +opts[i].getAttribute('data-o');
+      if (o === spec.r) opts[i].className = 'qopt right'; else if (o === oi) opts[i].className = 'qopt wrong';
+    }
+    var fb = box.querySelector('.' + NS + '-fb'), ok = oi === spec.r;
+    if (fb) {
+      fb.className = NS + '-fb ' + (ok ? 'ok' : 'no');
+      fb.removeAttribute('hidden');
+      fb.innerHTML = '<b>' + (ok ? (ar ? 'إجابة صحيحة' : 'Correct') : (ar ? 'إجابة غير صحيحة' : 'Not correct')) + '</b>' + esc(spec.e[ar ? 0 : 1]);
+    }
+    if (ok) { tone(700, 0.1, 'sine', 0.05); setTimeout(function () { tone(1050, 0.14, 'sine', 0.045); }, 95); }
+    else tone(190, 0.24, 'triangle', 0.045, 150);
+  }
+
+  /* ---------- تسجيل تجربة ---------- */
+  function resultFrom(old, st, ar) {
+    var h = '';
+    try { h = old(st, ar) || ''; } catch (e) { return ''; }
+    var i = h.indexOf('<div class="result"');
+    if (i < 0) return '';
+    var depth = 0, k = i, end = -1;
+    while (k < h.length) {
+      if (h.substr(k, 4) === '<div') depth++;
+      else if (h.substr(k, 6) === '</div>') { depth--; if (!depth) { end = k + 6; break; } }
+      k++;
+    }
+    return end > 0 ? h.slice(i, end) : '';
+  }
+  function autoRows(old, st, ar) {
+    var h = '';
+    try { h = old(st, ar) || ''; } catch (e) { return ''; }
+    var t = h.indexOf('simtitle');
+    if (t < 0) return '';
+    var a = h.indexOf('</p>', t);
+    if (a < 0) return '';
+    a += 4;
+    var cuts = ['<div data-' + PK + 'view', '<div class="stage"', '<div data-' + PK + 'out'].map(function (k) { var i = h.indexOf(k, a); return i < 0 ? h.length : i; });
+    var b = Math.min.apply(null, cuts);
+    return h.slice(a, b);
+  }
+  function stageHtml(spec, st, ar) {
+    return '<div class="stage" dir="ltr"><svg viewBox="' + (spec.vb || '0 0 320 190') + '" role="img" aria-label="' + esc(spec.alt ? spec.alt[ar ? 0 : 1] : '') + '">' + spec.body(st, ar) + '</svg></div>' + (spec.cap ? '<p class="' + NS + '-cap">' + esc(spec.cap[ar ? 0 : 1]) + '</p>' : '');
+  }
+  function set(name, spec) {
+    var old = S[name];
+    var f = function (st, ar) {
+      SC[name] = { spec: spec, st: st, ar: ar };
+      var out = spec.out ? spec.out(st, ar) : (old ? resultFrom(old, st, ar) : '');
+      return '<div class="sim ' + NS + '-sim" data-' + NS + '="' + name + '">' +
+        '<div class="' + NS + '-bar"><p class="simtitle">' + (ar ? 'تجربة: ' : 'Experiment: ') + esc(spec.title[ar ? 0 : 1]) + '</p>' +
+        '<button type="button" class="' + NS + '-mute" data-' + NS + '-mute="1" aria-pressed="' + (SND.muted ? 'true' : 'false') + '" aria-label="' + (ar ? (SND.muted ? 'تشغيل الصوت' : 'كتم الصوت') : (SND.muted ? 'Sound on' : 'Mute sound')) + '">' + muteIcon(SND.muted) + '</button></div>' +
+        (spec.rows ? spec.rows(st, ar) : (old ? autoRows(old, st, ar) : '')) +
+        '<div data-' + PK + 'view>' + stageHtml(spec, st, ar) + '</div>' +
+        (out ? '<div data-' + PK + 'out>' + out + '</div>' : '') +
+        quizHtml(name, ar) + '</div>';
+    };
+    f.view = function (st, ar) { return stageHtml(spec, st, ar); };
+    if (spec.lbl) f.lbl = spec.lbl;
+    f.out = function (st, ar) { return spec.out ? spec.out(st, ar) : (old ? resultFrom(old, st, ar) : ''); };
+    S[name] = f;
+  }
+
+  /* ---------- التشغيل ---------- */
+  function mount(el) {
+    var name = el.getAttribute('data-' + NS), c = SC[name];
+    if (!c || el.getAttribute('data-' + NS + '-m')) return;
+    el.setAttribute('data-' + NS + '-m', '1');
+    var spec = c.spec;
+    if (RAF[name]) { try { cancelAnimationFrame(RAF[name]); } catch (e) {} RAF[name] = 0; }
+    if (spec.init) { try { spec.init(el, c.st, c.ar); } catch (e) {} }
+    if (!spec.tick) return;
+    if (RM) { try { spec.tick(el, 1.6, c.st, c.ar); } catch (e) {} return; }
+    var t0 = 0, live = true;
+    function frame(ts) {
+      if (!live) return;
+      if (!document.documentElement.contains(el)) { live = false; RAF[name] = 0; if (SND.owner === name) humStop(); return; }
+      if (!t0) t0 = ts;
+      try { spec.tick(el, (ts - t0) / 1000, c.st, c.ar); } catch (e) {}
+      RAF[name] = requestAnimationFrame(frame);
+    }
+    RAF[name] = requestAnimationFrame(frame);
+  }
+  function mountAll() { var n = document.querySelectorAll('.sim[data-' + NS + ']'), i; for (i = 0; i < n.length; i++) mount(n[i]); }
+  if (window.MutationObserver) { try { new MutationObserver(mountAll).observe(document.body, { childList: true, subtree: true }); } catch (e) {} }
+  setTimeout(mountAll, 80); setTimeout(mountAll, 700);
+
+  document.addEventListener('click', function (ev) {
+    var el = ev.target;
+    if (!el || !el.closest) return;
+    var mb = el.closest('[data-' + NS + '-mute]');
+    if (mb) {
+      SND.muted = !SND.muted;
+      try { localStorage.setItem(NS + '-snd', SND.muted ? '0' : '1'); } catch (e) {}
+      if (SND.muted) humStop(); else tone(560, 0.08, 'sine', 0.04);
+      var all = document.querySelectorAll('.' + NS + '-mute'), i;
+      for (i = 0; i < all.length; i++) { all[i].setAttribute('aria-pressed', SND.muted ? 'true' : 'false'); all[i].innerHTML = muteIcon(SND.muted); }
+      ev.preventDefault();
+      return;
+    }
+    var a = el.closest('[data-' + NS + '-a]');
+    if (a) { answer(a); return; }
+    var pk = el.closest('[data-' + PK + 'pick]');
+    if (pk) {
+      var sim = pk.closest('.sim[data-' + NS + ']');
+      var nm = sim ? sim.getAttribute('data-' + NS) : (pk.getAttribute('data-' + PK + 'sim') || '');
+      var c = SC[nm];
+      if (c && c.spec.snd) {
+        var key = pk.getAttribute('data-' + PK + 'pick'), val = pk.getAttribute('data-v');
+        try { c.spec.snd(key, val, c.st, c.ar); } catch (e) {}
+      }
+    }
+  }, false);
+
+  window[XG] = { set: set, K: K, Q: Q, C: C, tone: tone, hum: hum, humLevel: humLevel, humStop: humStop, RM: RM, snd: function () { return { muted: SND.muted, ctx: !!SND.ctx, hum: !!SND.hum }; } };
+})();
+
+(function () {
+  var X = window.P3X;
+  if (!X) return;
+  var K = X.K, C = X.C, Q = X.Q;
+  function dist(e) { var cap = [2, 8, 18, 32], out = [], left = e; for (var i = 0; i < 4; i++) { var c = Math.min(cap[i], left); out.push(c); left -= c; } return out; }
+  function btn(sim, key, val, label, on) { return '<button type="button" class="opt' + (on ? ' on' : '') + '" data-p3sim="' + sim + '" data-p3pick="' + key + '" data-v="' + val + '">' + K.esc(label) + '</button>'; }
+  function row(label, inner) { return '<div class="choice"><span class="clabel">' + K.esc(label) + '</span><div class="crow">' + inner + '</div></div>'; }
+  /* إلكترونات مدارية: الحركة تُحسب في كل إطار من data-* */
+  function orb(cx, cy, r, a0, sp, rad, col) {
+    return '<circle class="p3x-el" data-cx="' + cx + '" data-cy="' + cy + '" data-r="' + r + '" data-a="' + a0.toFixed(3) + '" data-sp="' + sp + '" cx="' + (cx + Math.cos(a0) * r).toFixed(1) + '" cy="' + (cy + Math.sin(a0) * r).toFixed(1) + '" r="' + rad + '" fill="' + col + '"/>';
+  }
+  function spin(el, sec) {
+    var n = el.querySelectorAll('.p3x-el'), i, e, cx, cy, r, a;
+    for (i = 0; i < n.length; i++) {
+      e = n[i]; cx = +e.getAttribute('data-cx'); cy = +e.getAttribute('data-cy'); r = +e.getAttribute('data-r');
+      a = +e.getAttribute('data-a') + (+e.getAttribute('data-sp')) * sec;
+      e.setAttribute('cx', (cx + Math.cos(a) * r).toFixed(2));
+      e.setAttribute('cy', (cy + Math.sin(a) * r).toFixed(2));
+    }
+  }
+  function atomSvg(cx, cy, d, o) {
+    o = o || {};
+    var s = '', i, j, r, c;
+    for (i = 0; i < d.length; i++) {
+      c = d[i]; if (!c) continue;
+      r = (o.r0 || 26) + i * (o.dr || 17);
+      s += K.ci(cx, cy, r, { stroke: '#b9c6cf', sw: 1, dash: '3 4' });
+      for (j = 0; j < Math.min(c, o.maxE || 10); j++) s += orb(cx, cy, r, j * 2 * Math.PI / Math.min(c, o.maxE || 10) + i * 0.7, (o.sp || 0.5) / (i + 1) + 0.07, o.re || 3.2, C.blue);
+    }
+    return s;
+  }
+  function nucleus(cx, cy, p, n, rad) {
+    var pos = [[0, 0], [1, -1], [-1, -1], [1, 1], [-1, 1], [0, -2], [2, 0], [-2, 0], [2, 2], [-2, 2], [0, 2], [2, -2], [-2, -2], [1, 3], [-1, 3], [3, 1], [-3, 1], [0, 3]], s = '';
+    var np = Math.min(p, 9), nn = Math.min(n, 9), k, u = (rad || 6) * 1.45;
+    s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (rad || 6) * 3.1 + '" fill="#eef2f5" stroke="#c9d3da" stroke-width="1"/>';
+    for (k = 0; k < np + nn; k++) {
+      var q = pos[k % pos.length];
+      s += K.ci((cx + q[0] * u).toFixed(1), (cy + q[1] * u).toFixed(1), rad || 6, { fill: k < np ? C.red : '#5b6b78' });
+    }
+    return s;
+  }
+  /* صندوق بيانات: صفوف [عنوان، قيمة] */
+  function infoBox(x, y, w, rows, o) {
+    o = o || {};
+    var lh = o.lh || 16, s = K.rc(x, y, w, 14 + rows.length * lh, { fill: '#fff', stroke: '#c9d3da', sw: 1.1, rx: 4 });
+    rows.forEach(function (r, i) {
+      s += K.t(x + 8, y + 16 + i * lh, r[0], { fs: o.fs || 10, fw: 600, fill: C.line, anchor: 'start' });
+      s += K.t(x + w - 8, y + 16 + i * lh, r[1], { fs: o.fv || 11.5, fw: 800, fill: r[2] || C.ink, anchor: 'end' });
+    });
+    return s;
+  }
+  /* مفتاح ألوان أسفل الرسم: [[لون، نص]] */
+  function legend(items, y, x0) {
+    var x = x0 || 12, s = '';
+    items.forEach(function (it) {
+      s += K.ci(x + 4, y - 3.5, 4, { fill: it[0] });
+      s += K.t(x + 12, y, it[1], { fs: 10, fw: 600, fill: C.line, anchor: 'start' });
+      x += 20 + String(it[1]).length * 7;
+    });
+    return s;
+  }
+  /* شريط بيانات أسفل الرسم: خلايا متساوية */
+  function dataStrip(y, items, w) {
+    var n = items.length, cw = (w || 296) / n, s = '';
+    items.forEach(function (it, i) {
+      var x = 12 + i * cw;
+      s += K.rc(x, y, cw - 4, 38, { fill: '#fff', stroke: '#c9d3da', sw: 1, rx: 4 });
+      s += K.t(x + (cw - 4) / 2, y + 15, it[0], { fs: 9.4, fw: 600, fill: C.line });
+      s += K.t(x + (cw - 4) / 2, y + 31, it[1], { fs: 12, fw: 800, fill: it[2] || C.ink });
+    });
+    return s;
+  }
+  /* ===== p3-1-1 تسخين الفلزات في اللهب ===== */
+  var MET = [
+    { ar: 'ماغنسيوم', en: 'magnesium', glow: 1, col: '#ffffff', out: ['يشتعل بلهب أبيض ساطع وينتج مسحوقًا أبيض هو أكسيد الماغنسيوم.', 'It burns with a dazzling white flame and leaves a white powder, magnesium oxide.'] },
+    { ar: 'صوف فولاذي', en: 'steel wool', spark: 1, col: '#a05a2c', out: ['يحترق بشرر لامع وينتج أساسًا أكسيد الحديد المغناطيسي.', 'It burns with bright sparks and forms mainly magnetic iron oxide.'] },
+    { ar: 'سلك نحاس', en: 'copper wire', black: 1, col: '#9c5a3a', out: ['لا يحترق بلهب مرئي، وتتكوّن على سطحه طبقة سوداء من أكسيد النحاس.', 'It shows no visible flame, but a black layer of copper oxide forms.'] }
+  ];
+  X.set('p3-1-1', {
+    title: ['تسخين الفلزات في اللهب', 'Heating metals in a flame'],
+    vb: '0 0 320 200',
+    alt: ['ملقط يمسك فلزًا في لهب موقد', 'Tongs holding a metal in a burner flame'],
+    rows: function (st, ar) {
+      var i = +st.a || 0;
+      return '<div class="crow">' + MET.map(function (x, k) {
+        return '<button type="button" class="opt' + (k === i ? ' on' : '') + '" data-p3sim="p3-1-1" data-p3pick="a" data-v="' + k + '">' + K.esc(ar ? x.ar : x.en) + '</button>';
+      }).join('') + '</div>';
+    },
+    body: function (st, ar) {
+      var i = +st.a || 0, m = MET[i] || MET[0], s = '';
+      s += K.rc(0, 168, 320, 32, { fill: '#eef1f3' });
+      s += K.rc(136, 128, 48, 42, { fill: '#8a97a3', rx: 3 });
+      s += K.rc(150, 116, 20, 14, { fill: '#6b7785' });
+      s += '<path class="p3x-fl" d="M160 62 C176 88 182 102 160 116 C138 102 144 88 160 62 Z" fill="#c98a2c" opacity=".9"/>';
+      s += '<path class="p3x-fl2" d="M160 80 C168 94 170 100 160 108 C150 100 152 94 160 80 Z" fill="#e8c45c" opacity=".9"/>';
+      if (m.glow) s += '<circle class="p3x-gl" cx="160" cy="60" r="26" fill="#fff" opacity=".85"/>';
+      if (m.spark) for (var k = 0; k < 5; k++) s += K.ci(150 + k * 5, 56, 1.8, { fill: '#e8c45c', cls: 'p3x-sp' });
+      s += K.ln(196, 44, 124, 44, { stroke: '#46596a', sw: 3, cap: 'round' });
+      s += K.rc(140, 38, 26, 12, { fill: m.col, stroke: '#6b7785', sw: 1.2, rx: 2 });
+      if (m.black) s += K.rc(140, 38, 26, 4, { fill: '#22303c', rx: 1 });
+      s += K.t(160, 190, ar ? m.out[0] : m.out[1], { fs: 9.6, fw: 700, fill: C.line });
+      return s;
+    },
+    tick: function (el, sec, st) {
+      var i = +st.a || 0, m = MET[i] || MET[0];
+      var f = el.querySelector('.p3x-fl'), f2 = el.querySelector('.p3x-fl2');
+      if (f) f.setAttribute('transform', 'translate(0,' + (-1.6 * K.pulse(sec, 0.8)).toFixed(2) + ') scale(1,' + (0.94 + 0.1 * K.pulse(sec, 0.6)).toFixed(3) + ')');
+      if (f2) f2.setAttribute('transform', 'translate(0,' + (-1.1 * K.pulse(sec, 0.55)).toFixed(2) + ')');
+      var g = el.querySelector('.p3x-gl');
+      if (g) { g.setAttribute('r', (22 + 7 * K.pulse(sec, 1.1)).toFixed(1)); g.setAttribute('opacity', (0.55 + 0.35 * K.pulse(sec, 1.1)).toFixed(2)); }
+      var sp = el.querySelectorAll('.p3x-sp'), k;
+      for (k = 0; k < sp.length; k++) {
+        var ph = ((sec * 0.9 + k * 0.2) % 1);
+        sp[k].setAttribute('cy', (60 - ph * 34).toFixed(1));
+        sp[k].setAttribute('cx', (146 + k * 6 + ph * 12).toFixed(1));
+        sp[k].setAttribute('opacity', (1 - ph).toFixed(2));
+      }
+    },
+    snd: function (key, val) {
+      var i = +val || 0;
+      if (i === 0) { X.hum(420, 0.02, 'p3-1-1'); X.tone(700, 0.2, 'sine', 0.045); }
+      else if (i === 1) { X.humStop(); X.tone(320, 0.14, 'square', 0.03, 520); }
+      else { X.humStop(); X.tone(240, 0.2, 'triangle', 0.035); }
+    },
+    quiz: [
+      Q('سُخّن الماغنسيوم في الهواء فنتج مسحوق أبيض. ما نوع التغير وما الناتج؟',
+        'Magnesium heated in air leaves a white powder. What kind of change, and what product?',
+        'تغير كيميائي، والناتج أكسيد الماغنسيوم', 'a chemical change, and the product is magnesium oxide',
+        'تغير فيزيائي، والناتج ماغنسيوم مسحوق', 'a physical change, and the product is powdered magnesium',
+        'لا يحدث تغير', 'no change at all', 0,
+        'احتراق الماغنسيوم تفاعل كيميائي مع أكسجين الهواء ينتج مادة جديدة هي أكسيد الماغنسيوم.',
+        'Burning magnesium is a chemical reaction with oxygen in the air that gives a new substance, magnesium oxide.'),
+      Q('لماذا يظهر على سلك النحاس طبقة سوداء عند تسخينه دون لهب مرئي؟',
+        'Why does a copper wire get a black layer when heated, with no visible flame?',
+        'لأنه يتحد مع الأكسجين مكوّنًا أكسيد النحاس الأسود', 'because it combines with oxygen to form black copper oxide',
+        'لأن النحاس يذوب ويصبح أسود', 'because copper melts and turns black',
+        'لأن السلك يحترق كاملًا', 'because the wire burns away completely', 0,
+        'النحاس أقل نشاطًا من الماغنسيوم، فلا يشتعل بلهب مرئي، لكنه يتحد مع الأكسجين وتتكوّن طبقة سوداء من أكسيد النحاس.',
+        'Copper is less active than magnesium, so it shows no visible flame, but it still combines with oxygen and a black layer of copper oxide forms.')
+    ]
+  });
+
+  /* ===== p3-1-2 الاحتراق التام وغير التام ===== */
+  X.set('p3-1-2', {
+    title: ['الاحتراق التام وغير التام', 'Complete and incomplete combustion'],
+    vb: '0 0 320 200',
+    alt: ['لهب موقد أزرق وآخر أصفر مع هباب', 'A blue burner flame and a yellow sooty one'],
+    rows: function (st, ar) {
+      var i = +st.a || 0;
+      return '<div class="crow">' +
+        '<button type="button" class="opt' + (i === 0 ? ' on' : '') + '" data-p3sim="p3-1-2" data-p3pick="a" data-v="0">' + K.esc(ar ? 'هواء كافٍ (لهب أزرق)' : 'enough air (blue flame)') + '</button>' +
+        '<button type="button" class="opt' + (i === 1 ? ' on' : '') + '" data-p3sim="p3-1-2" data-p3pick="a" data-v="1">' + K.esc(ar ? 'هواء قليل (لهب أصفر)' : 'little air (yellow flame)') + '</button></div>';
+    },
+    body: function (st, ar) {
+      var i = +st.a || 0, s = '';
+      s += K.rc(0, 168, 320, 32, { fill: '#eef1f3' });
+      s += K.rc(136, 128, 48, 42, { fill: '#8a97a3', rx: 3 });
+      s += K.rc(150, 114, 20, 16, { fill: '#6b7785' });
+      s += '<path class="p3x-fl" d="M160 56 C178 84 184 100 160 114 C136 100 142 84 160 56 Z" fill="' + (i ? '#c9a22c' : '#5b9ec9') + '" opacity=".9"/>';
+      s += '<path class="p3x-fl2" d="M160 74 C170 92 172 100 160 108 C148 100 150 92 160 74 Z" fill="' + (i ? '#e8c45c' : '#9fd0e8') + '" opacity=".9"/>';
+      s += K.rc(232, 60, 66, 44, { fill: '#f4f7fb', stroke: '#8a97a3', sw: 1.2, rx: 3 });
+      s += K.t(265, 116, ar ? 'الهواء' : 'air', { fs: 9, fw: 700, fill: C.soft });
+      for (var k = 0; k < (i ? 2 : 5); k++) s += K.ar(232, 74 + k * 8, 200, 74 + k * 8, { stroke: i ? '#c9d3da' : C.blue, sw: 1.2, head: 4, cls: 'p3x-air' });
+      if (i) for (var j = 0; j < 4; j++) s += K.ci(150 + j * 6, 60, 1.6, { fill: '#4a4a4a', cls: 'p3x-soot' });
+      s += K.t(160, 190, i ? (ar ? 'احتراق غير تام: أول أكسيد كربون وهباب وحرارة أقل' : 'incomplete: carbon monoxide, soot, less heat') : (ar ? 'احتراق تام: ثاني أكسيد كربون وبخار ماء وحرارة كبيرة' : 'complete: carbon dioxide, water vapour, much heat'), { fs: 9.4, fw: 700, fill: i ? C.warm : C.green });
+      return s;
+    },
+    tick: function (el, sec, st) {
+      var f = el.querySelector('.p3x-fl'), f2 = el.querySelector('.p3x-fl2');
+      if (f) f.setAttribute('transform', 'translate(0,' + (-1.8 * K.pulse(sec, 0.7)).toFixed(2) + ') scale(1,' + (0.93 + 0.12 * K.pulse(sec, 0.55)).toFixed(3) + ')');
+      if (f2) f2.setAttribute('transform', 'translate(0,' + (-1.2 * K.pulse(sec, 0.5)).toFixed(2) + ')');
+      var soot = el.querySelectorAll('.p3x-soot'), i;
+      for (i = 0; i < soot.length; i++) {
+        var ph = ((sec * 0.6 + i * 0.25) % 1);
+        soot[i].setAttribute('cy', (64 - ph * 40).toFixed(1));
+        soot[i].setAttribute('opacity', (1 - ph).toFixed(2));
+      }
+    },
+    snd: function (key, val) { X.tone(val === '1' ? 240 : 520, 0.14, 'triangle', 0.04); X.hum(val === '1' ? 120 : 200, 0.012, 'p3-1-2'); },
+    quiz: [
+      Q('لهب الموقد أصفر مع تصاعد هباب. ماذا يعني ذلك؟',
+        'A gas burner shows a yellow flame with soot. What does that mean?',
+        'احتراق غير تام ينتج أول أكسيد الكربون والهباب', 'incomplete combustion producing carbon monoxide and soot',
+        'احتراق تام ينتج ثاني أكسيد الكربون فقط', 'complete combustion producing only carbon dioxide',
+        'لا احتراق في الموقد', 'no combustion at all', 0,
+        'الهباب واللهب الأصفر دليل على نقص الأكسجين، فيحدث احتراق غير تام ينتج أول أكسيد الكربون السام والكربون.',
+        'Soot and a yellow flame show a shortage of oxygen, so combustion is incomplete and gives toxic carbon monoxide and carbon.'),
+      Q('ما نواتج الاحتراق التام للميثان؟',
+        'What are the products of the complete combustion of methane?',
+        'ثاني أكسيد الكربون وبخار الماء', 'carbon dioxide and water vapour',
+        'أول أكسيد الكربون والهباب', 'carbon monoxide and soot',
+        'كربون وهيدروجين', 'carbon and hydrogen', 0,
+        'في الاحتراق التام: CH₄ + 2O₂ → CO₂ + 2H₂O، أي ثاني أكسيد كربون وبخار ماء مع كمية كبيرة من الحرارة.',
+        'Complete combustion is CH4 + 2O2 -> CO2 + 2H2O: carbon dioxide and water vapour with a large amount of heat.')
+    ]
+  });
+
+  /* ===== p3-1-3 التدخين ===== */
+  X.set('p3-1-3', {
+    title: ['تصنيف مواقف التدخين', 'Classifying smoking situations'],
+    vb: '0 0 320 190',
+    alt: ['شخصان ودخان يتصاعد بينهما', 'Two people with smoke drifting between them'],
+    rows: function (st, ar) {
+      var pick = (st.b == null || st.b === '' || +st.b < 0) ? -1 : +st.b;
+      var names = ar ? ['تدخين نشط', 'تدخين سلبي', 'تدخين إلكتروني'] : ['active smoking', 'passive smoking', 'vaping'];
+      return '<div class="crow">' + names.map(function (n, k) {
+        return '<button type="button" class="opt' + (pick === k ? ' on' : '') + '" data-p3sim="p3-1-3" data-p3pick="b" data-v="' + k + '">' + K.esc(n) + '</button>';
+      }).join('') + '</div>' +
+        '<div class="crow"><button type="button" class="opt" data-p3sim="p3-1-3" data-p3pick="a" data-v="' + (((+st.a || 0) + 1) % 3) + '">' + K.esc(ar ? 'الموقف التالي' : 'next situation') + '</button></div>';
+    },
+    body: function (st, ar) {
+      var s = +st.a || 0, s2 = '';
+      s2 += K.ci(112, 76, 13, { fill: '#e8d6c2', stroke: '#a08a6c', sw: 1 });
+      s2 += K.rc(98, 90, 28, 34, { rx: 8, fill: '#5b5b8a' });
+      s2 += K.ci(208, 76, 13, { fill: '#e8d6c2', stroke: '#a08a6c', sw: 1 });
+      s2 += K.rc(194, 90, 28, 34, { rx: 8, fill: '#1f6f5c' });
+      s2 += K.rc(126, 68, 26, 4, { rx: 2, fill: '#fff', stroke: '#9aa8b3', sw: .8 });
+      if (s === 2) s2 += K.rc(126, 60, 7, 15, { rx: 3, fill: '#5b5b8a' });
+      for (var i = 0; i < 3; i++) s2 += '<path class="p3x-sm" d="M' + (136 + i * 6) + ' 66 q10 -10 0 -20 q-10 -10 0 -18" fill="none" stroke="#9aa8b3" stroke-width="2" opacity=".75"/>';
+      s2 += K.t(160, 148, ({ 0: ar ? 'شخص يشعل سيجارة وينفث الدخان' : 'someone lights a cigarette and blows smoke', 1: ar ? 'غير مدخن يجلس بجوار مدخن' : 'a non-smoker sits beside a smoker', 2: ar ? 'شخص يستخدم سيجارة إلكترونية' : 'someone uses an e-cigarette' })[s], { fs: 10, fw: 700, fill: C.line });
+      s2 += K.t(160, 172, ar ? 'اختر نوع التدخين في الموقف' : 'choose the kind of smoking', { fs: 9.4, fw: 600, fill: C.soft });
+      return s2;
+    },
+    tick: function (el, sec) {
+      var sm = el.querySelectorAll('.p3x-sm'), i;
+      for (i = 0; i < sm.length; i++) sm[i].setAttribute('opacity', (0.3 + 0.5 * K.pulse(sec + i * 0.4, 2.6)).toFixed(2));
+    },
+    snd: function (key, val) { X.tone(key === 'b' ? 540 : 400, 0.07, 'sine', 0.03); },
+    quiz: [
+      Q('شخص غير مدخن يجلس بجوار مدخن ويستنشق الدخان. ما نوع التدخين؟',
+        'A non-smoker beside a smoker breathes in the smoke. Which kind of smoking?',
+        'تدخين سلبي', 'passive smoking',
+        'تدخين نشط', 'active smoking',
+        'لا تدخين إطلاقًا', 'no smoking at all', 0,
+        'التدخين السلبي هو استنشاق غير المدخن دخان المدخن أو الدخان المنبعث من طرف السيجارة المحترقة.',
+        'Passive smoking is a non-smoker breathing in the smoker\'s smoke or the smoke from the burning tip.'),
+      Q('هل السيجارة الإلكترونية أقل ضررًا من التدخين التقليدي؟',
+        'Is vaping less harmful than smoking tobacco?',
+        'لا، فهي تسخّن سائلًا يحتوي النيكوتين ومواد ضارة', 'no: it heats a liquid containing nicotine and harmful substances',
+        'نعم، لأنها لا تحتوي نيكوتين أبدًا', 'yes, because it never contains nicotine',
+        'نعم، لأنها تنفث بخار ماء فقط', 'yes, because it gives off only water vapour', 0,
+        'السيجارة الإلكترونية تسخّن سائلًا يحتوي النيكوتين، فهي ليست بديلًا آمنًا ولا أقل ضررًا من التدخين التقليدي.',
+        'An e-cigarette heats a liquid that contains nicotine, so it is not a safe alternative and not less harmful than tobacco.')
+    ]
+  });
+  /* ===== p3-2-1 توصيل الخلايا الكهربية ===== */
+  X.set('p3-2-1', {
+    title: ['توصيل الخلايا الكهربية', 'Connecting electric cells'],
+    vb: '0 0 320 190',
+    alt: ['دائرة كهربية بثلاث خلايا ومصباح وفولتميتر', 'A circuit with three cells, a lamp and a voltmeter'],
+    rows: function (st, ar) {
+      var i = +st.a || 0, L = [ar ? 'خلية واحدة' : 'one cell', ar ? 'ثلاث خلايا على التوالي' : 'three cells in series', ar ? 'ثلاث خلايا على التوازي' : 'three cells in parallel'];
+      return '<div class="crow">' + L.map(function (t, k) {
+        return '<button type="button" class="opt' + (k === i ? ' on' : '') + '" data-p3sim="p3-2-1" data-p3pick="a" data-v="' + k + '">' + K.esc(t) + '</button>';
+      }).join('') + '</div>';
+    },
+    body: function (st, ar) {
+      var i = +st.a || 0, v = i === 1 ? 4.5 : 1.5, s = '';
+      function cell(x, y) { return K.rc(x, y, 26, 14, { fill: '#fff', stroke: '#46596a', sw: 1.6, rx: 2 }) + K.ln(x + 9, y + 3, x + 9, y + 11, { stroke: C.line, sw: 1.4 }) + K.ln(x + 16, y + 5, x + 16, y + 9, { stroke: C.line, sw: 2.2 }); }
+      s += K.pa('M70 40 H250 V110 H70 Z', { stroke: '#46596a', sw: 2 });
+      if (i === 0) s += cell(60, 33);
+      else if (i === 1) s += cell(52, 33) + cell(86, 33) + cell(120, 33);
+      else s += cell(60, 26) + cell(60, 40) + cell(60, 54);
+      s += '<circle class="p3x-lamp" cx="160" cy="110" r="' + (i === 1 ? 18 : 13) + '" fill="#f4e7b8" stroke="#46596a" stroke-width="2"/>';
+      s += K.ln(152, 102, 168, 118, { stroke: C.line, sw: 1.4 }) + K.ln(168, 102, 152, 118, { stroke: C.line, sw: 1.4 });
+      s += K.rc(222, 52, 46, 26, { rx: 3, fill: '#fff', stroke: C.green, sw: 1.6 });
+      s += K.t(245, 70, v + ' V', { fs: 11, fw: 800, fill: C.green });
+      for (var k = 0; k < 6; k++) s += K.ci(70 + k * 30, 40, 2.4, { fill: C.blue, op: .8, cls: 'p3x-i' });
+      s += K.t(160, 150, ar ? 'القوة الدافعة للبطارية: ' + v + ' فولت' : 'battery emf: ' + v + ' V', { fs: 10.5, fw: 800, fill: C.ink });
+      s += K.t(160, 174, i === 1 ? (ar ? 'التوالي: تجمع قوى الخلايا فيضيء المصباح أقوى' : 'series: the emfs add up, so the lamp is brighter') : i === 2 ? (ar ? 'التوازي: القوة كخلية واحدة لكن البطارية تدوم أطول' : 'parallel: the emf stays as one cell but lasts longer') : (ar ? 'خلية واحدة: 1.5 فولت' : 'one cell: 1.5 V'), { fs: 9.4, fw: 600, fill: C.line });
+      return s;
+    },
+    tick: function (el, sec, st) {
+      var i = +st.a || 0, n = el.querySelectorAll('.p3x-i'), k;
+      var sp = i === 1 ? 60 : i === 2 ? 26 : 34;
+      for (k = 0; k < n.length; k++) {
+        var ph = ((sec * sp / 120 + k / n.length) % 1);
+        n[k].setAttribute('cx', (70 + ph * 180).toFixed(1));
+      }
+      var lamp = el.querySelector('.p3x-lamp');
+      if (lamp) lamp.setAttribute('opacity', (i === 1 ? 0.95 : 0.7) + 0.05 * K.pulse(sec, 1.4));
+    },
+    snd: function (key, val) { X.tone(val === '1' ? 620 : val === '2' ? 380 : 460, 0.12, 'sine', 0.04); },
+    quiz: [
+      Q('وُصلت ثلاث خلايا جهد كل منها 1.5 فولت على التوالي. ما القوة الدافعة للبطارية؟',
+        'Three 1.5 V cells are connected in series. What is the battery emf?',
+        '4.5 فولت', '4.5 V', '1.5 فولت', '1.5 V', '0.5 فولت', '0.5 V', 0,
+        'في التوصيل على التوالي تُجمع القوى الدافعة: 1.5 + 1.5 + 1.5 = 4.5 فولت.',
+        'In series the emfs add up: 1.5 + 1.5 + 1.5 = 4.5 V.'),
+      Q('ما ميزة توصيل الخلايا على التوازي؟',
+        'What is the advantage of connecting cells in parallel?',
+        'تبقى القوة الدافعة كخلية واحدة وتدوم البطارية مدة أطول', 'the emf stays as one cell and the battery lasts longer',
+        'تتضاعف القوة الدافعة ثلاث مرات', 'the emf is tripled',
+        'ينطفئ المصباح فورًا', 'the lamp goes out at once', 0,
+        'في التوازي تكون القوة الدافعة مساوية لخلية واحدة، لكن سعة البطارية تزيد فتدوم مدة أطول.',
+        'In parallel the emf equals one cell, but the capacity rises so the battery lasts longer.')
+    ]
+  });
+
+  /* ===== p3-2-2 قانون أوم ===== */
+  X.set('p3-2-2', {
+    title: ['قانون أوم', 'Ohm\'s law'],
+    vb: '0 0 320 190',
+    alt: ['دائرة بها مقاومة وأميتر وفولتميتر', 'A circuit with a resistor, an ammeter and a voltmeter'],
+    rows: function (st, ar) {
+      var vi = +st.a || 0, ri = (st.b == null || st.b === '') ? 0 : +st.b;
+      return '<div class="choice"><span class="clabel">' + K.esc(ar ? 'فرق الجهد' : 'potential difference') + '</span><div class="crow">' +
+        [6, 12, 18].map(function (x, k) { return '<button type="button" class="opt' + (k === vi ? ' on' : '') + '" data-p3sim="p3-2-2" data-p3pick="a" data-v="' + k + '">' + x + ' V</button>'; }).join('') + '</div></div>' +
+        '<div class="choice"><span class="clabel">' + K.esc(ar ? 'المقاومة' : 'resistance') + '</span><div class="crow">' +
+        [2, 4, 6].map(function (x, k) { return '<button type="button" class="opt' + (k === ri ? ' on' : '') + '" data-p3sim="p3-2-2" data-p3pick="b" data-v="' + k + '">' + x + ' Ω</button>'; }).join('') + '</div></div>';
+    },
+    body: function (st, ar) {
+      var vi = +st.a || 0, ri = (st.b == null || st.b === '') ? 0 : +st.b;
+      var V = [6, 12, 18][vi], R = [2, 4, 6][ri], I = V / R, s = '';
+      s += K.pa('M46 44 H274 V120 H46 Z', { stroke: '#46596a', sw: 2 });
+      s += K.rc(40, 36, 12, 16, { fill: '#fff', stroke: '#46596a', sw: 1.6 });
+      s += K.rc(196, 32, 54, 24, { rx: 3, fill: '#fff', stroke: C.line, sw: 1.4 }) + K.t(223, 48, V + ' V', { fs: 11, fw: 800, fill: C.ink });
+      s += K.rc(126, 108, 68, 24, { rx: 3, fill: '#fff', stroke: C.line, sw: 1.4 }) + K.t(160, 125, R + ' Ω', { fs: 11, fw: 800, fill: C.ink });
+      s += K.ci(272, 82, 17, { fill: '#fff', stroke: C.green, sw: 1.8 }) + K.t(272, 87, (Math.round(I * 10) / 10) + ' A', { fs: 10.5, fw: 800, fill: C.green });
+      for (var k = 0; k < 8; k++) s += K.ci(60 + k * 26, 44, 2.2, { fill: C.blue, op: .85, cls: 'p3x-i', 'data-k': k });
+      s += K.t(160, 154, 'I = V ÷ R = ' + V + ' ÷ ' + R + ' = ' + (Math.round(I * 10) / 10) + ' A', { fs: 11, fw: 800, fill: C.ink });
+      s += K.t(160, 176, ar ? 'زيادة الجهد تزيد التيار، وزيادة المقاومة تقلله عند ثبوت الحرارة' : 'more voltage means more current; more resistance means less', { fs: 9.2, fw: 600, fill: C.soft });
+      return s;
+    },
+    tick: function (el, sec, st) {
+      var vi = +st.a || 0, ri = (st.b == null || st.b === '') ? 0 : +st.b;
+      var I = [6, 12, 18][vi] / [2, 4, 6][ri];
+      var n = el.querySelectorAll('.p3x-i'), k;
+      for (k = 0; k < n.length; k++) {
+        var ph = ((sec * I / 6 + k / n.length) % 1);
+        n[k].setAttribute('cx', (56 + ph * 216).toFixed(1));
+      }
+    },
+    snd: function () { X.tone(420, 0.06, 'sine', 0.03); },
+    quiz: [
+      Q('مقاومة 4 أوم وفرق جهد بين طرفيها 12 فولت. ما شدة التيار؟',
+        'A 4 ohm resistor carries a potential difference of 12 V. What is the current?',
+        '3 أمبير', '3 A', '48 أمبير', '48 A', '0.33 أمبير', '0.33 A', 0,
+        'من قانون أوم: شدة التيار = فرق الجهد ÷ المقاومة = 12 ÷ 4 = 3 أمبير.',
+        'From Ohm\'s law the current = potential difference / resistance = 12 / 4 = 3 A.'),
+      Q('ثبتنا الجهد وزوّدنا المقاومة. ماذا يحدث لشدة التيار؟',
+        'The voltage is fixed and the resistance is increased. What happens to the current?',
+        'تقل شدة التيار', 'the current falls',
+        'تزيد شدة التيار', 'the current rises',
+        'لا تتغير', 'it stays the same', 0,
+        'عند ثبوت درجة الحرارة، شدة التيار تتناسب عكسيًا مع المقاومة، فزيادة المقاومة تقلل التيار.',
+        'At constant temperature the current is inversely proportional to the resistance, so more resistance means less current.')
+    ]
+  });
+
+  /* ===== p3-2-3 المغناطيس الكهربي ===== */
+  X.set('p3-2-3', {
+    title: ['المغناطيس الكهربي وقوته', 'The electromagnet and its strength'],
+    vb: '0 0 320 190',
+    alt: ['ملف حول مسمار ومشابك ورق تنجذب إليه', 'A coil round a nail with paper clips attracted to it'],
+    rows: function (st, ar) {
+      var i = +st.a || 0;
+      var L = [ar ? 'الدائرة مفتوحة' : 'circuit open', ar ? 'تيار صغير، ١٠ لفات' : 'small current, 10 turns', ar ? 'تيار صغير، ٢٠ لفة' : 'small current, 20 turns', ar ? 'تيار أكبر، ٢٠ لفة' : 'larger current, 20 turns'];
+      return '<div class="crow">' + L.map(function (t, k) {
+        return '<button type="button" class="opt' + (k === i ? ' on' : '') + '" data-p3sim="p3-2-3" data-p3pick="a" data-v="' + k + '">' + K.esc(t) + '</button>';
+      }).join('') + '</div>';
+    },
+    body: function (st, ar) {
+      var i = +st.a || 0, s = '', k;
+      var clips = [0, 4, 7, 11][i], turns = i === 0 ? 0 : (i === 1 || i === 3 ? 10 : 20);
+      s += K.rc(120, 40, 14, 96, { fill: '#9aa8b3', stroke: '#6b7785', sw: 1.2, rx: 3 });
+      s += K.pa('M127 44 L127 132', { stroke: '#6b7785', sw: 1 });
+      for (k = 0; k < Math.min(turns, 20); k++) {
+        var y = 48 + k * (84 / Math.min(turns, 20));
+        s += K.pa('M' + (104 + (k % 2) * 6) + ' ' + y.toFixed(1) + ' q23 5 46 0', { stroke: '#a05a2c', sw: 2, fill: 'none' });
+      }
+      s += K.pa('M104 48 L60 48 L60 140 L104 140', { stroke: '#46596a', sw: 1.8, fill: 'none' });
+      s += K.rc(40, 88, 20, 16, { fill: '#fff', stroke: '#46596a', sw: 1.4 });
+      s += K.t(50, 76, i === 3 ? (ar ? 'تيار أكبر' : 'more current') : i === 0 ? (ar ? 'مفتوحة' : 'open') : (ar ? 'تيار صغير' : 'small current'), { fs: 8.8, fw: 700, fill: i ? C.green : C.soft });
+      for (k = 0; k < clips; k++) s += '<g class="p3x-clip"><rect x="' + (150 + (k % 4) * 12) + '" y="' + (140 + Math.floor(k / 4) * 8) + '" width="9" height="5" rx="2" fill="#8a97a3"/></g>';
+      s += K.t(160, 172, ar ? 'مشابك منجذبة: ' + clips : 'clips attracted: ' + clips, { fs: 11, fw: 800, fill: C.ink });
+      s += K.t(230, 60, ar ? 'عدد اللفات: ' + turns : 'turns: ' + turns, { fs: 9.4, fw: 700, fill: C.line });
+      return s;
+    },
+    tick: function (el, sec, st) {
+      var i = +st.a || 0, c = el.querySelectorAll('.p3x-clip'), k;
+      for (k = 0; k < c.length; k++) {
+        var ph = ((sec * 0.5 + k * 0.1) % 1);
+        c[k].setAttribute('transform', 'translate(' + (i ? 1.4 * Math.sin(sec * 2 + k) : 0).toFixed(2) + ',' + (i ? -3 - 2 * Math.sin(ph * Math.PI) : 0).toFixed(2) + ')');
+      }
+    },
+    snd: function (key, val) {
+      var i = +val || 0;
+      if (!i) { X.humStop(); X.tone(200, 0.1, 'triangle', 0.03); }
+      else { X.hum(150 + i * 40, 0.02, 'p3-2-3'); X.tone(420 + i * 60, 0.1, 'sine', 0.035); }
+    },
+    quiz: [
+      Q('كيف نزيد قوة المغناطيس الكهربي؟',
+        'How can the strength of an electromagnet be increased?',
+        'بزيادة عدد اللفات وزيادة شدة التيار', 'by increasing the number of turns and the current',
+        'بفتح الدائرة', 'by opening the circuit',
+        'باستخدام قلب من البلاستيك', 'by using a plastic core', 0,
+        'قوة المغناطيس الكهربي تزيد بزيادة عدد اللفات وشدة التيار وبوجود قلب من الحديد المطاوع، وتنتهي بانفتاح الدائرة.',
+        'The strength rises with more turns, more current and a soft-iron core, and it stops when the circuit is opened.'),
+      Q('ما الذي يحدث للمغناطيس الكهربي عند فتح الدائرة؟',
+        'What happens to the electromagnet when the circuit is opened?',
+        'تفقد مغناطيسيته فورًا فتسقط المشابك', 'it loses its magnetism at once and the clips drop',
+        'تحتفظ بمغناطيسيتها الدائمة', 'it keeps permanent magnetism',
+        'تزداد قوتها', 'it becomes stronger', 0,
+        'مغناطيسية المغناطيس الكهربي مؤقتة: تزول بانقطاع التيار، بخلاف المغناطيس الدائم.',
+        'An electromagnet\'s magnetism is temporary: it disappears when the current stops, unlike a permanent magnet.')
+    ]
+  });
+  /* ===== p3-3-1 مربع بانيت ===== */
+  X.set('p3-3-1', {
+    title: ['مربع بانيت ولون بذور البازلاء', 'A Punnett square for pea seed colour'],
+    vb: '0 0 320 200',
+    alt: ['مربع بانيت بأربع خلايا ونتائج التزويج', 'A Punnett square with four cells showing the cross results'],
+    rows: function (st, ar) {
+      var i = +st.a || 0;
+      var L = [ar ? 'أصفر نقي × أخضر (YY × yy)' : 'pure yellow × green (YY × yy)', ar ? 'أفراد الجيل الأول × بعضهم (Yy × Yy)' : 'first generation × itself (Yy × Yy)'];
+      return '<div class="crow">' + L.map(function (t, k) {
+        return '<button type="button" class="opt' + (k === i ? ' on' : '') + '" data-p3sim="p3-3-1" data-p3pick="a" data-v="' + k + '">' + K.esc(t) + '</button>';
+      }).join('') + '</div>';
+    },
+    body: function (st, ar) {
+      var i = +st.a || 0, s = '', k;
+      var gam = i ? [['Y', 'y'], ['Y', 'y']] : [['Y', 'Y'], ['y', 'y']];
+      var cells = i ? ['YY', 'Yy', 'Yy', 'yy'] : ['Yy', 'Yy', 'Yy', 'Yy'];
+      var yellow = i ? 3 : 4, green = i ? 1 : 0;
+      var x0 = 92, y0 = 44, cw = 54, ch = 34;
+      s += K.t(x0 + cw * 1, 34, ar ? 'الأمشاج' : 'gametes', { fs: 9, fw: 700, fill: C.soft });
+      s += K.t(64, y0 + ch, ar ? 'الأمشاج' : 'gametes', { fs: 9, fw: 700, fill: C.soft });
+      for (k = 0; k < 2; k++) {
+        s += K.t(x0 + cw * k + cw / 2, y0 - 6, gam[0][k], { fs: 12, fw: 800, fill: C.line });
+        s += K.t(x0 - 14, y0 + ch * k + ch / 2 + 4, gam[1][k], { fs: 12, fw: 800, fill: C.line });
+      }
+      cells.forEach(function (c, n) {
+        var cx = x0 + (n % 2) * cw, cy = y0 + Math.floor(n / 2) * ch;
+        var isGreen = c === 'yy';
+        s += '<rect class="p3x-cc" x="' + cx + '" y="' + cy + '" width="' + cw + '" height="' + ch + '" fill="' + (isGreen ? '#dfe9d4' : '#f7efcc') + '" stroke="#8a97a3" stroke-width="1.2"/>';
+        s += K.t(cx + cw / 2, cy + 22, c, { fs: 13, fw: 800, fill: isGreen ? '#3a5b2a' : '#7a5b1c' });
+      });
+      s += K.t(160, 158, ar ? 'الطرز الجينية: ' + cells.join(' , ') : 'genotypes: ' + cells.join(' , '), { fs: 10, fw: 800, fill: C.ink });
+      s += K.t(160, 178, i ? (ar ? 'الطراز الظاهري: 3 صفراء : 1 خضراء' : 'phenotypes: 3 yellow : 1 green') : (ar ? 'كل البذور صفراء 100%' : 'all seeds yellow, 100%'), { fs: 10, fw: 700, fill: C.green });
+      s += K.t(160, 196, ar ? 'Y سائد للأصفر وy متنحٍ للأخضر' : 'Y dominant yellow, y recessive green', { fs: 9, fw: 600, fill: C.soft });
+      return s;
+    },
+    tick: function (el, sec) {
+      var cc = el.querySelectorAll('.p3x-cc'), k;
+      for (k = 0; k < cc.length; k++) {
+        var a = Math.min(1, Math.max(0, (sec - k * 0.12) * 2.4));
+        cc[k].setAttribute('opacity', (0.25 + 0.75 * a).toFixed(2));
+      }
+    },
+    snd: function (key, val) { X.tone(val === '1' ? 500 : 400, 0.1, 'sine', 0.035); },
+    quiz: [
+      Q('زُرع جيل أول كله أصفر (Yy) وتم تزويج أفراده معًا. ما نسبة الأصفر إلى الأخضر في الجيل الثاني؟',
+        'An all-yellow first generation (Yy) is crossed with itself. What is the yellow to green ratio in the second generation?',
+        '3 : 1', '3 : 1', '1 : 1', '1 : 1', 'كلها صفراء', 'all yellow', 0,
+        'في مربع بانيت لـ Yy × Yy نحصل على YY وYy وYy وyy، فالطراز الظاهري 3 صفراء : 1 خضراء.',
+        'The Yy by Yy square gives YY, Yy, Yy and yy, so the phenotypes are 3 yellow to 1 green.'),
+      Q('لماذا تظهر البذور الخضراء في الجيل الثاني رغم اختفائها في الجيل الأول؟',
+        'Why do green seeds reappear in the second generation although they vanished in the first?',
+        'لأن الأليل المتنحي y يبقى كامنًا في أفراد الجيل الأول ويجتمع عند تزويج فردين حاملين له', 'because the recessive allele y stays hidden in the first generation and meets again when two carriers are crossed',
+        'لأن اللون الأخضر صفة مكتسبة بالبيئة', 'because green is a trait acquired from the environment',
+        'لأن الأليل Y تحول إلى y', 'because Y changed into y', 0,
+        'أفراد الجيل الأول تحمل y متنحيًا لا يظهر أثره مع وجود Y، وعند تزويج فردين حاملين له يظهر الطراز yy أخضر.',
+        'The first generation carries the recessive y, hidden by Y; crossing two carriers produces yy, which is green.')
+    ]
+  });
+
+  /* ===== p3-3-2 الانتخاب الطبيعي ===== */
+  X.set('p3-3-2', {
+    title: ['الانتخاب الطبيعي: الفراشات وجذوع الأشجار', 'Natural selection: moths and tree trunks'],
+    vb: '0 0 320 190',
+    alt: ['فراشات فاتحة وداكنة على جذع شجرة', 'Pale and dark moths on a tree trunk'],
+    rows: function (st, ar) {
+      var i = +st.a || 0;
+      var L = [ar ? 'قبل الثورة الصناعية: جذوع فاتحة' : 'before industry: pale trunks', ar ? 'بعد الثورة الصناعية: جذوع داكنة' : 'after industry: dark trunks'];
+      return '<div class="crow">' + L.map(function (t, k) {
+        return '<button type="button" class="opt' + (k === i ? ' on' : '') + '" data-p3sim="p3-3-2" data-p3pick="a" data-v="' + k + '">' + K.esc(t) + '</button>';
+      }).join('') + '</div>';
+    },
+    body: function (st, ar) {
+      var i = +st.a || 0, s = '', k;
+      s += K.rc(20, 30, 280, 110, { fill: i ? '#4a4238' : '#e3ddcd', stroke: '#8a7a5a', sw: 1.6, rx: 4 });
+      for (k = 0; k < 5; k++) s += K.ln(30 + k * 54, 32, 26 + k * 54, 138, { stroke: i ? '#3a332b' : '#d3ccb9', sw: 1.2 });
+      var light = i ? 1 : 4, dark = i ? 4 : 1;
+      for (k = 0; k < 5; k++) {
+        var isDark = k < dark, x = 44 + k * 54, y = 62 + (k % 3) * 26;
+        s += '<g class="p3x-m"><path d="M' + x + ' ' + y + ' q-14 -10 -16 -2 q-2 8 16 8 q18 0 16 -8 q-2 -8 -16 2" fill="' + (isDark ? '#2e2a26' : '#f2ecdc') + '" stroke="#8a7a5a" stroke-width="1"/></g>';
+      }
+      s += K.t(160, 160, ar ? 'فاتحة: ' + light + ' · داكنة: ' + dark : 'pale: ' + light + ' · dark: ' + dark, { fs: 10.5, fw: 800, fill: C.ink });
+      s += K.t(160, 180, i ? (ar ? 'الجذوع الداكنة تحمي الداكنة، فتعيش وتتكاثر أكثر' : 'dark trunks hide the dark moths, so they survive and breed') : (ar ? 'الجذوع الفاتحة تحمي الفاتحة من الأعداء' : 'pale trunks hide the pale moths from predators'), { fs: 9.2, fw: 600, fill: C.line });
+      return s;
+    },
+    tick: function (el, sec) {
+      var m = el.querySelectorAll('.p3x-m'), k;
+      for (k = 0; k < m.length; k++) m[k].setAttribute('transform', 'translate(' + (1.6 * Math.sin(sec * 0.9 + k * 1.7)).toFixed(2) + ',' + (1.2 * Math.cos(sec * 0.7 + k)).toFixed(2) + ')');
+    },
+    snd: function (key, val) { X.tone(val === '1' ? 320 : 460, 0.1, 'sine', 0.035); },
+    quiz: [
+      Q('بعد الثورة الصناعية اسودّت جذوع الأشجار، فزاد عدد الفراشات الداكنة. ما التفسير؟',
+        'After the industrial revolution the trunks darkened and dark moths became commoner. Why?',
+        'الانتخاب الطبيعي: الداكنة تخفى على الأعداء فتعيش وتتكاثر أكثر', 'natural selection: the dark moths are hidden from predators, so they survive and breed more',
+        'الفراشات الداكنة اكتسبت لونها من السoot', 'the dark moths gained their colour from soot',
+        'الأعداء انقرضوا', 'the predators died out', 0,
+        'الصفة الداكنة كانت موجودة أصلًا، والانتخاب الطبيعي رجّح بقاءها لأنها أقل وضوحًا للأعداء على الجذوع الداكنة.',
+        'The dark colour already existed; natural selection favoured it because it is less visible to predators on dark trunks.'),
+      Q('هل يمنح الانتخاب الطبيعي الكائن صفات جديدة؟',
+        'Does natural selection give an organism new traits?',
+        'لا، بل يختار من الصفات الموجودة أصلًا في الأفراد', 'no: it selects among traits already present in the individuals',
+        'نعم، يخلق صفة جديدة عند الحاجة', 'yes, it creates a new trait when needed',
+        'نعم، يغيّر الجينات بحسب البيئة', 'yes, it changes genes to suit the environment', 0,
+        'الانتخاب الطبيعي يختار من الاختلافات الموجودة أصلًا، ولا يمنح الكائن صفات جديدة.',
+        'Natural selection works on variation that already exists; it does not give the organism new traits.')
+    ]
+  });
+
+  /* ===== p3-4-1 السجل الحفري ===== */
+  X.set('p3-4-1', {
+    title: ['السجل الحفري وطبقات الصخور', 'The fossil record and rock layers'],
+    vb: '0 0 320 200',
+    alt: ['طبقات صخرية أفقية وحفرياتها', 'Horizontal rock layers with their fossils'],
+    rows: function (st, ar) {
+      var i = +st.a || 0;
+      return '<div class="crow">' + [0, 1, 2, 3].map(function (k) {
+        return '<button type="button" class="opt' + (k === i ? ' on' : '') + '" data-p3sim="p3-4-1" data-p3pick="a" data-v="' + k + '">' + K.esc(ar ? 'طبقة ' + (k + 1) : 'layer ' + (k + 1)) + '</button>';
+      }).join('') + '</div>';
+    },
+    body: function (st, ar) {
+      var i = +st.a || 0, s = '', k;
+      var COL = ['#d9c7a3', '#cbb68c', '#bda67c', '#ae9569'];
+      var NAME = [ar ? 'حفريات فقاريات' : 'vertebrate fossils', ar ? 'حفريات آثار أقدام' : 'footprint fossils', ar ? 'حفريات أمونيت' : 'ammonite fossils', ar ? 'حفريات لافقاريات (تريلوبيت)' : 'invertebrate fossils (trilobite)'];
+      for (k = 0; k < 4; k++) {
+        var y = 34 + k * 32;
+        s += '<rect x="34" y="' + y + '" width="252" height="32" fill="' + COL[k] + '" stroke="' + (k === i ? '#9c3b34' : '#8a7a5a') + '" stroke-width="' + (k === i ? 2.4 : 1) + '"/>';
+        if (k === 0) for (var a = 0; a < 3; a++) s += K.pa('M' + (70 + a * 70) + ' ' + (y + 22) + ' q10 -14 22 0 q-10 6 -22 0', { fill: '#8a7a5a' });
+        if (k === 1) for (var b = 0; b < 3; b++) s += K.ci(80 + b * 70, y + 18, 3, { fill: '#6b5b3a' }) + K.ci(88 + b * 70, y + 14, 3, { fill: '#6b5b3a' });
+        if (k === 2) for (var c = 0; c < 3; c++) s += K.ci(84 + c * 70, y + 16, 7, { fill: 'none', stroke: '#6b5b3a', sw: 1.6 });
+        if (k === 3) for (var d = 0; d < 3; d++) s += K.pa('M' + (74 + d * 70) + ' ' + (y + 16) + ' q10 -8 20 0 q-10 8 -20 0', { fill: '#5b4b2a' });
+        s += K.t(292, y + 20, String(k + 1), { fs: 10, fw: 800, fill: k === i ? C.red : C.line, anchor: 'end' });
+      }
+      s += K.t(160, 176, NAME[i], { fs: 10, fw: 800, fill: C.ink });
+      s += K.t(160, 194, ar ? 'قانون التراكب: الأقدم أسفل والأحدث أعلى' : 'law of superposition: oldest at the bottom', { fs: 9.2, fw: 600, fill: C.soft });
+      return s;
+    },
+    tick: function (el, sec) {
+      var r = el.querySelectorAll('rect'), k;
+      for (k = 0; k < r.length; k++) r[k].setAttribute('opacity', '1');
+    },
+    snd: function (key, val) { X.tone(300 + (+val || 0) * 60, 0.08, 'sine', 0.03); },
+    quiz: [
+      Q('في تعاقب طبقات غير مضطرب، أي طبقة تحتوي أقدم الحفريات؟',
+        'In an undisturbed sequence, which layer holds the oldest fossils?',
+        'الطبقة السفلى', 'the bottom layer',
+        'الطبقة العليا', 'the top layer',
+        'كلها نفس العمر', 'they are all the same age', 0,
+        'قانون التراكب: في التعاقب غير المضطرب تكون الطبقات الأقدم في الأسفل والأحدث في الأعلى.',
+        'The law of superposition: in an undisturbed sequence the oldest layers are at the bottom and the youngest at the top.'),
+      Q('ما الذي تدل عليه الحفريات في طبقة صخرية؟',
+        'What do the fossils in a rock layer show?',
+        'نوع الكائنات التي عاشت في زمن تكوّن الطبقة', 'the kinds of living things that existed when the layer formed',
+        'عمر الصخور النارية فقط', 'only the age of igneous rocks',
+        'لون الصخور عند تكوّنها', 'the colour of the rock when it formed', 0,
+        'الحفريات بقايا كائنات حية حفظت في الصخور، وهي تدل على صور الحياة في الزمن الذي تكوّنت فيه الطبقة.',
+        'Fossils are the remains of living things preserved in rock, and they show what life was like when the layer formed.')
+    ]
+  });
+
+  /* ===== p3-4-2 مقياس الزمن الجيولوجي ===== */
+  X.set('p3-4-2', {
+    title: ['مقياس الزمن الجيولوجي', 'The geologic time scale'],
+    vb: '0 0 320 190',
+    alt: ['وحدات الزمن الجيولوجي مرتبة من الأكبر للأصغر', 'Geologic time units ordered from largest to smallest'],
+    rows: function (st, ar) {
+      var n = +((st.a || '0:0').split(':')[0]) || 0;
+      var U = [ar ? 'دهر' : 'eon', ar ? 'حقبة' : 'era', ar ? 'عصر' : 'period', ar ? 'حُقبة صغرى' : 'epoch'];
+      return '<div class="crow">' + U.map(function (t, k) {
+        return '<button type="button" class="opt" data-p3sim="p3-4-2" data-p3pick="a" data-v="' + n + ':' + k + '">' + K.esc(t) + '</button>';
+      }).join('') + '</div>' +
+        '<div class="crow"><button type="button" class="opt" data-p3sim="p3-4-2" data-p3pick="a" data-v="-1:-1">' + K.esc(ar ? 'ابدأ من جديد' : 'start again') + '</button></div>';
+    },
+    body: function (st, ar) {
+      var n = Math.max(0, Math.min(4, +((st.a || '0:0').split(':')[0]) || 0)), s = '', k;
+      var U = [ar ? 'دهر' : 'eon', ar ? 'حقبة' : 'era', ar ? 'عصر' : 'period', ar ? 'حُقبة صغرى' : 'epoch'];
+      for (k = 0; k < 4; k++) {
+        var w = 74 - k * 8, x = 30 + k * 70, done = k < n;
+        s += K.rc(x, 60 - k * 4, w, 44, { fill: done ? '#e6f2ec' : '#f4f6f8', stroke: done ? C.green : '#c9d3da', sw: done ? 2 : 1.2, rx: 3 });
+        s += K.t(x + w / 2, 78 - k * 4, U[k], { fs: 9.6, fw: 800, fill: done ? C.green : C.soft });
+        s += K.t(x + w / 2, 94 - k * 4, String(k + 1), { fs: 9, fw: 700, fill: C.soft });
+        if (k < 3) s += K.ar(x + w + 3, 82 - k * 4, x + w + 9, 82 - k * 4, { stroke: C.line, sw: 1.2, head: 4 });
+      }
+      s += K.t(160, 140, ar ? 'رتّب من الأكبر إلى الأصغر' : 'order from largest to smallest', { fs: 10.5, fw: 800, fill: C.ink });
+      s += K.t(160, 162, n >= 4 ? (ar ? 'تمام: دهر ← حقبة ← عصر ← حُقبة صغرى' : 'correct: eon → era → period → epoch') : (ar ? 'الخطوة ' + (n + 1) + ' من 4' : 'step ' + (n + 1) + ' of 4'), { fs: 10, fw: 700, fill: n >= 4 ? C.green : C.line });
+      s += K.t(160, 182, ar ? 'وحدات الزمن الجيولوجي تتدرّج من الأكبر إلى الأصغر' : 'geologic time units run from largest to smallest', { fs: 9, fw: 600, fill: C.soft });
+      return s;
+    },
+    tick: function (el, sec) {
+      var r = el.querySelectorAll('rect'), k;
+      for (k = 0; k < r.length; k++) r[k].setAttribute('opacity', (0.9 + 0.1 * K.pulse(sec + k * 0.3, 2.4)).toFixed(2));
+    },
+    snd: function () { X.tone(500, 0.07, 'sine', 0.03); },
+    quiz: [
+      Q('رتّب وحدات الزمن الجيولوجي من الأكبر إلى الأصغر.',
+        'Order the geologic time units from largest to smallest.',
+        'دهر ← حقبة ← عصر ← حُقبة صغرى', 'eon → era → period → epoch',
+        'عصر ← دهر ← حُقبة صغرى ← حقبة', 'period → eon → epoch → era',
+        'حقبة ← دهر ← عصر ← حُقبة صغرى', 'era → eon → period → epoch', 0,
+        'الدهر أكبر وحدة، ويليه الحقبة ثم العصر ثم الحُقبة الصغرى، وهذا هو ترتيب مقياس الزمن الجيولوجي.',
+        'The eon is the largest unit, then the era, the period and the epoch: that is the order of the geologic time scale.'),
+      Q('لماذا نستخدم مقياس الزمن الجيولوجي؟',
+        'Why do we use the geologic time scale?',
+        'لتنظيم أحداث تاريخ الأرض الممتد ملايين السنين', 'to organise the events of the Earth\'s history over millions of years',
+        'لقياس عمر الإنسان بالساعات', 'to measure a person\'s age in hours',
+        'لقياس درجة حرارة الصخور', 'to measure the temperature of rocks', 0,
+        'تاريخ الأرض يمتد ملايين السنين، ومقياس الزمن الجيولوجي يرتب أحداثه في وحدات متدرجة من الدهر إلى الحُقبة الصغرى.',
+        'Earth history spans millions of years, and the geologic time scale arranges its events in units from the eon down to the epoch.')
+    ]
+  });
+
+})();

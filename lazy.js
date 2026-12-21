@@ -4,9 +4,9 @@
 (function () {
   var G = {
     g6: ['g6.js','g6c1.js','g6c2.js','g6c3.js','g6c4.js','g6c5.js','g6c6.js','g6c7.js','g6c8.js','g6c9.js','g6c10.js','g6x.js'],
-    p1: ['p1.js','p1c1.js','p1c2.js','p1c3.js','p1c4.js','p1x.js'],
-    p2: ['p2.js','p2c1.js','p2c2.js','p2c3.js','p2c4.js','p2x.js'],
-    p3: ['p3.js','p3c1.js','p3c2.js','p3c3.js','p3c4.js','p3x.js']
+    p1: ['p1.js','p1c1.js?v=4','p1c2.js?v=4','p1c3.js?v=4','p1c4.js?v=4','p1x.js'],
+    p2: ['p2.js','p2c1.js?v=2','p2c2.js?v=2','p2c3.js?v=2','p2c4.js?v=2','p2x.js'],
+    p3: ['p3.js?v=4','p3c1.js?v=4','p3c2.js?v=4','p3c3.js?v=4','p3c4.js?v=4','p3x.js']
   };
   var state = {}, done = {}, busy = false;
 

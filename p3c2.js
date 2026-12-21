@@ -7,13 +7,10 @@
     t: { ar: 'التيار الكهربي', en: 'Electric Current' },
     sec: [
       {
-        h: { ar: 'الإلكترونات الحرة والتيار الكهربي', en: 'Free electrons and electric current' },
-        p: [
+        h: { ar: 'الإلكترونات الحرة والتيار الكهربي', en: 'Free electrons and electric current' },        ul: [
           { ar: 'الفلزات مثل النحاس والألومنيوم موصلات جيدة للكهرباء، لأن ذراتها تميل إلى فقد بعض الإلكترونات التي تصبح حرة، والإلكترونات الحرة شحنات كهربية تتحرك داخل المعدن.', en: 'Metals such as copper and aluminium are good conductors because their atoms tend to lose some electrons that become free, and free electrons are electric charges that move inside the metal.' },
           { ar: 'داخل المعدن تتحرك الإلكترونات الحرة حركة عشوائية، وعندما تكوّن الأسلاك المعدنية دائرة كهربية مغلقة فإن الخلية الكهربية تدفع هذه الإلكترونات الحرة في اتجاه واحد في مسار متصل.', en: 'Inside the metal the free electrons move at random. When the metal wires make a closed circuit, the electric cell pushes these free electrons in one direction along a connected path.' },
-          { ar: 'نشاط (1): نقارن نظام نقل الحركة في الدراجة (البدال والسلسلة والترس) بدائرة كهربية بسيطة (الخلية والمفتاح والمصباح والمقاومة).', en: 'Activity (1): we compare the drive system of a bicycle (pedal, chain and gear) with a simple electric circuit (cell, switch, lamp and resistor).' }
-        ],
-        ul: [
+          { ar: 'نشاط (1): نقارن نظام نقل الحركة في الدراجة (البدال والسلسلة والترس) بدائرة كهربية بسيطة (الخلية والمفتاح والمصباح والمقاومة).', en: 'Activity (1): we compare the drive system of a bicycle (pedal, chain and gear) with a simple electric circuit (cell, switch, lamp and resistor).' },
           { ar: 'مصدر كهربي يدفع الشحنات الكهربية.', en: 'A source that pushes the electric charges.' },
           { ar: 'دائرة كهربية مغلقة حتى تستطيع الشحنات الكهربية أن تتحرك في مسار مغلق.', en: 'A closed circuit so the charges can move along a closed path.' }
         ],
@@ -22,16 +19,18 @@
       },
       {
         h: { ar: 'شدة التيار الكهربي', en: 'Electric current intensity' },
-        p: [
-          { ar: 'تخيل أنك تراقب سيارات تعبر خطًا محددًا في مضمار سباق: في اللفة الأولى عبرت الخط 10 سيارات في دقيقة، وفي اللفة الثانية عبرت 5 سيارات في دقيقة، فمعدل عبور السيارات في اللفة الأولى أعلى. وعدد السيارات العابرة للخط في وحدة الزمن يماثل شدة التيار الكهربي.', en: 'Imagine watching cars cross a fixed line on a race track: in the first lap 10 cars crossed in a minute, in the second lap 5 crossed in a minute, so the rate in the first lap is higher. The number of cars crossing per unit time is like the electric current intensity.' },
+        ul: [
+          { ar: 'تخيل أنك تراقب سيارات تعبر خطًا محددًا في مضمار سباق: في اللفة الأولى عبرت الخط 10 سيارات في دقيقة، وفي اللفة الثانية عبرت 5 سيارات في دقيقة،', en: 'Imagine watching cars cross a fixed line on a race track: in the first lap 10 cars crossed in a minute, in the second lap 5 crossed in a minute, so the rate in the first lap is' },
+          { ar: 'فمعدل عبور السيارات في اللفة الأولى أعلى. وعدد السيارات العابرة للخط في وحدة الزمن يماثل شدة التيار الكهربي.', en: 'higher. The number of cars crossing per unit time is like the electric current intensity.' },
           { ar: 'وإذا مرت كمية من الشحنات الكهربية (Q) كولوم عبر مقطع من الموصل في زمن (t) ثانية، فإن شدة التيار الكهربي (I) تُعطى بالعلاقة: I = Q ÷ t', en: 'If a quantity of charge (Q) coulombs passes through a cross-section of the conductor in a time (t) seconds, the current intensity (I) is given by: I = Q ÷ t' },
-          { ar: 'وحدة قياس شدة التيار الكهربي هي الأمبير (A)، والأمبير يعادل كولوم لكل ثانية (C/s). ويُقاس التيار الكهربي بالأميتر، ويُوصل الأميتر على التوالي مع المكوّن المراد قياس شدة التيار المار فيه.', en: 'The unit of current intensity is the ampere (A), which equals one coulomb per second (C/s). Current is measured with an ammeter, connected in series with the component whose current you want to measure.' }
+          { ar: 'وحدة قياس شدة التيار الكهربي هي الأمبير (A)، والأمبير يعادل كولوم لكل ثانية (C/s).', en: 'The unit of current intensity is the ampere (A), which equals one coulomb per second (C/s).' },
+          { ar: 'ويُقاس التيار الكهربي بالأميتر، ويُوصل الأميتر على التوالي مع المكوّن المراد قياس شدة التيار المار فيه.', en: 'Current is measured with an ammeter, connected in series with the component whose current you want to measure.' }
         ],
         def: { t: { ar: 'شدة التيار الكهربي', en: 'Electric current intensity' }, d: { ar: 'كمية الشحنة الكهربية التي تمر عبر مقطع من الموصل في الثانية.', en: 'The amount of electric charge passing through a cross-section of the conductor in one second.' } }
       },
       {
         h: { ar: 'فرق الجهد الكهربي بين نقطتين', en: 'Potential difference between two points' },
-        p: [
+        ul: [
           { ar: 'نشاط (2): وعاءان شفافان (X) و(Y) متصلان بأنبوبة بها صمام. نسكب الماء والصمام مغلق بحيث يكون مستوى الماء في (X) أعلى من (Y)، ثم نفتح الصمام.', en: 'Activity (2): two clear vessels (X) and (Y) joined by a tube with a valve. With the valve closed we pour water so the level in (X) is higher than in (Y), then we open the valve.' },
           { ar: 'فرق مستوى الماء في الوعاءين يسبب اختلافًا في ضغط الماء على جانبي الصمام، وعند فتحه يتدفق الماء من (X) حيث الضغط أعلى إلى (Y) حيث الضغط أقل، وعند تساوي المستويين يتساوى الضغط ويتوقف تدفق الماء.', en: 'The difference in water level makes the pressure different on the two sides of the valve. When it opens, water flows from (X), where pressure is higher, to (Y), where it is lower; when the levels are equal the flow stops.' },
           { ar: 'وبالمثل تتدفق الشحنات الكهربية عبر الموصل من نقطة جهدها الكهربي أعلى إلى نقطة جهدها أقل. ولا يمر تيار كهربي بين نقطتين في دائرة كهربية إذا لم يوجد بينهما فرق في الجهد الكهربي.', en: 'In the same way, charges flow through a conductor from a point of higher potential to one of lower potential. No current flows between two points unless there is a potential difference between them.' },
@@ -54,7 +53,7 @@
       },
       {
         h: { ar: 'القوة الدافعة الكهربية', en: 'Electromotive force' },
-        p: [
+        ul: [
           { ar: 'الشغل الكلي الذي يبذله المصدر الكهربي لتحريك شحنة مقدارها كولوم واحد خلال الدائرة الكهربية كلها يُسمى القوة الدافعة الكهربية للمصدر، ويُرمز لها بالحرف اليوناني (ε) وتُقاس بالفولت.', en: 'The total work the source does to move a charge of one coulomb through the whole circuit is called the electromotive force of the source, written with the Greek letter (ε) and measured in volts.' },
           { ar: 'ولكي تتحرك الشحنات باستمرار يجب أن تكوّن الدائرة مسارًا موصلًا كاملًا، فيمر التيار في المصدر وفي مكونات الدائرة الخارجية، ولذلك تنقسم القوة الدافعة الكهربية إلى فرق جهد خارجي (V) بين طرفي البطارية، وفرق جهد داخلي داخل المصدر للتغلب على المقاومة الداخلية، ومن ثم فإن (ε > V).', en: 'For the charges to keep moving, the circuit must form a complete conducting path, so the current passes through the source and through the outside components. The emf therefore splits into an external potential difference (V) across the battery terminals and an internal one inside the source to overcome the internal resistance, so (ε > V).' },
           { ar: 'وفي هذه الوحدة نفترض للتبسيط أن المقاومة الداخلية للمصادر الكهربية مهملة لأنها صغيرة جدًا، ولذلك نعتبر أن فرق الجهد بين طرفي البطارية (V) يساوي قوتها الدافعة الكهربية (ε).', en: 'In this unit we assume, to simplify, that the internal resistance of the sources is negligible because it is very small, so the potential difference across the battery terminals (V) is taken to equal its emf (ε).' }
@@ -63,7 +62,7 @@
       },
       {
         h: { ar: 'توصيل الخلايا الكهربية', en: 'Connecting electric cells' },
-        p: [
+        ul: [
           { ar: 'الخلية الكهربية الواحدة تعطي قوة دافعة كهربية محدودة قد لا تكفي لتشغيل بعض الأجهزة، ولذلك تُوصل عدة خلايا معًا لتوفير القوة الدافعة المطلوبة، ومجموعة الخلايا المتصلة معًا تُسمى بطارية، ومن أمثلتها البطارية المستخدمة في السيارة الكهربية.', en: 'One cell gives a limited emf that may not run some devices, so several cells are connected together to give the needed emf. A group of connected cells is called a battery, such as the battery used in an electric car.' },
           { ar: 'نشاط (3): خمس خلايا متماثلة قوة كل منها 1.5 فولت، وأسلاك توصيل، وثلاثة مصابيح صغيرة متماثلة، وثلاثة فولتميترات، وثلاثة مفاتيح، لتكوين ثلاث دوائر ومقارنة شدة إضاءة المصابيح وقراءات الفولتميتر.', en: 'Activity (3): five identical cells of 1.5 V each, connecting wires, three identical small lamps, three voltmeters and three switches, to build three circuits and compare the lamp brightness and the voltmeter readings.' },
           { ar: 'التوصيل على التوالي: يُوصل القطب الموجب للخلية الأولى بالقطب السالب للخلية التالية وهكذا، وتكون القوة الدافعة الكهربية للبطارية مساوية لمجموع القوى الدافعة للخلايا المتصلة. والتوصيل على التوازي: تُوصل جميع الأقطاب الموجبة معًا وجميع الأقطاب السالبة معًا، وتكون القوة الدافعة الكهربية للبطارية مساوية للقوة الدافعة لخلية واحدة.', en: 'Series connection: the positive terminal of each cell is joined to the negative terminal of the next, and the battery emf equals the sum of the emfs of the cells. Parallel connection: all positive terminals are joined together and all negative terminals together, and the battery emf equals the emf of one cell.' }
@@ -75,21 +74,18 @@
             [{ ar: 'على التوازي', en: 'In parallel' }, { ar: 'تساوي القوة الدافعة لخلية واحدة', en: 'Equal to the emf of one cell' }]
           ]
         },
-        sim: 'p3-2-1',
+        sim: 'p3-2-1', simAt: 5,
         note: [{ ar: 'تطبيقات تكنولوجية', en: 'Technology uses' }, { ar: 'في الكشاف (المصباح اليدوي) تُوصل الخلايا على التوالي للحصول على قوة دافعة كهربية كبيرة تكفي لتشغيله. وفي بعض بنوك الطاقة (الباور بانك) تُوصل الخلايا على التوازي، فيمكن شحن الهاتف عدة مرات دون زيادة جهد الخرج.', en: 'In a flashlight the cells are connected in series to get a large enough emf. In some power banks the cells are connected in parallel, so a phone can be charged several times without raising the output voltage.' }],
         p2: [
           { ar: 'مثال محلول: دائرة بها عدد من الخلايا المتماثلة قوة كل منها 3 فولت، فإذا كان عددها 3 خلايا موصلة على التوالي فإن فرق الجهد بين طرفي المصباح = 3 × 3 = 9 فولت.', en: 'Worked example: a circuit has identical cells of 3 V each. If three cells are connected in series, the potential difference across the lamp = 3 × 3 = 9 V.' }
         ]
       },
       {
-        h: { ar: 'المقاومة الكهربية', en: 'Electric resistance' },
-        p: [
+        h: { ar: 'المقاومة الكهربية', en: 'Electric resistance' },        ul: [
           { ar: 'المقاومة الكهربية هي المعارضة التي تلاقيها الشحنات الكهربية أثناء حركتها خلال الموصلات، والموصل الذي له مقاومة كهربية محددة يُسمى مقاومة ثابتة. ووحدة قياس المقاومة الكهربية (R) هي الأوم (Ω)، ويُستخدم الأوميتر لقياس مقاومة مكوّن كهربي، فتُوصل المقاومة المراد قياسها بين طرفي الأوميتر.', en: 'Electric resistance is the opposition the charges meet as they move through conductors, and a conductor with a fixed resistance is called a fixed resistor. The unit of resistance (R) is the ohm (Ω), and an ohmmeter measures the resistance of a component by connecting it across the ohmmeter terminals.' },
           { ar: 'وهناك نوع آخر من المقاومات له مقاومة قابلة للتغيير ويُسمى مقاومة متغيرة، ومن أمثلتها الرّيوسْتات (المقاومة المتغيرة ذات المؤشر المنزلق)، ويُستخدم للتحكم في التيار الكهربي في الدائرة بضبط المؤشر لتغيير طول السلك الذي يمر به التيار.', en: 'Another kind of resistor has a resistance that can be changed and is called a variable resistor; an example is the rheostat (a variable resistor with a sliding contact). It controls the current in a circuit by moving the contact to change the length of wire the current passes through.' },
           { ar: 'وكلما زاد طول السلك الذي يمر به التيار زادت مقاومته الكهربية، وبالتالي تزداد المقاومة الكلية للدائرة وتقل شدة التيار المار فيها.', en: 'The longer the wire the current passes through, the greater its resistance, so the total circuit resistance rises and the current falls.' },
-          { ar: 'نشاط (4): نلاحظ المصباح المتوهج الذي يحتوي نوعين من الأسلاك: الفتيل وسلك التوصيل. الفتيل من التنجستن رقيق وطويل وملفوف، وسلك التوصيل من النحاس أقصر وأكثر سمكًا، ولذلك تكون مقاومة الفتيل أكبر بكثير من مقاومة سلك التوصيل، وعند مرور التيار يتوهج الفتيل.', en: 'Activity (4): we look at a filament lamp, which has two kinds of wire: the filament and the connecting wire. The tungsten filament is thin, long and coiled, while the copper connecting wire is shorter and thicker, so the filament resistance is far greater, and it glows when the current passes.' }
-        ],
-        ul: [
+          { ar: 'نشاط (4): نلاحظ المصباح المتوهج الذي يحتوي نوعين من الأسلاك: الفتيل وسلك التوصيل. الفتيل من التنجستن رقيق وطويل وملفوف، وسلك التوصيل من النحاس أقصر وأكثر سمكًا، ولذلك تكون مقاومة الفتيل أكبر بكثير من مقاومة سلك التوصيل، وعند مرور التيار يتوهج الفتيل.', en: 'Activity (4): we look at a filament lamp, which has two kinds of wire: the filament and the connecting wire. The tungsten filament is thin, long and coiled, while the copper connecting wire is shorter and thicker, so the filament resistance is far greater, and it glows when the current passes.' },
           { ar: 'تزداد مقاومة الموصل عند درجة حرارة معينة عندما يزداد طوله الذي يمر به التيار.', en: 'At a given temperature the resistance rises as the length carrying the current rises.' },
           { ar: 'تزداد المقاومة عندما تقل مساحة مقطعه (يقل سمكه).', en: 'The resistance rises as the cross-sectional area falls (the wire gets thinner).' },
           { ar: 'تزداد المقاومة عندما يكون مصنوعًا من مادة ذات مقاومة نوعية أعلى، فلكل مادة قيمة مميزة للمقاومة النوعية.', en: 'The resistance is higher when the material has a higher resistivity; every material has its own value.' },
@@ -99,8 +95,9 @@
       },
       {
         h: { ar: 'تمثيل مكونات الدائرة الكهربية', en: 'Representing circuit components' },
-        p: [
-          { ar: 'كثير من الأجهزة الكهربية حولك تحتوي مكونات مختلفة، وتصميم هذه الأجهزة وصيانتها يحتاج إلى رسم مبسط يوضح كيفية توصيل المكونات، ولذلك يمثل المهندسون المكونات برموز قياسية موحدة.', en: 'Many electrical devices around you hold different components, and designing or repairing them needs a simple drawing that shows how the parts are connected, so engineers represent the parts with standard symbols.' }
+        ul: [
+          { ar: 'كثير من الأجهزة الكهربية حولك تحتوي مكونات مختلفة، وتصميم هذه الأجهزة وصيانتها يحتاج إلى رسم مبسط يوضح كيفية توصيل المكونات،', en: 'Many electrical devices around you hold different components, and designing or repairing them needs a simple drawing that shows how the parts are connected, so engineers represent the parts' },
+          { ar: 'ولذلك يمثل المهندسون المكونات برموز قياسية موحدة.', en: 'with standard symbols.' }
         ],
         tbl: {
           head: [{ ar: 'المكوّن', en: 'Component' }, { ar: 'وظيفته في الدائرة', en: 'Its job in the circuit' }],
@@ -155,18 +152,17 @@
     t: { ar: 'الدوائر الكهربية', en: 'Electric Circuits' },
     sec: [
       {
-        h: { ar: 'قانون أوم', en: 'Ohm law' },
-        p: [
+        h: { ar: 'قانون أوم', en: 'Ohm law' },        ul: [
           { ar: 'في دائرة كهربية مغلقة يمر تيار كهربي في الموصل إذا وُجد فرق جهد بين طرفيه، بينما تعارض مقاومته الكهربية مرور هذا التيار.', en: 'In a closed circuit a current flows through a conductor when there is a potential difference across it, while its resistance opposes that current.' },
-          { ar: 'التجربة: نكوّن دائرة بها مصدر كهربي ومقاومة ثابتة ومقاومة متغيرة (رّيوسْتات) ومفتاح وأميتر وفولتميتر. نضبط المقاومة المتغيرة على أقصى قيمة لها للحصول على أقل شدة تيار ممكنة وحماية مكونات الدائرة، ثم نغلق الدائرة ونسجل قراءتي الفولتميتر والأميتر، ثم نقلل قيمة المقاومة المتغيرة ونسجل القراءتين، ونكرر ذلك عدة مرات.', en: 'Experiment: we build a circuit with a source, a fixed resistor, a variable resistor (rheostat), a switch, an ammeter and a voltmeter. We set the variable resistor to its highest value to get the smallest current and protect the components, close the circuit and record the voltmeter and ammeter readings, then lower the variable resistor and record again, repeating several times.' },
-          { ar: 'عند تمثيل العلاقة بين شدة التيار الكهربي (على المحور الرأسي) وفرق الجهد (على المحور الأفقي) نحصل على خط مستقيم يمر بنقطة الأصل.', en: 'Plotting current intensity (vertical axis) against potential difference (horizontal axis) gives a straight line through the origin.' }
-        ],
-        ul: [
+          { ar: 'التجربة: نكوّن دائرة بها مصدر كهربي ومقاومة ثابتة ومقاومة متغيرة (رّيوسْتات) ومفتاح وأميتر وفولتميتر.', en: 'Experiment: we build a circuit with a source, a fixed resistor, a variable resistor (rheostat), a switch, an ammeter and a voltmeter.' },
+          { ar: 'نضبط المقاومة المتغيرة على أقصى قيمة لها للحصول على أقل شدة تيار ممكنة وحماية مكونات الدائرة، ثم نغلق الدائرة ونسجل قراءتي الفولتميتر والأميتر، ثم نقلل قيمة المقاومة المتغيرة ونسجل القراءتين،', en: 'We set the variable resistor to its highest value to get the smallest current and protect the components, close the circuit and record the voltmeter and ammeter readings, then lower the' },
+          { ar: 'ونكرر ذلك عدة مرات.', en: 'variable resistor and record again, repeating several times.' },
+          { ar: 'عند تمثيل العلاقة بين شدة التيار الكهربي (على المحور الرأسي) وفرق الجهد (على المحور الأفقي) نحصل على خط مستقيم يمر بنقطة الأصل.', en: 'Plotting current intensity (vertical axis) against potential difference (horizontal axis) gives a straight line through the origin.' },
           { ar: 'من العلاقة الرياضية: V = I × R، ومنها R = V ÷ I، و I = V ÷ R.', en: 'From the relation: V = I × R, so R = V ÷ I and I = V ÷ R.' },
           { ar: 'يمكن تحديد قيمة المقاومة الثابتة من الرسم البياني بحساب: التغير في فرق الجهد ÷ التغير في شدة التيار.', en: 'The fixed resistance can be found from the graph as the change in potential difference divided by the change in current.' },
           { ar: 'مثال محلول: سلك معدني مقاومته 2 أوم وفرق الجهد بين طرفيه 6 فولت، فإن شدة التيار المار فيه = 6 ÷ 2 = 3 أمبير.', en: 'Worked example: a metal wire of 2 Ω has 6 V across it, so the current through it = 6 ÷ 2 = 3 A.' }
         ],
-        sim: 'p3-2-2',
+        sim: 'p3-2-2', simAt: 0,
         def: { t: { ar: 'قانون أوم', en: 'Ohm law' }, d: { ar: 'شدة التيار الكهربي المار في موصل (مقاومة ثابتة) تتناسب طرديًا مع فرق الجهد بين طرفيه عند ثبوت درجة الحرارة.', en: 'The current through a conductor of fixed resistance is directly proportional to the potential difference across it at constant temperature.' } },
         note: [{ ar: 'عالم', en: 'Scientist' }, { ar: 'جورج سيمون أوم (1789-1854): عالم فيزياء ألماني اكتشف قانونًا في الكهرباء سُمي باسمه، وحدد العلاقة بين شدة التيار الكهربي والجهد والمقاومة، وسُميت وحدة قياس المقاومة الكهربية باسمه تكريمًا له.', en: 'Georg Simon Ohm (1789-1854): a German physicist who discovered the law named after him, setting the relation between current, potential difference and resistance; the unit of resistance is named after him.' }]
       },
@@ -194,7 +190,7 @@
       },
       {
         h: { ar: 'القدرة الكهربية والطاقة الكهربية', en: 'Electric power and electric energy' },
-        p: [
+        ul: [
           { ar: 'القدرة الكهربية هي معدل استهلاك الجهاز للطاقة الكهربية، وتُحسب من العلاقة: القدرة (P) = الطاقة الكهربية المستهلكة ÷ زمن استهلاك الطاقة.', en: 'Electric power is the rate at which a device uses electric energy: power (P) = energy used ÷ time.' },
           { ar: 'وتُحسب الطاقة الكهربية المستهلكة من العلاقة: الطاقة الكهربية (جول) = القدرة (وات) × الزمن (ثانية).', en: 'The energy used is: energy (joule) = power (watt) × time (second).' },
           { ar: 'وفي الحياة العملية يُعد الجول وحدة صغيرة جدًا للطاقة الكهربية، ولذلك نستخدم وحدة أكبر تُسمى الكيلووات ساعة (kW·h)، حيث 1 كيلووات ساعة = 1000 × 60 × 60 = 3.6 × 10⁶ جول.', en: 'In daily life the joule is a very small unit for electric energy, so a larger one is used: the kilowatt-hour (kW·h), where 1 kW·h = 1000 × 60 × 60 = 3.6 × 10⁶ J.' }
@@ -264,26 +260,27 @@
     sec: [
       {
         h: { ar: 'التأثير المغناطيسي للتيار الكهربي', en: 'The magnetic effect of electric current' },
-        p: [
-          { ar: 'نشاط (1): نضع بوصلة على منضدة أفقية حتى تستقر، ثم نكوّن دائرة كهربية بها بطارية وسلك نحاسي معزول ومصباح صغير ومفتاح، ونضع السلك أعلى البوصلة موازيًا لمحورها، ثم نغلق الدائرة.', en: 'Activity (1): we put a compass on a level table until it settles, build a circuit with a battery, an insulated copper wire, a small lamp and a switch, lay the wire over the compass parallel to its needle, then close the circuit.' },
-          { ar: 'اكتشف هانز أورستد أن مرور تيار كهربي في سلك يُنتج مجالًا مغناطيسيًا حول السلك، فينحرف مؤشر البوصلة عن اتجاهه الأصلي، وتُعرف هذه الظاهرة بالتأثير المغناطيسي للتيار الكهربي.', en: 'Hans Oersted discovered that a current in a wire produces a magnetic field around it, so the compass needle turns away from its original direction; this is called the magnetic effect of electric current.' },
+        ul: [
+          { ar: 'نشاط (1): نضع بوصلة على منضدة أفقية حتى تستقر، ثم نكوّن دائرة كهربية بها بطارية وسلك نحاسي معزول ومصباح صغير ومفتاح، ونضع السلك أعلى البوصلة موازيًا لمحورها،', en: 'Activity (1): we put a compass on a level table until it settles, build a circuit with a battery, an insulated copper wire, a small lamp and a switch, lay the wire over the compass parallel' },
+          { ar: 'ثم نغلق الدائرة.', en: 'to its needle, then close the circuit.' },
+          { ar: 'اكتشف هانز أورستد أن مرور تيار كهربي في سلك يُنتج مجالًا مغناطيسيًا حول السلك، فينحرف مؤشر البوصلة عن اتجاهه الأصلي،', en: 'Hans Oersted discovered that a current in a wire produces a magnetic field around it, so the compass needle turns away from its original direction; this is called the magnetic effect of' },
+          { ar: 'وتُعرف هذه الظاهرة بالتأثير المغناطيسي للتيار الكهربي.', en: 'electric current.' },
           { ar: 'وهذا الاكتشاف هو الأساس لكثير من الابتكارات والاختراعات القائمة على العلاقة بين القوى الكهربية والمغناطيسية، مثل المغناطيس الكهربي والمحرك الكهربي والمولد الكهربي.', en: 'This discovery is the basis of many inventions built on the link between electric and magnetic forces, such as the electromagnet, the electric motor and the generator.' }
         ],
         def: { t: { ar: 'المجال المغناطيسي ومؤشر البوصلة', en: 'Magnetic field and compass needle' }, d: { ar: 'المجال المغناطيسي: المنطقة المحيطة بالمغناطيس التي يمكن عندها الكشف عن تأثير قوته المغناطيسية. ومؤشر البوصلة: مغناطيس صغير حر الحركة يتجه بطبيعته نحو الشمال تحت تأثير المجال المغناطيسي للأرض.', en: 'Magnetic field: the region around a magnet where its magnetic force can be detected. Compass needle: a small freely moving magnet that naturally points north under the effect of Earth magnetic field.' } }
       },
       {
-        h: { ar: 'المغناطيس الكهربي', en: 'The electromagnet' },
-        p: [
-          { ar: 'يتكون المغناطيس الكهربي من سلك نحاسي معزول ملفوف حول قلب من الحديد المطاوع. وعندما يمر تيار كهربي في الملف يتولد مجال مغناطيسي حوله يعمل على مغنطة قلب الحديد.', en: 'An electromagnet is an insulated copper wire wound around a soft iron core. When a current passes through the coil a magnetic field forms and magnetises the iron core.' },
-          { ar: 'نشاط (2): لف سلك نحاسي معزول حول مسمار حديد مطاوع لتكوين ملف، وتثبيته في حامل خشبي، وتوصيل طرفي الملف بدائرة بها بطارية ومفتاح ورّيوسْتات وأميتر، ثم وضع مشابك ورق حديدية على مسافة حوالي 1 سم أسفل المسمار، وغلق الدائرة بضع دقائق ثم فتحها.', en: 'Activity (2): we wind an insulated copper wire round a soft iron nail to make a coil, fix it in a wooden stand, connect its ends to a circuit with a battery, switch, rheostat and ammeter, put iron paper clips about 1 cm under the nail, close the circuit for a few minutes then open it.' },
-          { ar: 'يمكن استخدام عدد مشابك الورق التي يجذبها المغناطيس الكهربي كمؤشر على قوته، فكلما جذب عددًا أكبر كان أقوى.', en: 'The number of paper clips the electromagnet attracts shows its strength: the more clips, the stronger it is.' }
-        ],
-        ul: [
+        h: { ar: 'المغناطيس الكهربي', en: 'The electromagnet' },        ul: [
+          { ar: 'يتكون المغناطيس الكهربي من سلك نحاسي معزول ملفوف حول قلب من الحديد المطاوع.', en: 'An electromagnet is an insulated copper wire wound around a soft iron core.' },
+          { ar: 'وعندما يمر تيار كهربي في الملف يتولد مجال مغناطيسي حوله يعمل على مغنطة قلب الحديد.', en: 'When a current passes through the coil a magnetic field forms and magnetises the iron core.' },
+          { ar: 'نشاط (2): لف سلك نحاسي معزول حول مسمار حديد مطاوع لتكوين ملف، وتثبيته في حامل خشبي، وتوصيل طرفي الملف بدائرة بها بطارية ومفتاح ورّيوسْتات وأميتر، ثم وضع مشابك ورق حديدية على مسافة حوالي 1 سم أسفل المسمار،', en: 'Activity (2): we wind an insulated copper wire round a soft iron nail to make a coil, fix it in a wooden stand, connect its ends to a circuit with a battery, switch, rheostat and ammeter,' },
+          { ar: 'وغلق الدائرة بضع دقائق ثم فتحها.', en: 'put iron paper clips about 1 cm under the nail, close the circuit for a few minutes then open it.' },
+          { ar: 'يمكن استخدام عدد مشابك الورق التي يجذبها المغناطيس الكهربي كمؤشر على قوته، فكلما جذب عددًا أكبر كان أقوى.', en: 'The number of paper clips the electromagnet attracts shows its strength: the more clips, the stronger it is.' },
           { ar: 'تزداد قوة المغناطيس الكهربي بزيادة عدد لفات الملف.', en: 'Its strength rises with more turns of the coil.' },
           { ar: 'تزداد قوته بزيادة شدة التيار الكهربي المار في الملف.', en: 'Its strength rises with more current in the coil.' },
           { ar: 'تزداد قوته باستخدام قلب من الحديد المطاوع.', en: 'Its strength rises with a soft iron core.' }
         ],
-        sim: 'p3-2-3',
+        sim: 'p3-2-3', simAt: 1,
         gr: [[{ ar: 'يُستخدم الحديد المطاوع كقلب للمغناطيس الكهربي.', en: 'Soft iron is used as the core of the electromagnet.' }, { ar: 'لأنه سهل المغنطة وفقد المغناطيسية، فيعمل كمغناطيس مؤقت يعمل عند مرور التيار ويتوقف عند فصله.', en: 'Because it is easily magnetised and easily loses its magnetism, so it works as a temporary magnet that acts while the current flows and stops when it is switched off.' }]],
         note: [{ ar: 'مفهوم متقاطع: التركيب والوظيفة', en: 'Cross-cutting idea: structure and function' }, { ar: 'قلب المغناطيس الكهربي مصنوع من الحديد المطاوع (تركيب) لأنه سهل المغنطة وفقد المغناطيسية، وهذا يجعل المغناطيس الكهربي مغناطيسًا مؤقتًا (وظيفة).', en: 'The core is made of soft iron (structure) because it is easily magnetised and demagnetised, which makes the electromagnet a temporary magnet (function).' }]
       },
@@ -302,15 +299,12 @@
         ]
       },
       {
-        h: { ar: 'المحرك الكهربي', en: 'The electric motor' },
-        p: [
+        h: { ar: 'المحرك الكهربي', en: 'The electric motor' },        ul: [
           { ar: 'في النشاط (4) ماذا لو وضعنا ملفًا بين قطبَي المغناطيس بدلًا من السلك ومررنا فيه تيارًا كهربيًا؟ هل يتحرك الملف كما تحرك السلك؟ وكيف تكون حركته؟ هذا التعديل أدى إلى ابتكار المحرك الكهربي.', en: 'In activity (4), what if we put a coil between the magnet poles instead of the wire and pass a current through it? Does the coil move like the wire did, and how? This change led to the invention of the electric motor.' },
           { ar: 'يتركب محرك التيار المستمر من ملف من سلك نحاسي معزول قابل للدوران بين قطبَي مغناطيس دائم قوي على شكل حرف U، ويتصل طرفا الملف بمصدر كهربي مستمر (بطارية) عن طريق أسطوانة معدنية مشقوقة إلى نصفين معزولين عن بعضهما (المُبدِّل)، وفرشتين من الجرافيت تعملان كمدخل ومخرج للتيار الكهربي.', en: 'A DC motor is a coil of insulated copper wire free to turn between the poles of a strong permanent U-shaped magnet. The coil ends connect to a direct source (battery) through a metal cylinder split into two insulated halves (the commutator), and two graphite brushes act as the current inlet and outlet.' },
           { ar: 'فكرة العمل: عند إمرار التيار الكهربي في ملف المحرك تتولد قوة مغناطيسية على كل من الضلعين الطوليين للملف، وتكون القوتان متساويتين في المقدار ومتضادتين في الاتجاه ومختلفتين في خط العمل، فينشأ ما يُسمى بعزم الازدواج الذي يعمل على دوران الملف.', en: 'How it works: when a current passes through the motor coil, a magnetic force acts on each of its two long sides. The two forces are equal in size, opposite in direction and along different lines, giving what is called a couple that turns the coil.' },
           { ar: 'ومن أمثلة عزم الازدواج في الحياة العملية إدارة مقود السيارة بكلتا اليدين، فالقوتان المؤثرتان على جانبي المقود تؤديان إلى دورانه في الاتجاه الذي يريده قائد السيارة.', en: 'An everyday example of a couple is turning a car steering wheel with both hands: the two forces on the sides of the wheel turn it the way the driver wants.' },
-          { ar: 'ويستخدم المحرك الكهربي في تحويل الطاقة الكهربية إلى طاقة حركية، مما يجعله أساسًا للعديد من التطبيقات: في الأجهزة المنزلية مثل الخلاطات والمراوح والغسالات، وفي وسائل النقل مثل السيارات الكهربية والمترو.', en: 'The motor changes electrical energy into kinetic energy, which makes it the basis of many uses: home appliances such as blenders, fans and washing machines, and transport such as electric cars and the metro.' }
-        ],
-        ul: [
+          { ar: 'ويستخدم المحرك الكهربي في تحويل الطاقة الكهربية إلى طاقة حركية، مما يجعله أساسًا للعديد من التطبيقات: في الأجهزة المنزلية مثل الخلاطات والمراوح والغسالات، وفي وسائل النقل مثل السيارات الكهربية والمترو.', en: 'The motor changes electrical energy into kinetic energy, which makes it the basis of many uses: home appliances such as blenders, fans and washing machines, and transport such as electric cars and the metro.' },
           { ar: 'يزداد عزم الازدواج المؤثر على ملف المحرك بزيادة شدة التيار الكهربي المار في الملف.', en: 'The couple on the motor coil grows with more current in the coil.' },
           { ar: 'ويزداد بزيادة عدد لفات الملف.', en: 'It grows with more turns of the coil.' },
           { ar: 'ويزداد بزيادة مساحة وجه الملف.', en: 'It grows with a larger coil face area.' },
@@ -320,14 +314,11 @@
         note: [{ ar: 'تطبيق حياتي', en: 'Everyday use' }, { ar: 'المثقاب والمفك الكهربائي تطبيق عملي على إمكانية التحكم في سرعة دوران المحرك: عند فك وربط المسامير اللولبية يُضبط المحرك على سرعة منخفضة لضمان الدقة وعدم إتلاف رأس المسمار، وعند الثقب في الجدران يُضبط على سرعة عالية جدًا لتوفير الطاقة الحركية اللازمة لاختراق السطح الصلب.', en: 'A drill and an electric screwdriver show motor speed control: when undoing or tightening screws the motor runs slowly for accuracy and to protect the screw head, and when drilling walls it runs very fast to supply the kinetic energy needed to break the hard surface.' }]
       },
       {
-        h: { ar: 'المولد الكهربي', en: 'The electric generator' },
-        p: [
+        h: { ar: 'المولد الكهربي', en: 'The electric generator' },        ul: [
           { ar: 'المحرك الكهربي يُستخدم لإنتاج طاقة ميكانيكية (حركية). فماذا يحدث إذا أدرنا عمود المحرك الكهربي باليد؟ تنعكس العملية وينتج المحرك طاقة كهربية، وهذا هو مبدأ عمل المولد الكهربي.', en: 'The electric motor produces mechanical (kinetic) energy. What happens if we turn the motor shaft by hand? The process reverses and the motor produces electrical energy; this is how the generator works.' },
           { ar: 'نشاط (5): نوصّل طرفي محرك صغير بلمبة LED أو مصباح صغير بدلًا من البطارية، ونثبّت مروحة صغيرة على عمود المحرك، ثم نديرها باليد ببطء ثم بسرعة أكبر ونلاحظ شدة إضاءة المصباح.', en: 'Activity (5): we connect the ends of a small motor to an LED or a small lamp instead of a battery, fix a small fan on the motor shaft, then turn it by hand slowly and then faster and watch the lamp brightness.' },
           { ar: 'الجهاز الذي يحوّل الطاقة الميكانيكية إلى طاقة كهربية يُسمى المولد الكهربي. ويُدار ملف المولد بين قطبَي مغناطيس بواسطة مصدر للطاقة الميكانيكية، وعندما يقطع الملف خطوط المجال المغناطيسي تتولد قوة دافعة كهربية يمر بسببها تيار كهربي في الدائرة الخارجية.', en: 'A device that changes mechanical energy into electrical energy is called a generator. Its coil is turned between magnet poles by a source of mechanical energy, and as the coil cuts the magnetic field lines an emf is generated and a current flows in the outside circuit.' },
-          { ar: 'ويزداد فرق الجهد (القوة الدافعة الكهربية) الذي يولده المولد بزيادة سرعة دورانه، ولذلك تزداد شدة إضاءة مصباح الدراجة الذي يعمل بالدينامو كلما أسرعت عجلة الدراجة في الدوران.', en: 'The potential difference (emf) a generator produces rises with its speed, which is why the lamp of a bicycle dynamo shines brighter as the wheel turns faster.' }
-        ],
-        ul: [
+          { ar: 'ويزداد فرق الجهد (القوة الدافعة الكهربية) الذي يولده المولد بزيادة سرعة دورانه، ولذلك تزداد شدة إضاءة مصباح الدراجة الذي يعمل بالدينامو كلما أسرعت عجلة الدراجة في الدوران.', en: 'The potential difference (emf) a generator produces rises with its speed, which is why the lamp of a bicycle dynamo shines brighter as the wheel turns faster.' },
           { ar: 'محطات توليد الكهرباء: توربينات ضخمة تدير ملفات مولدات كهربية كبيرة لتوليد الكهرباء التي تحتاجها المدن والمصانع، وتحصل هذه التوربينات على الطاقة الميكانيكية اللازمة للدوران من مصادر مختلفة مثل الشلالات أو البخار أو الرياح.', en: 'Power stations: huge turbines turn the coils of large generators to produce the electricity cities and factories need, taking the mechanical energy from sources such as waterfalls, steam or wind.' },
           { ar: 'المولد الذي تتصل طرفا ملفه بمُبدِّل على شكل حلقة مشقوقة يولّد تيارًا مباشرًا (DC) يسير في دائرته الخارجية في اتجاه واحد.', en: 'A generator whose coil ends connect to a split-ring commutator produces direct current (DC) that flows in one direction in the outside circuit.' },
           { ar: 'محطات توليد الكهرباء تستخدم نوعًا مختلفًا من المولدات ينتج تيارًا مترددًا (AC)، وهو نوع التيار المستخدم في المنازل، ويمكن نقله بكفاءة من المحطات إلى أماكن الاستخدام بفقد صغير نسبيًا في الطاقة، كما يمكن تحويله إلى تيار مباشر (DC) مثل التيار الذي توفره البطاريات.', en: 'Power stations use a different kind of generator that produces alternating current (AC), the current used in homes. It can be carried efficiently from the station with relatively little loss and can be changed into direct current (DC) like the current batteries supply.' },

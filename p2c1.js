@@ -10,7 +10,7 @@
     sec: [
       {
         h: { ar: 'تصنيف المادة حسب حالتها الفيزيائية', en: 'Classifying matter by its physical state' },
-        p: [
+        ul: [
           { ar: 'يحاول العلماء ملاحظة الأنماط والخواص المشتركة للمواد من حولنا، وهذا يسهّل تصنيف المواد ودراستها، مثل تصنيف العناصر الكيميائية وتصنيف الكائنات الحية.', en: 'Scientists try to observe patterns and common properties of the materials around us, which makes it easier to classify and study them, such as the classification of the chemical elements and of living organisms.' },
           { ar: 'وتُصنَّف المادة حسب حالتها الفيزيائية إلى ثلاث حالات شائعة: الحالة الصلبة، والحالة السائلة، والحالة الغازية. وتختلف خواص المادة باختلاف حالتها الفيزيائية.', en: 'Matter is classified according to its physical state into three common states: solid, liquid and gas. The properties of matter differ according to its physical state.' }
         ],
@@ -19,16 +19,16 @@
       },
       {
         h: { ar: 'الشكل والانسيابية', en: 'Shape and fluidity' },
-        p: [
+        ul: [
           { ar: 'المادة الصلبة مثل الخشب والحديد لها شكل ثابت، وحجمها لا يتغير عند نقلها من مكان إلى آخر.', en: 'Solid matter such as wood and iron has a fixed shape, and its volume does not change when it is moved from one place to another.' },
           { ar: 'أما السوائل مثل الماء والزيت فيمكن سكبها من إناء إلى آخر وتأخذ شكل الإناء الذي يحتويها، ولكن حجمها يبقى كما هو.', en: 'Liquids such as water and oil can be poured from one container to another and take the shape of the container that holds them, but their volume stays the same.' },
           { ar: 'والغازات تشبه السوائل في الانسيابية، ويتغير شكلها حسب شكل الإناء الذي يحتويها؛ ولذلك تُصنَّف السوائل والغازات في مجموعة واحدة تُسمى المائعات.', en: 'Gases are similar to liquids in fluidity, and their shape changes with the shape of the container that holds them; that is why liquids and gases are classified in one group called fluids.' },
           { ar: 'ويختلف انسياب السوائل باختلاف لزوجتها، فاللزوجة هي مقاومة السائل للانسياب.', en: 'The flow of liquids varies according to their viscosity; viscosity is the resistance of a liquid to flow.' }
-        ]
+        ],
       },
       {
         h: { ar: 'الحجم والانضغاطية', en: 'Volume and compressibility' },
-        p: [
+        ul: [
           { ar: 'عند وضع كميات متساوية من الهواء والماء والرمل الناعم في ثلاث حقن متماثلة، وسدّ فوهتها، ثم الضغط على المكبس تدريجيًا: يقل حجم الهواء بدرجة كبيرة، ويقل حجم الماء بدرجة صغيرة جدًا، ولا يتغير حجم الرمل تقريبًا.', en: 'When equal amounts of air, water and fine sand are put into three identical syringes with sealed nozzles and the pistons are pressed gradually, the volume of air decreases greatly, the volume of water decreases only very slightly, and the volume of sand hardly changes.' },
           { ar: 'والانضغاطية تعني إمكانية تغير حجم المادة بزيادة الضغط الواقع عليها، وهي خاصية واضحة في الغازات لأن المسافات بين جسيماتها كبيرة.', en: 'Compressibility means the possibility of changing the volume of matter by increasing the pressure exerted on it. It is clear in gases because the spaces between their particles are large.' }
         ],
@@ -36,15 +36,15 @@
       },
       {
         h: { ar: 'الانتشار', en: 'Diffusion' },
-        p: [
+        ul: [
           { ar: 'عند إضافة بلورات قليلة من برمنجنات البوتاسيوم إلى الماء في دورق زجاجي، تنتشر المادة البنفسجية اللون في الماء تدريجيًا حتى يتلون الماء كله.', en: 'When a few crystals of potassium permanganate are added to water in a glass flask, the purple substance spreads gradually through the water until the whole water is coloured.' },
           { ar: 'والانتشار هو انتقال جسيمات المادة من منطقة التركيز العالي إلى منطقة التركيز المنخفض، ويحدث بسرعة كبيرة في الغازات، وبسرعة متوسطة في السوائل، وبسرعة بطيئة جدًا في المواد الصلبة.', en: 'Diffusion is the movement of the particles of matter from a region of high concentration to a region of low concentration. It occurs very rapidly in gases, with an average speed in liquids, and very slowly in solids.' },
           { ar: 'وتعتمد سرعة الانتشار على درجة حرارة الوسط، كما أن سرعة الجزيئات الأقل كتلة أكبر من سرعة الجزيئات الأكبر كتلة.', en: 'The speed of diffusion depends on the temperature of the medium, and molecules of smaller mass move faster than molecules of greater mass.' }
-        ]
+        ],
       },
       {
         h: { ar: 'نموذج الجسيمات للمادة', en: 'The particle model of matter' },
-        p: [
+        ul: [
           { ar: 'نتخيل أنفسنا في رحلة داخل المادة نتجول بين وحدات صغيرة جدًا تُسمى الجسيمات، ونتخيل الجسيمات ككرات صغيرة جدًا تُشكّل كل شيء مثل الماء والهواء وقطع المعادن.', en: 'Imagine a journey inside matter, wandering among tiny units called particles. Imagine particles as tiny spheres that make up everything, such as water, air and blocks of metals.' },
           { ar: 'ويمكننا تفسير الكثير من الخواص الفيزيائية للمادة في ضوء سلوك جسيماتها.', en: 'Many of the physical properties of matter can be explained in terms of the behaviour of its particles.' }
         ],
@@ -52,21 +52,19 @@
       },
       {
         h: { ar: 'نظرية الجسيمات للمادة وافتراضاتها', en: 'The particle theory of matter and its assumptions' },
-        p: [
-          { ar: 'يحاول العلماء دائمًا تفسير الظواهر الطبيعية المختلفة بوضع افتراضات لفهم كيفية عمل الأشياء، وعندما تنجح هذه الافتراضات في تفسير ظواهر كثيرة تتحول إلى نظرية علمية.', en: 'Scientists always try to explain natural phenomena by making assumptions, and when these assumptions succeed in explaining many phenomena they become a scientific theory.' },
-          { ar: 'ومن النظريات التي نجحت في تفسير الكثير من سلوك المادة وخواصها نظرية الجسيمات للمادة.', en: 'One theory that succeeded in explaining much of the behaviour and properties of matter is the particle theory of matter.' }
-        ],
         ul: [
+          { ar: 'يحاول العلماء دائمًا تفسير الظواهر الطبيعية المختلفة بوضع افتراضات لفهم كيفية عمل الأشياء، وعندما تنجح هذه الافتراضات في تفسير ظواهر كثيرة تتحول إلى نظرية علمية.', en: 'Scientists always try to explain natural phenomena by making assumptions, and when these assumptions succeed in explaining many phenomena they become a scientific theory.' },
+          { ar: 'ومن النظريات التي نجحت في تفسير الكثير من سلوك المادة وخواصها نظرية الجسيمات للمادة.', en: 'One theory that succeeded in explaining much of the behaviour and properties of matter is the particle theory of matter.' },
           { ar: 'كل المادة تتكون من جسيمات صغيرة جدًا لا يمكن رؤيتها بالعين المجردة.', en: 'All matter is made up of particles so tiny that they cannot be seen with the naked eye.' },
           { ar: 'جسيمات المادة الواحدة متشابهة، وأنواعها تختلف من مادة إلى أخرى.', en: 'Particles of the same substance are identical, and their types differ from one substance to another.' },
           { ar: 'توجد قوى تجاذب بين جسيمات المادة، وتختزن الجسيمات طاقة وضع بسبب قوى التجاذب هذه.', en: 'There are forces of attraction between the particles of a substance, and the particles store potential energy because of these forces.' },
           { ar: 'توجد مسافات بين جسيمات المادة تختلف باختلاف حالتها الفيزيائية.', en: 'There are interparticle spaces between the particles of a substance that vary with its physical state.' },
           { ar: 'لجسيمات المادة طاقة حركة، فهي في حالة حركة مستمرة في خطوط مستقيمة، وتختلف طريقة حركتها وسرعتها باختلاف حالة المادة.', en: 'The particles of a substance have kinetic energy and are in continuous motion in straight lines, and their way of moving and their speed differ with the state of matter.' }
-        ]
+        ],
       },
       {
         h: { ar: 'تفسير خواص حالات المادة بنظرية الجسيمات', en: 'Explaining the properties of the states of matter' },
-        p: [
+        ul: [
           { ar: 'في الحالة الصلبة تكون قوى التجاذب بين الجسيمات قوية جدًا، فتترابط الجسيمات بشدة وتكون المسافات بينها صغيرة جدًا، ولا تستطيع الجسيمات الحركة من موضعها بل تهتز في موضعها الثابت دون أن تنتقل إلى موضع آخر، ولذلك يكون للمادة الصلبة شكل ثابت وحجم ثابت.', en: 'In the solid state the forces of attraction between particles are very strong, so the particles are tightly bound and the spaces between them are very small. The particles cannot move from their position but vibrate in place, so a solid has a fixed shape and volume.' },
           { ar: 'وفي السوائل تكون قوى التجاذب بين الجسيمات ضعيفة نسبيًا، وهذا يسمح لها بالحركة بحرية أكبر مع بقائها متجاورة، والمسافات بين الجسيمات أكبر نسبيًا، وهذا يفسر قدرة السائل على الانسياب وأخذ شكل الإناء.', en: 'In liquids the forces of attraction are relatively weak, which lets the particles move more freely while staying together, and the interparticle spaces are relatively larger; this explains the ability of a liquid to flow and take the shape of its container.' },
           { ar: 'أما في الغازات فقوى التجاذب بين الجسيمات ضعيفة جدًا، فتتحرك جسيمات الغاز حركة عشوائية بحرية تامة، وهذا يفسر قدرة الغاز على الانتشار وأخذ شكل الإناء وحجمه، كما أن المسافات الكبيرة بين جسيمات الغاز تجعل الغاز قابلًا للانضغاط بتقليل حجمه بزيادة الضغط عليه دون أن يتغير حجم الجسيمات نفسها.', en: 'In gases the forces of attraction are very weak, so gas particles move randomly and completely freely. This explains why a gas diffuses and takes the shape and volume of its container, and the large spaces between gas particles make a gas compressible: its volume can be reduced by increasing the pressure without changing the size of the particles themselves.' }
@@ -86,13 +84,14 @@
       },
       {
         h: { ar: 'الحركة البراونية', en: 'Brownian motion' },
-        p: [
-          { ar: 'عند وجود جسيمات كبيرة نسبيًا في المائعات، مثل الغبار في الهواء أو حبوب اللقاح في الماء، تحدث تصادمات بين جزيئات المائع وهذه الجسيمات، فتتحرك هذه الجسيمات حركة عشوائية في جميع الاتجاهات، وتُعرف هذه الظاهرة بالحركة البراونية نسبة إلى العالم براون الذي اكتشفها.', en: 'When relatively large particles are present in fluids, such as dust in air or pollen grains in water, collisions occur between the molecules of the fluid and these particles, making them move randomly in all directions. This is known as Brownian motion, after the scientist Brown who discovered it.' }
-        ]
+        ul: [
+          { ar: 'عند وجود جسيمات كبيرة نسبيًا في المائعات، مثل الغبار في الهواء أو حبوب اللقاح في الماء، تحدث تصادمات بين جزيئات المائع وهذه الجسيمات، فتتحرك هذه الجسيمات حركة عشوائية في جميع الاتجاهات،', en: 'When relatively large particles are present in fluids, such as dust in air or pollen grains in water, collisions occur between the molecules of the fluid and these particles, making them' },
+          { ar: 'وتُعرف هذه الظاهرة بالحركة البراونية نسبة إلى العالم براون الذي اكتشفها.', en: 'move randomly in all directions. This is known as Brownian motion, after the scientist Brown who discovered it.' }
+        ],
       },
       {
         h: { ar: 'حالة البلازما', en: 'The plasma state' },
-        p: [
+        ul: [
           { ar: 'عند تأين الغازات تتحول إلى أيونات موجبة الشحنة وإلكترونات حرة سالبة الشحنة، وتُعرف هذه الحالة بحالة البلازما، وهي الحالة الرابعة للمادة، وتتميز بتوصيلها العالي للكهرباء.', en: 'When gases are ionized they are converted into positively charged ions and negatively charged free electrons. This state is known as plasma, the fourth state of matter, characterized by high electrical conductivity.' },
           { ar: 'ومعظم المادة في الفضاء الخارجي توجد في حالة البلازما، فالمادة في الشمس والنجوم والسدم الكونية في حالة بلازما، وتوجد البلازما أيضًا في البرق والشفق القطبي.', en: 'Most matter in outer space exists in the plasma state: the matter in the Sun, the stars and cosmic nebulae is plasma, and plasma also exists in lightning and the aurora.' }
         ],
@@ -134,10 +133,11 @@
     sec: [
       {
         h: { ar: 'تغير الحالة الفيزيائية للمادة', en: 'The change in the physical state of matter' },
-        p: [
+        ul: [
           { ar: 'نلاحظ في حياتنا اليومية تحولات كثيرة للمادة من حالة إلى أخرى عندما تكتسب أو تفقد كمية من الطاقة الحرارية.', en: 'In our daily life we observe many conversions of matter from one state to another when it gains or loses a quantity of thermal energy.' },
-          { ar: 'وعند وضع قطع الثلج ومقياس الحرارة في كأس زجاجي وتسخينه بلطف مع التقليب على فترات متساوية وتسجيل قراءة مقياس الحرارة، نرسم العلاقة بين درجة الحرارة والزمن فنحصل على منحنى تسخين الماء.', en: 'When pieces of ice and a thermometer are put in a glass beaker and heated gently with stirring at equal intervals while the reading is recorded, the relation between temperature and time is drawn and gives the heating curve of water.' }
-        ]
+          { ar: 'وعند وضع قطع الثلج ومقياس الحرارة في كأس زجاجي وتسخينه بلطف مع التقليب على فترات متساوية وتسجيل قراءة مقياس الحرارة،', en: 'When pieces of ice and a thermometer are put in a glass beaker and heated gently with stirring at equal intervals while the reading is recorded, the relation between temperature and time is' },
+          { ar: 'نرسم العلاقة بين درجة الحرارة والزمن فنحصل على منحنى تسخين الماء.', en: 'drawn and gives the heating curve of water.' }
+        ],
       },
       {
         h: { ar: 'منحنى تسخين الماء', en: 'The heating curve of water' },
@@ -150,7 +150,7 @@
       },
       {
         h: { ar: 'العوامل المؤثرة في درجتي الانصهار والغليان', en: 'Factors affecting the melting and boiling points' },
-        p: [
+        ul: [
           { ar: 'لكل مادة نقية درجة انصهار ودرجة غليان ثابتتان عند الضغط الجوي العادي، وهما تتأثران بعاملين: الضغط الجوي، ودرجة نقاء المادة.', en: 'Every pure substance has fixed melting and boiling points at normal atmospheric pressure, and they are affected by two factors: atmospheric pressure and the degree of purity of the substance.' },
           { ar: 'الضغط الجوي: عندما يزيد الضغط الجوي على الماء النقي عن الضغط العادي تصبح درجة غليانه أعلى من 100°س ودرجة تجمده أقل من 0°س.', en: 'Atmospheric pressure: when the pressure on pure water rises above normal, its boiling point becomes higher than 100 °C and its freezing point lower than 0 °C.' },
           { ar: 'وعندما يقل الضغط الجوي كما في قمم الجبال تصبح درجة غليان الماء أقل من 100°س، حيث تقل درجة الحرارة بمقدار 1°س لكل 300 متر من الارتفاع.', en: 'When the pressure falls, as on mountain peaks, the boiling point becomes lower than 100 °C, decreasing by 1 °C for every 300 m of altitude.' },
@@ -164,26 +164,26 @@
       },
       {
         h: { ar: 'تحولات المادة عمليات عكوسة', en: 'Conversions of matter are reversible processes' },
-        p: [
+        ul: [
           { ar: 'تحول المادة من حالة إلى أخرى عملية عكوسة، فالانصهار والتجمد عمليتان عكوسان، وكذلك التبخر والتكاثف.', en: 'The conversion of matter from one state to another is a reversible process: melting and freezing are reversible, and so are evaporation and condensation.' },
           { ar: 'وتحول المادة من حالة إلى أخرى تغير فيزيائي لا يصحبه تغير في تركيب جزيئاتها ولا تكوّن مواد جديدة، فجزيئات الماء لا تتحلل إلى هيدروجين وأكسجين عند تغير حالتها الفيزيائية.', en: 'The conversion of a substance from one state to another is a physical change that is not accompanied by a change in the composition of its molecules or the formation of new substances: water molecules do not break down into hydrogen and oxygen when their state changes.' },
           { ar: 'أما التغيرات الكيميائية فيحدث فيها تغير في تركيب المادة وتتكون مواد جديدة.', en: 'In chemical changes the composition of the substance changes and new substances are formed.' },
           { ar: 'ويتكاثف بخار الماء عندما يفقد الحرارة بملامسة سطح بارد فيتحول إلى قطرات ماء كما في الندى على أوراق النباتات، ويتجمد الماء في فريزر الثلاجة عندما يفقد الطاقة الحرارية.', en: 'Water vapour condenses when it loses heat by touching a cold surface and turns into droplets, as in dew on plant leaves, and water freezes in the freezer when it loses thermal energy.' }
-        ]
+        ],
       },
       {
         h: { ar: 'التسامي والترسيب', en: 'Sublimation and deposition' },
-        p: [
+        ul: [
           { ar: 'تغير المادة من الحالة الصلبة إلى الحالة الغازية مباشرة دون المرور بالحالة السائلة يُعرف بالتسامي، مثل تسامي الثلج الجاف (ثاني أكسيد الكربون في حالته الصلبة) وتسامي عنصر اليود.', en: 'The change of matter from the solid state directly to the gaseous state without passing through the liquid state is known as sublimation, as in the sublimation of dry ice (solid carbon dioxide) and of iodine.' },
           { ar: 'وتغير المادة من الحالة الغازية إلى الحالة الصلبة مباشرة دون المرور بالحالة السائلة يُعرف بالترسيب، مثل تكون الصقيع.', en: 'The change of a substance from the gaseous state directly to the solid state without passing through the liquid state is known as deposition, as in the formation of frost.' }
-        ]
+        ],
       },
       {
         h: { ar: 'الغليان والتبخر', en: 'Boiling and evaporation' },
-        p: [
+        ul: [
           { ar: 'في عملية الغليان يتحول السائل إلى بخار عند درجة حرارة معينة تُسمى درجة الغليان، وعندها تنكسر الروابط بين جزيئات السائل وتتكون فقاعات هوائية داخل السائل.', en: 'In boiling the liquid turns into vapour at a certain temperature called the boiling point, at which the bonds between the molecules of the liquid break down and bubbles form inside the liquid.' },
           { ar: 'أما التبخر فيحدث عند درجات حرارة أقل من درجة الغليان، حيث تتبخر جزيئات سطح السائل دون تكوين فقاعات هوائية، لأنها تكتسب طاقة حرارية من الوسط المحيط تمكنها من التغلب على قوى التجاذب مع بقية جزيئات الماء والهروب إلى الهواء والتحول إلى الحالة الغازية، كما في جفاف الملابس المبللة.', en: 'Evaporation occurs at temperatures below the boiling point: molecules at the surface of the liquid escape into the air without forming bubbles, because they gain thermal energy from the surrounding medium that lets them overcome the attractive forces of the other molecules, as when wet clothes dry.' }
-        ]
+        ],
       },
       {
         h: { ar: 'العوامل المؤثرة في معدل تبخر السوائل', en: 'Factors affecting the rate of evaporation of liquids' },
@@ -231,10 +231,9 @@
     sec: [
       {
         h: { ar: 'مفهوم النظام', en: 'The concept of a system' },
-        p: [
-          { ar: 'النظام هو أي جزء من الكون تحت الدراسة، وتُلاَحَظ فيه التغيرات في الطاقة والمادة، ولكل نظام حدود تفصله عن الوسط المحيط، وقد تكون المادة في النظام صلبة أو سائلة أو غازية أو خليطًا منها.', en: 'A system is any part of the universe under study, where changes in energy and matter are observed. Every system has a boundary that separates it from the surroundings, and the matter in it may be solid, liquid, gas or a mixture.' }
-        ],
         ul: [
+          { ar: 'النظام هو أي جزء من الكون تحت الدراسة، وتُلاَحَظ فيه التغيرات في الطاقة والمادة، ولكل نظام حدود تفصله عن الوسط المحيط،', en: 'A system is any part of the universe under study, where changes in energy and matter are observed.' },
+          { ar: 'وقد تكون المادة في النظام صلبة أو سائلة أو غازية أو خليطًا منها.', en: 'Every system has a boundary that separates it from the surroundings, and the matter in it may be solid, liquid, gas or a mixture.' },
           { ar: 'النظام المفتوح: يتبادل الطاقة والمادة مع الوسط المحيط.', en: 'Open system: exchanges both energy and matter with the surroundings.' },
           { ar: 'النظام المغلق: يتبادل الطاقة فقط مع الوسط المحيط ولا يتبادل المادة.', en: 'Closed system: exchanges only energy with the surroundings, not matter.' },
           { ar: 'النظام المعزول: لا يتبادل الطاقة ولا المادة مع الوسط المحيط.', en: 'Isolated system: exchanges neither energy nor matter with the surroundings.' }
@@ -243,7 +242,7 @@
       },
       {
         h: { ar: 'مفهوم الطاقة الداخلية ودرجة الحرارة', en: 'Internal energy and temperature' },
-        p: [
+        ul: [
           { ar: 'وفقًا لنظرية الجسيمات للمادة يتكون النظام من جسيمات لكل منها طاقة حركة وطاقة وضع، ومجموع هاتين الطاقتين يُعرف بالطاقة الداخلية للنظام.', en: 'According to the particle theory of matter, a system is made of particles each having kinetic and potential energy; the sum of these two energies is the internal energy of the system.' },
           { ar: 'وتزداد الطاقة الداخلية للنظام بزيادة طاقة حركة جسيماته أو طاقة وضعها أو الاثنين معًا.', en: 'The internal energy increases when the kinetic energy of its particles, or their potential energy, or both, increase.' },
           { ar: 'وطاقة الوضع لجسيمات المادة الصلبة أكبر ما يمكن، أما طاقة الوضع لجسيمات الغاز فتقترب من الصفر.', en: 'The potential energy of the particles of a solid is the greatest, while the potential energy of gas particles is almost zero.' },
@@ -254,14 +253,13 @@
       },
       {
         h: { ar: 'العوامل المؤثرة في مقدار التغير في درجة الحرارة', en: 'Factors affecting the change in temperature' },
-        p: [
-          { ar: 'يمكن الاستدلال على انتقال الحرارة من نظام أو إليه من خلال التغير في درجة حرارته، فاكتساب الحرارة يرفع درجة الحرارة وفقدها يخفضها. ويتوقف مقدار التغير في درجة الحرارة على ثلاثة عوامل:', en: 'Heat transfer to or from a system can be inferred from the change in its temperature: gaining heat raises the temperature and losing heat lowers it. The amount of change depends on three factors:' }
-        ],
         ul: [
+          { ar: 'يمكن الاستدلال على انتقال الحرارة من نظام أو إليه من خلال التغير في درجة حرارته، فاكتساب الحرارة يرفع درجة الحرارة وفقدها يخفضها.', en: 'Heat transfer to or from a system can be inferred from the change in its temperature: gaining heat raises the temperature and losing heat lowers it.' },
+          { ar: 'ويتوقف مقدار التغير في درجة الحرارة على ثلاثة عوامل:', en: 'The amount of change depends on three factors:' },
           { ar: 'كتلة المادة: عند تسخين كتلتين مختلفتين من المادة نفسها لنفس المدة بنفس المصدر الحراري، يكون التغير في درجة حرارة الكتلة الأصغر أكبر، لأن الطاقة الحرارية تتوزع على عدد أقل من الجسيمات فيزداد متوسط طاقة حركتها بدرجة أكبر.', en: 'Mass of the substance: when two different masses of the same substance are heated for the same time by the same source, the change in temperature is greater for the smaller mass, because the thermal energy is distributed over fewer particles so their average kinetic energy increases more.' },
           { ar: 'نوع المادة: عند تسخين كتلتين متساويتين من مادتين مختلفتين لنفس المدة، يختلف مقدار التغير في درجة الحرارة، فترتفع درجة حرارة كتلة من الزيت بدرجة أكبر من كتلة مساوية من الماء عند اكتسابهما نفس كمية الحرارة.', en: 'Type of the substance: equal masses of different substances heated for the same time change temperature by different amounts; a mass of oil rises more than an equal mass of water when both gain the same quantity of heat.' },
           { ar: 'حالة المادة: عند تسخين كتلتين متساويتين من الماء والجليد لنفس المدة، يكون التغير في درجة حرارة الجليد أكبر من التغير في درجة حرارة الماء.', en: 'State of the substance: equal masses of water and ice heated for the same time change temperature by different amounts; the temperature of ice rises more than that of an equal mass of water.' }
-        ]
+        ],
       },
       {
         h: { ar: 'الحرارة النوعية', en: 'Specific heat' },
@@ -317,7 +315,7 @@
     sec: [
       {
         h: { ar: 'انتقال الحرارة', en: 'Heat transfer' },
-        p: [
+        ul: [
           { ar: 'عندما يوضع كوب به مشروب ساخن درجة حرارته 70°س في غرفة درجة حرارتها 25°س فإن المشروب يبرد بسرعة، والسبب أن الطاقة تنتقل من النظام الأعلى في درجة الحرارة إلى النظام الأقل.', en: 'When a cup of hot drink at 70 °C is placed in a room at 25 °C the drink cools quickly, because energy transfers from the system at the higher temperature to the system at the lower temperature.' },
           { ar: 'وعند غمر كتلة معدنية في ماء يغلي ثم نقلها إلى ماء بارد، تنتقل الحرارة من الكتلة المعدنية إلى الماء البارد فترتفع درجة حرارة الماء.', en: 'When a metal block is dipped in boiling water and then moved into cold water, heat transfers from the metal block to the cold water and the water temperature rises.' }
         ],
@@ -332,18 +330,18 @@
       },
       {
         h: { ar: 'أولًا: انتقال الحرارة بالتوصيل', en: 'First: heat transfer by conduction' },
-        p: [
-          { ar: 'عند وضع ملاعق من المعدن والخشب والبلاستيك في كأس بها ماء يغلي، نجد أن الملعقة المعدنية فقط هي التي تسخن عند لمس طرفها، وهذا لأن الحرارة تنتقل خلال الأجسام الصلبة على طولها من نقطة إلى أخرى، أو من الجسم الأعلى في درجة الحرارة إلى الجسم الأقل، وتُسمى هذه الطريقة التوصيل الحراري.', en: 'When metal, wood and plastic spoons are put in a beaker of boiling water, only the metal spoon feels hot at its tip, because heat transfers through solid objects along their length from one point to another, or from the hotter object to the colder one; this is thermal conduction.' },
-          { ar: 'وتفسير ذلك بنظرية الجسيمات: عند تسخين أحد طرفي قضيب معدني يزداد متوسط طاقة الحركة لجسيماته فتهتز بدرجة أكبر، وينتقل جزء من طاقة هذه الجسيمات عند تصادمها بالجسيمات المجاورة فتزداد طاقة حركتها، وبالطريقة نفسها ينتقل جزء من الطاقة إلى الجسيمات التالية دون أن تنتقل الجسيمات نفسها من موضعها.', en: 'According to the particle theory: when one end of a metal rod is heated, the average kinetic energy of its particles increases and they vibrate more; part of their energy is transferred when they collide with neighbouring particles, increasing their kinetic energy, and so on along the rod, without the particles moving from their positions.' }
-        ]
+        ul: [
+          { ar: 'عند وضع ملاعق من المعدن والخشب والبلاستيك في كأس بها ماء يغلي، نجد أن الملعقة المعدنية فقط هي التي تسخن عند لمس طرفها، وهذا لأن الحرارة تنتقل خلال الأجسام الصلبة على طولها من نقطة إلى أخرى،', en: 'When metal, wood and plastic spoons are put in a beaker of boiling water, only the metal spoon feels hot at its tip, because heat transfers through solid objects along their length from one' },
+          { ar: 'أو من الجسم الأعلى في درجة الحرارة إلى الجسم الأقل، وتُسمى هذه الطريقة التوصيل الحراري.', en: 'point to another, or from the hotter object to the colder one; this is thermal conduction.' },
+          { ar: 'وتفسير ذلك بنظرية الجسيمات: عند تسخين أحد طرفي قضيب معدني يزداد متوسط طاقة الحركة لجسيماته فتهتز بدرجة أكبر، وينتقل جزء من طاقة هذه الجسيمات عند تصادمها بالجسيمات المجاورة فتزداد طاقة حركتها،', en: 'According to the particle theory: when one end of a metal rod is heated, the average kinetic energy of its particles increases and they vibrate more; part of their energy is transferred' },
+          { ar: 'وبالطريقة نفسها ينتقل جزء من الطاقة إلى الجسيمات التالية دون أن تنتقل الجسيمات نفسها من موضعها.', en: 'when they collide with neighbouring particles, increasing their kinetic energy, and so on along the rod, without the particles moving from their positions.' }
+        ],
       },
       {
         h: { ar: 'الموصلات والعوازل الحرارية', en: 'Thermal conductors and insulators' },
-        p: [
-          { ar: 'التوصيل الحراري مقياس لمدى قدرة المادة على توصيل الحرارة خلالها، والمواد تختلف في توصيلها الحراري.', en: 'Thermal conductivity is a measure of how well a substance conducts heat through it, and substances differ in it.' },
-          { ar: 'فالفلزات موصلات جيدة للحرارة وتُسمى موصلات حرارية، والمواد ذات التوصيل الحراري المنخفض جدًا مثل الخشب والبلاستيك تُعد موصلات رديئة للحرارة وتُسمى عوازل حرارية.', en: 'Metals are good conductors of heat and are called thermal conductors; substances with very low thermal conductivity, such as wood and plastic, are thermal insulators.' }
-        ],
         ul: [
+          { ar: 'التوصيل الحراري مقياس لمدى قدرة المادة على توصيل الحرارة خلالها، والمواد تختلف في توصيلها الحراري.', en: 'Thermal conductivity is a measure of how well a substance conducts heat through it, and substances differ in it.' },
+          { ar: 'فالفلزات موصلات جيدة للحرارة وتُسمى موصلات حرارية، والمواد ذات التوصيل الحراري المنخفض جدًا مثل الخشب والبلاستيك تُعد موصلات رديئة للحرارة وتُسمى عوازل حرارية.', en: 'Metals are good conductors of heat and are called thermal conductors; substances with very low thermal conductivity, such as wood and plastic, are thermal insulators.' },
           { ar: 'الماس هو أفضل موصل حراري بين العناصر الطبيعية، ويأتي بعده الفضة ثم النحاس.', en: 'Diamond is the best thermal conductor among the natural elements, followed by silver then copper.' },
           { ar: 'أواني الطهي تُصنع من الفلزات لتوصيلها الحراري العالي، وأيديها تُصنع من البلاستيك أو الخشب لتوصيلها الحراري المنخفض.', en: 'Cooking utensils are made of metals because of their high thermal conductivity, while their handles are made of plastic or wood because of their low thermal conductivity.' },
           { ar: 'يُفضّل استخدام عوازل حرارية مثل ألواح البوليسترين بين الطوب المفرغ عند بناء جدران المباني، لمنع التغير السريع في درجة الحرارة داخل المباني عند تغير درجة الحرارة خارجها، وهذا يقلل تكلفة التكييف.', en: 'Thermal insulators such as polystyrene panels are used between hollow clay bricks in building walls to prevent rapid temperature changes inside buildings when the outside temperature changes, which reduces air-conditioning costs.' },
@@ -353,18 +351,18 @@
       },
       {
         h: { ar: 'ثانيًا: انتقال الحرارة بالحمل', en: 'Second: heat transfer by convection' },
-        p: [
+        ul: [
           { ar: 'النسر يستطيع أن يظل محلقًا في الهواء دون أن يرفرف بجناحيه بفضل تيارات الهواء الدافئ الصاعدة من سطح الأرض، وتُسمى تيارات الحمل.', en: 'An eagle can stay aloft without flapping its wings thanks to warm air currents rising from the Earth’s surface, called convection currents.' },
           { ar: 'وعند تسخين كأس به ماء مع إضافة بلورة من برمنجنات البوتاسيوم نلاحظ صعود الماء الملون الساخن إلى أعلى ونزول الماء البارد الأكثر كثافة إلى أسفل، فتتكون تيارات الحمل.', en: 'When a beaker of water is heated with a crystal of potassium permanganate added, the coloured hot water rises and the colder, denser water sinks, forming convection currents.' },
           { ar: 'وتفسير ذلك: عند تسخين الجزء السفلي من السائل أو الغاز تزداد طاقة حركة جسيماته فتتباعد عن بعضها ويقل كثافته فيصعد إلى أعلى، ويحل محله الجزء الأبرد الأكثر كثافة فيهبط إلى أسفل، فتستمر دورة تيارات الحمل وينتقل معها جزء كبير من الحرارة.', en: 'The explanation: when the lower part of a liquid or gas is heated, its particles move faster and move further apart, its density falls and it rises, while the colder denser part sinks, so the convection cycle continues and carries heat with it.' }
-        ]
+        ],
       },
       {
         h: { ar: 'ثالثًا: انتقال الحرارة بالإشعاع', en: 'Third: heat transfer by radiation' },
-        p: [
+        ul: [
           { ar: 'الحرارة تنتقل من الشمس إلى الأرض عبر الفضاء الخالي من المادة في صورة موجات كهرومغناطيسية، وتُسمى هذه الطريقة الإشعاع، وهي الطريقة الوحيدة التي تنتقل بها الحرارة دون الحاجة إلى وسط مادي.', en: 'Heat travels from the Sun to the Earth through the vacuum of space as electromagnetic waves; this method is radiation, the only method by which heat transfers without needing a material medium.' },
           { ar: 'وتختلف المواد في امتصاصها للإشعاع، فالأسطح الداكنة (السوداء) تمتص الإشعاع الحراري بدرجة أكبر وتسخن أكثر، أما الأسطح اللامعة فتعكس معظم الإشعاع ولا تسخن بدرجة كبيرة.', en: 'Materials differ in how they absorb radiation: dark (black) surfaces absorb radiant heat more and get hotter, while shiny surfaces reflect most of the radiation and heat up less.' }
-        ]
+        ],
       }
     ],
     vocab: [['heat transfer', 'انتقال الحرارة'], ['conduction', 'التوصيل'], ['convection', 'الحمل'], ['radiation', 'الإشعاع'], ['thermal conductor', 'موصل حراري'], ['thermal insulator', 'عازل حراري'], ['thermal conductivity', 'التوصيل الحراري'], ['thermal equilibrium', 'الاتزان الحراري'], ['convection currents', 'تيارات الحمل'], ['electromagnetic waves', 'موجات كهرومغناطيسية']],
@@ -586,4 +584,614 @@
     return '<div class="sim">' + H.title(T(isAr, 'جرّب: اختر طريقة الانتقال وشاهد كيف تنتقل الحرارة', 'Try it: pick a transfer method and watch the heat move')) +
       tabs + (w === 'cond' ? extra : '') + H.st(s, 180) + H.res('<p>' + line + '</p>') + '</div>';
   };
+})();
+
+
+/* ===== ترقية التجارب: حركة مستمرة + صوت + سؤالان لكل تجربة ===== */
+/* ===== محرّك تجارب الإعدادي: حركة مستمرة + صوت + سؤالان لكل تجربة =====
+   نسخة كاملة داخل كل ملف، بحراسة حتى لا يتعرّف المحرّك مرتين. */
+(function () {
+  var NS = 'p2x', PK = 'p2', SIMG = 'P2SIM', XG = 'P2X';
+  if (window[XG]) return;
+  var S = window[SIMG] || {};
+  var SC = {}, ANS = {}, RAF = {};
+  var AC = window.AudioContext || window.webkitAudioContext;
+  var SND = { ctx: null, master: null, hum: null, muted: false, owner: null };
+  try { SND.muted = localStorage.getItem(NS + '-snd') === '0'; } catch (e) {}
+  var RM = false;
+  try { RM = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) {}
+  var C = { ink: '#22303c', line: '#46596a', soft: '#8a97a3', grid: '#e3e8ec', bg: '#f5f7f9', blue: '#2f6f9f', green: '#1f6f5c', warm: '#a05a2c', red: '#9c3b34', paper: '#ffffff' };
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+  /* ---------- الصوت ---------- */
+  function actx() {
+    if (SND.ctx || !AC) return SND.ctx;
+    try { SND.ctx = new AC(); SND.master = SND.ctx.createGain(); SND.master.gain.value = 0.8; SND.master.connect(SND.ctx.destination); } catch (e) { SND.ctx = null; }
+    return SND.ctx;
+  }
+  function wake() { var c = actx(); if (c && c.state === 'suspended' && c.resume) { try { c.resume(); } catch (e) {} } return c; }
+  function tone(f, dur, type, gain, to) {
+    if (SND.muted) return;
+    var c = wake(); if (!c) return;
+    var t0 = c.currentTime + 0.01, o = c.createOscillator(), g = c.createGain();
+    o.type = type || 'sine'; o.frequency.setValueAtTime(f, t0);
+    if (to) o.frequency.exponentialRampToValueAtTime(to, t0 + dur);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(gain || 0.05, t0 + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(SND.master); o.start(t0); o.stop(t0 + dur + 0.05);
+  }
+  function hum(f, gain, owner) {
+    if (SND.muted) return;
+    var c = wake(); if (!c) return;
+    humStop();
+    var o = c.createOscillator(), g = c.createGain();
+    o.type = 'triangle'; o.frequency.value = f || 220;
+    g.gain.value = 0.0001;
+    o.connect(g); g.connect(SND.master); o.start();
+    g.gain.linearRampToValueAtTime(gain || 0.04, c.currentTime + 0.06);
+    SND.hum = { o: o, g: g }; SND.owner = owner || null;
+  }
+  function humLevel(v) { if (!SND.hum || !SND.ctx) return; try { SND.hum.g.gain.setTargetAtTime(Math.max(0.0001, v), SND.ctx.currentTime, 0.04); } catch (e) {} }
+  function humStop() {
+    if (!SND.hum) return;
+    var h = SND.hum, c = SND.ctx; SND.hum = null; SND.owner = null;
+    try { h.g.gain.setTargetAtTime(0.0001, c.currentTime, 0.02); h.o.stop(c.currentTime + 0.14); } catch (e) {}
+  }
+  function muteIcon(off) {
+    return '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3L11 6v12l-4-3.5H4z"/>' + (off ? '<line x1="16" y1="9" x2="21" y2="15"/><line x1="21" y1="9" x2="16" y2="15"/>' : '<path d="M15.5 8.6a5 5 0 0 1 0 6.8"/><path d="M18.3 6.2a8.6 8.6 0 0 1 0 11.6"/>') + '</svg>';
+  }
+
+  /* ---------- أدوات الرسم ---------- */
+  function at(o) { var s = '', k; for (k in o) if (o.hasOwnProperty(k) && o[k] != null) s += ' ' + k + '="' + o[k] + '"'; return s; }
+  function st0(o) {
+    return at({
+      fill: o.fill == null ? 'none' : o.fill,
+      stroke: o.stroke == null ? 'none' : o.stroke,
+      'stroke-width': o.sw == null ? 1.6 : o.sw,
+      'stroke-dasharray': o.dash, 'stroke-linecap': o.cap, opacity: o.op, class: o.cls, transform: o.tr
+    });
+  }
+  var K = {
+    C: C,
+    esc: esc,
+    t: function (x, y, s, o) {
+      o = o || {};
+      return '<text x="' + x + '" y="' + y + '" font-size="' + (o.fs || 11) + '" font-weight="' + (o.fw || 600) + '" fill="' + (o.fill || C.ink) + '" text-anchor="' + (o.anchor || 'middle') + '"' + (o.cls ? ' class="' + o.cls + '"' : '') + (o.op != null ? ' opacity="' + o.op + '"' : '') + (o.style ? ' style="' + o.style + '"' : '') + '>' + esc(s) + '</text>';
+    },
+    ln: function (x1, y1, x2, y2, o) { o = o || {}; return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '"' + st0(o) + (o.cls ? '' : '') + '/>'; },
+    rc: function (x, y, w, h, o) { o = o || {}; return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (o.rx == null ? 2 : o.rx) + '"' + st0(o) + '/>'; },
+    ci: function (cx, cy, r, o) { o = o || {}; return '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '"' + st0(o) + '/>'; },
+    pa: function (d, o) { o = o || {}; return '<path d="' + d + '"' + st0(o) + '/>'; },
+    ar: function (x1, y1, x2, y2, o) {
+      o = o || {};
+      var a = Math.atan2(y2 - y1, x2 - x1), h = o.head || 6, col = o.stroke || C.line, sw = o.sw == null ? 1.8 : o.sw;
+      var bx = x2 - Math.cos(a) * h, by = y2 - Math.sin(a) * h;
+      var p1 = [bx - Math.sin(a) * h * 0.55, by + Math.cos(a) * h * 0.55], p2 = [bx + Math.sin(a) * h * 0.55, by - Math.cos(a) * h * 0.55];
+      return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + bx + '" y2="' + by + '" stroke="' + col + '" stroke-width="' + sw + '"' + (o.dash ? ' stroke-dasharray="' + o.dash + '"' : '') + (o.cls ? ' class="' + o.cls + '"' : '') + '/>' +
+        '<polygon points="' + x2 + ',' + y2 + ' ' + p1[0].toFixed(1) + ',' + p1[1].toFixed(1) + ' ' + p2[0].toFixed(1) + ',' + p2[1].toFixed(1) + '" fill="' + col + '"' + (o.cls ? ' class="' + o.cls + '"' : '') + '/>';
+    },
+    tag: function (x, y, s, o) {
+      o = o || {};
+      var w = o.w || (String(s).length * 5.6 + 12), fs = o.fs || 10.5;
+      return '<g><rect x="' + (x - w / 2) + '" y="' + (y - 9) + '" width="' + w + '" height="18" rx="4" fill="' + (o.fill || '#ffffff') + '" stroke="' + (o.stroke || C.grid) + '" stroke-width="1"/>' +
+        K.t(x, y + 3.6, s, { fs: fs, fw: 700, fill: o.color || C.ink }) + '</g>';
+    },
+    /* صندوق بيانات: عنوان + أسطر */
+    box: function (x, y, w, lines, o) {
+      o = o || {};
+      var h = o.h || (18 + lines.length * 15), s = K.rc(x, y, w, h, { fill: o.fill || '#ffffff', stroke: o.stroke || '#c9d3da', sw: 1.2, rx: 5 });
+      lines.forEach(function (ln, i) {
+        s += K.t(x + 8, y + 17 + i * 15, ln[0], { fs: ln[2] || 10.5, fw: ln[3] == null ? 600 : ln[3], fill: ln[1] || C.ink, anchor: 'start' });
+      });
+      return s;
+    },
+    /* رسم بياني: محوران + شبكة */
+    axes: function (x, y, w, h, o) {
+      o = o || {};
+      var s = '';
+      for (var i = 0; i <= (o.ny || 4); i++) s += K.ln(x, y + h * i / (o.ny || 4), x + w, y + h * i / (o.ny || 4), { stroke: C.grid, sw: 1, dash: '3 4' });
+      s += K.ar(x, y + h, x + w + 4, y + h, { stroke: C.line, sw: 1.6, head: 5 });
+      s += K.ar(x, y + h, x, y - 4, { stroke: C.line, sw: 1.6, head: 5 });
+      if (o.xl) s += K.t(x + w / 2, y + h + 15, o.xl, { fs: 10, fw: 700, fill: C.line });
+      if (o.yl) s += '<text x="' + (x - 6) + '" y="' + (y + h / 2) + '" font-size="10" font-weight="700" fill="' + C.line + '" text-anchor="middle" transform="rotate(-90 ' + (x - 6) + ' ' + (y + h / 2) + ')">' + esc(o.yl) + '</text>';
+      return s;
+    },
+    cl: function (v, a, b) { return v < a ? a : v > b ? b : v; },
+    lp: function (a, b, t) { return a + (b - a) * t; },
+    ease: function (t) { t = K.cl(t, 0, 1); return 1 - (1 - t) * (1 - t); },
+    /* تدرّج 0→1 يبدأ عند start ويستمر dur ثم يثبت عند 1 */
+    seq: function (sec, start, dur) { return K.ease((sec - start) / (dur || 0.6)); },
+    /* نبضة دورية 0..1 */
+    pulse: function (sec, period) { return 0.5 + 0.5 * Math.sin(sec * Math.PI * 2 / (period || 2)); },
+    q: function (el, sel) { return el ? el.querySelectorAll(sel) : []; },
+    at: function (el, sel, attrs) { var n = K.q(el, sel), i, k; for (i = 0; i < n.length; i++) for (k in attrs) if (attrs.hasOwnProperty(k)) n[i].setAttribute(k, attrs[k]); },
+    op: function (el, sel, v) { K.at(el, sel, { opacity: v }); },
+    txt: function (el, sel, v) { var n = K.q(el, sel), i; for (i = 0; i < n.length; i++) n[i].textContent = v; }
+  };
+
+  /* ---------- تنسيقات ---------- */
+  if (!document.getElementById(NS + '-css')) {
+    var stl = document.createElement('style');
+    stl.id = NS + '-css';
+    stl.textContent =
+      '.' + NS + '-bar{display:flex;align-items:center;gap:10px}' +
+      '.' + NS + '-bar .simtitle{flex:1 1 auto;margin:0}' +
+      '.' + NS + '-mute{flex:none;min-height:42px;min-width:44px;padding:0 10px;border-radius:21px;border:2px solid #d3dae0;background:#fff;color:#22303c;font:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}' +
+      '.' + NS + '-mute[aria-pressed="true"]{background:#f4e8e7;border-color:#9c3b34;color:#8d2f28}' +
+      '.' + NS + '-quiz{margin-top:4px;border-top:2px solid #e3e8ec;padding-top:12px;display:grid;gap:14px}' +
+      '.' + NS + '-qh{margin:0;font-weight:800;color:#1f6f5c;font-size:16px}' +
+      '.' + NS + '-qq{margin:0 0 8px;font-weight:700;line-height:1.7;font-size:15.5px}' +
+      '.' + NS + '-fb{margin-top:9px;padding:10px 12px;border-radius:12px;background:#fdf6e3;border:2px solid #e3cf8e;line-height:1.65;font-size:14.5px}' +
+      '.' + NS + '-fb.ok{background:#e6f2ec;border-color:#1f6f5c}' +
+      '.' + NS + '-fb.no{background:#f7e8e6;border-color:#9c3b34}' +
+      '.' + NS + '-fb b{display:block;margin-bottom:2px}' +
+      '.' + NS + '-fb.ok b{color:#1f6f5c}.' + NS + '-fb.no b{color:#8d2f28}' +
+      '.' + NS + '-cap{margin:6px 0 0;font-size:12.5px;color:#46596a;line-height:1.6}' +
+      '.stage svg text{font-family:inherit}';
+    document.head.appendChild(stl);
+  }
+
+  /* ---------- الأسئلة ---------- */
+  function Q(qAr, qEn, a1, e1, a2, e2, a3, e3, r, exAr, exEn) {
+    return { q: [qAr, qEn], o: [[a1, e1], [a2, e2], [a3, e3]], r: r, e: [exAr, exEn] };
+  }
+  function quizHtml(name, ar) {
+    var c = SC[name], qs = c && c.spec.quiz;
+    if (!qs || !qs.length) return '';
+    var out = '<div class="' + NS + '-quiz"><p class="' + NS + '-qh">' + (ar ? 'أسئلة على التجربة' : 'Questions on the experiment') + '</p>';
+    qs.forEach(function (q, qi) {
+      var key = name + '#' + qi, pick = ANS[key];
+      out += '<div class="' + NS + '-q" data-' + NS + '-q="' + qi + '"><p class="' + NS + '-qq">' + (ar ? (qi + 1) + '. ' : 'Q' + (qi + 1) + '. ') + esc(q.q[ar ? 0 : 1]) + '</p><div class="opts">';
+      q.o.forEach(function (op, oi) {
+        var cls = 'qopt';
+        if (pick != null) { if (oi === q.r) cls += ' right'; else if (oi === pick) cls += ' wrong'; }
+        out += '<button type="button" class="' + cls + '" data-' + NS + '-a="1" data-nm="' + name + '" data-q="' + qi + '" data-o="' + oi + '"' + (pick != null ? ' disabled' : '') + '>' + esc(op[ar ? 0 : 1]) + '</button>';
+      });
+      out += '</div>';
+      if (pick != null) {
+        var ok = pick === q.r;
+        out += '<div class="' + NS + '-fb ' + (ok ? 'ok' : 'no') + '"><b>' + (ok ? (ar ? 'إجابة صحيحة' : 'Correct') : (ar ? 'إجابة غير صحيحة' : 'Not correct')) + '</b>' + esc(q.e[ar ? 0 : 1]) + '</div>';
+      } else out += '<div class="' + NS + '-fb" hidden></div>';
+      out += '</div>';
+    });
+    return out + '</div>';
+  }
+  function answer(btn) {
+    var name = btn.getAttribute('data-nm'), qi = +btn.getAttribute('data-q'), oi = +btn.getAttribute('data-o');
+    var c = SC[name]; if (!c) return;
+    var spec = c.spec.quiz[qi], key = name + '#' + qi, ar = c.ar;
+    if (ANS[key] != null) return;
+    ANS[key] = oi;
+    var box = btn.parentNode;
+    while (box && !(box.getAttribute && box.getAttribute('data-' + NS + '-q') != null)) box = box.parentNode;
+    if (!box) return;
+    var opts = box.querySelectorAll('.qopt'), i;
+    for (i = 0; i < opts.length; i++) {
+      opts[i].disabled = true;
+      var o = +opts[i].getAttribute('data-o');
+      if (o === spec.r) opts[i].className = 'qopt right'; else if (o === oi) opts[i].className = 'qopt wrong';
+    }
+    var fb = box.querySelector('.' + NS + '-fb'), ok = oi === spec.r;
+    if (fb) {
+      fb.className = NS + '-fb ' + (ok ? 'ok' : 'no');
+      fb.removeAttribute('hidden');
+      fb.innerHTML = '<b>' + (ok ? (ar ? 'إجابة صحيحة' : 'Correct') : (ar ? 'إجابة غير صحيحة' : 'Not correct')) + '</b>' + esc(spec.e[ar ? 0 : 1]);
+    }
+    if (ok) { tone(700, 0.1, 'sine', 0.05); setTimeout(function () { tone(1050, 0.14, 'sine', 0.045); }, 95); }
+    else tone(190, 0.24, 'triangle', 0.045, 150);
+  }
+
+  /* ---------- تسجيل تجربة ---------- */
+  function resultFrom(old, st, ar) {
+    var h = '';
+    try { h = old(st, ar) || ''; } catch (e) { return ''; }
+    var i = h.indexOf('<div class="result"');
+    if (i < 0) return '';
+    var depth = 0, k = i, end = -1;
+    while (k < h.length) {
+      if (h.substr(k, 4) === '<div') depth++;
+      else if (h.substr(k, 6) === '</div>') { depth--; if (!depth) { end = k + 6; break; } }
+      k++;
+    }
+    return end > 0 ? h.slice(i, end) : '';
+  }
+  function autoRows(old, st, ar) {
+    var h = '';
+    try { h = old(st, ar) || ''; } catch (e) { return ''; }
+    var t = h.indexOf('simtitle');
+    if (t < 0) return '';
+    var a = h.indexOf('</p>', t);
+    if (a < 0) return '';
+    a += 4;
+    var cuts = ['<div data-' + PK + 'view', '<div class="stage"', '<div data-' + PK + 'out'].map(function (k) { var i = h.indexOf(k, a); return i < 0 ? h.length : i; });
+    var b = Math.min.apply(null, cuts);
+    return h.slice(a, b);
+  }
+  function stageHtml(spec, st, ar) {
+    return '<div class="stage" dir="ltr"><svg viewBox="' + (spec.vb || '0 0 320 190') + '" role="img" aria-label="' + esc(spec.alt ? spec.alt[ar ? 0 : 1] : '') + '">' + spec.body(st, ar) + '</svg></div>' + (spec.cap ? '<p class="' + NS + '-cap">' + esc(spec.cap[ar ? 0 : 1]) + '</p>' : '');
+  }
+  function set(name, spec) {
+    var old = S[name];
+    var f = function (st, ar) {
+      SC[name] = { spec: spec, st: st, ar: ar };
+      var out = spec.out ? spec.out(st, ar) : (old ? resultFrom(old, st, ar) : '');
+      return '<div class="sim ' + NS + '-sim" data-' + NS + '="' + name + '">' +
+        '<div class="' + NS + '-bar"><p class="simtitle">' + (ar ? 'تجربة: ' : 'Experiment: ') + esc(spec.title[ar ? 0 : 1]) + '</p>' +
+        '<button type="button" class="' + NS + '-mute" data-' + NS + '-mute="1" aria-pressed="' + (SND.muted ? 'true' : 'false') + '" aria-label="' + (ar ? (SND.muted ? 'تشغيل الصوت' : 'كتم الصوت') : (SND.muted ? 'Sound on' : 'Mute sound')) + '">' + muteIcon(SND.muted) + '</button></div>' +
+        (spec.rows ? spec.rows(st, ar) : (old ? autoRows(old, st, ar) : '')) +
+        '<div data-' + PK + 'view>' + stageHtml(spec, st, ar) + '</div>' +
+        (out ? '<div data-' + PK + 'out>' + out + '</div>' : '') +
+        quizHtml(name, ar) + '</div>';
+    };
+    f.view = function (st, ar) { return stageHtml(spec, st, ar); };
+    if (spec.lbl) f.lbl = spec.lbl;
+    f.out = function (st, ar) { return spec.out ? spec.out(st, ar) : (old ? resultFrom(old, st, ar) : ''); };
+    S[name] = f;
+  }
+
+  /* ---------- التشغيل ---------- */
+  function mount(el) {
+    var name = el.getAttribute('data-' + NS), c = SC[name];
+    if (!c || el.getAttribute('data-' + NS + '-m')) return;
+    el.setAttribute('data-' + NS + '-m', '1');
+    var spec = c.spec;
+    if (RAF[name]) { try { cancelAnimationFrame(RAF[name]); } catch (e) {} RAF[name] = 0; }
+    if (spec.init) { try { spec.init(el, c.st, c.ar); } catch (e) {} }
+    if (!spec.tick) return;
+    if (RM) { try { spec.tick(el, 1.6, c.st, c.ar); } catch (e) {} return; }
+    var t0 = 0, live = true;
+    function frame(ts) {
+      if (!live) return;
+      if (!document.documentElement.contains(el)) { live = false; RAF[name] = 0; if (SND.owner === name) humStop(); return; }
+      if (!t0) t0 = ts;
+      try { spec.tick(el, (ts - t0) / 1000, c.st, c.ar); } catch (e) {}
+      RAF[name] = requestAnimationFrame(frame);
+    }
+    RAF[name] = requestAnimationFrame(frame);
+  }
+  function mountAll() { var n = document.querySelectorAll('.sim[data-' + NS + ']'), i; for (i = 0; i < n.length; i++) mount(n[i]); }
+  if (window.MutationObserver) { try { new MutationObserver(mountAll).observe(document.body, { childList: true, subtree: true }); } catch (e) {} }
+  setTimeout(mountAll, 80); setTimeout(mountAll, 700);
+
+  document.addEventListener('click', function (ev) {
+    var el = ev.target;
+    if (!el || !el.closest) return;
+    var mb = el.closest('[data-' + NS + '-mute]');
+    if (mb) {
+      SND.muted = !SND.muted;
+      try { localStorage.setItem(NS + '-snd', SND.muted ? '0' : '1'); } catch (e) {}
+      if (SND.muted) humStop(); else tone(560, 0.08, 'sine', 0.04);
+      var all = document.querySelectorAll('.' + NS + '-mute'), i;
+      for (i = 0; i < all.length; i++) { all[i].setAttribute('aria-pressed', SND.muted ? 'true' : 'false'); all[i].innerHTML = muteIcon(SND.muted); }
+      ev.preventDefault();
+      return;
+    }
+    var a = el.closest('[data-' + NS + '-a]');
+    if (a) { answer(a); return; }
+    var pk = el.closest('[data-' + PK + 'pick]');
+    if (pk) {
+      var sim = pk.closest('.sim[data-' + NS + ']');
+      var nm = sim ? sim.getAttribute('data-' + NS) : (pk.getAttribute('data-' + PK + 'sim') || '');
+      var c = SC[nm];
+      if (c && c.spec.snd) {
+        var key = pk.getAttribute('data-' + PK + 'pick'), val = pk.getAttribute('data-v');
+        try { c.spec.snd(key, val, c.st, c.ar); } catch (e) {}
+      }
+    }
+  }, false);
+
+  window[XG] = { set: set, K: K, Q: Q, C: C, tone: tone, hum: hum, humLevel: humLevel, humStop: humStop, RM: RM, snd: function () { return { muted: SND.muted, ctx: !!SND.ctx, hum: !!SND.hum }; } };
+})();
+
+(function () {
+  var X = window.P2X;
+  if (!X) return;
+  var K = X.K, C = X.C, Q = X.Q;
+  function dist(e) { var cap = [2, 8, 18, 32], out = [], left = e; for (var i = 0; i < 4; i++) { var c = Math.min(cap[i], left); out.push(c); left -= c; } return out; }
+  function btn(sim, key, val, label, on) { return '<button type="button" class="opt' + (on ? ' on' : '') + '" data-p2sim="' + sim + '" data-p2pick="' + key + '" data-v="' + val + '">' + K.esc(label) + '</button>'; }
+  function row(label, inner) { return '<div class="choice"><span class="clabel">' + K.esc(label) + '</span><div class="crow">' + inner + '</div></div>'; }
+  /* إلكترونات مدارية: الحركة تُحسب في كل إطار من data-* */
+  function orb(cx, cy, r, a0, sp, rad, col) {
+    return '<circle class="p2x-el" data-cx="' + cx + '" data-cy="' + cy + '" data-r="' + r + '" data-a="' + a0.toFixed(3) + '" data-sp="' + sp + '" cx="' + (cx + Math.cos(a0) * r).toFixed(1) + '" cy="' + (cy + Math.sin(a0) * r).toFixed(1) + '" r="' + rad + '" fill="' + col + '"/>';
+  }
+  function spin(el, sec) {
+    var n = el.querySelectorAll('.p2x-el'), i, e, cx, cy, r, a;
+    for (i = 0; i < n.length; i++) {
+      e = n[i]; cx = +e.getAttribute('data-cx'); cy = +e.getAttribute('data-cy'); r = +e.getAttribute('data-r');
+      a = +e.getAttribute('data-a') + (+e.getAttribute('data-sp')) * sec;
+      e.setAttribute('cx', (cx + Math.cos(a) * r).toFixed(2));
+      e.setAttribute('cy', (cy + Math.sin(a) * r).toFixed(2));
+    }
+  }
+  function atomSvg(cx, cy, d, o) {
+    o = o || {};
+    var s = '', i, j, r, c;
+    for (i = 0; i < d.length; i++) {
+      c = d[i]; if (!c) continue;
+      r = (o.r0 || 26) + i * (o.dr || 17);
+      s += K.ci(cx, cy, r, { stroke: '#b9c6cf', sw: 1, dash: '3 4' });
+      for (j = 0; j < Math.min(c, o.maxE || 10); j++) s += orb(cx, cy, r, j * 2 * Math.PI / Math.min(c, o.maxE || 10) + i * 0.7, (o.sp || 0.5) / (i + 1) + 0.07, o.re || 3.2, C.blue);
+    }
+    return s;
+  }
+  function nucleus(cx, cy, p, n, rad) {
+    var pos = [[0, 0], [1, -1], [-1, -1], [1, 1], [-1, 1], [0, -2], [2, 0], [-2, 0], [2, 2], [-2, 2], [0, 2], [2, -2], [-2, -2], [1, 3], [-1, 3], [3, 1], [-3, 1], [0, 3]], s = '';
+    var np = Math.min(p, 9), nn = Math.min(n, 9), k, u = (rad || 6) * 1.45;
+    s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (rad || 6) * 3.1 + '" fill="#eef2f5" stroke="#c9d3da" stroke-width="1"/>';
+    for (k = 0; k < np + nn; k++) {
+      var q = pos[k % pos.length];
+      s += K.ci((cx + q[0] * u).toFixed(1), (cy + q[1] * u).toFixed(1), rad || 6, { fill: k < np ? C.red : '#5b6b78' });
+    }
+    return s;
+  }
+  /* صندوق بيانات: صفوف [عنوان، قيمة] */
+  function infoBox(x, y, w, rows, o) {
+    o = o || {};
+    var lh = o.lh || 16, s = K.rc(x, y, w, 14 + rows.length * lh, { fill: '#fff', stroke: '#c9d3da', sw: 1.1, rx: 4 });
+    rows.forEach(function (r, i) {
+      s += K.t(x + 8, y + 16 + i * lh, r[0], { fs: o.fs || 10, fw: 600, fill: C.line, anchor: 'start' });
+      s += K.t(x + w - 8, y + 16 + i * lh, r[1], { fs: o.fv || 11.5, fw: 800, fill: r[2] || C.ink, anchor: 'end' });
+    });
+    return s;
+  }
+  /* مفتاح ألوان أسفل الرسم: [[لون، نص]] */
+  function legend(items, y, x0) {
+    var x = x0 || 12, s = '';
+    items.forEach(function (it) {
+      s += K.ci(x + 4, y - 3.5, 4, { fill: it[0] });
+      s += K.t(x + 12, y, it[1], { fs: 10, fw: 600, fill: C.line, anchor: 'start' });
+      x += 20 + String(it[1]).length * 7;
+    });
+    return s;
+  }
+  /* شريط بيانات أسفل الرسم: خلايا متساوية */
+  function dataStrip(y, items, w) {
+    var n = items.length, cw = (w || 296) / n, s = '';
+    items.forEach(function (it, i) {
+      var x = 12 + i * cw;
+      s += K.rc(x, y, cw - 4, 38, { fill: '#fff', stroke: '#c9d3da', sw: 1, rx: 4 });
+      s += K.t(x + (cw - 4) / 2, y + 15, it[0], { fs: 9.4, fw: 600, fill: C.line });
+      s += K.t(x + (cw - 4) / 2, y + 31, it[1], { fs: 12, fw: 800, fill: it[2] || C.ink });
+    });
+    return s;
+  }
+  /* ===== p2-1-1 حالات المادة ===== */
+  X.set('particles', {
+    title: ['حالات المادة وحركة الجسيمات', 'States of matter and particle motion'],
+    vb: '0 0 320 200',
+    alt: ['جسيمات داخل إناء في الحالة الصلبة أو السائلة أو الغازية', 'Particles in a vessel in the solid, liquid or gas state'],
+    body: function (st, ar) {
+      var m = st.m || 'solid', s = '';
+      s += K.rc(20, 24, 280, 150, { fill: '#fbfcfd', stroke: '#8a97a3', sw: 1.6, rx: 4 });
+      s += K.rc(23, 118, 274, 53, { fill: m === 'gas' ? '#fbfcfd' : '#e8f1f7', stroke: 'none', rx: 2 });
+      s += '<g class="p2x-ps"></g>';
+      s += K.t(160, 190, ar ? ({ solid: 'صلبة: الجسيمات تهتز في مواضعها', liquid: 'سائلة: الجسيمات تتحرك وتنزلق', gas: 'غازية: حركة عشوائية سريعة' })[m] : ({ solid: 'solid: particles vibrate in place', liquid: 'liquid: particles slide past each other', gas: 'gas: fast random motion' })[m], { fs: 10, fw: 700, fill: C.line });
+      return s;
+    },
+    init: function (el, st) {
+      var m = st.m || 'solid', g = el.querySelector('.p2x-ps'), n = m === 'gas' ? 16 : m === 'liquid' ? 24 : 30, i, s = '';
+      var P = [];
+      for (i = 0; i < n; i++) {
+        var x, y;
+        if (m === 'solid') { x = 46 + (i % 6) * 38; y = 44 + Math.floor(i / 6) * 24; }
+        else if (m === 'liquid') { x = 36 + (i % 6) * 42; y = 126 + Math.floor(i / 6) * 14; }
+        else { x = 34 + (i * 53) % 250; y = 34 + (i * 37) % 128; }
+        P.push({ x: x, y: y, hx: x, hy: y, vx: (i % 5 - 2) * 0.6 + 0.7, vy: (i % 3 - 1) * 0.5 + 0.4 });
+        s += '<circle class="p2x-p" cx="' + x + '" cy="' + y + '" r="5" fill="' + (m === 'solid' ? '#2f6f9f' : m === 'liquid' ? '#1f6f5c' : '#5b5b8a') + '" opacity=".9"/>';
+      }
+      g.innerHTML = s;
+      el.__P = P;
+      el.__last = 0;
+    },
+    tick: function (el, sec, st) {
+      var m = st.m || 'solid', P = el.__P, n = el.querySelectorAll('.p2x-p'), i;
+      if (!P || !n.length) return;
+      var dt = Math.min(0.05, sec - (el.__last || 0)); el.__last = sec;
+      for (i = 0; i < n.length; i++) {
+        var p = P[i];
+        if (m === 'solid') { p.x = p.hx + 1.6 * Math.sin(sec * 9 + i); p.y = p.hy + 1.6 * Math.cos(sec * 7.5 + i); }
+        else if (m === 'liquid') {
+          p.x += p.vx * 26 * dt * 3; p.y += p.vy * 8 * dt * 3;
+          if (p.x < 30 || p.x > 288) p.vx *= -1;
+          if (p.y < 122 || p.y > 168) p.vy *= -1;
+        } else {
+          p.x += p.vx * 70 * dt; p.y += p.vy * 70 * dt;
+          if (p.x < 28 || p.x > 292) p.vx *= -1;
+          if (p.y < 30 || p.y > 168) p.vy *= -1;
+        }
+        n[i].setAttribute('cx', p.x.toFixed(1)); n[i].setAttribute('cy', p.y.toFixed(1));
+      }
+    },
+    snd: function (key, val) {
+      X.tone(val === 'solid' ? 220 : val === 'liquid' ? 330 : 460, 0.14, 'triangle', 0.04);
+      X.hum(val === 'solid' ? 150 : val === 'liquid' ? 210 : 300, 0.014, 'particles');
+    },
+    quiz: [
+      Q('لماذا يأخذ الغاز شكل الإناء وحجمه بينما يحتفظ السائل بحجمه؟',
+        'Why does a gas take the shape and volume of its container while a liquid keeps its volume?',
+        'لأن المسافات بين جسيمات الغاز كبيرة وقوى التجاذب بينها ضعيفة جدًا', 'because the gaps between gas particles are large and the attraction between them is very weak',
+        'لأن جسيمات الغاز أكبر حجمًا من جسيمات السائل', 'because gas particles are bigger than liquid particles',
+        'لأن جسيمات الغاز لا تتحرك', 'because gas particles do not move', 0,
+        'قوى التجاذب بين جسيمات الغاز ضعيفة جدًا والمسافات كبيرة، فتتحرك بحرية وتشغل كل حجم الإناء، أما في السائل فالمسافات أصغر والجسيمات متجاورة فيبقى الحجم ثابتًا.',
+        'Attraction between gas particles is very weak and the gaps are large, so they move freely and fill the container; in a liquid the gaps are smaller and the particles stay close, so the volume stays the same.'),
+      Q('الجسيمات في الحالة الصلبة ..........',
+        'In the solid state the particles ..........',
+        'تهتز في مواضعها الثابتة ولا تنتقل من مكانها', 'vibrate in fixed positions and do not move from place to place',
+        'تتحرك بحرية تامة في كل اتجاه', 'move completely freely in all directions',
+        'تفقد حركتها تمامًا', 'lose their motion entirely', 0,
+        'في الحالة الصلبة قوى التجاذب قوية جدًا والمسافات صغيرة، فتهتز الجسيمات حول مواضعها الثابتة دون أن تنتقل.',
+        'In a solid the attraction is very strong and the gaps are small, so the particles vibrate about fixed positions without moving away.')
+    ]
+  });
+
+  /* ===== p2-1-2 منحنى تسخين الماء ===== */
+  X.set('heatcurve', {
+    title: ['منحنى تسخين الماء', 'The heating curve of water'],
+    vb: '0 0 320 220',
+    alt: ['رسم بياني لدرجة الحرارة مع الزمن وكأس ماء', 'A temperature-time graph with a beaker of water'],
+    body: function (st, ar) {
+      var k = Math.max(0, Math.min(3, +(st.k || 0))), s = '';
+      s += K.axes(46, 30, 240, 120, { xl: ar ? 'الزمن' : 'time', yl: ar ? 'درجة الحرارة' : 'temperature', ny: 4 });
+      s += K.ln(46, 118, 286, 118, { stroke: '#c9a26b', sw: 1, dash: '5 5' });
+      s += K.ln(46, 42, 286, 42, { stroke: '#9c3b34', sw: 1, dash: '5 5' });
+      s += K.t(290, 121, '0°', { fs: 8.6, fill: C.soft, anchor: 'end' });
+      s += K.t(290, 45, '100°', { fs: 8.6, fill: C.soft, anchor: 'end' });
+      s += K.pa('M46 108 L86 88 L166 88 L246 42 L286 42', { stroke: C.green, sw: 2.4 });
+      var pt = [[46, 108], [86, 88], [166, 88], [246, 42], [286, 42]][k];
+      s += '<circle class="p2x-mk" cx="' + pt[0] + '" cy="' + pt[1] + '" r="6" fill="#a05a2c" stroke="#fff" stroke-width="1.6"/>';
+      s += K.rc(200, 150, 44, 34, { fill: '#fff', stroke: '#8a97a3', sw: 1.4, rx: 3 });
+      s += K.rc(203, 168, 38, 14, { fill: k === 0 ? '#dfeef8' : k === 3 ? '#cfe4f2' : '#bfe0f2', stroke: 'none' });
+      if (k === 0) s += K.rc(206, 160, 10, 8, { fill: '#fff', stroke: '#c9d3da' }) + K.rc(220, 160, 10, 8, { fill: '#fff', stroke: '#c9d3da' });
+      if (k === 3) for (var i = 0; i < 3; i++) s += K.ci(210 + i * 12, 160, 2.2, { fill: '#fff', stroke: '#9aa8b3', sw: .8, cls: 'p2x-vp' });
+      s += K.t(222, 196, [ar ? 'ثلج' : 'ice', ar ? 'انصهار' : 'melting', ar ? 'ماء يسخن' : 'water heating', ar ? 'غليان' : 'boiling'][k], { fs: 10, fw: 700, fill: C.line });
+      s += K.t(46, 210, ar ? 'المنحنى يوضح ثبات الحرارة عند الانصهار والغليان' : 'the curve shows constant temperature at melting and boiling', { fs: 9.4, fw: 600, fill: C.soft, anchor: 'start' });
+      return s;
+    },
+    tick: function (el, sec) {
+      var mk = el.querySelector('.p2x-mk');
+      if (mk) mk.setAttribute('r', (5 + 1.6 * K.pulse(sec, 1.6)).toFixed(1));
+      var vp = el.querySelectorAll('.p2x-vp'), i;
+      for (i = 0; i < vp.length; i++) {
+        var ph = ((sec * 0.6 + i * 0.3) % 1);
+        vp[i].setAttribute('cy', (166 - ph * 30).toFixed(1));
+        vp[i].setAttribute('opacity', (1 - ph).toFixed(2));
+      }
+    },
+    snd: function (key, val) { X.tone(300 + (+val || 0) * 110, 0.1, 'sine', 0.04); },
+    quiz: [
+      Q('لماذا تبقى درجة الحرارة ثابتة أثناء انصهار الثلج؟',
+        'Why does the temperature stay constant while the ice melts?',
+        'لأن الطاقة الحرارية تُستهلك في تحويل الثلج إلى ماء لا في رفع الحرارة', 'because the heat energy goes into changing ice into water, not into raising the temperature',
+        'لأن الثلج لا يكتسب طاقة', 'because the ice gains no energy',
+        'لأن الترمومتر لا يقيس أثناء الانصهار', 'because the thermometer does not read during melting', 0,
+        'عند درجة الانصهار تبقى درجة الحرارة ثابتة حتى يتم الانصهار الكامل، لأن الطاقة المكتسبة تُستخدم في تغيير الحالة.',
+        'At the melting point the temperature stays constant until all the ice has melted, because the energy gained is used to change state.'),
+      Q('أي جزء من المنحنى يمثل تصاعد درجة حرارة الماء السائل؟',
+        'Which part of the curve shows the liquid water heating up?',
+        'الجزء المائل بين 0°س و100°س', 'the sloping part between 0 and 100 C',
+        'الجزء الأفقي عند 0°س', 'the flat part at 0 C',
+        'الجزء الأفقي عند 100°س', 'the flat part at 100 C', 0,
+        'بعد تمام الانصهار تبدأ درجة حرارة الماء في الارتفاع تدريجيًا حتى تصل إلى درجة الغليان 100°س.',
+        'Once melting is complete the water temperature rises gradually until it reaches the boiling point, 100 C.')
+    ]
+  });
+  /* ===== p2-1-3 الطاقة الداخلية ودرجة الحرارة ===== */
+  X.set('specheat', {
+    title: ['الحرارة النوعية والكتلة', 'Specific heat and mass'],
+    vb: '0 0 320 232',
+    alt: ['ميزان حرارة وكأسا ماء وزيت مع مقارنة الارتفاع الحراري', 'A thermometer and two vessels comparing temperature rise'],
+    body: function (st, ar) {
+      var mat = st.mat || 'oil', mass = st.mass || '1', s = '';
+      var dT = mat === 'oil' ? 20 : (mass === 'half' ? 10 : 5);
+      var lab = (mat === 'oil' ? (ar ? 'زيت' : 'oil') : (ar ? 'ماء' : 'water')) + ' · ' + (mass === 'half' ? (ar ? '½ كجم' : '0.5 kg') : (ar ? '1 كجم' : '1 kg'));
+      s += K.rc(18, 22, 128, 108, { fill: '#fbfcfd', stroke: '#8a97a3', sw: 1.4, rx: 4 });
+      s += K.rc(24, 74, 116, 50, { fill: mat === 'oil' ? '#e8d9a8' : '#dfeef8', stroke: 'none' });
+      for (var i = 0; i < 8; i++) s += K.ci(34 + (i * 37) % 96, 84 + (i * 29) % 34, 1.8, { fill: mat === 'oil' ? '#a08a2c' : '#2f6f9f', op: .7, cls: 'p2x-pt' });
+      s += K.t(82, 142, lab, { fs: 10, fw: 700, fill: C.ink });
+      s += K.rc(196, 22, 106, 108, { fill: '#fff', stroke: '#c9d3da', sw: 1.2, rx: 4 });
+      s += K.t(249, 40, ar ? 'التغير في الحرارة' : 'temperature change', { fs: 9.2, fw: 600, fill: C.line });
+      var bh = Math.max(6, dT / 20 * 56);
+      s += '<rect class="p2x-bar" x="222" y="' + (110 - bh).toFixed(1) + '" width="30" height="' + bh.toFixed(1) + '" fill="' + (mat === 'oil' ? '#a05a2c' : '#2f6f9f') + '" rx="2"/>';
+      s += K.ln(222, 112, 276, 112, { stroke: C.line, sw: 1.4 });
+      s += K.t(249, 122, '+' + dT + (ar ? '°س' : ' C'), { fs: 12, fw: 800, fill: C.green });
+      s += K.t(160, 158, ar ? 'نفس كمية الحرارة ونفس المدة' : 'same heat, same time', { fs: 9.6, fw: 600, fill: C.soft });
+      s += infoBox(18, 166, 284, [
+        [ar ? 'المادة' : 'material', mat === 'oil' ? (ar ? 'زيت' : 'oil') : (ar ? 'ماء' : 'water')],
+        [ar ? 'الكتلة' : 'mass', mass === 'half' ? (ar ? '½ كجم' : '0.5 kg') : (ar ? '1 كجم' : '1 kg')],
+        [ar ? 'التغير في درجة الحرارة' : 'temperature change', '+' + dT + (ar ? '°س' : ' C'), C.green]
+      ], { lh: 15, fv: 10.5 });
+      return s;
+    },
+    tick: function (el, sec) {
+      var pt = el.querySelectorAll('.p2x-pt'), i;
+      for (i = 0; i < pt.length; i++) pt[i].setAttribute('transform', 'translate(' + (1.8 * Math.sin(sec * 2 + i)).toFixed(2) + ',' + (1.6 * Math.cos(sec * 1.6 + i * 1.4)).toFixed(2) + ')');
+      var b = el.querySelector('.p2x-bar');
+      if (b) { var h = +b.getAttribute('height'); b.setAttribute('y', (110 - h).toFixed(1)); b.setAttribute('opacity', (0.85 + 0.12 * K.pulse(sec, 2)).toFixed(2)); }
+    },
+    snd: function (key, val) { X.tone(val === 'oil' || val === 'half' ? 480 : 360, 0.09, 'sine', 0.035); },
+    quiz: [
+      Q('سُخّن 1 كجم ماء و1 كجم زيت بنفس كمية الحرارة لنفس المدة، فارتفعت حرارة الزيت أكثر. لماذا؟',
+        '1 kg of water and 1 kg of oil are given the same heat for the same time and the oil gets hotter. Why?',
+        'لأن الحرارة النوعية للماء أعلى من الحرارة النوعية للزيت', 'because the specific heat of water is higher than that of oil',
+        'لأن الزيت كتلته أقل', 'because the oil has less mass',
+        'لأن الزيت لا يكتسب حرارة', 'because the oil gains no heat', 0,
+        'الحرارة النوعية للماء أعلى، فيحتاج طاقة أكبر لترتفع درجة حرارته، ولهذا يرتفع الزيت أكثر عند نفس كمية الحرارة.',
+        'Water has a higher specific heat, so it needs more energy to warm up; that is why the oil rises more for the same heat.'),
+      Q('سُخّن 1 كجم ماء و½ كجم ماء بنفس المصدر ونفس المدة. أي الكتلتين ترتفع حرارتها أكثر؟',
+        '1 kg of water and 0.5 kg of water are heated by the same source for the same time. Which warms more?',
+        'الكتلة الأصغر لأن الطاقة تتوزع على عدد أقل من الجسيمات', 'the smaller mass, because the energy is shared among fewer particles',
+        'الكتلة الأكبر لأنها تحتوي ماء أكثر', 'the larger mass, because it holds more water',
+        'تتساوى الكتلتان دائمًا', 'both always the same', 0,
+        'عند تسخين كتلتين مختلفتين من المادة نفسها لنفس المدة بنفس المصدر، يكون التغير في درجة حرارة الكتلة الأصغر أكبر.',
+        'Heating two different masses of the same substance for the same time with the same heater gives a bigger change in the smaller mass.')
+    ]
+  });
+
+  /* ===== p2-1-4 طرق انتقال الحرارة ===== */
+  X.set('heatways', {
+    title: ['طرق انتقال الحرارة', 'Methods of heat transfer'],
+    vb: '0 0 320 210',
+    alt: ['ساق معدنية وسائل يتحرك فيه الحمل وأشعة حرارة', 'A metal rod, a convecting fluid and radiating heat'],
+    body: function (st, ar) {
+      var w = st.w || 'cond', mat = st.mat || 'metal', s = '';
+      if (w === 'cond') {
+        s += K.rc(40, 84, 240, 22, { fill: mat === 'metal' ? '#c9d3da' : mat === 'wood' ? '#c9a26b' : '#dfe3e6', stroke: '#6b7785', sw: 1.4, rx: 2 });
+        s += K.rc(24, 74, 18, 42, { fill: '#a05a2c', rx: 2 });
+        s += K.t(33, 132, ar ? 'لهب' : 'flame', { fs: 9.4, fw: 700, fill: C.soft });
+        for (var i = 0; i < 6; i++) s += K.ci(70 + i * 36, 95, 3, { fill: '#9c3b34', op: 0, cls: 'p2x-h', 'data-i': i });
+        s += K.t(160, 60, ar ? 'تنتقل الحرارة بالجسيمات المتجاورة' : 'heat passes particle to particle', { fs: 9.6, fw: 700, fill: C.line });
+      } else if (w === 'conv') {
+        s += K.rc(90, 40, 140, 120, { fill: '#eef4f8', stroke: '#8a97a3', sw: 1.4, rx: 3 });
+        s += K.rc(96, 112, 128, 42, { fill: '#e6d3a8', stroke: 'none' });
+        s += K.rc(70, 148, 180, 8, { fill: '#8a97a3', rx: 2 });
+        s += '<path class="p2x-cf" d="M116 100 q0 -44 34 -44 q34 0 34 44 q0 44 -34 44 q-34 0 -34 -44" fill="none" stroke="#a05a2c" stroke-width="1.6" stroke-dasharray="5 4"/>';
+        s += K.ar(196, 100, 196, 62, { stroke: '#a05a2c', sw: 1.6, head: 5 });
+        s += K.ar(126, 100, 126, 138, { stroke: '#2f6f9f', sw: 1.6, head: 5 });
+        s += K.t(160, 176, ar ? 'السائل الساخن يصعد والبارد يهبط' : 'warm fluid rises, cooler fluid sinks', { fs: 9.6, fw: 700, fill: C.line });
+      } else {
+        s += K.rc(20, 60, 60, 100, { fill: '#a05a2c', rx: 3 });
+        s += K.t(50, 176, ar ? 'جسم ساخن' : 'hot body', { fs: 9.4, fw: 700, fill: C.soft });
+        for (var j = 0; j < 5; j++) s += K.ar(84, 70 + j * 20, 240, 60 + j * 22, { stroke: '#b08a2c', sw: 1.2, head: 4, cls: 'p2x-ray' });
+        s += K.rc(268, 40, 34, 120, { fill: '#dfeef8', stroke: '#8a97a3', sw: 1.2, rx: 3 });
+        s += K.t(160, 190, ar ? 'انتقال الحرارة بالإشعاع دون وسط مادي' : 'radiation needs no material medium', { fs: 9.6, fw: 700, fill: C.line });
+      }
+      return s;
+    },
+    tick: function (el, sec, st) {
+      var w = st.w || 'cond', i;
+      if (w === 'cond') {
+        var hs = el.querySelectorAll('.p2x-h');
+        for (i = 0; i < hs.length; i++) {
+          var ph = ((sec * 0.5 - i * 0.16) % 1 + 1) % 1;
+          hs[i].setAttribute('opacity', (ph < 0.75 ? 0.85 : 0).toFixed(2));
+        }
+      }
+      var cf = el.querySelector('.p2x-cf');
+      if (cf) cf.setAttribute('stroke-dashoffset', (-sec * 26).toFixed(1));
+      var rays = el.querySelectorAll('.p2x-ray');
+      for (i = 0; i < rays.length; i++) rays[i].setAttribute('opacity', (0.4 + 0.45 * K.pulse(sec + i * 0.25, 2)).toFixed(2));
+    },
+    snd: function (key, val) {
+      if (key === 'w') { X.tone(val === 'cond' ? 300 : val === 'conv' ? 400 : 520, 0.12, 'sine', 0.04); X.hum(val === 'conv' ? 190 : 150, 0.012, 'heatways'); }
+      else X.tone(360, 0.07, 'triangle', 0.03);
+    },
+    quiz: [
+      Q('ملعقة معدنية في شاي ساخن ترتفع حرارتها كلها بعد فترة. ما طريقة انتقال الحرارة فيها؟',
+        'A metal spoon in hot tea becomes hot all over. How does the heat travel?',
+        'التوصيل بين جسيمات المعدن المتجاورة', 'by conduction between neighbouring metal particles',
+        'الحمل بحركة جسيمات المعدن', 'by convection as the metal particles move',
+        'الإشعاع فقط', 'by radiation only', 0,
+        'في الأجسام الصلبة تنتقل الحرارة بالتوصيل: الجسيمات المتجاورة تنقل الطاقة الحرارية إحداها إلى الأخرى دون أن تنتقل من موضعها.',
+        'In solids heat travels by conduction: neighbouring particles pass the energy along without moving from their places.'),
+      Q('لماذا يصعد الماء الساخن إلى أعلى في الإناء أثناء التسخين؟',
+        'Why does warm water rise in a heated vessel?',
+        'لأن كثافته تقل عند تسخينه فيصعد والبارد الأكثر كثافة يهبط مكانه', 'because it becomes less dense when heated, so it rises and cooler denser water sinks',
+        'لأن الحرارة تدفع الجسيمات لأعلى بالقوة', 'because heat pushes the particles upward by force',
+        'لأن الماء الساخن أثقل', 'because warm water is heavier', 0,
+        'الحمل هو انتقال الحرارة في السوائل والغازات بحركة المادة نفسها: الساخن يقلّ كثافته فيصعد والبارد يهبط.',
+        'Convection moves heat in liquids and gases by moving the material itself: warmer, less dense fluid rises and cooler fluid sinks.')
+    ]
+  });
+
 })();

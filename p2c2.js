@@ -10,10 +10,11 @@
     sec: [
       {
         h: { ar: 'التغير الفيزيائي والتغير الكيميائي', en: 'Physical change and chemical change' },
-        p: [
+        ul: [
           { ar: 'التغير الفيزيائي هو تغير في حالة المادة أو شكلها دون تغير في تركيبها الكيميائي، مثل انصهار الجليد.', en: 'A physical change is a change in the state or shape of a substance without a change in its chemical composition, such as the melting of ice.' },
-          { ar: 'أما التغير الكيميائي فهو تغير ينتج عنه مواد جديدة تختلف خواصها الكيميائية عن خواص المواد الأصلية، مثل احتراق الخشب، ويحدث عندما تتفاعل المواد الأصلية كيميائيًا لتكوين مركبات جديدة.', en: 'A chemical change results in new substances with chemical properties different from those of the original substances, such as the combustion of wood; it occurs when the original substances react chemically to form new compounds.' }
-        ]
+          { ar: 'أما التغير الكيميائي فهو تغير ينتج عنه مواد جديدة تختلف خواصها الكيميائية عن خواص المواد الأصلية، مثل احتراق الخشب،', en: 'A chemical change results in new substances with chemical properties different from those of the original substances, such as the combustion of wood; it occurs when the original substances' },
+          { ar: 'ويحدث عندما تتفاعل المواد الأصلية كيميائيًا لتكوين مركبات جديدة.', en: 'react chemically to form new compounds.' }
+        ],
       },
       {
         h: { ar: 'مفهوم التفاعل الكيميائي', en: 'The concept of a chemical reaction' },
@@ -43,7 +44,7 @@
       },
       {
         h: { ar: 'خواص المواد قبل التفاعل وبعده', en: 'Properties of substances before and after the reaction' },
-        p: [
+        ul: [
           { ar: 'تتغير خواص المواد قبل التفاعل الكيميائي وبعده: فعند حرق السكر يتحول السكر الأبيض الحلو الذائب في الماء إلى مادة سوداء (كربون) وبخار ماء، ويختلف طعمه وذوبانه وخواصه.', en: 'The properties of substances change before and after a chemical reaction: burning sugar turns the white, sweet, water-soluble sugar into a black substance (carbon) and water vapour, with different taste, solubility and properties.' },
           { ar: 'وعند تفاعل الزيت مع الصودا الكاوية (هيدروكسيد الصوديوم) يتكون الصابون، وهو مادة جديدة تختلف خواصها عن الزيت والصودا.', en: 'When oil reacts with caustic soda (sodium hydroxide), soap is formed, a new substance whose properties differ from those of oil and caustic soda.' }
         ],
@@ -105,7 +106,7 @@
       },
       {
         h: { ar: 'قانون حفظ الكتلة (حفظ المادة)', en: 'The law of conservation of mass' },
-        p: [
+        ul: [
           { ar: 'أثبتت التجارب أن هناك علاقة بين المواد الداخلة في التفاعل الكيميائي والمواد الناتجة منه، وأنها تخضع لقوانين خاصة تُسمى قوانين الاتحاد الكيميائي، ومنها قانون حفظ الكتلة.', en: 'Experiments proved that there is a relation between the substances entering a chemical reaction and those resulting from it, subject to laws known as the laws of chemical combination, including the conservation of mass.' },
           { ar: 'ففي تجربة وضع محلول كلوريد الكالسيوم في أنبوبة اختبار داخل دورق به محلول كبريتات الصوديوم، وإغلاق الدورق بسدادة، ثم وزن الدورق قبل التفاعل وبعده، نجد أن الكتلة الكلية لم تتغير رغم حدوث التفاعل وتكوين راسب كبريتات الكالسيوم.', en: 'In an experiment where calcium chloride solution is put in a test tube inside a flask containing sodium sulphate solution, the flask is stoppered, and weighed before and after the reaction, the total mass does not change although the reaction occurs and a calcium sulphate precipitate forms.' }
         ],
@@ -165,7 +166,7 @@
       },
       {
         h: { ar: 'الكربوهيدرات', en: 'Carbohydrates' },
-        p: [
+        ul: [
           { ar: 'الكربوهيدرات مركبات كيميائية عضوية تتكون من الكربون والهيدروجين والأكسجين، ومن أهم مصادرها الخبز والبطاطس والأرز والحبوب والخضروات وبعض الفواكه مثل العنب والتفاح.', en: 'Carbohydrates are organic compounds made of carbon, hydrogen and oxygen; their main sources are bread, potatoes, rice, grains, vegetables and some fruits such as grapes and apples.' },
           { ar: 'ومن أنواع السكريات: الجلوكوز (سكر العنب)، والسكروز (سكر القصب) الذي يتكون من وحدة جلوكوز ووحدة فركتوز مع فقد جزيء ماء، والمالتوز الذي يتكون من وحدتي جلوكوز، وكذلك النشا.', en: 'Types of sugars include glucose (grape sugar), sucrose (cane sugar), made of one glucose unit and one fructose unit with one water molecule removed, maltose made of two glucose units, and starch.' },
           { ar: 'ويُستخدم النشا والسكريات أيضًا في صناعة بعض مستحضرات التجميل.', en: 'Starch and sugars are also used in making some cosmetics.' }
@@ -184,15 +185,14 @@
       },
       {
         h: { ar: 'البروتينات', en: 'Proteins' },
-        p: [
-          { ar: 'تتكون البروتينات من وحدات بنائية أساسية تُسمى الأحماض الأمينية، وهي ذائبة في الماء، وتتكون من العناصر نفسها الموجودة في الكربوهيدرات والدهون (كربون وهيدروجين وأكسجين) بالإضافة إلى النيتروجين، وفي معظم الحالات الفسفور.', en: 'Proteins are made of basic building units called amino acids, which are soluble in water and composed of the same elements as carbohydrates and fats (carbon, hydrogen and oxygen) plus nitrogen and, in most cases, phosphorus.' },
-          { ar: 'ويُكشف عن البروتين بمحلول بيوريت، فيتحول لونه من الأزرق إلى البنفسجي عند إضافته إلى بياض البيض.', en: 'Protein is detected with Biuret solution, whose colour changes from blue to violet when added to egg white.' }
-        ],
         ul: [
+          { ar: 'تتكون البروتينات من وحدات بنائية أساسية تُسمى الأحماض الأمينية، وهي ذائبة في الماء، وتتكون من العناصر نفسها الموجودة في الكربوهيدرات والدهون (كربون وهيدروجين وأكسجين) بالإضافة إلى النيتروجين،', en: 'Proteins are made of basic building units called amino acids, which are soluble in water and composed of the same elements as carbohydrates and fats (carbon, hydrogen and oxygen) plus' },
+          { ar: 'وفي معظم الحالات الفسفور.', en: 'nitrogen and, in most cases, phosphorus.' },
+          { ar: 'ويُكشف عن البروتين بمحلول بيوريت، فيتحول لونه من الأزرق إلى البنفسجي عند إضافته إلى بياض البيض.', en: 'Protein is detected with Biuret solution, whose colour changes from blue to violet when added to egg white.' },
           { ar: 'تدخل البروتينات في تكوين الإنزيمات.', en: 'Proteins are used in the formation of enzymes.' },
           { ar: 'تُستخدم الإنزيمات في صناعة منظفات الغسيل (حبيبات ملوّنة في مسحوق المنظف تحتوي على إنزيمات).', en: 'Enzymes are used in the manufacture of laundry detergents (coloured granules in powder detergent contain enzymes).' },
           { ar: 'بياض البيض والصفار غنيان بالبروتين والدهون، ولذلك يُعد البيض جزءًا أساسيًا من وجبات الرياضيين لبناء العضلات بسرعة.', en: 'Egg white and yolk are rich in protein and fat, which is why eggs are an essential part of athletes’ meals for rapid muscle building.' }
-        ]
+        ],
       }
     ],
     vocab: [['nutrition', 'التغذية'], ['carbohydrates', 'الكربوهيدرات'], ['fats', 'الدهون'], ['proteins', 'البروتينات'], ['glucose', 'الجلوكوز'], ['starch', 'النشا'], ['Benedict solution', 'محلول بندكت'], ['iodine solution', 'محلول اليود'], ['Sudan (IV) solution', 'محلول السودان الرابع'], ['Biuret solution', 'محلول بيوريت'], ['amino acid', 'حمض أميني'], ['enzymes', 'الإنزيمات']],
@@ -354,4 +354,539 @@
         : '<p>' + T(isAr, 'اختر العينة والكاشف ثم اضغط «أضف الكاشف».', 'Choose a sample and a reagent, then press "Add the reagent".') + '</p>') +
       '</div>';
   };
+})();
+
+
+/* ===== ترقية التجارب: حركة مستمرة + صوت + سؤالان لكل تجربة ===== */
+/* ===== محرّك تجارب الإعدادي: حركة مستمرة + صوت + سؤالان لكل تجربة =====
+   نسخة كاملة داخل كل ملف، بحراسة حتى لا يتعرّف المحرّك مرتين. */
+(function () {
+  var NS = 'p2x', PK = 'p2', SIMG = 'P2SIM', XG = 'P2X';
+  if (window[XG]) return;
+  var S = window[SIMG] || {};
+  var SC = {}, ANS = {}, RAF = {};
+  var AC = window.AudioContext || window.webkitAudioContext;
+  var SND = { ctx: null, master: null, hum: null, muted: false, owner: null };
+  try { SND.muted = localStorage.getItem(NS + '-snd') === '0'; } catch (e) {}
+  var RM = false;
+  try { RM = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) {}
+  var C = { ink: '#22303c', line: '#46596a', soft: '#8a97a3', grid: '#e3e8ec', bg: '#f5f7f9', blue: '#2f6f9f', green: '#1f6f5c', warm: '#a05a2c', red: '#9c3b34', paper: '#ffffff' };
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+  /* ---------- الصوت ---------- */
+  function actx() {
+    if (SND.ctx || !AC) return SND.ctx;
+    try { SND.ctx = new AC(); SND.master = SND.ctx.createGain(); SND.master.gain.value = 0.8; SND.master.connect(SND.ctx.destination); } catch (e) { SND.ctx = null; }
+    return SND.ctx;
+  }
+  function wake() { var c = actx(); if (c && c.state === 'suspended' && c.resume) { try { c.resume(); } catch (e) {} } return c; }
+  function tone(f, dur, type, gain, to) {
+    if (SND.muted) return;
+    var c = wake(); if (!c) return;
+    var t0 = c.currentTime + 0.01, o = c.createOscillator(), g = c.createGain();
+    o.type = type || 'sine'; o.frequency.setValueAtTime(f, t0);
+    if (to) o.frequency.exponentialRampToValueAtTime(to, t0 + dur);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(gain || 0.05, t0 + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(SND.master); o.start(t0); o.stop(t0 + dur + 0.05);
+  }
+  function hum(f, gain, owner) {
+    if (SND.muted) return;
+    var c = wake(); if (!c) return;
+    humStop();
+    var o = c.createOscillator(), g = c.createGain();
+    o.type = 'triangle'; o.frequency.value = f || 220;
+    g.gain.value = 0.0001;
+    o.connect(g); g.connect(SND.master); o.start();
+    g.gain.linearRampToValueAtTime(gain || 0.04, c.currentTime + 0.06);
+    SND.hum = { o: o, g: g }; SND.owner = owner || null;
+  }
+  function humLevel(v) { if (!SND.hum || !SND.ctx) return; try { SND.hum.g.gain.setTargetAtTime(Math.max(0.0001, v), SND.ctx.currentTime, 0.04); } catch (e) {} }
+  function humStop() {
+    if (!SND.hum) return;
+    var h = SND.hum, c = SND.ctx; SND.hum = null; SND.owner = null;
+    try { h.g.gain.setTargetAtTime(0.0001, c.currentTime, 0.02); h.o.stop(c.currentTime + 0.14); } catch (e) {}
+  }
+  function muteIcon(off) {
+    return '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3L11 6v12l-4-3.5H4z"/>' + (off ? '<line x1="16" y1="9" x2="21" y2="15"/><line x1="21" y1="9" x2="16" y2="15"/>' : '<path d="M15.5 8.6a5 5 0 0 1 0 6.8"/><path d="M18.3 6.2a8.6 8.6 0 0 1 0 11.6"/>') + '</svg>';
+  }
+
+  /* ---------- أدوات الرسم ---------- */
+  function at(o) { var s = '', k; for (k in o) if (o.hasOwnProperty(k) && o[k] != null) s += ' ' + k + '="' + o[k] + '"'; return s; }
+  function st0(o) {
+    return at({
+      fill: o.fill == null ? 'none' : o.fill,
+      stroke: o.stroke == null ? 'none' : o.stroke,
+      'stroke-width': o.sw == null ? 1.6 : o.sw,
+      'stroke-dasharray': o.dash, 'stroke-linecap': o.cap, opacity: o.op, class: o.cls, transform: o.tr
+    });
+  }
+  var K = {
+    C: C,
+    esc: esc,
+    t: function (x, y, s, o) {
+      o = o || {};
+      return '<text x="' + x + '" y="' + y + '" font-size="' + (o.fs || 11) + '" font-weight="' + (o.fw || 600) + '" fill="' + (o.fill || C.ink) + '" text-anchor="' + (o.anchor || 'middle') + '"' + (o.cls ? ' class="' + o.cls + '"' : '') + (o.op != null ? ' opacity="' + o.op + '"' : '') + (o.style ? ' style="' + o.style + '"' : '') + '>' + esc(s) + '</text>';
+    },
+    ln: function (x1, y1, x2, y2, o) { o = o || {}; return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '"' + st0(o) + (o.cls ? '' : '') + '/>'; },
+    rc: function (x, y, w, h, o) { o = o || {}; return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (o.rx == null ? 2 : o.rx) + '"' + st0(o) + '/>'; },
+    ci: function (cx, cy, r, o) { o = o || {}; return '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '"' + st0(o) + '/>'; },
+    pa: function (d, o) { o = o || {}; return '<path d="' + d + '"' + st0(o) + '/>'; },
+    ar: function (x1, y1, x2, y2, o) {
+      o = o || {};
+      var a = Math.atan2(y2 - y1, x2 - x1), h = o.head || 6, col = o.stroke || C.line, sw = o.sw == null ? 1.8 : o.sw;
+      var bx = x2 - Math.cos(a) * h, by = y2 - Math.sin(a) * h;
+      var p1 = [bx - Math.sin(a) * h * 0.55, by + Math.cos(a) * h * 0.55], p2 = [bx + Math.sin(a) * h * 0.55, by - Math.cos(a) * h * 0.55];
+      return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + bx + '" y2="' + by + '" stroke="' + col + '" stroke-width="' + sw + '"' + (o.dash ? ' stroke-dasharray="' + o.dash + '"' : '') + (o.cls ? ' class="' + o.cls + '"' : '') + '/>' +
+        '<polygon points="' + x2 + ',' + y2 + ' ' + p1[0].toFixed(1) + ',' + p1[1].toFixed(1) + ' ' + p2[0].toFixed(1) + ',' + p2[1].toFixed(1) + '" fill="' + col + '"' + (o.cls ? ' class="' + o.cls + '"' : '') + '/>';
+    },
+    tag: function (x, y, s, o) {
+      o = o || {};
+      var w = o.w || (String(s).length * 5.6 + 12), fs = o.fs || 10.5;
+      return '<g><rect x="' + (x - w / 2) + '" y="' + (y - 9) + '" width="' + w + '" height="18" rx="4" fill="' + (o.fill || '#ffffff') + '" stroke="' + (o.stroke || C.grid) + '" stroke-width="1"/>' +
+        K.t(x, y + 3.6, s, { fs: fs, fw: 700, fill: o.color || C.ink }) + '</g>';
+    },
+    /* صندوق بيانات: عنوان + أسطر */
+    box: function (x, y, w, lines, o) {
+      o = o || {};
+      var h = o.h || (18 + lines.length * 15), s = K.rc(x, y, w, h, { fill: o.fill || '#ffffff', stroke: o.stroke || '#c9d3da', sw: 1.2, rx: 5 });
+      lines.forEach(function (ln, i) {
+        s += K.t(x + 8, y + 17 + i * 15, ln[0], { fs: ln[2] || 10.5, fw: ln[3] == null ? 600 : ln[3], fill: ln[1] || C.ink, anchor: 'start' });
+      });
+      return s;
+    },
+    /* رسم بياني: محوران + شبكة */
+    axes: function (x, y, w, h, o) {
+      o = o || {};
+      var s = '';
+      for (var i = 0; i <= (o.ny || 4); i++) s += K.ln(x, y + h * i / (o.ny || 4), x + w, y + h * i / (o.ny || 4), { stroke: C.grid, sw: 1, dash: '3 4' });
+      s += K.ar(x, y + h, x + w + 4, y + h, { stroke: C.line, sw: 1.6, head: 5 });
+      s += K.ar(x, y + h, x, y - 4, { stroke: C.line, sw: 1.6, head: 5 });
+      if (o.xl) s += K.t(x + w / 2, y + h + 15, o.xl, { fs: 10, fw: 700, fill: C.line });
+      if (o.yl) s += '<text x="' + (x - 6) + '" y="' + (y + h / 2) + '" font-size="10" font-weight="700" fill="' + C.line + '" text-anchor="middle" transform="rotate(-90 ' + (x - 6) + ' ' + (y + h / 2) + ')">' + esc(o.yl) + '</text>';
+      return s;
+    },
+    cl: function (v, a, b) { return v < a ? a : v > b ? b : v; },
+    lp: function (a, b, t) { return a + (b - a) * t; },
+    ease: function (t) { t = K.cl(t, 0, 1); return 1 - (1 - t) * (1 - t); },
+    /* تدرّج 0→1 يبدأ عند start ويستمر dur ثم يثبت عند 1 */
+    seq: function (sec, start, dur) { return K.ease((sec - start) / (dur || 0.6)); },
+    /* نبضة دورية 0..1 */
+    pulse: function (sec, period) { return 0.5 + 0.5 * Math.sin(sec * Math.PI * 2 / (period || 2)); },
+    q: function (el, sel) { return el ? el.querySelectorAll(sel) : []; },
+    at: function (el, sel, attrs) { var n = K.q(el, sel), i, k; for (i = 0; i < n.length; i++) for (k in attrs) if (attrs.hasOwnProperty(k)) n[i].setAttribute(k, attrs[k]); },
+    op: function (el, sel, v) { K.at(el, sel, { opacity: v }); },
+    txt: function (el, sel, v) { var n = K.q(el, sel), i; for (i = 0; i < n.length; i++) n[i].textContent = v; }
+  };
+
+  /* ---------- تنسيقات ---------- */
+  if (!document.getElementById(NS + '-css')) {
+    var stl = document.createElement('style');
+    stl.id = NS + '-css';
+    stl.textContent =
+      '.' + NS + '-bar{display:flex;align-items:center;gap:10px}' +
+      '.' + NS + '-bar .simtitle{flex:1 1 auto;margin:0}' +
+      '.' + NS + '-mute{flex:none;min-height:42px;min-width:44px;padding:0 10px;border-radius:21px;border:2px solid #d3dae0;background:#fff;color:#22303c;font:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}' +
+      '.' + NS + '-mute[aria-pressed="true"]{background:#f4e8e7;border-color:#9c3b34;color:#8d2f28}' +
+      '.' + NS + '-quiz{margin-top:4px;border-top:2px solid #e3e8ec;padding-top:12px;display:grid;gap:14px}' +
+      '.' + NS + '-qh{margin:0;font-weight:800;color:#1f6f5c;font-size:16px}' +
+      '.' + NS + '-qq{margin:0 0 8px;font-weight:700;line-height:1.7;font-size:15.5px}' +
+      '.' + NS + '-fb{margin-top:9px;padding:10px 12px;border-radius:12px;background:#fdf6e3;border:2px solid #e3cf8e;line-height:1.65;font-size:14.5px}' +
+      '.' + NS + '-fb.ok{background:#e6f2ec;border-color:#1f6f5c}' +
+      '.' + NS + '-fb.no{background:#f7e8e6;border-color:#9c3b34}' +
+      '.' + NS + '-fb b{display:block;margin-bottom:2px}' +
+      '.' + NS + '-fb.ok b{color:#1f6f5c}.' + NS + '-fb.no b{color:#8d2f28}' +
+      '.' + NS + '-cap{margin:6px 0 0;font-size:12.5px;color:#46596a;line-height:1.6}' +
+      '.stage svg text{font-family:inherit}';
+    document.head.appendChild(stl);
+  }
+
+  /* ---------- الأسئلة ---------- */
+  function Q(qAr, qEn, a1, e1, a2, e2, a3, e3, r, exAr, exEn) {
+    return { q: [qAr, qEn], o: [[a1, e1], [a2, e2], [a3, e3]], r: r, e: [exAr, exEn] };
+  }
+  function quizHtml(name, ar) {
+    var c = SC[name], qs = c && c.spec.quiz;
+    if (!qs || !qs.length) return '';
+    var out = '<div class="' + NS + '-quiz"><p class="' + NS + '-qh">' + (ar ? 'أسئلة على التجربة' : 'Questions on the experiment') + '</p>';
+    qs.forEach(function (q, qi) {
+      var key = name + '#' + qi, pick = ANS[key];
+      out += '<div class="' + NS + '-q" data-' + NS + '-q="' + qi + '"><p class="' + NS + '-qq">' + (ar ? (qi + 1) + '. ' : 'Q' + (qi + 1) + '. ') + esc(q.q[ar ? 0 : 1]) + '</p><div class="opts">';
+      q.o.forEach(function (op, oi) {
+        var cls = 'qopt';
+        if (pick != null) { if (oi === q.r) cls += ' right'; else if (oi === pick) cls += ' wrong'; }
+        out += '<button type="button" class="' + cls + '" data-' + NS + '-a="1" data-nm="' + name + '" data-q="' + qi + '" data-o="' + oi + '"' + (pick != null ? ' disabled' : '') + '>' + esc(op[ar ? 0 : 1]) + '</button>';
+      });
+      out += '</div>';
+      if (pick != null) {
+        var ok = pick === q.r;
+        out += '<div class="' + NS + '-fb ' + (ok ? 'ok' : 'no') + '"><b>' + (ok ? (ar ? 'إجابة صحيحة' : 'Correct') : (ar ? 'إجابة غير صحيحة' : 'Not correct')) + '</b>' + esc(q.e[ar ? 0 : 1]) + '</div>';
+      } else out += '<div class="' + NS + '-fb" hidden></div>';
+      out += '</div>';
+    });
+    return out + '</div>';
+  }
+  function answer(btn) {
+    var name = btn.getAttribute('data-nm'), qi = +btn.getAttribute('data-q'), oi = +btn.getAttribute('data-o');
+    var c = SC[name]; if (!c) return;
+    var spec = c.spec.quiz[qi], key = name + '#' + qi, ar = c.ar;
+    if (ANS[key] != null) return;
+    ANS[key] = oi;
+    var box = btn.parentNode;
+    while (box && !(box.getAttribute && box.getAttribute('data-' + NS + '-q') != null)) box = box.parentNode;
+    if (!box) return;
+    var opts = box.querySelectorAll('.qopt'), i;
+    for (i = 0; i < opts.length; i++) {
+      opts[i].disabled = true;
+      var o = +opts[i].getAttribute('data-o');
+      if (o === spec.r) opts[i].className = 'qopt right'; else if (o === oi) opts[i].className = 'qopt wrong';
+    }
+    var fb = box.querySelector('.' + NS + '-fb'), ok = oi === spec.r;
+    if (fb) {
+      fb.className = NS + '-fb ' + (ok ? 'ok' : 'no');
+      fb.removeAttribute('hidden');
+      fb.innerHTML = '<b>' + (ok ? (ar ? 'إجابة صحيحة' : 'Correct') : (ar ? 'إجابة غير صحيحة' : 'Not correct')) + '</b>' + esc(spec.e[ar ? 0 : 1]);
+    }
+    if (ok) { tone(700, 0.1, 'sine', 0.05); setTimeout(function () { tone(1050, 0.14, 'sine', 0.045); }, 95); }
+    else tone(190, 0.24, 'triangle', 0.045, 150);
+  }
+
+  /* ---------- تسجيل تجربة ---------- */
+  function resultFrom(old, st, ar) {
+    var h = '';
+    try { h = old(st, ar) || ''; } catch (e) { return ''; }
+    var i = h.indexOf('<div class="result"');
+    if (i < 0) return '';
+    var depth = 0, k = i, end = -1;
+    while (k < h.length) {
+      if (h.substr(k, 4) === '<div') depth++;
+      else if (h.substr(k, 6) === '</div>') { depth--; if (!depth) { end = k + 6; break; } }
+      k++;
+    }
+    return end > 0 ? h.slice(i, end) : '';
+  }
+  function autoRows(old, st, ar) {
+    var h = '';
+    try { h = old(st, ar) || ''; } catch (e) { return ''; }
+    var t = h.indexOf('simtitle');
+    if (t < 0) return '';
+    var a = h.indexOf('</p>', t);
+    if (a < 0) return '';
+    a += 4;
+    var cuts = ['<div data-' + PK + 'view', '<div class="stage"', '<div data-' + PK + 'out'].map(function (k) { var i = h.indexOf(k, a); return i < 0 ? h.length : i; });
+    var b = Math.min.apply(null, cuts);
+    return h.slice(a, b);
+  }
+  function stageHtml(spec, st, ar) {
+    return '<div class="stage" dir="ltr"><svg viewBox="' + (spec.vb || '0 0 320 190') + '" role="img" aria-label="' + esc(spec.alt ? spec.alt[ar ? 0 : 1] : '') + '">' + spec.body(st, ar) + '</svg></div>' + (spec.cap ? '<p class="' + NS + '-cap">' + esc(spec.cap[ar ? 0 : 1]) + '</p>' : '');
+  }
+  function set(name, spec) {
+    var old = S[name];
+    var f = function (st, ar) {
+      SC[name] = { spec: spec, st: st, ar: ar };
+      var out = spec.out ? spec.out(st, ar) : (old ? resultFrom(old, st, ar) : '');
+      return '<div class="sim ' + NS + '-sim" data-' + NS + '="' + name + '">' +
+        '<div class="' + NS + '-bar"><p class="simtitle">' + (ar ? 'تجربة: ' : 'Experiment: ') + esc(spec.title[ar ? 0 : 1]) + '</p>' +
+        '<button type="button" class="' + NS + '-mute" data-' + NS + '-mute="1" aria-pressed="' + (SND.muted ? 'true' : 'false') + '" aria-label="' + (ar ? (SND.muted ? 'تشغيل الصوت' : 'كتم الصوت') : (SND.muted ? 'Sound on' : 'Mute sound')) + '">' + muteIcon(SND.muted) + '</button></div>' +
+        (spec.rows ? spec.rows(st, ar) : (old ? autoRows(old, st, ar) : '')) +
+        '<div data-' + PK + 'view>' + stageHtml(spec, st, ar) + '</div>' +
+        (out ? '<div data-' + PK + 'out>' + out + '</div>' : '') +
+        quizHtml(name, ar) + '</div>';
+    };
+    f.view = function (st, ar) { return stageHtml(spec, st, ar); };
+    if (spec.lbl) f.lbl = spec.lbl;
+    f.out = function (st, ar) { return spec.out ? spec.out(st, ar) : (old ? resultFrom(old, st, ar) : ''); };
+    S[name] = f;
+  }
+
+  /* ---------- التشغيل ---------- */
+  function mount(el) {
+    var name = el.getAttribute('data-' + NS), c = SC[name];
+    if (!c || el.getAttribute('data-' + NS + '-m')) return;
+    el.setAttribute('data-' + NS + '-m', '1');
+    var spec = c.spec;
+    if (RAF[name]) { try { cancelAnimationFrame(RAF[name]); } catch (e) {} RAF[name] = 0; }
+    if (spec.init) { try { spec.init(el, c.st, c.ar); } catch (e) {} }
+    if (!spec.tick) return;
+    if (RM) { try { spec.tick(el, 1.6, c.st, c.ar); } catch (e) {} return; }
+    var t0 = 0, live = true;
+    function frame(ts) {
+      if (!live) return;
+      if (!document.documentElement.contains(el)) { live = false; RAF[name] = 0; if (SND.owner === name) humStop(); return; }
+      if (!t0) t0 = ts;
+      try { spec.tick(el, (ts - t0) / 1000, c.st, c.ar); } catch (e) {}
+      RAF[name] = requestAnimationFrame(frame);
+    }
+    RAF[name] = requestAnimationFrame(frame);
+  }
+  function mountAll() { var n = document.querySelectorAll('.sim[data-' + NS + ']'), i; for (i = 0; i < n.length; i++) mount(n[i]); }
+  if (window.MutationObserver) { try { new MutationObserver(mountAll).observe(document.body, { childList: true, subtree: true }); } catch (e) {} }
+  setTimeout(mountAll, 80); setTimeout(mountAll, 700);
+
+  document.addEventListener('click', function (ev) {
+    var el = ev.target;
+    if (!el || !el.closest) return;
+    var mb = el.closest('[data-' + NS + '-mute]');
+    if (mb) {
+      SND.muted = !SND.muted;
+      try { localStorage.setItem(NS + '-snd', SND.muted ? '0' : '1'); } catch (e) {}
+      if (SND.muted) humStop(); else tone(560, 0.08, 'sine', 0.04);
+      var all = document.querySelectorAll('.' + NS + '-mute'), i;
+      for (i = 0; i < all.length; i++) { all[i].setAttribute('aria-pressed', SND.muted ? 'true' : 'false'); all[i].innerHTML = muteIcon(SND.muted); }
+      ev.preventDefault();
+      return;
+    }
+    var a = el.closest('[data-' + NS + '-a]');
+    if (a) { answer(a); return; }
+    var pk = el.closest('[data-' + PK + 'pick]');
+    if (pk) {
+      var sim = pk.closest('.sim[data-' + NS + ']');
+      var nm = sim ? sim.getAttribute('data-' + NS) : (pk.getAttribute('data-' + PK + 'sim') || '');
+      var c = SC[nm];
+      if (c && c.spec.snd) {
+        var key = pk.getAttribute('data-' + PK + 'pick'), val = pk.getAttribute('data-v');
+        try { c.spec.snd(key, val, c.st, c.ar); } catch (e) {}
+      }
+    }
+  }, false);
+
+  window[XG] = { set: set, K: K, Q: Q, C: C, tone: tone, hum: hum, humLevel: humLevel, humStop: humStop, RM: RM, snd: function () { return { muted: SND.muted, ctx: !!SND.ctx, hum: !!SND.hum }; } };
+})();
+
+(function () {
+  var X = window.P2X;
+  if (!X) return;
+  var K = X.K, C = X.C, Q = X.Q;
+  function dist(e) { var cap = [2, 8, 18, 32], out = [], left = e; for (var i = 0; i < 4; i++) { var c = Math.min(cap[i], left); out.push(c); left -= c; } return out; }
+  function btn(sim, key, val, label, on) { return '<button type="button" class="opt' + (on ? ' on' : '') + '" data-p2sim="' + sim + '" data-p2pick="' + key + '" data-v="' + val + '">' + K.esc(label) + '</button>'; }
+  function row(label, inner) { return '<div class="choice"><span class="clabel">' + K.esc(label) + '</span><div class="crow">' + inner + '</div></div>'; }
+  /* إلكترونات مدارية: الحركة تُحسب في كل إطار من data-* */
+  function orb(cx, cy, r, a0, sp, rad, col) {
+    return '<circle class="p2x-el" data-cx="' + cx + '" data-cy="' + cy + '" data-r="' + r + '" data-a="' + a0.toFixed(3) + '" data-sp="' + sp + '" cx="' + (cx + Math.cos(a0) * r).toFixed(1) + '" cy="' + (cy + Math.sin(a0) * r).toFixed(1) + '" r="' + rad + '" fill="' + col + '"/>';
+  }
+  function spin(el, sec) {
+    var n = el.querySelectorAll('.p2x-el'), i, e, cx, cy, r, a;
+    for (i = 0; i < n.length; i++) {
+      e = n[i]; cx = +e.getAttribute('data-cx'); cy = +e.getAttribute('data-cy'); r = +e.getAttribute('data-r');
+      a = +e.getAttribute('data-a') + (+e.getAttribute('data-sp')) * sec;
+      e.setAttribute('cx', (cx + Math.cos(a) * r).toFixed(2));
+      e.setAttribute('cy', (cy + Math.sin(a) * r).toFixed(2));
+    }
+  }
+  function atomSvg(cx, cy, d, o) {
+    o = o || {};
+    var s = '', i, j, r, c;
+    for (i = 0; i < d.length; i++) {
+      c = d[i]; if (!c) continue;
+      r = (o.r0 || 26) + i * (o.dr || 17);
+      s += K.ci(cx, cy, r, { stroke: '#b9c6cf', sw: 1, dash: '3 4' });
+      for (j = 0; j < Math.min(c, o.maxE || 10); j++) s += orb(cx, cy, r, j * 2 * Math.PI / Math.min(c, o.maxE || 10) + i * 0.7, (o.sp || 0.5) / (i + 1) + 0.07, o.re || 3.2, C.blue);
+    }
+    return s;
+  }
+  function nucleus(cx, cy, p, n, rad) {
+    var pos = [[0, 0], [1, -1], [-1, -1], [1, 1], [-1, 1], [0, -2], [2, 0], [-2, 0], [2, 2], [-2, 2], [0, 2], [2, -2], [-2, -2], [1, 3], [-1, 3], [3, 1], [-3, 1], [0, 3]], s = '';
+    var np = Math.min(p, 9), nn = Math.min(n, 9), k, u = (rad || 6) * 1.45;
+    s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (rad || 6) * 3.1 + '" fill="#eef2f5" stroke="#c9d3da" stroke-width="1"/>';
+    for (k = 0; k < np + nn; k++) {
+      var q = pos[k % pos.length];
+      s += K.ci((cx + q[0] * u).toFixed(1), (cy + q[1] * u).toFixed(1), rad || 6, { fill: k < np ? C.red : '#5b6b78' });
+    }
+    return s;
+  }
+  /* صندوق بيانات: صفوف [عنوان، قيمة] */
+  function infoBox(x, y, w, rows, o) {
+    o = o || {};
+    var lh = o.lh || 16, s = K.rc(x, y, w, 14 + rows.length * lh, { fill: '#fff', stroke: '#c9d3da', sw: 1.1, rx: 4 });
+    rows.forEach(function (r, i) {
+      s += K.t(x + 8, y + 16 + i * lh, r[0], { fs: o.fs || 10, fw: 600, fill: C.line, anchor: 'start' });
+      s += K.t(x + w - 8, y + 16 + i * lh, r[1], { fs: o.fv || 11.5, fw: 800, fill: r[2] || C.ink, anchor: 'end' });
+    });
+    return s;
+  }
+  /* مفتاح ألوان أسفل الرسم: [[لون، نص]] */
+  function legend(items, y, x0) {
+    var x = x0 || 12, s = '';
+    items.forEach(function (it) {
+      s += K.ci(x + 4, y - 3.5, 4, { fill: it[0] });
+      s += K.t(x + 12, y, it[1], { fs: 10, fw: 600, fill: C.line, anchor: 'start' });
+      x += 20 + String(it[1]).length * 7;
+    });
+    return s;
+  }
+  /* شريط بيانات أسفل الرسم: خلايا متساوية */
+  function dataStrip(y, items, w) {
+    var n = items.length, cw = (w || 296) / n, s = '';
+    items.forEach(function (it, i) {
+      var x = 12 + i * cw;
+      s += K.rc(x, y, cw - 4, 38, { fill: '#fff', stroke: '#c9d3da', sw: 1, rx: 4 });
+      s += K.t(x + (cw - 4) / 2, y + 15, it[0], { fs: 9.4, fw: 600, fill: C.line });
+      s += K.t(x + (cw - 4) / 2, y + 31, it[1], { fs: 12, fw: 800, fill: it[2] || C.ink });
+    });
+    return s;
+  }
+  /* ===== p2-2-1 التفاعلات الكيميائية: الأدلة ===== */
+  X.set('reactevid', {
+    title: ['أدلة حدوث التفاعل الكيميائي', 'Evidence that a chemical reaction has happened'],
+    vb: '0 0 320 200',
+    alt: ['أنبوب اختبار تتصاعد منه فقاعات أو يتغير لون محلوله', 'A test tube giving off bubbles or changing colour'],
+    body: function (st, ar) {
+      var m = st.m || 'fizz', on = st.go === '1', s = '', i;
+      s += K.pa('M136 34 L184 34 L184 132 Q184 148 160 148 Q136 148 136 132 Z', { fill: '#fff', stroke: '#6b7785', sw: 1.6 });
+      var col = m === 'zinc' ? (on ? '#cfe3ee' : '#7fb3d8') : '#eef4f8';
+      s += K.pa('M139 96 L181 96 L181 131 Q181 145 160 145 Q139 145 139 131 Z', { fill: col, stroke: 'none' });
+      if (m === 'zinc') {
+        s += K.rc(150, 60, 20, 56, { fill: on ? '#8a6a3a' : '#9aa8b3', stroke: '#6b7785', sw: 1.2, rx: 2 });
+        if (on) for (i = 0; i < 6; i++) s += K.ci(146 + (i * 7) % 26, 100 + (i * 11) % 34, 1.8, { fill: '#a05a2c', cls: 'p2x-dp' });
+      }
+      if (on) for (i = 0; i < 7; i++) s += K.ci(150 + (i * 13) % 22, 140, 2.6, { fill: 'none', stroke: C.blue, sw: 1.2, cls: 'p2x-bub' });
+      s += K.t(160, 172, m === 'zinc' ? (ar ? 'زنك + كبريتات النحاس' : 'zinc + copper sulfate') : (ar ? 'بيكربونات الصوديوم + خل' : 'baking soda + vinegar'), { fs: 10, fw: 700, fill: C.line });
+      s += K.t(160, 190, on ? (ar ? 'يحدث التفاعل: فقاعات وتغير لون' : 'reacting: bubbles and colour change') : (ar ? 'اضغط «ابدأ التفاعل»' : 'press “start the reaction”'), { fs: 9.6, fw: 600, fill: on ? C.green : C.soft });
+      return s;
+    },
+    tick: function (el, sec, st) {
+      var b = el.querySelectorAll('.p2x-bub'), i;
+      for (i = 0; i < b.length; i++) {
+        var ph = ((sec * 0.55 + i * 0.14) % 1);
+        b[i].setAttribute('cy', (140 - ph * 70).toFixed(1));
+        b[i].setAttribute('opacity', (ph < 0.1 ? ph / 0.1 : 1 - ph).toFixed(2));
+      }
+      var dp = el.querySelectorAll('.p2x-dp');
+      for (i = 0; i < dp.length; i++) dp[i].setAttribute('opacity', (0.4 + 0.5 * K.pulse(sec + i * 0.3, 2)).toFixed(2));
+    },
+    snd: function (key, val) {
+      if (key === 'go') { if (val === '1') { X.hum(320, 0.03, 'reactevid'); X.tone(520, 0.18, 'sine', 0.035, 700); } else X.humStop(); }
+      else { X.humStop(); X.tone(420, 0.07, 'sine', 0.03); }
+    },
+    quiz: [
+      Q('أضفت خلًا إلى بيكربونات الصوديوم فتصاعدت فقاعات. ما دلالة ذلك؟',
+        'Vinegar added to baking soda gives off bubbles. What does that show?',
+        'حدث تفاعل كيميائي وتكوّن غاز جديد', 'a chemical reaction happened and a new gas formed',
+        'تغيّرت حالة المادة فقط بالتبريد', 'the substance only changed state by cooling',
+        'لم يحدث أي تفاعل', 'no reaction took place', 0,
+        'من أدلة حدوث التفاعل الكيميائي تصاعد غاز، وتكوّن راسب، وتغير اللون أو الرائحة، وانبعاث ضوء وحرارة.',
+        'The signs of a chemical reaction include a gas escaping, a precipitate forming, a change in colour or smell, and light or heat being given out.'),
+      Q('وضعت لوح زنك في محلول كبريتات النحاس الأزرق فتغيّر لون المحلول وترسّب نحاس. ما التفسير؟',
+        'A zinc strip in blue copper sulfate solution leaves a copper deposit and the colour fades. Why?',
+        'الزنك أكثر نشاطًا من النحاس فحلّ محله في المحلول', 'zinc is more active than copper and displaced it from the solution',
+        'الزنك ذاب في الماء فقط', 'the zinc simply dissolved in the water',
+        'النحاس أكثر نشاطًا من الزنك', 'copper is more active than zinc', 0,
+        'الزنك أكثر نشاطًا من النحاس، فيحل محل النحاس في المحلول ويتكوّن راسب نحاس ويتغير لون المحلول.',
+        'Zinc is more active than copper, so it displaces the copper from the solution: copper is deposited and the colour fades.')
+    ]
+  });
+
+  /* ===== p2-2-2 موازنة المعادلة ===== */
+  function pm(sim, key, val, label, dis) { return '<button type="button" class="opt" data-p2sim="' + sim + '" data-p2pick="' + key + '" data-v="' + val + '"' + (dis ? ' disabled' : '') + '>' + label + '</button>'; }
+  X.set('balance', {
+    title: ['موازنة المعادلة الكيميائية', 'Balancing a chemical equation'],
+    vb: '0 0 320 210',
+    alt: ['ميزان يقارن عدد ذرات العناصر في طرفي المعادلة', 'A balance comparing the atom counts on both sides'],
+    body: function (st, ar) {
+      var a = Math.max(1, Math.min(3, +(st.a || 1))), b = Math.max(1, Math.min(3, +(st.b || 1))), c = Math.max(1, Math.min(4, +(st.c || 1)));
+      var L = { C: 1, H: 4, O: 2 * a }, R = { C: b, H: 2 * c, O: 2 * b + c };
+      var lw = L.C + L.H + L.O, rw = R.C + R.H + R.O, tilt = Math.max(-7, Math.min(7, (rw - lw) * 1.6));
+      var s = '';
+      s += K.ln(160, 44, 160, 96, { stroke: '#6b7785', sw: 2.4 });
+      s += K.rc(140, 96, 40, 8, { fill: '#8a97a3', rx: 2 });
+      s += '<g class="p2x-beam"><line x1="66" y1="44" x2="254" y2="44" stroke="#46596a" stroke-width="2.6" stroke-linecap="round"/>' +
+        K.ci(66, 44, 4, { fill: C.line }) + K.ci(254, 44, 4, { fill: C.line }) +
+        K.ln(66, 44, 66, 60, { stroke: C.line, sw: 1.2 }) + K.ln(254, 44, 254, 60, { stroke: C.line, sw: 1.2 }) +
+        K.rc(30, 60, 72, 30, { fill: '#fff', stroke: '#c9d3da', sw: 1.2, rx: 3 }) + K.rc(218, 60, 72, 30, { fill: '#fff', stroke: '#c9d3da', sw: 1.2, rx: 3 }) +
+        K.t(66, 80, (ar ? 'متفاعلات ' : 'reactants ') + lw, { fs: 10.5, fw: 800, fill: C.blue }) +
+        K.t(254, 80, (ar ? 'نواتج ' : 'products ') + rw, { fs: 10.5, fw: 800, fill: C.green }) + '</g>';
+      s += K.t(160, 130, 'CH₄ + ' + a + ' O₂ → ' + b + ' CO₂ + ' + c + ' H₂O', { fs: 12, fw: 800, fill: C.ink, dir: 'ltr' });
+      s += infoBox(16, 142, 288, [
+        ['C', L.C + ' / ' + R.C, L.C === R.C ? C.green : C.red],
+        ['H', L.H + ' / ' + R.H, L.H === R.H ? C.green : C.red],
+        ['O', L.O + ' / ' + R.O, L.O === R.O ? C.green : C.red]
+      ], { lh: 16, fv: 11 });
+      return s;
+    },
+    rows: function (st, ar) {
+      var a = Math.max(1, Math.min(3, +(st.a || 1))), b = Math.max(1, Math.min(3, +(st.b || 1))), c = Math.max(1, Math.min(4, +(st.c || 1)));
+      function ctl(lab, key, v, lo, hi) {
+        return '<div class="choice"><span class="clabel">' + lab + '</span><div class="crow" dir="ltr">' + pm('balance', key, String(v - 1), '−', v <= lo) + '<span class="clabel">' + v + '</span>' + pm('balance', key, String(v + 1), '+', v >= hi) + '</div></div>';
+      }
+      return ctl(ar ? 'معامل O₂' : 'O2 coefficient', 'a', a, 1, 3) + ctl(ar ? 'معامل CO₂' : 'CO2 coefficient', 'b', b, 1, 3) + ctl(ar ? 'معامل H₂O' : 'H2O coefficient', 'c', c, 1, 4);
+    },
+    tick: function (el, sec, st) {
+      var a = +(st.a || 1), b = +(st.b || 1), c = +(st.c || 1);
+      var L = 1 + 4 + 2 * a, R = b + 2 * c + 2 * b + c, tilt = Math.max(-7, Math.min(7, (R - L) * 1.4));
+      var beam = el.querySelector('.p2x-beam');
+      if (beam) {
+        var cur = +(beam.getAttribute('data-t') || 0);
+        cur += (tilt - cur) * 0.14;
+        beam.setAttribute('data-t', cur);
+        beam.setAttribute('transform', 'rotate(' + cur.toFixed(2) + ' 160 44)');
+      }
+    },
+    snd: function () { X.tone(420, 0.06, 'sine', 0.03); },
+    quiz: [
+      Q('لماذا يجب موازنة المعادلة الكيميائية؟',
+        'Why must a chemical equation be balanced?',
+        'تحقيقًا لقانون حفظ الكتلة: عدد ذرات كل عنصر يبقى ثابتًا في التفاعل', 'to satisfy the law of conservation of mass: each element keeps the same number of atoms',
+        'لكي يكون عدد الجزيئات في الطرفين متساويًا', 'so that both sides have the same number of molecules',
+        'لكي تتساوى كتل المواد المتفاعلة فقط', 'so that the masses of the reactants match', 0,
+        'قانون حفظ الكتلة: المادة لا تفنى ولا تُستحدث، فيجب أن يتساوى عدد ذرات كل عنصر في طرفي المعادلة.',
+        'The law of conservation of mass says matter is neither created nor destroyed, so each element must have the same number of atoms on both sides.'),
+      Q('المعادلة الموزونة لاحتراق الميثان هي ..........',
+        'The balanced equation for burning methane is ..........',
+        'CH₄ + 2O₂ → CO₂ + 2H₂O', 'CH4 + 2O2 -> CO2 + 2H2O',
+        'CH₄ + O₂ → CO₂ + H₂O', 'CH4 + O2 -> CO2 + H2O',
+        'CH₄ + 3O₂ → 2CO₂ + H₂O', 'CH4 + 3O2 -> 2CO2 + H2O', 0,
+        'في المعادلة الموزونة: 1 كربون و4 هيدروجين و4 أكسجين في الطرفين، وهذا يتحقق في CH₄ + 2O₂ → CO₂ + 2H₂O.',
+        'In the balanced equation carbon 1, hydrogen 4 and oxygen 4 appear on both sides: CH4 + 2O2 -> CO2 + 2H2O.')
+    ]
+  });
+
+  /* ===== p2-2-3 الكشف عن المواد الغذائية ===== */
+  X.set('foodtest', {
+    title: ['الكشف عن المواد الغذائية', 'Testing foods for nutrients'],
+    vb: '0 0 320 200',
+    alt: ['أنبوب اختبار يتغير لون محله عند إضافة الكاشف', 'A test tube whose contents change colour when the reagent is added'],
+    body: function (st, ar) {
+      var samp = st.s || 'potato', rea = st.r || 'iodine', on = st.go === '1', s = '';
+      var COL = { potato: '#e8dcb5', glucose: '#eef6fb', white: '#f3f0e6', yolk: '#f5d76e' };
+      var RES = { 'potato|iodine': '#22305f', 'glucose|benedict': '#9c3b34', 'white|biuret': '#5b3a7a', 'yolk|sudan': '#a0421e' };
+      var key = samp + '|' + rea, hit = RES[key];
+      s += K.pa('M132 34 L188 34 L188 134 Q188 152 160 152 Q132 152 132 134 Z', { fill: '#fff', stroke: '#6b7785', sw: 1.6 });
+      s += K.pa('M135 78 L185 78 L185 133 Q185 149 160 149 Q135 149 135 133 Z', { fill: on && hit ? hit : COL[samp] || '#eef4f8', stroke: 'none' });
+      if (on && !hit) s += K.t(160, 118, ar ? 'لا تفاعل' : 'no reaction', { fs: 9.4, fw: 700, fill: C.soft });
+      if (on) for (var i = 0; i < 5; i++) s += K.ci(146 + i * 7, 60, 2.4, { fill: hit ? hit : '#cfd6dc', cls: 'p2x-dr' });
+      s += K.t(160, 176, (ar ? 'العينة: ' : 'sample: ') + ({ potato: ar ? 'بطاطس' : 'potato', glucose: ar ? 'جلوكوز' : 'glucose', white: ar ? 'بياض بيض' : 'egg white', yolk: ar ? 'صفار بيض' : 'yolk' })[samp], { fs: 9.8, fw: 700, fill: C.line });
+      s += K.t(160, 192, (ar ? 'الكاشف: ' : 'reagent: ') + ({ iodine: ar ? 'اليود' : 'iodine', benedict: ar ? 'بندكت' : 'Benedict', biuret: ar ? 'بيوريت' : 'Biuret', sudan: ar ? 'السودان الرابع' : 'Sudan IV' })[rea], { fs: 9.8, fw: 700, fill: C.line });
+      return s;
+    },
+    tick: function (el, sec) {
+      var d = el.querySelectorAll('.p2x-dr'), i;
+      for (i = 0; i < d.length; i++) {
+        var ph = ((sec * 0.5 + i * 0.2) % 1);
+        d[i].setAttribute('cy', (56 + ph * 70).toFixed(1));
+        d[i].setAttribute('opacity', (1 - ph * 0.8).toFixed(2));
+      }
+    },
+    snd: function (key, val) {
+      if (key === 'go') { if (val === '1') X.tone(480, 0.14, 'sine', 0.04, 620); }
+      else X.tone(400, 0.06, 'sine', 0.03);
+    },
+    quiz: [
+      Q('أضفت محلول اليود إلى قطعة بطاطس فأصبح لونها أزرق داكنًا. ماذا يستنتج؟',
+        'Iodine solution turns a piece of potato dark blue. What follows?',
+        'تحتوي البطاطس على النشا', 'the potato contains starch',
+        'تحتوي البطاطس على بروتين', 'the potato contains protein',
+        'تحتوي البطاطس على دهون', 'the potato contains fat', 0,
+        'اليود يتحول إلى الأزرق الداكن في وجود النشا، أما بندكت فيكشف الجلوكوز وبيوريت البروتين والسودان الرابع الدهون.',
+        'Iodine turns dark blue with starch, Benedict detects glucose, Biuret detects protein and Sudan IV detects fats.'),
+      Q('أي كاشف يُستخدم للكشف عن البروتين؟',
+        'Which reagent tests for protein?',
+        'بيوريت', 'Biuret',
+        'اليود', 'iodine',
+        'بندكت', 'Benedict', 0,
+        'محلول بيوريت يتحول من الأزرق إلى البنفسجي في وجود البروتين، كما في بياض البيض.',
+        'Biuret solution turns from blue to violet when protein is present, as in egg white.')
+    ]
+  });
+
 })();

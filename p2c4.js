@@ -10,24 +10,24 @@
     sec: [
       {
         h: { ar: 'فرضية الانجراف القاري', en: 'The continental drift hypothesis' },
-        p: [
-          { ar: 'تغير سطح الأرض على مدى ملايين السنين نتيجة عمليات جيولوجية كثيرة حتى أخذ شكله الحالي.', en: "Earth's surface has changed over millions of years as a result of many geological processes until it took its present shape." },
-          { ar: 'في عام 1912 قدّم العالم الألماني فجنر نظريته المعروفة بالانجراف القاري، حيث افترض أن اليابسة كانت قبل 200 مليون سنة قارة واحدة كبيرة تُسمى بانجيا، ثم بدأت تنفصل مع مرور الوقت.', en: 'In 1912 the German scientist Wegener presented his theory of continental drift, assuming that 200 million years ago the land was a single large continent called Pangaea, which then began to drift apart.' },
+        ul: [
+          { ar: 'تغير سطح الأرض على مدى ملايين السنين نتيجة عمليات جيولوجية كثيرة حتى أخذ شكله الحالي.', en: '' },
+          { ar: 'في عام 1912 قدّم العالم الألماني فجنر نظريته المعروفة بالانجراف القاري، حيث افترض أن اليابسة كانت قبل 200 مليون سنة قارة واحدة كبيرة تُسمى بانجيا،', en: 'In 1912 the German scientist Wegener presented his theory of continental drift, assuming that 200 million years ago the land was a single large continent called Pangaea, which then began to' },
+          { ar: 'ثم بدأت تنفصل مع مرور الوقت.', en: 'drift apart.' },
           { ar: 'وقبل 135 مليون سنة بدأت قارتا أفريقيا وأمريكا الجنوبية تنفصلان عن بعضهما، وأخذت القارات مع الوقت الشكل الحالي.', en: 'About 135 million years ago Africa and South America started to separate, and over time the continents took their present shape.' },
           { ar: 'ولم يستطع فجنر تفسير كيفية حركة القارات أثناء انفصالها، حتى ظهرت نظرية الصفائح التكتونية التي تُعد التطور الحديث لنظرية الانجراف القاري.', en: 'Wegener could not explain how the continents moved, until the theory of tectonic plates emerged as the modern development of continental drift.' }
-        ]
+        ],
       },
       {
         h: { ar: 'نظرية الصفائح التكتونية', en: 'The theory of tectonic plates' },
-        p: [
-          { ar: 'الغلاف الصخري للأرض يشمل قشرة الأرض بالإضافة إلى الجزء الصلب من الوشاح العلوي، وهو مقسم إلى قشرة محيطية (مغطاة بالماء) وقشرة قارية (مغطاة باليابسة).', en: "Earth's lithosphere includes the crust plus the solid part of the upper mantle, and is divided into oceanic crust (covered by water) and continental crust (covered by land)." },
-          { ar: 'القشرة المحيطية والقشرة القارية مكونة من صفائح صلبة مختلفة الأشكال والأحجام تُعرف بالصفائح التكتونية.', en: 'The oceanic and continental crust are made of solid plates of different shapes and sizes known as tectonic plates.' },
-          { ar: 'وتتحرك الصفائح التكتونية حركة بطيئة مستمرة بالكاد تُلاحظ بالنسبة لبعضها، فوق طبقة من الصخور المنصهرة تُسمى الغلاف الضعيف (الأثينوسفير)، نتيجة حركة تيارات الحمل في الوشاح العلوي.', en: 'Tectonic plates move slowly and continuously, barely noticeable relative to each other, over a layer of molten rock called the asthenosphere, as a result of convection currents in the upper mantle.' }
-        ],
         ul: [
+          { ar: 'الغلاف الصخري للأرض يشمل قشرة الأرض بالإضافة إلى الجزء الصلب من الوشاح العلوي، وهو مقسم إلى قشرة محيطية (مغطاة بالماء) وقشرة قارية (مغطاة باليابسة).', en: '' },
+          { ar: 'القشرة المحيطية والقشرة القارية مكونة من صفائح صلبة مختلفة الأشكال والأحجام تُعرف بالصفائح التكتونية.', en: 'The oceanic and continental crust are made of solid plates of different shapes and sizes known as tectonic plates.' },
+          { ar: 'وتتحرك الصفائح التكتونية حركة بطيئة مستمرة بالكاد تُلاحظ بالنسبة لبعضها، فوق طبقة من الصخور المنصهرة تُسمى الغلاف الضعيف (الأثينوسفير)،', en: 'Tectonic plates move slowly and continuously, barely noticeable relative to each other, over a layer of molten rock called the asthenosphere, as a result of convection currents in the upper' },
+          { ar: 'نتيجة حركة تيارات الحمل في الوشاح العلوي.', en: 'mantle.' },
           { ar: 'الصفائح المحيطية: تتكون من قشرة محيطية رقيقة عالية الكثافة وجزء من الوشاح العلوي.', en: 'Oceanic plates: a thin, high-density oceanic crust plus part of the upper mantle.' },
           { ar: 'الصفائح القارية: تتكون من قشرة قارية سميكة وجزء من الوشاح العلوي.', en: 'Continental plates: a thick continental crust plus part of the upper mantle.' }
-        ]
+        ],
       },
       {
         h: { ar: 'أنواع حركة الصفائح', en: 'Types of plate movement' },
@@ -40,10 +40,8 @@
       },
       {
         h: { ar: 'دور الزلازل في تغير سطح الأرض', en: "The role of earthquakes in changing Earth's surface" },
-        p: [
-          { ar: 'الزلازل هي اهتزازات طبيعية سريعة متتابعة تحدث في قشرة الأرض، وتُعد نظرية الصفائح التكتونية الأساس العلمي لفهم أصلها، لأن حركة الصفائح تؤدي إلى اختزان كميات هائلة من الطاقة في الصخور، وعندما تنكسر الصخور تُحرر هذه الطاقة عند حدود الصفائح فتتكون الزلازل التكتونية، وهي أكثر أنواع الزلازل شيوعًا على الأرض.', en: "Earthquakes are rapid, successive natural tremors in Earth's crust. Plate tectonics explains their origin: plate movement stores enormous energy in rocks, and when the rocks break this energy is released at plate boundaries, forming tectonic earthquakes, the most common type." }
-        ],
         ul: [
+          { ar: 'الزلازل هي اهتزازات طبيعية سريعة متتابعة تحدث في قشرة الأرض، وتُعد نظرية الصفائح التكتونية الأساس العلمي لفهم أصلها، لأن حركة الصفائح تؤدي إلى اختزان كميات هائلة من الطاقة في الصخور، وعندما تنكسر الصخور تُحرر هذه الطاقة عند حدود الصفائح فتتكون الزلازل التكتونية، وهي أكثر أنواع الزلازل شيوعًا على الأرض.', en: '' },
           { ar: 'ظهور أو غرق بعض الجزر والسواحل.', en: 'The emergence or submergence of some islands and coasts.' },
           { ar: 'الانزلاقات والانهيارات الأرضية.', en: 'Landslides and landslips.' },
           { ar: 'تشقق الأرض.', en: 'Cracks in the ground.' },
@@ -53,10 +51,8 @@
       },
       {
         h: { ar: 'دور البراكين في تغير سطح الأرض', en: "The role of volcanoes in changing Earth's surface" },
-        p: [
-          { ar: 'البركان هو فتحة في قشرة الأرض تسمح للصخور المنصهرة والغازات المحتجزة بالخروج إلى سطح الأرض. وتُعد نظرية الصفائح التكتونية الأساس العلمي لفهم أصل البراكين، فالحركة التباعدية تُنشئ فراغًا بين الصفائح تندفع فيه الصهارة، والحركة التقاربية تؤدي إلى انصهار الصخور التي تصعد إلى السطح من خلال الشقوق فتتكون البراكين عند حدود الصفائح.', en: "A volcano is a vent in Earth's crust that lets molten rock and trapped gases escape to the surface. Plate tectonics explains volcanoes: divergence creates a space that magma rushes into, and convergence melts rocks that rise through cracks, forming volcanoes at plate boundaries." }
-        ],
         ul: [
+          { ar: 'البركان هو فتحة في قشرة الأرض تسمح للصخور المنصهرة والغازات المحتجزة بالخروج إلى سطح الأرض. وتُعد نظرية الصفائح التكتونية الأساس العلمي لفهم أصل البراكين، فالحركة التباعدية تُنشئ فراغًا بين الصفائح تندفع فيه الصهارة، والحركة التقاربية تؤدي إلى انصهار الصخور التي تصعد إلى السطح من خلال الشقوق فتتكون البراكين عند حدود الصفائح.', en: '' },
           { ar: 'تكوين جبال بركانية مثل حرة رهاط في السعودية.', en: 'Formation of volcanic mountains such as Harrat Rahat in Saudi Arabia.' },
           { ar: 'تكوين سهول وهضاب مستوية.', en: 'Formation of flat plains and plateaus.' },
           { ar: 'تغطية (اختفاء) الوديان والأنهار.', en: 'Covering (disappearance) of valleys and rivers.' },
@@ -67,8 +63,8 @@
       },
       {
         h: { ar: 'دور النيازك في تغير سطح الأرض', en: "The role of meteorites in changing Earth's surface" },
-        p: [
-          { ar: 'النيازك كتل صخرية تخترق غلاف الأرض الجوي وتسقط على سطحها، وبعضها يُحدث فوهات دائرية ضخمة مثل فوهة أريزونا في الولايات المتحدة وفوهة جبل كامل في الصحراء الغربية بمحافظة الوادي الجديد في مصر. ويعتقد العلماء أن النيازك تسببت في انقراض الديناصورات قبل وجود الإنسان بفترة طويلة.', en: "Meteorites are rock masses that penetrate Earth's atmosphere and fall to the ground; some cause huge circular craters such as the Arizona crater in the USA and the Mount Kamel crater in the Western Desert of Egypt. Scientists believe meteorites caused the extinction of the dinosaurs long before humans existed." }
+        ul: [
+          { ar: 'النيازك كتل صخرية تخترق غلاف الأرض الجوي وتسقط على سطحها، وبعضها يُحدث فوهات دائرية ضخمة مثل فوهة أريزونا في الولايات المتحدة وفوهة جبل كامل في الصحراء الغربية بمحافظة الوادي الجديد في مصر. ويعتقد العلماء أن النيازك تسببت في انقراض الديناصورات قبل وجود الإنسان بفترة طويلة.', en: '' }
         ],
         note: [{ ar: 'تطبيق تكنولوجي', en: 'Technological application' }, { ar: 'طوّرت وكالة ناسا نظام رادار متقدم يُسمى «دارت» لتغيير مدار النيازك وحماية الأرض من الاصطدامات.', en: 'NASA developed an advanced radar system called DART to change the orbit of meteorites and protect Earth from collisions.' }]
       }
@@ -131,19 +127,20 @@
       },
       {
         h: { ar: 'أصل المعادن', en: 'Origin of minerals' },
-        p: [
+        ul: [
           { ar: 'تنشأ المعادن في الطبيعة من مصادر عدة، منها: تصلب الصهارة، وتبلور المحاليل من الفتحات الحرمائية.', en: 'Minerals originate in nature from several sources, including magma solidification and crystallization of solutions from hydrothermal vents.' },
-          { ar: 'معظم معادن قشرة الأرض تتكون بتصلب الصهارة: فعندما تتصلب الصهارة الغنية بالسليكا تتكون معادن مثل الميكا والكوارتز، وإذا احتوت الصهارة على كميات عالية نسبيًا من الماغنسيوم والحديد تتصلب لتكوين معادن مثل الأوليفين والبيروكسين.', en: 'Most minerals of Earth’s crust form by magma solidification: silica-rich magma forms minerals such as mica and quartz, while magma rich in magnesium and iron forms minerals such as olivine and pyroxene.' },
-          { ar: 'وتتكون الفتحات الحرمائية قرب المناطق البركانية النشطة، حيث يتسرب ماء المحيط إلى شقوق تحت سطح الأرض فيسخّنه حرارة الصهارة ويذيب بعض معادن الصخور المحيطة، ثم يصعد الماء شديد السخونة (400°س) المحمّل بالمعادن إلى السطح عبر صخور مسامية، وعند ملامسته ماء المحيط البارد (2°س) تتبلور معادن كثيرة مثل الأباتيت والكالسيت.', en: 'Hydrothermal vents form near active volcanic areas: ocean water seeps into cracks, is heated by magma and dissolves minerals from the surrounding rock, then the superheated water (400 °C) loaded with minerals rises through porous rocks, and on meeting cold ocean water (2 °C) many minerals such as apatite and calcite crystallize.' }
+          { ar: 'معظم معادن قشرة الأرض تتكون بتصلب الصهارة: فعندما تتصلب الصهارة الغنية بالسليكا تتكون معادن مثل الميكا والكوارتز،', en: 'Most minerals of Earth’s crust form by magma solidification: silica-rich magma forms minerals such as mica and quartz, while magma rich in magnesium and iron forms minerals such as olivine' },
+          { ar: 'وإذا احتوت الصهارة على كميات عالية نسبيًا من الماغنسيوم والحديد تتصلب لتكوين معادن مثل الأوليفين والبيروكسين.', en: 'and pyroxene.' },
+          { ar: 'وتتكون الفتحات الحرمائية قرب المناطق البركانية النشطة، حيث يتسرب ماء المحيط إلى شقوق تحت سطح الأرض فيسخّنه حرارة الصهارة ويذيب بعض معادن الصخور المحيطة،', en: 'Hydrothermal vents form near active volcanic areas: ocean water seeps into cracks, is heated by magma and dissolves minerals from the surrounding rock, then the superheated water (400 °C)' },
+          { ar: 'ثم يصعد الماء شديد السخونة (400°س) المحمّل بالمعادن إلى السطح عبر صخور مسامية، وعند ملامسته ماء المحيط البارد (2°س) تتبلور معادن كثيرة مثل الأباتيت والكالسيت.', en: 'loaded with minerals rises through porous rocks, and on meeting cold ocean water (2 °C) many minerals such as apatite and calcite crystallize.' }
         ],
         note: [{ ar: 'التبلور', en: 'Crystallization' }, { ar: 'عند سكب محلول مشبع فائق السخونة من أسيتات الصوديوم على بلورات باردة منه يتجمع الملح الزائد حول الملح البارد في عملية تُسمى التبلور.', en: 'When a hot supersaturated sodium acetate solution is poured onto cold sodium acetate crystals, the excess salt collects around the cold salt in a process called crystallization.' }]
       },
       {
         h: { ar: 'التربة', en: 'The soil' },
-        p: [
-          { ar: 'التربة هي الطبقة السطحية لقشرة الأرض الناتجة عن تفتت الصخور وتحلل المواد العضوية أو كليهما، والتربة الناضجة تحتوي على الماء والهواء والدبال (مواد عضوية متحللة) والطين والغرين والحصى والرمل.', en: 'Soil is the surface layer of Earth’s crust resulting from the fragmentation of rocks and the decomposition of organic matter, or both; mature soil contains water, air, humus (decomposed organic matter), clay, silt, gravel and sand.' }
-        ],
         ul: [
+          { ar: 'التربة هي الطبقة السطحية لقشرة الأرض الناتجة عن تفتت الصخور وتحلل المواد العضوية أو كليهما،', en: 'Soil is the surface layer of Earth’s crust resulting from the fragmentation of rocks and the decomposition of organic matter, or both; mature soil contains water, air, humus (decomposed' },
+          { ar: 'والتربة الناضجة تحتوي على الماء والهواء والدبال (مواد عضوية متحللة) والطين والغرين والحصى والرمل.', en: 'organic matter), clay, silt, gravel and sand.' },
           { ar: 'التربة المنقولة: تربة تفتتت في مكان ثم نقلتها الأنهار إلى مكان آخر، مثل تربة دلتا النيل التي نقلها النيل من الهضبة الإثيوبية إلى مصر على مدى ملايين السنين، ويختلف تركيبها الكيميائي عن تركيب الصخر الموجود فوقها في مكانها الحالي.', en: 'Transported soil: soil broken down in one place and carried elsewhere by rivers, such as the Nile Delta soil transported from the Ethiopian plateau over millions of years; its chemical composition differs from the rock above it now.' },
           { ar: 'التربة المستقرة (المستقرة في مكانها): منها التربة المتبقية التي تكونت من التجوية البطيئة للصخور في المكان نفسه، ولذلك تشبه الصخر الأصلي فوقها في التركيب الكيميائي، ومن أمثلتها في مصر تربة مريوط وتربة الواحات، وكلتاهما تكونت من تفتت صخور رملية وجيرية. ومعظم الأراضي المصرية من النوع المنقول.', en: 'Sedentary soil: includes residual soil formed by slow weathering of rocks in the same place, so it resembles the original rock above it chemically; Egyptian examples are Mariout soil and Oasis soil, formed from sandy and limestone rocks. Most Egyptian soil is transported.' }
         ],
@@ -151,11 +148,9 @@
       },
       {
         h: { ar: 'الموارد غير المتجددة', en: 'Non-renewable resources' },
-        p: [
-          { ar: 'الموارد غير المتجددة هي موارد طبيعية نحصل عليها من أغلفة الأرض (باستثناء الغلاف الحيوي) ولا يمكن تعويضها بعد استهلاكها، ومن أمثلتها المعادن والوقود الأحفوري.', en: 'Non-renewable resources are natural resources obtained from Earth’s spheres (excluding the biosphere) that cannot be replenished once consumed; examples are minerals and fossil fuels.' },
-          { ar: 'ومع بداية الثورة الصناعية في أواخر القرن الثامن عشر زاد استهلاك الموارد غير المتجددة بزيادة السكان وتقدم الصناعة، مما يهدد بنضوبها خاصة أنها تحتاج ملايين السنين لتتجدد.', en: 'With the industrial revolution in the late eighteenth century, consumption of non-renewable resources increased with population growth and industrial advance, threatening depletion, especially since they take millions of years to form.' }
-        ],
         ul: [
+          { ar: 'الموارد غير المتجددة هي موارد طبيعية نحصل عليها من أغلفة الأرض (باستثناء الغلاف الحيوي) ولا يمكن تعويضها بعد استهلاكها، ومن أمثلتها المعادن والوقود الأحفوري.', en: 'Non-renewable resources are natural resources obtained from Earth’s spheres (excluding the biosphere) that cannot be replenished once consumed; examples are minerals and fossil fuels.' },
+          { ar: 'ومع بداية الثورة الصناعية في أواخر القرن الثامن عشر زاد استهلاك الموارد غير المتجددة بزيادة السكان وتقدم الصناعة، مما يهدد بنضوبها خاصة أنها تحتاج ملايين السنين لتتجدد.', en: 'With the industrial revolution in the late eighteenth century, consumption of non-renewable resources increased with population growth and industrial advance, threatening depletion, especially since they take millions of years to form.' },
           { ar: 'التحول إلى استخدام مصادر متجددة مثل طاقة الشمس والرياح والطاقة المائية.', en: 'Shifting to renewable sources such as solar, wind and hydroelectric energy.' },
           { ar: 'إعادة تدوير المعادن بدلًا من التعدين الجديد.', en: 'Recycling minerals instead of new mining.' },
           { ar: 'استخدام تقنيات تستهلك طاقة أقل مثل السيارات الكهربائية والأجهزة الموفرة للطاقة.', en: 'Using technologies that consume less energy, such as electric cars and energy-efficient appliances.' },
@@ -287,4 +282,475 @@
       H.res(on ? '<p>' + T(isAr, D.ar, D.en) + '</p>' : '<p>' + T(isAr, 'الشفافية هي قدرة المعدن على تمرير الضوء: شفاف، أو شبه شفاف، أو معتم.', 'Transparency is how well a mineral lets light through: transparent, semi-transparent, or opaque.') + '</p>') +
       '</div>';
   };
+})();
+
+
+/* ===== ترقية التجارب: حركة مستمرة + صوت + سؤالان لكل تجربة ===== */
+/* ===== محرّك تجارب الإعدادي: حركة مستمرة + صوت + سؤالان لكل تجربة =====
+   نسخة كاملة داخل كل ملف، بحراسة حتى لا يتعرّف المحرّك مرتين. */
+(function () {
+  var NS = 'p2x', PK = 'p2', SIMG = 'P2SIM', XG = 'P2X';
+  if (window[XG]) return;
+  var S = window[SIMG] || {};
+  var SC = {}, ANS = {}, RAF = {};
+  var AC = window.AudioContext || window.webkitAudioContext;
+  var SND = { ctx: null, master: null, hum: null, muted: false, owner: null };
+  try { SND.muted = localStorage.getItem(NS + '-snd') === '0'; } catch (e) {}
+  var RM = false;
+  try { RM = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) {}
+  var C = { ink: '#22303c', line: '#46596a', soft: '#8a97a3', grid: '#e3e8ec', bg: '#f5f7f9', blue: '#2f6f9f', green: '#1f6f5c', warm: '#a05a2c', red: '#9c3b34', paper: '#ffffff' };
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+  /* ---------- الصوت ---------- */
+  function actx() {
+    if (SND.ctx || !AC) return SND.ctx;
+    try { SND.ctx = new AC(); SND.master = SND.ctx.createGain(); SND.master.gain.value = 0.8; SND.master.connect(SND.ctx.destination); } catch (e) { SND.ctx = null; }
+    return SND.ctx;
+  }
+  function wake() { var c = actx(); if (c && c.state === 'suspended' && c.resume) { try { c.resume(); } catch (e) {} } return c; }
+  function tone(f, dur, type, gain, to) {
+    if (SND.muted) return;
+    var c = wake(); if (!c) return;
+    var t0 = c.currentTime + 0.01, o = c.createOscillator(), g = c.createGain();
+    o.type = type || 'sine'; o.frequency.setValueAtTime(f, t0);
+    if (to) o.frequency.exponentialRampToValueAtTime(to, t0 + dur);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(gain || 0.05, t0 + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(SND.master); o.start(t0); o.stop(t0 + dur + 0.05);
+  }
+  function hum(f, gain, owner) {
+    if (SND.muted) return;
+    var c = wake(); if (!c) return;
+    humStop();
+    var o = c.createOscillator(), g = c.createGain();
+    o.type = 'triangle'; o.frequency.value = f || 220;
+    g.gain.value = 0.0001;
+    o.connect(g); g.connect(SND.master); o.start();
+    g.gain.linearRampToValueAtTime(gain || 0.04, c.currentTime + 0.06);
+    SND.hum = { o: o, g: g }; SND.owner = owner || null;
+  }
+  function humLevel(v) { if (!SND.hum || !SND.ctx) return; try { SND.hum.g.gain.setTargetAtTime(Math.max(0.0001, v), SND.ctx.currentTime, 0.04); } catch (e) {} }
+  function humStop() {
+    if (!SND.hum) return;
+    var h = SND.hum, c = SND.ctx; SND.hum = null; SND.owner = null;
+    try { h.g.gain.setTargetAtTime(0.0001, c.currentTime, 0.02); h.o.stop(c.currentTime + 0.14); } catch (e) {}
+  }
+  function muteIcon(off) {
+    return '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3L11 6v12l-4-3.5H4z"/>' + (off ? '<line x1="16" y1="9" x2="21" y2="15"/><line x1="21" y1="9" x2="16" y2="15"/>' : '<path d="M15.5 8.6a5 5 0 0 1 0 6.8"/><path d="M18.3 6.2a8.6 8.6 0 0 1 0 11.6"/>') + '</svg>';
+  }
+
+  /* ---------- أدوات الرسم ---------- */
+  function at(o) { var s = '', k; for (k in o) if (o.hasOwnProperty(k) && o[k] != null) s += ' ' + k + '="' + o[k] + '"'; return s; }
+  function st0(o) {
+    return at({
+      fill: o.fill == null ? 'none' : o.fill,
+      stroke: o.stroke == null ? 'none' : o.stroke,
+      'stroke-width': o.sw == null ? 1.6 : o.sw,
+      'stroke-dasharray': o.dash, 'stroke-linecap': o.cap, opacity: o.op, class: o.cls, transform: o.tr
+    });
+  }
+  var K = {
+    C: C,
+    esc: esc,
+    t: function (x, y, s, o) {
+      o = o || {};
+      return '<text x="' + x + '" y="' + y + '" font-size="' + (o.fs || 11) + '" font-weight="' + (o.fw || 600) + '" fill="' + (o.fill || C.ink) + '" text-anchor="' + (o.anchor || 'middle') + '"' + (o.cls ? ' class="' + o.cls + '"' : '') + (o.op != null ? ' opacity="' + o.op + '"' : '') + (o.style ? ' style="' + o.style + '"' : '') + '>' + esc(s) + '</text>';
+    },
+    ln: function (x1, y1, x2, y2, o) { o = o || {}; return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '"' + st0(o) + (o.cls ? '' : '') + '/>'; },
+    rc: function (x, y, w, h, o) { o = o || {}; return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (o.rx == null ? 2 : o.rx) + '"' + st0(o) + '/>'; },
+    ci: function (cx, cy, r, o) { o = o || {}; return '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '"' + st0(o) + '/>'; },
+    pa: function (d, o) { o = o || {}; return '<path d="' + d + '"' + st0(o) + '/>'; },
+    ar: function (x1, y1, x2, y2, o) {
+      o = o || {};
+      var a = Math.atan2(y2 - y1, x2 - x1), h = o.head || 6, col = o.stroke || C.line, sw = o.sw == null ? 1.8 : o.sw;
+      var bx = x2 - Math.cos(a) * h, by = y2 - Math.sin(a) * h;
+      var p1 = [bx - Math.sin(a) * h * 0.55, by + Math.cos(a) * h * 0.55], p2 = [bx + Math.sin(a) * h * 0.55, by - Math.cos(a) * h * 0.55];
+      return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + bx + '" y2="' + by + '" stroke="' + col + '" stroke-width="' + sw + '"' + (o.dash ? ' stroke-dasharray="' + o.dash + '"' : '') + (o.cls ? ' class="' + o.cls + '"' : '') + '/>' +
+        '<polygon points="' + x2 + ',' + y2 + ' ' + p1[0].toFixed(1) + ',' + p1[1].toFixed(1) + ' ' + p2[0].toFixed(1) + ',' + p2[1].toFixed(1) + '" fill="' + col + '"' + (o.cls ? ' class="' + o.cls + '"' : '') + '/>';
+    },
+    tag: function (x, y, s, o) {
+      o = o || {};
+      var w = o.w || (String(s).length * 5.6 + 12), fs = o.fs || 10.5;
+      return '<g><rect x="' + (x - w / 2) + '" y="' + (y - 9) + '" width="' + w + '" height="18" rx="4" fill="' + (o.fill || '#ffffff') + '" stroke="' + (o.stroke || C.grid) + '" stroke-width="1"/>' +
+        K.t(x, y + 3.6, s, { fs: fs, fw: 700, fill: o.color || C.ink }) + '</g>';
+    },
+    /* صندوق بيانات: عنوان + أسطر */
+    box: function (x, y, w, lines, o) {
+      o = o || {};
+      var h = o.h || (18 + lines.length * 15), s = K.rc(x, y, w, h, { fill: o.fill || '#ffffff', stroke: o.stroke || '#c9d3da', sw: 1.2, rx: 5 });
+      lines.forEach(function (ln, i) {
+        s += K.t(x + 8, y + 17 + i * 15, ln[0], { fs: ln[2] || 10.5, fw: ln[3] == null ? 600 : ln[3], fill: ln[1] || C.ink, anchor: 'start' });
+      });
+      return s;
+    },
+    /* رسم بياني: محوران + شبكة */
+    axes: function (x, y, w, h, o) {
+      o = o || {};
+      var s = '';
+      for (var i = 0; i <= (o.ny || 4); i++) s += K.ln(x, y + h * i / (o.ny || 4), x + w, y + h * i / (o.ny || 4), { stroke: C.grid, sw: 1, dash: '3 4' });
+      s += K.ar(x, y + h, x + w + 4, y + h, { stroke: C.line, sw: 1.6, head: 5 });
+      s += K.ar(x, y + h, x, y - 4, { stroke: C.line, sw: 1.6, head: 5 });
+      if (o.xl) s += K.t(x + w / 2, y + h + 15, o.xl, { fs: 10, fw: 700, fill: C.line });
+      if (o.yl) s += '<text x="' + (x - 6) + '" y="' + (y + h / 2) + '" font-size="10" font-weight="700" fill="' + C.line + '" text-anchor="middle" transform="rotate(-90 ' + (x - 6) + ' ' + (y + h / 2) + ')">' + esc(o.yl) + '</text>';
+      return s;
+    },
+    cl: function (v, a, b) { return v < a ? a : v > b ? b : v; },
+    lp: function (a, b, t) { return a + (b - a) * t; },
+    ease: function (t) { t = K.cl(t, 0, 1); return 1 - (1 - t) * (1 - t); },
+    /* تدرّج 0→1 يبدأ عند start ويستمر dur ثم يثبت عند 1 */
+    seq: function (sec, start, dur) { return K.ease((sec - start) / (dur || 0.6)); },
+    /* نبضة دورية 0..1 */
+    pulse: function (sec, period) { return 0.5 + 0.5 * Math.sin(sec * Math.PI * 2 / (period || 2)); },
+    q: function (el, sel) { return el ? el.querySelectorAll(sel) : []; },
+    at: function (el, sel, attrs) { var n = K.q(el, sel), i, k; for (i = 0; i < n.length; i++) for (k in attrs) if (attrs.hasOwnProperty(k)) n[i].setAttribute(k, attrs[k]); },
+    op: function (el, sel, v) { K.at(el, sel, { opacity: v }); },
+    txt: function (el, sel, v) { var n = K.q(el, sel), i; for (i = 0; i < n.length; i++) n[i].textContent = v; }
+  };
+
+  /* ---------- تنسيقات ---------- */
+  if (!document.getElementById(NS + '-css')) {
+    var stl = document.createElement('style');
+    stl.id = NS + '-css';
+    stl.textContent =
+      '.' + NS + '-bar{display:flex;align-items:center;gap:10px}' +
+      '.' + NS + '-bar .simtitle{flex:1 1 auto;margin:0}' +
+      '.' + NS + '-mute{flex:none;min-height:42px;min-width:44px;padding:0 10px;border-radius:21px;border:2px solid #d3dae0;background:#fff;color:#22303c;font:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}' +
+      '.' + NS + '-mute[aria-pressed="true"]{background:#f4e8e7;border-color:#9c3b34;color:#8d2f28}' +
+      '.' + NS + '-quiz{margin-top:4px;border-top:2px solid #e3e8ec;padding-top:12px;display:grid;gap:14px}' +
+      '.' + NS + '-qh{margin:0;font-weight:800;color:#1f6f5c;font-size:16px}' +
+      '.' + NS + '-qq{margin:0 0 8px;font-weight:700;line-height:1.7;font-size:15.5px}' +
+      '.' + NS + '-fb{margin-top:9px;padding:10px 12px;border-radius:12px;background:#fdf6e3;border:2px solid #e3cf8e;line-height:1.65;font-size:14.5px}' +
+      '.' + NS + '-fb.ok{background:#e6f2ec;border-color:#1f6f5c}' +
+      '.' + NS + '-fb.no{background:#f7e8e6;border-color:#9c3b34}' +
+      '.' + NS + '-fb b{display:block;margin-bottom:2px}' +
+      '.' + NS + '-fb.ok b{color:#1f6f5c}.' + NS + '-fb.no b{color:#8d2f28}' +
+      '.' + NS + '-cap{margin:6px 0 0;font-size:12.5px;color:#46596a;line-height:1.6}' +
+      '.stage svg text{font-family:inherit}';
+    document.head.appendChild(stl);
+  }
+
+  /* ---------- الأسئلة ---------- */
+  function Q(qAr, qEn, a1, e1, a2, e2, a3, e3, r, exAr, exEn) {
+    return { q: [qAr, qEn], o: [[a1, e1], [a2, e2], [a3, e3]], r: r, e: [exAr, exEn] };
+  }
+  function quizHtml(name, ar) {
+    var c = SC[name], qs = c && c.spec.quiz;
+    if (!qs || !qs.length) return '';
+    var out = '<div class="' + NS + '-quiz"><p class="' + NS + '-qh">' + (ar ? 'أسئلة على التجربة' : 'Questions on the experiment') + '</p>';
+    qs.forEach(function (q, qi) {
+      var key = name + '#' + qi, pick = ANS[key];
+      out += '<div class="' + NS + '-q" data-' + NS + '-q="' + qi + '"><p class="' + NS + '-qq">' + (ar ? (qi + 1) + '. ' : 'Q' + (qi + 1) + '. ') + esc(q.q[ar ? 0 : 1]) + '</p><div class="opts">';
+      q.o.forEach(function (op, oi) {
+        var cls = 'qopt';
+        if (pick != null) { if (oi === q.r) cls += ' right'; else if (oi === pick) cls += ' wrong'; }
+        out += '<button type="button" class="' + cls + '" data-' + NS + '-a="1" data-nm="' + name + '" data-q="' + qi + '" data-o="' + oi + '"' + (pick != null ? ' disabled' : '') + '>' + esc(op[ar ? 0 : 1]) + '</button>';
+      });
+      out += '</div>';
+      if (pick != null) {
+        var ok = pick === q.r;
+        out += '<div class="' + NS + '-fb ' + (ok ? 'ok' : 'no') + '"><b>' + (ok ? (ar ? 'إجابة صحيحة' : 'Correct') : (ar ? 'إجابة غير صحيحة' : 'Not correct')) + '</b>' + esc(q.e[ar ? 0 : 1]) + '</div>';
+      } else out += '<div class="' + NS + '-fb" hidden></div>';
+      out += '</div>';
+    });
+    return out + '</div>';
+  }
+  function answer(btn) {
+    var name = btn.getAttribute('data-nm'), qi = +btn.getAttribute('data-q'), oi = +btn.getAttribute('data-o');
+    var c = SC[name]; if (!c) return;
+    var spec = c.spec.quiz[qi], key = name + '#' + qi, ar = c.ar;
+    if (ANS[key] != null) return;
+    ANS[key] = oi;
+    var box = btn.parentNode;
+    while (box && !(box.getAttribute && box.getAttribute('data-' + NS + '-q') != null)) box = box.parentNode;
+    if (!box) return;
+    var opts = box.querySelectorAll('.qopt'), i;
+    for (i = 0; i < opts.length; i++) {
+      opts[i].disabled = true;
+      var o = +opts[i].getAttribute('data-o');
+      if (o === spec.r) opts[i].className = 'qopt right'; else if (o === oi) opts[i].className = 'qopt wrong';
+    }
+    var fb = box.querySelector('.' + NS + '-fb'), ok = oi === spec.r;
+    if (fb) {
+      fb.className = NS + '-fb ' + (ok ? 'ok' : 'no');
+      fb.removeAttribute('hidden');
+      fb.innerHTML = '<b>' + (ok ? (ar ? 'إجابة صحيحة' : 'Correct') : (ar ? 'إجابة غير صحيحة' : 'Not correct')) + '</b>' + esc(spec.e[ar ? 0 : 1]);
+    }
+    if (ok) { tone(700, 0.1, 'sine', 0.05); setTimeout(function () { tone(1050, 0.14, 'sine', 0.045); }, 95); }
+    else tone(190, 0.24, 'triangle', 0.045, 150);
+  }
+
+  /* ---------- تسجيل تجربة ---------- */
+  function resultFrom(old, st, ar) {
+    var h = '';
+    try { h = old(st, ar) || ''; } catch (e) { return ''; }
+    var i = h.indexOf('<div class="result"');
+    if (i < 0) return '';
+    var depth = 0, k = i, end = -1;
+    while (k < h.length) {
+      if (h.substr(k, 4) === '<div') depth++;
+      else if (h.substr(k, 6) === '</div>') { depth--; if (!depth) { end = k + 6; break; } }
+      k++;
+    }
+    return end > 0 ? h.slice(i, end) : '';
+  }
+  function autoRows(old, st, ar) {
+    var h = '';
+    try { h = old(st, ar) || ''; } catch (e) { return ''; }
+    var t = h.indexOf('simtitle');
+    if (t < 0) return '';
+    var a = h.indexOf('</p>', t);
+    if (a < 0) return '';
+    a += 4;
+    var cuts = ['<div data-' + PK + 'view', '<div class="stage"', '<div data-' + PK + 'out'].map(function (k) { var i = h.indexOf(k, a); return i < 0 ? h.length : i; });
+    var b = Math.min.apply(null, cuts);
+    return h.slice(a, b);
+  }
+  function stageHtml(spec, st, ar) {
+    return '<div class="stage" dir="ltr"><svg viewBox="' + (spec.vb || '0 0 320 190') + '" role="img" aria-label="' + esc(spec.alt ? spec.alt[ar ? 0 : 1] : '') + '">' + spec.body(st, ar) + '</svg></div>' + (spec.cap ? '<p class="' + NS + '-cap">' + esc(spec.cap[ar ? 0 : 1]) + '</p>' : '');
+  }
+  function set(name, spec) {
+    var old = S[name];
+    var f = function (st, ar) {
+      SC[name] = { spec: spec, st: st, ar: ar };
+      var out = spec.out ? spec.out(st, ar) : (old ? resultFrom(old, st, ar) : '');
+      return '<div class="sim ' + NS + '-sim" data-' + NS + '="' + name + '">' +
+        '<div class="' + NS + '-bar"><p class="simtitle">' + (ar ? 'تجربة: ' : 'Experiment: ') + esc(spec.title[ar ? 0 : 1]) + '</p>' +
+        '<button type="button" class="' + NS + '-mute" data-' + NS + '-mute="1" aria-pressed="' + (SND.muted ? 'true' : 'false') + '" aria-label="' + (ar ? (SND.muted ? 'تشغيل الصوت' : 'كتم الصوت') : (SND.muted ? 'Sound on' : 'Mute sound')) + '">' + muteIcon(SND.muted) + '</button></div>' +
+        (spec.rows ? spec.rows(st, ar) : (old ? autoRows(old, st, ar) : '')) +
+        '<div data-' + PK + 'view>' + stageHtml(spec, st, ar) + '</div>' +
+        (out ? '<div data-' + PK + 'out>' + out + '</div>' : '') +
+        quizHtml(name, ar) + '</div>';
+    };
+    f.view = function (st, ar) { return stageHtml(spec, st, ar); };
+    if (spec.lbl) f.lbl = spec.lbl;
+    f.out = function (st, ar) { return spec.out ? spec.out(st, ar) : (old ? resultFrom(old, st, ar) : ''); };
+    S[name] = f;
+  }
+
+  /* ---------- التشغيل ---------- */
+  function mount(el) {
+    var name = el.getAttribute('data-' + NS), c = SC[name];
+    if (!c || el.getAttribute('data-' + NS + '-m')) return;
+    el.setAttribute('data-' + NS + '-m', '1');
+    var spec = c.spec;
+    if (RAF[name]) { try { cancelAnimationFrame(RAF[name]); } catch (e) {} RAF[name] = 0; }
+    if (spec.init) { try { spec.init(el, c.st, c.ar); } catch (e) {} }
+    if (!spec.tick) return;
+    if (RM) { try { spec.tick(el, 1.6, c.st, c.ar); } catch (e) {} return; }
+    var t0 = 0, live = true;
+    function frame(ts) {
+      if (!live) return;
+      if (!document.documentElement.contains(el)) { live = false; RAF[name] = 0; if (SND.owner === name) humStop(); return; }
+      if (!t0) t0 = ts;
+      try { spec.tick(el, (ts - t0) / 1000, c.st, c.ar); } catch (e) {}
+      RAF[name] = requestAnimationFrame(frame);
+    }
+    RAF[name] = requestAnimationFrame(frame);
+  }
+  function mountAll() { var n = document.querySelectorAll('.sim[data-' + NS + ']'), i; for (i = 0; i < n.length; i++) mount(n[i]); }
+  if (window.MutationObserver) { try { new MutationObserver(mountAll).observe(document.body, { childList: true, subtree: true }); } catch (e) {} }
+  setTimeout(mountAll, 80); setTimeout(mountAll, 700);
+
+  document.addEventListener('click', function (ev) {
+    var el = ev.target;
+    if (!el || !el.closest) return;
+    var mb = el.closest('[data-' + NS + '-mute]');
+    if (mb) {
+      SND.muted = !SND.muted;
+      try { localStorage.setItem(NS + '-snd', SND.muted ? '0' : '1'); } catch (e) {}
+      if (SND.muted) humStop(); else tone(560, 0.08, 'sine', 0.04);
+      var all = document.querySelectorAll('.' + NS + '-mute'), i;
+      for (i = 0; i < all.length; i++) { all[i].setAttribute('aria-pressed', SND.muted ? 'true' : 'false'); all[i].innerHTML = muteIcon(SND.muted); }
+      ev.preventDefault();
+      return;
+    }
+    var a = el.closest('[data-' + NS + '-a]');
+    if (a) { answer(a); return; }
+    var pk = el.closest('[data-' + PK + 'pick]');
+    if (pk) {
+      var sim = pk.closest('.sim[data-' + NS + ']');
+      var nm = sim ? sim.getAttribute('data-' + NS) : (pk.getAttribute('data-' + PK + 'sim') || '');
+      var c = SC[nm];
+      if (c && c.spec.snd) {
+        var key = pk.getAttribute('data-' + PK + 'pick'), val = pk.getAttribute('data-v');
+        try { c.spec.snd(key, val, c.st, c.ar); } catch (e) {}
+      }
+    }
+  }, false);
+
+  window[XG] = { set: set, K: K, Q: Q, C: C, tone: tone, hum: hum, humLevel: humLevel, humStop: humStop, RM: RM, snd: function () { return { muted: SND.muted, ctx: !!SND.ctx, hum: !!SND.hum }; } };
+})();
+
+(function () {
+  var X = window.P2X;
+  if (!X) return;
+  var K = X.K, C = X.C, Q = X.Q;
+  function dist(e) { var cap = [2, 8, 18, 32], out = [], left = e; for (var i = 0; i < 4; i++) { var c = Math.min(cap[i], left); out.push(c); left -= c; } return out; }
+  function btn(sim, key, val, label, on) { return '<button type="button" class="opt' + (on ? ' on' : '') + '" data-p2sim="' + sim + '" data-p2pick="' + key + '" data-v="' + val + '">' + K.esc(label) + '</button>'; }
+  function row(label, inner) { return '<div class="choice"><span class="clabel">' + K.esc(label) + '</span><div class="crow">' + inner + '</div></div>'; }
+  /* إلكترونات مدارية: الحركة تُحسب في كل إطار من data-* */
+  function orb(cx, cy, r, a0, sp, rad, col) {
+    return '<circle class="p2x-el" data-cx="' + cx + '" data-cy="' + cy + '" data-r="' + r + '" data-a="' + a0.toFixed(3) + '" data-sp="' + sp + '" cx="' + (cx + Math.cos(a0) * r).toFixed(1) + '" cy="' + (cy + Math.sin(a0) * r).toFixed(1) + '" r="' + rad + '" fill="' + col + '"/>';
+  }
+  function spin(el, sec) {
+    var n = el.querySelectorAll('.p2x-el'), i, e, cx, cy, r, a;
+    for (i = 0; i < n.length; i++) {
+      e = n[i]; cx = +e.getAttribute('data-cx'); cy = +e.getAttribute('data-cy'); r = +e.getAttribute('data-r');
+      a = +e.getAttribute('data-a') + (+e.getAttribute('data-sp')) * sec;
+      e.setAttribute('cx', (cx + Math.cos(a) * r).toFixed(2));
+      e.setAttribute('cy', (cy + Math.sin(a) * r).toFixed(2));
+    }
+  }
+  function atomSvg(cx, cy, d, o) {
+    o = o || {};
+    var s = '', i, j, r, c;
+    for (i = 0; i < d.length; i++) {
+      c = d[i]; if (!c) continue;
+      r = (o.r0 || 26) + i * (o.dr || 17);
+      s += K.ci(cx, cy, r, { stroke: '#b9c6cf', sw: 1, dash: '3 4' });
+      for (j = 0; j < Math.min(c, o.maxE || 10); j++) s += orb(cx, cy, r, j * 2 * Math.PI / Math.min(c, o.maxE || 10) + i * 0.7, (o.sp || 0.5) / (i + 1) + 0.07, o.re || 3.2, C.blue);
+    }
+    return s;
+  }
+  function nucleus(cx, cy, p, n, rad) {
+    var pos = [[0, 0], [1, -1], [-1, -1], [1, 1], [-1, 1], [0, -2], [2, 0], [-2, 0], [2, 2], [-2, 2], [0, 2], [2, -2], [-2, -2], [1, 3], [-1, 3], [3, 1], [-3, 1], [0, 3]], s = '';
+    var np = Math.min(p, 9), nn = Math.min(n, 9), k, u = (rad || 6) * 1.45;
+    s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (rad || 6) * 3.1 + '" fill="#eef2f5" stroke="#c9d3da" stroke-width="1"/>';
+    for (k = 0; k < np + nn; k++) {
+      var q = pos[k % pos.length];
+      s += K.ci((cx + q[0] * u).toFixed(1), (cy + q[1] * u).toFixed(1), rad || 6, { fill: k < np ? C.red : '#5b6b78' });
+    }
+    return s;
+  }
+  /* صندوق بيانات: صفوف [عنوان، قيمة] */
+  function infoBox(x, y, w, rows, o) {
+    o = o || {};
+    var lh = o.lh || 16, s = K.rc(x, y, w, 14 + rows.length * lh, { fill: '#fff', stroke: '#c9d3da', sw: 1.1, rx: 4 });
+    rows.forEach(function (r, i) {
+      s += K.t(x + 8, y + 16 + i * lh, r[0], { fs: o.fs || 10, fw: 600, fill: C.line, anchor: 'start' });
+      s += K.t(x + w - 8, y + 16 + i * lh, r[1], { fs: o.fv || 11.5, fw: 800, fill: r[2] || C.ink, anchor: 'end' });
+    });
+    return s;
+  }
+  /* مفتاح ألوان أسفل الرسم: [[لون، نص]] */
+  function legend(items, y, x0) {
+    var x = x0 || 12, s = '';
+    items.forEach(function (it) {
+      s += K.ci(x + 4, y - 3.5, 4, { fill: it[0] });
+      s += K.t(x + 12, y, it[1], { fs: 10, fw: 600, fill: C.line, anchor: 'start' });
+      x += 20 + String(it[1]).length * 7;
+    });
+    return s;
+  }
+  /* شريط بيانات أسفل الرسم: خلايا متساوية */
+  function dataStrip(y, items, w) {
+    var n = items.length, cw = (w || 296) / n, s = '';
+    items.forEach(function (it, i) {
+      var x = 12 + i * cw;
+      s += K.rc(x, y, cw - 4, 38, { fill: '#fff', stroke: '#c9d3da', sw: 1, rx: 4 });
+      s += K.t(x + (cw - 4) / 2, y + 15, it[0], { fs: 9.4, fw: 600, fill: C.line });
+      s += K.t(x + (cw - 4) / 2, y + 31, it[1], { fs: 12, fw: 800, fill: it[2] || C.ink });
+    });
+    return s;
+  }
+  /* ===== p2-4-1 حركة الصفائح ===== */
+  X.set('plates', {
+    title: ['حركة الصفائح الأرضية', 'The motion of the Earth\'s plates'],
+    vb: '0 0 320 200',
+    alt: ['مقطع في القشرة الأرضية يوضح حركة صفيحتين', 'A cross-section of the crust showing two plates moving'],
+    body: function (st, ar) {
+      var m = st.m || 'away', s = '';
+      s += K.rc(0, 96, 320, 104, { fill: '#efe6d6' });
+      s += K.ln(0, 96, 320, 96, { stroke: '#b9a98a', sw: 1.4 });
+      s += '<path d="M0 96 L120 96 L140 150 L0 150 Z" fill="#c9b48a"/>';
+      s += '<path d="M320 96 L200 96 L180 150 L320 150 Z" fill="#c9b48a"/>';
+      s += K.pa('M120 96 L140 150 L180 150 L200 96 Z', { fill: '#e0b34d', op: .55 });
+      if (m === 'away') {
+        s += K.ar(112, 60, 60, 60, { stroke: C.red, sw: 2, head: 7 }) + K.ar(208, 60, 260, 60, { stroke: C.red, sw: 2, head: 7 });
+        s += K.pa('M150 96 q10 -34 20 0', { fill: '#a05a2c', op: .8 });
+        s += K.t(160, 42, ar ? 'حيد وسط المحيط: صخور جديدة' : 'mid-ocean ridge: new rock', { fs: 9.4, fw: 700, fill: C.line });
+      } else if (m === 'toward') {
+        s += K.ar(60, 60, 116, 60, { stroke: C.red, sw: 2, head: 7 }) + K.ar(260, 60, 204, 60, { stroke: C.red, sw: 2, head: 7 });
+        s += K.pa('M150 96 L160 74 L170 96', { fill: '#9c3b34', op: .85 });
+        s += K.t(160, 42, ar ? 'خندق وبراكين عند التقاء الصفيحتين' : 'a trench and volcanoes where the plates meet', { fs: 9.4, fw: 700, fill: C.line });
+      } else {
+        s += K.ar(60, 60, 116, 60, { stroke: C.red, sw: 2, head: 7 }) + K.ar(260, 104, 204, 104, { stroke: C.red, sw: 2, head: 7 });
+        s += K.ln(160, 96, 160, 168, { stroke: '#9c3b34', sw: 2, dash: '6 4' });
+        s += K.t(160, 42, ar ? 'صدع تحويلي: الصفيحتان تنزلقان' : 'a transform fault: the plates slide past', { fs: 9.4, fw: 700, fill: C.line });
+      }
+      s += K.t(60, 186, ar ? 'اللبنة' : 'mantle', { fs: 9, fw: 600, fill: C.soft });
+      s += K.t(266, 186, ar ? 'اللبنة' : 'mantle', { fs: 9, fw: 600, fill: C.soft });
+      return s;
+    },
+    tick: function (el, sec, st) {
+      var m = st.m || 'away', d = 2 * K.pulse(sec, 3);
+      var l = el.querySelectorAll('path')[0], r = el.querySelectorAll('path')[1];
+      if (l && r) {
+        var dx = m === 'away' ? d : m === 'toward' ? -d : 0, dy = m === 'slide' ? 2 * Math.sin(sec * 1.6) : 0;
+        l.setAttribute('transform', 'translate(' + dx.toFixed(2) + ',' + dy.toFixed(2) + ')');
+        r.setAttribute('transform', 'translate(' + (-dx).toFixed(2) + ',' + (-dy).toFixed(2) + ')');
+      }
+    },
+    snd: function (key, val) { X.tone(val === 'away' ? 300 : val === 'toward' ? 420 : 360, 0.12, 'triangle', 0.04); },
+    quiz: [
+      Q('تتحرك صفيحتان متباعدتين عن بعضهما. ما الذي ينتج عن ذلك؟',
+        'Two plates move apart. What forms?',
+        'حيد وسط المحيط وصخور جديدة من اللابة', 'a mid-ocean ridge and new rock from lava',
+        'خندق عميق فقط', 'only a deep trench',
+        'صدع تحويلي', 'a transform fault', 0,
+        'في الحدود التباعدية تتباعد الصفيحتان فيصعد اللبّ ويُكوّن حيدًا وسط المحيط وصخورًا جديدة.',
+        'At divergent boundaries the plates move apart, mantle material rises and forms a mid-ocean ridge with new rock.'),
+      Q('أين تحدث البراكين والخنادق العميقة عادة؟',
+        'Where do volcanoes and deep trenches usually occur?',
+        'عند الحدود التقاربية حيث تلتقي صفيحتان', 'at convergent boundaries where two plates meet',
+        'في وسط الصفيحة تمامًا', 'in the middle of a plate',
+        'عند الحدود التحويلية فقط', 'only at transform boundaries', 0,
+        'في الحدود التقاربية تغوص صفيحة تحت الأخرى فتتكوّن الخنادق وتصعد الصهارة فتتكوّن البراكين.',
+        'At convergent boundaries one plate sinks under the other, forming trenches, and magma rises to build volcanoes.')
+    ]
+  });
+
+  /* ===== p2-4-2 المعادن والصلادة ===== */
+  X.set('mineral', {
+    title: ['صلادة المعادن ومقياس موهس', 'Mineral hardness and Mohs scale'],
+    vb: '0 0 320 205',
+    alt: ['مسمار يخدش سطح معدن مع مقياس الصلادة', 'A nail scratching a mineral surface beside a hardness scale'],
+    body: function (st, ar) {
+      var m = st.m || 'talc', on = st.go === '1', s = '', i;
+      var H = { talc: 1, mica: 3, quartz: 7 }, name = { talc: ar ? 'التلك' : 'talc', mica: ar ? 'الميكا' : 'mica', quartz: ar ? 'كوارتز نقي' : 'pure quartz' };
+      var hard = H[m] || 1, scratched = on && hard < 5.5;
+      s += K.rc(24, 60, 120, 70, { fill: hard >= 7 ? '#e8eef2' : hard >= 3 ? '#e6e0d2' : '#f2f0e8', stroke: '#6b7785', sw: 1.6, rx: 3 });
+      for (i = 0; i < 4; i++) s += K.ln(32, 76 + i * 14, 136, 76 + i * 14, { stroke: '#c9d3da', sw: .8, op: .7 });
+      if (scratched) s += '<line class="p2x-scr" x1="46" y1="92" x2="122" y2="112" stroke="#9c3b34" stroke-width="2.2" stroke-dasharray="60 200"/>';
+      s += '<g class="p2x-nail"><line x1="196" y1="40" x2="150" y2="88" stroke="#6b7785" stroke-width="4"/><polygon points="150,88 158,84 154,94" fill="#6b7785"/></g>';
+      s += K.t(84, 148, name[m] + ' · ' + (ar ? 'صلادة ' : 'hardness ') + hard, { fs: 10.5, fw: 800, fill: C.ink });
+      s += K.t(160, 172, on ? (scratched ? (ar ? 'المسمار يخدش المعدن: صلادته أقل من 5.5' : 'the nail scratches it: hardness below 5.5') : (ar ? 'المسمار لا يخدش المعدن: صلادته أعلى من 5.5' : 'the nail leaves no scratch: hardness above 5.5')) : (ar ? 'اضغط «اخدش بالمسمار»' : 'press “scratch with the nail”'), { fs: 9.6, fw: 700, fill: on ? (scratched ? C.warm : C.green) : C.soft });
+      s += K.t(160, 196, ar ? 'مقياس موهس: من التلك 1 إلى الماس 10' : 'Mohs scale: talc 1 to diamond 10', { fs: 9.2, fw: 600, fill: C.soft });
+      return s;
+    },
+    tick: function (el, sec, st) {
+      var on = st.go === '1', n = el.querySelector('.p2x-nail'), sc = el.querySelector('.p2x-scr');
+      if (n) n.setAttribute('transform', 'translate(' + (on ? 8 + 2 * Math.sin(sec * 2.2) : 0).toFixed(1) + ',' + (on ? 4 + 2 * Math.cos(sec * 1.8) : 0).toFixed(1) + ')');
+      if (sc) sc.setAttribute('stroke-dashoffset', on ? (-sec * 30).toFixed(1) : 0);
+    },
+    snd: function (key, val) { if (key === 'go') X.tone(val === '1' ? 300 : 240, 0.18, 'square', 0.03, 200); else X.tone(420, 0.07, 'sine', 0.03); },
+    quiz: [
+      Q('يمكن للمسمار الحديدي أن يخدش التلك ولا يخدش الكوارتز. ما الاستنتاج؟',
+        'A steel nail scratches talc but not quartz. What follows?',
+        'التلك أقل صلادة من الكوارتز', 'talc is less hard than quartz',
+        'الكوارتز أقل صلادة من التلك', 'quartz is less hard than talc',
+        'المسمار أصلد من الكوارتز', 'the nail is harder than quartz', 0,
+        'المادة الأصلد تخدش الأقل صلادة فقط، فالتلك أضعف المعادن على مقياس موهس والكوارتز أصلد منه.',
+        'Only the harder material scratches the softer one: talc is the softest mineral on Mohs scale and quartz is harder.'),
+      Q('أي المعادن التالية أصلد؟',
+        'Which of these minerals is the hardest?',
+        'كوارتز نقي', 'pure quartz',
+        'التلك', 'talc',
+        'الميكا', 'mica', 0,
+        'على مقياس موهس: التلك 1 والميكا نحو 3 والكوارتز 7، فالكوارتز أصلد الثلاثة.',
+        'On Mohs scale talc is 1, mica about 3 and quartz 7, so quartz is the hardest of the three.')
+    ]
+  });
+
 })();
