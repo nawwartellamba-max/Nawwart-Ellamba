@@ -1251,6 +1251,7 @@ function openLetter(lang,idx){
     </div>
     ${navHTML('list')}
   </div>`;
+  setTimeout(function(){ try{ sayLetterName(lang,idx); }catch(e){} }, 500);
 }
 
 /* ================= طبقة الصوت: ملفات مسجلة + بديل ================= */
