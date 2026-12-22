@@ -106,12 +106,12 @@ button{font-family:inherit;border:0;background:none;padding:0;color:inherit;curs
 
 .lbody{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:6px 0 118px;min-height:0}
 .lbody.center{justify-content:center;padding-bottom:190px}
-.lettercard{width:210px;height:210px;border-radius:46px;position:relative;flex:0 0 auto;
+.lettercard{width:228px;height:228px;border-radius:48px;position:relative;flex:0 0 auto;
   background:linear-gradient(160deg,#5EA0FF 0%,#1E6BE6 55%,#0B3F94 100%);
   box-shadow:0 18px 32px rgba(30,107,230,.30), 0 6px 0 #0A3179;
   display:flex;align-items:center;justify-content:center}
-.lettercard .g{font-family:'Noto Naskh Arabic',serif;font-weight:700;font-size:150px;line-height:1;color:#fff;transform:translateY(-4px)}
-.lettercard .g.lat{font-family:'Noto Sans',sans-serif;font-weight:900;font-size:170px;transform:translateY(2px)}
+.lettercard .g{font-family:'Noto Naskh Arabic',serif;font-weight:700;font-size:164px;line-height:1;color:#fff;transform:translateY(-4px)}
+.lettercard .g.lat{font-family:'Noto Sans',sans-serif;font-weight:900;font-size:184px;transform:translateY(2px)}
 .lettercard .tick{position:absolute;inset:11px;border-radius:38px;border:3px dashed rgba(255,255,255,.45)}
 
 .listen{display:flex;align-items:center;gap:12px;background:#fff;border-radius:999px;padding:6px 8px 6px 18px;
@@ -126,24 +126,32 @@ button{font-family:inherit;border:0;background:none;padding:0;color:inherit;curs
 .word .tx{font-family:'Noto Kufi Arabic Black','Noto Kufi Arabic',system-ui;font-size:34px;line-height:1}
 .word .tx em{font-style:normal;color:var(--red)}
 
-.prompt{font-size:17px;font-weight:700;color:#3D4E63;text-align:center;line-height:1.35}
+.prompt{font-size:18px;font-weight:700;color:#3D4E63;text-align:center;line-height:1.35}
+.promptrow{display:flex;align-items:center;justify-content:center;gap:10px;max-width:100%}
+.sayagain{flex:none;width:46px;height:46px;border-radius:50%;border:none;background:linear-gradient(160deg,#5EA0FF,#1E6BE6);
+  display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(30,107,230,.35);cursor:pointer}
+.sayagain:active{transform:scale(.94)}
+.sayagain svg{width:24px;height:24px}
 .prompt b{color:var(--red)}
 
-.choices{display:flex;gap:10px;width:100%;justify-content:center}
-.tile{width:150px;height:150px;border-radius:26px;background:#fff;display:flex;align-items:center;justify-content:center;
+.choices{display:flex;gap:14px;width:100%;justify-content:center;padding:0 2px}
+.tile{flex:1 1 0;max-width:176px;height:176px;border-radius:30px;background:#fff;display:flex;align-items:center;justify-content:center;
   box-shadow:0 10px 20px rgba(18,38,58,.12);border:3px solid #fff;transition:transform .12s,border-color .2s,box-shadow .2s}
 .tile:active{transform:scale(.96)}
-.tile svg{width:96px;height:96px}
+.tile svg{width:120px;height:120px}
 .tile.ok{border-color:var(--green);box-shadow:0 0 0 6px rgba(46,158,91,.15),0 10px 20px rgba(18,38,58,.12)}
 .tile.bad{border-color:#F0A6AD}
+.tile.hint{animation:hintPulse 1.1s ease-in-out infinite}
+@keyframes hintPulse{0%,100%{box-shadow:0 0 0 3px rgba(255,201,60,.55),0 10px 20px rgba(18,38,58,.12)}
+  50%{box-shadow:0 0 0 12px rgba(255,201,60,.85),0 10px 20px rgba(18,38,58,.12)}}
 .tile.shake{animation:shake .4s}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
 
 /* character */
-.hero-mini{position:fixed;bottom:14px;left:10px;height:186px;z-index:3;pointer-events:none;transform-origin:center;
+.hero-mini{position:fixed;bottom:10px;left:8px;height:128px;z-index:3;pointer-events:none;transform-origin:center;
   transition:transform .6s cubic-bezier(.2,.9,.3,1.2), opacity .4s}
 .hero-mini img{height:100%;filter:drop-shadow(0 10px 14px rgba(18,38,58,.25))}
-.lesson.correct .hero-mini{left:50%;bottom:63%;transform:translate(-50%,50%) scale(1.5) rotate(-5deg);z-index:5}
+.lesson.correct .hero-mini{left:50%;bottom:60%;transform:translate(-50%,50%) scale(1.35) rotate(-5deg);z-index:5}
 .lesson.correct .hero-mini::after{content:'';position:absolute;inset:-30px;border-radius:50%;background:radial-gradient(circle,rgba(255,201,60,.45),rgba(255,201,60,0) 68%);z-index:-1}
 .lesson.correct .hero-mini img{filter:drop-shadow(0 18px 26px rgba(30,107,230,.35))}
 .hero-mini.swap img{content:url('hero-fly.webp')}
@@ -167,7 +175,7 @@ button{font-family:inherit;border:0;background:none;padding:0;color:inherit;curs
   box-shadow:0 12px 24px rgba(242,169,0,.4);transition:all .4s .1s cubic-bezier(.2,.9,.3,1.2)}
 .lesson.correct .rewardbar{opacity:1;transform:translate(-50%,0)}
 
-.lesson.correct .lettercard,.lesson.correct .listen,.lesson.correct .word,.lesson.correct .prompt{opacity:0;transition:opacity .3s}
+.lesson.correct .lettercard,.lesson.correct .listen,.lesson.correct .word,.lesson.correct .prompt,.lesson.correct .promptrow{opacity:0;transition:opacity .3s}
 .noanim *{transition:none!important;animation:none!important}
 
 /* science submenu */
@@ -188,8 +196,8 @@ button{font-family:inherit;border:0;background:none;padding:0;color:inherit;curs
   background:linear-gradient(160deg,#4C8DF6 0%,#2A6FD6 55%,#1B4B9B 100%);
   box-shadow:0 18px 32px rgba(31,85,184,.28), 0 6px 0 #163C7D}
 .qcard span{font-family:'Noto Kufi Arabic Black','Noto Kufi Arabic',system-ui;font-size:130px;color:#fff;line-height:1}
-.tile .num{font-family:'Noto Kufi Arabic Black','Noto Kufi Arabic',system-ui;font-size:64px;color:var(--navy)}
-.tile .swatch{width:96px;height:96px;border-radius:50%;box-shadow:inset 0 -6px 0 rgba(0,0,0,.12)}
+.tile .num{font-family:'Noto Kufi Arabic Black','Noto Kufi Arabic',system-ui;font-size:76px;color:var(--navy)}
+.tile .swatch{width:120px;height:120px;border-radius:50%;box-shadow:inset 0 -6px 0 rgba(0,0,0,.12)}
 
 /* ================= v2: حياة وحركة ================= */
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
@@ -233,10 +241,10 @@ button{font-family:inherit;border:0;background:none;padding:0;color:inherit;curs
 
 /* lesson extras */
 .tile{animation:popIn .45s cubic-bezier(.2,.9,.3,1.3) both}
-.tile .let{font-family:'Noto Kufi Arabic Black','Noto Kufi Arabic',system-ui;font-size:74px;color:var(--navy)}
+.tile .let{font-family:'Noto Kufi Arabic Black','Noto Kufi Arabic',system-ui;font-size:88px;color:var(--navy)}
 .tile .let.lat{font-family:'Noto Sans',system-ui;font-weight:900}
 .tile.bad{animation:shakeT .45s}
-.hero-mini{pointer-events:auto;cursor:pointer}
+.hero-mini{pointer-events:none}
 .hero-mini.tap{animation:jump .6s cubic-bezier(.2,.9,.3,1.4)}
 .hero-mini.breathe img.a{animation:floaty2 3s ease-in-out infinite}
 .listen.big{width:150px;height:150px;border-radius:50%;justify-content:center;padding:0;animation:glowPulse 2.6s ease-in-out infinite}
@@ -637,9 +645,9 @@ const RW_ICON={
  lock:'<svg width="34" height="34" viewBox="0 0 48 48"><rect x="11" y="21" width="26" height="21" rx="6" fill="#B9C2CC"/><path d="M17 21v-5a7 7 0 0 1 14 0v5" fill="none" stroke="#B9C2CC" stroke-width="5"/></svg>'
 };
 const REWARDS=[
- {at:6,  id:'sticker', t:'ملصق نجمة',  s:'بيلمع في شاشة النجوم'},
- {at:9,  id:'cap',     t:'حلقة ذهبية', s:'حلقة سونيك بتلمع'},
- {at:12, id:'paint',   t:'حذاء السرعة', s:'عمر بيجري بيه'}
+ {at:3,  id:'sticker', t:'ملصق نجمة',  s:'بيلمع في شاشة النجوم'},
+ {at:6,  id:'cap',     t:'حلقة ذهبية', s:'حلقة سونيك بتلمع'},
+ {at:9,  id:'paint',   t:'حذاء السرعة', s:'عمر بيجري بيه'}
 ];
 let solved=0, lastUnlock=null;
 function starWord(n){ n=Math.abs(n); if(n===1) return 'نجمة واحدة'; if(n===2) return 'نجمتين'; if(n<=10) return arNum(n)+' نجوم'; return arNum(n)+' نجمة'; }
@@ -702,13 +710,13 @@ function renderHome(){
           <button class="card ${s.cls} ${s.wide?'wide':''}" style="animation-delay:${(0.06*i).toFixed(2)}s" onclick="openSection('${s.id}')">
             <div class="top"><div class="ic">${SEC_ICON[s.ic]}</div>
               <span class="dotpill">${s.pill||''}</span></div>
-            <div><h4>${s.t}</h4><p>${s.s}</p></div>
+            <div><h4>${s.t}</h4></div>
           </button>`).join('')}
       </div>
       <div class="prog">
         <div><h4>تقدمك في الحروف</h4><p>${nx?('باقي '+starWord(nx.at-stars)+' وتفتح '+nx.t):'فتحت كل المكافآت!'}</p></div>
-        <div class="bar"><i style="width:${Math.min(100,Math.round(stars/12*100))}%"></i></div>
-        <div class="badge">${arNum(stars)} من ١٢</div>
+        <div class="bar"><i style="width:${Math.min(100,Math.round(stars/9*100))}%"></i></div>
+        <div class="badge">${arNum(stars)} من ٩</div>
       </div>
       <div class="sec"><h3>مكافآتي</h3><span>كل نجمة بتقرّبك</span></div>
       <div class="shelf">
@@ -782,7 +790,7 @@ function renderStars(){
           <div style="flex:1"><b style="font-family:'Noto Kufi Arabic Black','Noto Kufi Arabic',system-ui;font-size:15px">${nx?('الجايزة الجاية: '+nx.t):'مبروك! فتحت كل حاجة'}</b>
             <div style="font-size:11.5px;color:#7A8794;font-weight:700;margin-top:3px">${nx?('باقي '+arNum(nx.at-stars)+' إجابة صح'):'عمر بطل حقيقي'}</div></div>
         </div>
-        <div class="bar" style="margin-top:12px"><i style="width:${Math.min(100,Math.round(stars/12*100))}%"></i></div>
+        <div class="bar" style="margin-top:12px"><i style="width:${Math.min(100,Math.round(stars/9*100))}%"></i></div>
       </div>
       <div style="margin-top:18px;display:flex;flex-direction:column;align-items:center">
         <img src="hero-fly.webp" loading="lazy" decoding="async" style="height:196px;animation:floaty 3.2s ease-in-out infinite;filter:drop-shadow(0 12px 18px rgba(18,38,58,.18))">
@@ -807,13 +815,13 @@ function goBack(){ if(['food','body','colors'].includes(cur.key)) renderSci(); e
 function modelHTML(q){
   if(q.t==='pic'){
     const lang=q.lat?'en-US':'ar-EG';
-    return `<div class="lettercard"><div class="tick"></div><div class="g ${q.lat?'lat':''}">${q.l}</div></div>
+    return `<div class="lettercard" onclick="promptSay()"><div class="tick"></div><div class="g ${q.lat?'lat':''}">${q.l}</div></div>
       <div class="listen" onclick="sayWord('${q.w}','${lang}')"><div class="sp">${speakerSVG()}</div><b>${q.lat?'Listen':'اسمع الكلمة'}</b></div>
       <div class="word"><div class="pic">${ICON[q.pic]}</div><div class="tx"><em>${q.w[0]}</em>${q.w.slice(1)}</div></div>`;
   }
   if(q.t==='match'){
     const lang=q.lat?'en-US':'ar-EG';
-    return `<div class="word" style="padding:10px 14px 10px 22px"><div class="pic">${ICON[q.pic]}</div><div class="tx" style="font-size:40px"><em>${q.w[0]}</em>${q.w.slice(1)}</div></div>
+    return `<div class="word" style="padding:12px 18px;background:#fff"><div class="pic" style="width:150px;height:150px">${ICON[q.pic]}</div></div>
       <div class="listen" onclick="sayWord('${q.w}','${lang}')"><div class="sp">${speakerSVG()}</div><b>${q.lat?'Listen':'اسمع الكلمة'}</b></div>`;
   }
   if(q.t==='listen'){
@@ -824,26 +832,46 @@ function modelHTML(q){
       </div>`;
   }
   if(q.t==='count'){
-    return `<div class="countcard">${Array.from({length:q.n}).map(()=>ICON[q.ic]).join('')}</div>
+    return `<div class="countcard" onclick="promptSay()">${Array.from({length:q.n}).map(()=>ICON[q.ic]).join('')}</div>
       <div class="listen" onclick="sayWord('${arNum(q.n)}','ar-EG')"><div class="sp">${speakerSVG()}</div><b>اسمع العدد</b></div>`;
   }
   return `<div class="qcard"><span>؟</span></div>`;
 }
 function promptHTML(q){
-  if(q.t==='pic') return q.lat ? `Pick the picture that starts with <b>/${q.snd}/</b>` : `اختَر الصورة اللي تبدأ بصوت <b>${q.l}</b>`;
-  if(q.t==='match') return q.lat ? `Match the word to the picture` : `وصّل الكلمة بالصورة`;
+  if(q.t==='pic') return q.lat ? `Tap the picture that starts with <b>${q.snd}</b>` : `دوس على الصورة اللي بتبدأ بـ <b>${q.l}</b>`;
+  if(q.t==='match') return q.lat ? `Find the same picture` : `فين نفس الصورة؟`;
   if(q.t==='listen') return q.lat ? `Listen and pick the letter` : `اسمع واختَر الحرف`;
   if(q.t==='count') return `كام واحد؟`;
   return q.q;
 }
 function choicesHTML(q){
-  return q.ch.map((c,i)=>{
+  const ord = cur.order && cur.order.length ? cur.order : q.ch.map((_,i)=>i);
+  return ord.map((ci,i)=>{
+    const c=q.ch[ci];
     let inner='';
     if(q.t==='listen') inner=`<div class="let ${q.lat?'lat':''}">${c}</div>`;
     else if(typeof c==='number') inner=`<div class="num">${arNum(c)}</div>`;
     else inner=icon(c);
     return `<button class="tile" style="animation-delay:${(0.05*i).toFixed(2)}s" onclick="pick(this,${i})">${inner}</button>`;
   }).join('');
+}
+function buildOrder(q){
+  let ord = q.ch.map((_,i)=>i);
+  if(ord.length>2){
+    const others = ord.filter(i=>i!==q.c);
+    ord = [q.c, others[Math.floor(Math.random()*others.length)]];
+  }
+  for(let i=ord.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=ord[i]; ord[i]=ord[j]; ord[j]=t; }
+  return ord;
+}
+function promptSay(){
+  const q=cur.list[cur.i]; if(!q) return;
+  const lang=q.lat?'en-US':'ar-EG';
+  if(q.t==='pic') speak(q.lat ? ('Find the picture that starts with '+q.snd) : ('دوس على الصورة اللي بتبدأ بـ '+q.l), lang);
+  else if(q.t==='match') sayWord(q.w,lang);
+  else if(q.t==='count') speak('كام واحد؟','ar-EG');
+  else if(q.t==='listen') sayLetter(q.l,q.say||'',q.lat?1:0);
+  else speak(q.q,'ar-EG');
 }
 function sparklesHTML(){
   let h='';
@@ -857,6 +885,7 @@ function sparklesHTML(){
 
 function renderQ(){
   const q=cur.list[cur.i], total=cur.list.length;
+  cur.order=buildOrder(q); cur.miss=0;
   const dots=Array.from({length:total}).map((_,k)=>`<i class="${k===cur.i?'on':''}"></i>`).join('');
   app.innerHTML = WEBS + `
   <div class="lesson" id="lesson">
@@ -867,7 +896,10 @@ function renderQ(){
     </div>
     <div class="lbody ${q.t!=='pic'&&q.t!=='match'?'center':''}">
       ${modelHTML(q)}
-      <div class="prompt" ${q.lat?'dir="ltr"':''}>${promptHTML(q)}</div>
+      <div class="promptrow">
+        <button class="sayagain" onclick="promptSay()" aria-label="اسمع تاني">${speakerSVG()}</button>
+        <div class="prompt" ${q.lat?'dir="ltr"':''}>${promptHTML(q)}</div>
+      </div>
       <div class="choices">${choicesHTML(q)}</div>
     </div>
     <div class="spark">${sparklesHTML()}</div>
@@ -875,7 +907,10 @@ function renderQ(){
     <div class="rewardbar">${starSVG('#12263A')} نجمة جديدة</div>
     <div class="hero-mini breathe" id="heroMini" onclick="tapHero(this)"><img class="a" src="hero-home.webp" alt="" decoding="async"><img class="b" src="hero-fly.webp" alt="" loading="lazy" decoding="async"></div>
   </div>`;
-  setTimeout(()=>{ if(q.t==='listen') sayLetter(q.l,q.say||'',q.lat?1:0); },420);
+  setTimeout(()=>{
+    if(q.t==='listen') sayLetter(q.l,q.say||'',q.lat?1:0);
+    else promptSay();
+  },620);
 }
 function sayWord(t,lang){ speak(t,lang); sTap(); }
 function sayLetter(l,say,lat){ sTap(); if(lat){ speak(l.toUpperCase(),'en-US'); } else { speak(say||l,'ar-EG'); } }
@@ -898,7 +933,8 @@ function flyStar(fromEl){
 function pick(el, idx){
   if(cur.locked) return;
   const q=cur.list[cur.i], L=document.getElementById('lesson');
-  if(idx===q.c){
+  const ord = cur.order && cur.order.length ? cur.order : q.ch.map((_,i)=>i);
+  if(ord[idx]===q.c){
     cur.locked=true; sTap();
     el.classList.add('ok');
     L.classList.add('correct');
@@ -909,13 +945,19 @@ function pick(el, idx){
     const before=REWARDS.filter(r=>stars-1>=r.at).length, after=REWARDS.filter(r=>stars>=r.at).length;
     const justUnlocked = after>before ? REWARDS.find(r=>r.at===stars) : null;
     setTimeout(()=>{
-      if(solved%4===0){ renderParty(justUnlocked); return; }
+      if(solved%3===0){ renderParty(justUnlocked); return; }
       cur.i=(cur.i+1)%cur.list.length; cur.locked=false; renderQ();
     },2100);
   } else {
     el.classList.add('bad');
     sWrong(); speak('حاول تاني','ar-EG');
     setTimeout(()=>el.classList.remove('bad'),500);
+    cur.miss=(cur.miss||0)+1;
+    if(cur.miss>=2){
+      const tiles=document.querySelectorAll('.choices .tile');
+      tiles.forEach((t,k)=>{ if(ord[k]===q.c) t.classList.add('hint'); });
+      setTimeout(promptSay,700);
+    }
   }
 }
 
@@ -936,7 +978,7 @@ function renderParty(unlock){
     <div style="z-index:2;display:flex;gap:6px">${Array.from({length:Math.min(stars,7)}).map(()=>starSVG()).join('')}</div>
     <img class="hero-big" src="hero-fly.webp" alt="" loading="lazy" decoding="async">
     <h2>خلصت المجموعة!</h2>
-    <p>عمر نجح في ${arNum(4)} أسئلة على التوالي</p>
+    <p>عمر نجح في ${arNum(3)} أسئلة على التوالي</p>
     <div class="gift">
       <div class="em">${RW_ICON[u.id]}</div>
       <div><b>فتحت ${u.t}</b><span>${u.s}</span></div>
