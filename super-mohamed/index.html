@@ -882,6 +882,7 @@ function sparklesHTML(){
 }
 
 function renderQ(){
+  stopVoice();
   const q=cur.list[cur.i], total=cur.list.length;
   const dots=Array.from({length:total}).map((_,k)=>`<i class="${k===cur.i?'on':''}"></i>`).join('');
   app.innerHTML = WEBS + `
@@ -1114,6 +1115,7 @@ function fallbackTone(i){
   setTimeout(()=>tone([f*1.5],0.16,'triangle'),170);
 }
 function sayText(txt,lang,i){
+  try{ if(window.__voStop) window.__voStop(); }catch(e){}
   let ok=false;
   try{
     if('speechSynthesis' in window && typeof SpeechSynthesisUtterance!=='undefined'){
@@ -1204,8 +1206,11 @@ function renderLetters(lang){
   </div>`;
 }
 
+let LETTER_CUR={lang:'ar', idx:0};
 function openLetter(lang,idx){
   sTap();
+  stopVoice();
+  LETTER_CUR={lang:lang, idx:idx};
   const d = lang==='ar'?AR_L[idx]:EN_L[idx];
   const forms = lang==='ar' ? formsOf(d.l) : [];
   const N = lang==='ar'?AR_L.length:EN_L.length;
@@ -1274,7 +1279,7 @@ function openLetter(lang,idx){
     </div>
     ${navHTML('list')}
   </div>`;
-  setTimeout(function(){ try{ sayLetterName(lang,idx); }catch(e){} }, 500);
+  setTimeout(function(){ try{ if(LETTER_CUR.lang===lang && LETTER_CUR.idx===idx) sayLetterName(lang,idx); }catch(e){} }, 500);
 }
 
 /* ================= طبقة الصوت: ملفات مسجلة + بديل ================= */
@@ -1291,7 +1296,15 @@ const VO_TEXT={
 const SEC_VO={stories:'ui_stories',letters:'ui_letters',harakat:'ui_harakat',ar:'ui_listen',en:'ui_listen',math:'ui_math',
   shapes:'ui_shape',animals:'ui_ani',opp:'ui_opp',sci:'ui_food',food:'ui_food',body:'ui_body',colors:'ui_colors'};
 function sayUi(key){ if(!key) return; playVo(key, '', 'ar-EG'); }
+let VO_NOW=null;
+function stopVoice(){
+  try{ if(VO_NOW){ VO_NOW.pause(); VO_NOW.currentTime=0; } }catch(e){}
+  VO_NOW=null;
+  try{ if(window.speechSynthesis) speechSynthesis.cancel(); }catch(e){}
+}
+window.__voStop = stopVoice;
 function playVo(key, fallbackText, lang){
+  stopVoice();
   if(!key || VO_MISS[key]){ sayText(fallbackText, lang, 0); return; }
   let a=VO_CACHE[key];
   if(!a){
@@ -1301,11 +1314,13 @@ function playVo(key, fallbackText, lang){
   }
   try{
     a.pause(); a.currentTime=0;
+    VO_NOW=a;
     const p=a.play();
-    if(p && p.catch) p.catch(function(){ VO_MISS[key]=1; sayText(fallbackText,lang,0); });
-  }catch(e){ VO_MISS[key]=1; sayText(fallbackText,lang,0); }
+    if(p && p.catch) p.catch(function(){ /* autoplay blocked: the next tap will play it */ });
+  }catch(e){}
 }
 function playClip(key, fb, lang, done){
+  stopVoice();
   if(!key || VO_MISS[key]){ sayText(fb,lang,0); setTimeout(function(){ done&&done(); },1300); return; }
   let a=VO_CACHE[key];
   if(!a){
@@ -1318,8 +1333,9 @@ function playClip(key, fb, lang, done){
   a.onended=fin;
   try{
     a.pause(); a.currentTime=0;
+    VO_NOW=a;
     const pr=a.play();
-    if(pr && pr.catch) pr.catch(function(){ VO_MISS[key]=1; sayText(fb,lang,0); setTimeout(fin,1300); });
+    if(pr && pr.catch) pr.catch(function(){ setTimeout(fin,1300); });
   }catch(e){ sayText(fb,lang,0); setTimeout(fin,1300); }
   setTimeout(fin, 3600);
 }
@@ -1982,6 +1998,7 @@ const STORIES = [
 let STORY_CUR = {i:0, p:0};
 
 function renderStories(){
+  stopVoice();
   app.innerHTML = WEBS + `
   <div class="screen">
     <div class="head"><div><h1>قصص</h1><p>اقعد واسمع حكاية حلوة</p></div>
@@ -2006,6 +2023,7 @@ function openStory(i,p){
 }
 
 function renderStory(){
+  stopVoice();
   const s=STORIES[STORY_CUR.i], p=STORY_CUR.p;
   const isMoral = p>=s.pages.length;
   const total = s.pages.length+1;
@@ -2037,7 +2055,11 @@ function renderStory(){
     </div>
     ${navHTML('list')}
   </div>`;
-  setTimeout(function(){ try{ sayStory(); }catch(e){} }, 500);
+  const _i=STORY_CUR.i, _p=STORY_CUR.p;
+  setTimeout(function(){
+    if(STORY_CUR.i!==_i || STORY_CUR.p!==_p) return;
+    try{ sayStory(); }catch(e){}
+  }, 500);
 }
 
 function storyGo(p){
