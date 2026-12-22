@@ -1907,8 +1907,23 @@ else { renderHome(); }
 </script>
 <script>
 if ('serviceWorker' in navigator) {
+  var hadController = !!navigator.serviceWorker.controller;
+  var reloading = false;
+  navigator.serviceWorker.addEventListener('controllerchange', function () {
+    if (reloading) return;
+    if (!hadController) { hadController = true; return; }   // أول تثبيت: مفيش إعادة تحميل
+    var last = 0;
+    try { last = parseInt(sessionStorage.getItem('so_reloaded') || '0', 10) || 0; } catch (e) {}
+    if (Date.now() - last < 8000) return;                   // منع تكرار التحديث
+    reloading = true;
+    try { sessionStorage.setItem('so_reloaded', String(Date.now())); } catch (e) {}
+    location.reload();                                      // نسخة جديدة مسكت -> نعرضها فورًا
+  });
   window.addEventListener('load', function () {
-    navigator.serviceWorker.register('./sw.js').catch(function () {});
+    navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then(function (reg) {
+      reg.update().catch(function () {});
+      setInterval(function () { reg.update().catch(function () {}); }, 30 * 60 * 1000);
+    }).catch(function () {});
   });
 }
 </script>
