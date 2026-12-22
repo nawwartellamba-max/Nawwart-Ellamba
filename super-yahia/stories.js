@@ -354,6 +354,8 @@ function playAudio(map, seg, text, onend) {
   stopAudio();
   if (!map || !seg) { speak(text, onend); return; }
   var a = new Audio();
+  a.src = map.src;
+  a.preload = 'auto';
   audioEl = a;
   var fell = false;
   function fallback() { if (!fell) { fell = true; speak(text, onend); } }
