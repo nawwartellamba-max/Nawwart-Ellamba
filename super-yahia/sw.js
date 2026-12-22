@@ -1,11 +1,12 @@
 /* كاش بسيط: أول تحميل بيحفظ الملفات، وبعدها الصفحة بتشتغل أوفلاين */
-var CACHE = 'super-yahia-v8';
+var CACHE = 'super-yahia-v9';
 var FILES = [
   './',
   './index.html',
   './fonts.css',
   './styles.css',
   './app.js',
+  './stories.js',
   './content.js',
   './manifest.webmanifest',
   './icons/icon-192.png',
@@ -42,3 +43,4 @@ self.addEventListener('fetch', function (e) {
     })
   );
 });
+
