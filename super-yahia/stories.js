@@ -196,6 +196,9 @@ var STORIES = [
   q:{q:'إيه اللي قالته ماما ليوسف؟', right:'إن الجذور بتكبر تحت الأرض قبل ما النبتة تبان', wrong:['إن الحبة مش هتطلع','إنه يرمي الأصيص']} }
 
 ];
+/* صوت القصص المسجّل: ملف واحد لكل قصة + توقيت كل مشهد */
+var AUDIO = {"adam":{"src":"vo/stories/adam.mp3","segs":[[0.0,11.3],[11.3,23.04],[23.04,34.56],[34.56,47.11],[47.11,62.98],[62.98,75.62]],"lesson":[75.62,87.07],"q":[87.07,93.02],"total":93.02},"nuh":{"src":"vo/stories/nuh.mp3","segs":[[0.0,13.75],[13.75,26.02],[26.02,40.78],[40.78,54.0],[54.0,70.58],[70.58,83.35]],"lesson":[83.35,95.3],"q":[95.3,101.42],"total":101.42},"ibrahim":{"src":"vo/stories/ibrahim.mp3","segs":[[0.0,10.2],[10.2,23.95],[23.95,40.06],[40.06,57.5],[57.5,73.78],[73.78,86.04],[86.04,102.65]],"lesson":[102.65,114.24],"q":[114.24,120.74],"total":120.74},"yusuf":{"src":"vo/stories/yusuf.mp3","segs":[[0.0,13.37],[13.37,24.26],[24.26,34.22],[34.22,45.72],[45.72,61.3],[61.3,79.13]],"lesson":[79.13,91.54],"q":[91.54,97.63],"total":97.63},"musa":{"src":"vo/stories/musa.mp3","segs":[[0.0,14.62],[14.62,27.6],[27.6,38.18],[38.18,55.22],[55.22,72.72],[72.72,91.73],[91.73,106.08]],"lesson":[106.08,118.13],"q":[118.13,123.86],"total":123.86},"yunus":{"src":"vo/stories/yunus.mp3","segs":[[0.0,12.26],[12.26,23.95],[23.95,34.73],[34.73,48.5],[48.5,58.27],[58.27,69.55]],"lesson":[69.55,80.09],"q":[80.09,85.34],"total":85.34},"sulaiman":{"src":"vo/stories/sulaiman.mp3","segs":[[0.0,11.35],[11.35,27.29],[27.29,43.49],[43.49,60.17],[60.17,70.13],[70.13,80.42]],"lesson":[80.42,90.89],"q":[90.89,96.24],"total":96.24},"muhammad":{"src":"vo/stories/muhammad.mp3","segs":[[0.0,15.58],[15.58,29.88],[29.88,41.11],[41.11,55.08],[55.08,72.89],[72.89,86.35]],"lesson":[86.35,96.5],"q":[96.5,103.58],"total":103.58},"haris":{"src":"vo/stories/haris.mp3","segs":[[0.0,14.5],[14.5,29.86],[29.86,47.04],[47.04,61.87],[61.87,72.1]],"lesson":[72.1,82.9],"q":[82.9,88.42],"total":88.42},"newkid":{"src":"vo/stories/newkid.mp3","segs":[[0.0,12.53],[12.53,24.82],[24.82,37.8],[37.8,51.82],[51.82,61.01]],"lesson":[61.01,72.43],"q":[72.43,79.22],"total":79.22},"window":{"src":"vo/stories/window.mp3","segs":[[0.0,13.15],[13.15,26.5],[26.5,42.41],[42.41,53.93],[53.93,64.3]],"lesson":[64.3,75.38],"q":[75.38,80.52],"total":80.52},"purse":{"src":"vo/stories/purse.mp3","segs":[[0.0,11.59],[11.59,24.36],[24.36,36.91],[36.91,51.62],[51.62,61.27]],"lesson":[61.27,73.54],"q":[73.54,79.08],"total":79.08},"seed":{"src":"vo/stories/seed.mp3","segs":[[0.0,11.21],[11.21,25.03],[25.03,37.27],[37.27,48.72],[48.72,61.97]],"lesson":[61.97,73.32],"q":[73.32,78.48],"total":78.48}};
+
 /* ---------- واجهة القصص ---------- */
 var FKEY = 'super-yahia-stories-v1';
 var doneStories = {};
@@ -347,23 +350,36 @@ function speak(text, onend) {
   } catch (e) { toast('القراءة الصوتية مش متاحة على الجهاز ده'); }
 }
 
-function readScene() {
-  var s = cur.story; if (!s) return;
+function playAudio(map, seg, text, onend) {
   stopAudio();
-  var i = cur.page;
-  var text = s.scenes[i] ? s.scenes[i].text : '';
-  var base = 'vo/stories/' + s.id + '-' + (i + 1);
+  if (!map || !seg) { speak(text, onend); return; }
   var a = new Audio();
-  var started = false;
-  function fallback() { if (!started) { started = true; speak(text); } }
-  a.addEventListener('playing', function () { started = true; });
-  a.addEventListener('error', fallback);
-  a.src = base + '.mp3';
   audioEl = a;
+  var fell = false;
+  function fallback() { if (!fell) { fell = true; speak(text, onend); } }
+  a.addEventListener('error', fallback);
+  a.addEventListener('loadedmetadata', function () { try { a.currentTime = seg[0] + 0.02; } catch (e) {} });
+  a.addEventListener('timeupdate', function () {
+    if (a.currentTime >= seg[1] - 0.05) { try { a.pause(); } catch (e) {} if (onend) { var f = onend; onend = null; f(); } }
+  });
   var p = a.play();
   if (p && p.catch) p.catch(fallback);
   var btn = document.getElementById('st-audio-btn');
   if (btn) btn.classList.add('is-on');
+}
+
+function readCurrent() {
+  var s = cur.story; if (!s) return;
+  var map = AUDIO[s.id];
+  if (cur.page < s.scenes.length) {
+    playAudio(map, map && map.segs[cur.page], s.scenes[cur.page].text);
+    return;
+  }
+  if (map && map.lesson) {
+    playAudio(map, map.lesson, s.lesson, function () { playAudio(map, map.q, s.q.q); });
+    return;
+  }
+  speak(s.lesson + ' ' + s.q.q);
 }
 
 function renderPage() {
@@ -390,7 +406,7 @@ function renderPage() {
         '<button class="next" id="st-next">' + (i + 1 === total ? 'العبرة' : 'التالي') + '</button>' +
       '</div>';
     window.scrollTo(0, 0);
-    if (autoRead) readScene();
+    if (autoRead) readCurrent();
     return;
   }
 
@@ -414,7 +430,7 @@ function renderPage() {
       '</div>' +
     '</div>';
   window.scrollTo(0, 0);
-  if (autoRead) { stopAudio(); speak(s.q.q); }
+  if (autoRead) readCurrent();
 }
 
 function openStory(id) {
@@ -456,7 +472,7 @@ document.addEventListener('click', function (ev) {
   if (next) { stopAudio(); if (sfx) sfx.tap(); cur.page += 1; renderPage(); return; }
 
   var aud = t.closest('#st-audio-btn');
-  if (aud) { autoRead = true; if (sfx) sfx.tap(); readScene(); return; }
+  if (aud) { autoRead = true; if (sfx) sfx.tap(); readCurrent(); return; }
 
   var opt = t.closest('#st-opts .opt');
   if (opt && !opt.disabled) {
@@ -481,6 +497,8 @@ document.addEventListener('click', function (ev) {
 });
 
 window.addEventListener('beforeunload', stopAudio);
+
+window.__stDebug = { readCurrent: readCurrent, audio: function () { return AUDIO; }, cur: function () { return cur; }, el: function () { return audioEl; } };
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', buildUI);
 else buildUI();
