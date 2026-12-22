@@ -908,7 +908,7 @@ function pick(el, idx){
     const justUnlocked = after>before ? REWARDS.find(r=>r.at===stars) : null;
     setTimeout(()=>{
       if(solved%4===0){ renderParty(justUnlocked); return; }
-      cur.i=(cur.i+1)%cur.list.length; cur.locked=false; renderQ();
+      advanceQ();
     },2100);
   } else {
     el.classList.add('bad');
@@ -916,6 +916,12 @@ function pick(el, idx){
     setTimeout(()=>el.classList.remove('bad'),500);
   }
 }
+
+function advanceQ(){
+  if(!cur || !cur.list) return;
+  cur.i=(cur.i+1)%cur.list.length; cur.locked=false; renderQ();
+}
+function resumeLesson(){ advanceQ(); }
 
 function confettiHTML(n){
   const cols=['#E63946','#2A6FD6','#FFC93C','#2E9E5B','#FF6B76','#7C4DFF'];
@@ -933,13 +939,13 @@ function renderParty(unlock){
     <div class="conf">${confettiHTML(46)}</div>
     <div style="z-index:2;display:flex;gap:6px">${Array.from({length:Math.min(stars,7)}).map(()=>starSVG()).join('')}</div>
     <img class="hero-big" src="hero-fly.png" alt="">
-    <h2>خلصت المجموعة!</h2>
-    <p>محمد نجح في ${arNum(4)} أسئلة على التوالي</p>
+    <h2>شاطر يا محمد!</h2>
+    <p>${arNum(4)} إجابات صح على التوالي — ولسه فاضل أسئلة كتير</p>
     <div class="gift">
       <div class="em">${RW_ICON[u.id]}</div>
       <div><b>فتحت ${u.t}</b><span>${u.s}</span></div>
     </div>
-    <button class="go" onclick="renderHome()">كمّل لعب</button>
+    <button class="go" onclick="resumeLesson()">يلا نكمل</button>
   </div>`;
   sParty(); setTimeout(()=>speak('مبروك يا محمد! خلصت المجموعة','ar-EG'),400);
 }
@@ -1104,7 +1110,7 @@ function sayLetterWord(lang,idx){
   const d = lang==='ar' ? AR_L[idx] : EN_L[idx];
   const W=document.getElementById(lang==='en'?'wLitEn':'wLit');
   if(W){ W.classList.remove('lit'); void W.offsetWidth; W.classList.add('lit'); }
-  if(lang==='ar'){ const f=W4[idx].f; playVo('ar'+p2(idx)+'_word_f', f.pre+f.t+f.post, 'ar-EG'); }
+  if(lang==='ar'){ const f=W4[idx].f; playVo('ar'+p2(idx)+'_word_f', f.pre+f.t+f.post, 'ar-EG'); chainArm(idx); }
   else playVo('en'+p2(idx)+'_word', d.w, 'en-US');
 }
 function saySound(lang,idx){
@@ -1116,6 +1122,28 @@ function saySound(lang,idx){
     const d=EN_L[idx];
     playVo('en'+p2(idx)+'_name', d.l.toUpperCase(), 'en-US');
   }
+}
+let AR_CHAIN={on:true, tok:0, idx:0};
+function arNextLetter(idx){ AR_CHAIN.tok++; openLetter('ar',(idx+1)%AR_L.length); }
+function chainStop(){
+  AR_CHAIN.on=false; AR_CHAIN.tok++;
+  const t=document.getElementById('chainTxt'); if(t) t.textContent='السلسلة واقفة — دوس على الحرف اللي بعده لما تحب';
+  const b=document.getElementById('chainBtn'); if(b) b.innerHTML=speakerSVG()+' الحرف اللي بعده';
+  const sb=document.getElementById('chainStopBtn');
+  if(sb){ sb.textContent='شغّل السلسلة'; sb.onclick=function(){ AR_CHAIN.on=true; openLetter('ar',AR_CHAIN.idx||0); }; }
+}
+function chainArm(idx){
+  if(!AR_CHAIN.on) return;
+  AR_CHAIN.idx=idx;
+  const tok=++AR_CHAIN.tok, t=document.getElementById('chainTxt');
+  let n=4;
+  function tick(){
+    if(tok!==AR_CHAIN.tok || !AR_CHAIN.on) return;
+    if(n<=0){ openLetter('ar',(idx+1)%AR_L.length); return; }
+    if(t) t.textContent='الحرف اللي بعده بعد '+arNum(n)+' — أو دوس «وقف السلسلة»';
+    n--; setTimeout(tick,1000);
+  }
+  setTimeout(tick,700);
 }
 function formsOf(l){
   if(NO_JOIN.includes(l)) return [{k:'أول الكلمة',v:l},{k:'آخر الكلمة',v:'ـ'+l}];
@@ -1175,6 +1203,13 @@ function openLetter(lang,idx){
         <button class="lact" onclick="sayLetterName('${lang}',${idx})"><div class="b">${speakerSVG()}</div>اسم الحرف</button>
         <button class="lact blue" onclick="saySound('${lang}',${idx})"><div class="b">${speakerSVG()}</div>${lang==='ar'?'صوت الحرف':'الصوت'}</button>
       </div>
+      ${lang==='ar'?`<div class="rep">
+        <button class="repbtn" id="chainBtn" onclick="arNextLetter(${idx})">${speakerSVG()} نطقت ✓ — الحرف اللي بعده</button>
+        <div class="repn" id="chainTxt">بعد ما تسمع الكلمة، هنروح للحرف اللي بعده لوحده</div>
+      </div>
+      <div style="text-align:center;margin:6px 0 2px">
+        <button id="chainStopBtn" onclick="chainStop()" style="background:none;border:0;color:#7A8794;font-family:inherit;font-size:12.5px;font-weight:800;text-decoration:underline;cursor:pointer">وقف السلسلة</button>
+      </div>`:''}
       ${lang==='ar'?`<button class="hgo" onclick="openHarakat(${idx})">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M5 17V9a4 4 0 0 1 8 0v8"/><path d="M15 17h5"/><circle cx="19" cy="9" r="2.2"/></svg>
         تعالى نلعب بالحركات (بَ بِ بُ بْ)</button>`:''}
@@ -1287,7 +1322,7 @@ const HAR = [
   {suf:'d', mark:'ُ', name:'الضمة', hint:'بُ'},
   {suf:'s', mark:'ْ', name:'السكون', hint:'بْ'}
 ];
-let HAR_CUR = {idx:1, h:0};
+let HAR_CUR = {idx:0, h:0};
 function harfForm(l,suf){ return (l==='أ' && suf==='k') ? 'إ' : l; }
 function harakaOf(l,h){ return harfForm(l,h.suf) + h.mark; }
 function openHarakat(idx){
@@ -1618,6 +1653,66 @@ QUEUES.harakat=[
  {t:'haraka', l:'ق', h:'َ', ch:['الضمة','الفتحة','الكسرة'], c:1},
  {t:'haraka', l:'ح', h:'ُ', ch:['الكسرة','السكون','الضمة'], c:2}
 ];
+
+/* جلسات أطول: أسئلة إضافية من نفس منهج الأبلكيشن */
+pushQ('ar',[
+ {t:'pic',   l:'ز', w:'زَرَافَة', pic:'giraffe', say:'زَرَافَة', ch:['giraffe','cat','duck'], c:0},
+ {t:'listen',l:'م', say:'مِيم', ch:['ن','م','ب'], c:1},
+ {t:'match', l:'و', w:'وَردة',  pic:'flower', say:'وَردة',  ch:['star','flower','sun'], c:1},
+ {t:'pic',   l:'ق', w:'قِطَّة',  pic:'cat',   say:'قِطَّة',  ch:['cat','duck','fish'], c:0},
+ {t:'listen',l:'س', say:'سِين', ch:['ش','س','ص'], c:1},
+ {t:'pic',   l:'خ', w:'خُبْز',  pic:'bread', say:'خُبْز',  ch:['bread','egg','milk'], c:0},
+ {t:'match', l:'ح', w:'حَلِيب', pic:'milk',  say:'حَلِيب', ch:['juice','milk','soda'], c:1},
+ {t:'pic',   l:'د', w:'دُبّ',   pic:'teddy', say:'دُبّ',   ch:['teddy','cat','duck'], c:0}
+]);
+pushQ('en',[
+ {t:'pic',   l:'g', lat:1, w:'gift',   pic:'gift',   snd:'g', ch:['gift','hat','key'], c:0},
+ {t:'match', l:'r', lat:1, w:'rocket', pic:'rocket', snd:'r', ch:['plane','rocket','van'], c:1},
+ {t:'pic',   l:'j', lat:1, w:'juice',  pic:'juice',  snd:'j', ch:['juice','milk','egg'], c:0},
+ {t:'listen',l:'z', lat:1, snd:'z', ch:['z','s','x'], c:0}
+]);
+pushQ('math',[
+ {t:'count', n:6, ic:'star',  ch:[5,6,7], c:1},
+ {t:'count', n:1, ic:'cat',   ch:[1,2,3], c:0},
+ {t:'sum',   a:2, b:2, ch:[3,4,5], c:1},
+ {t:'count', n:8, ic:'apple', ch:[7,8,9], c:1}
+]);
+pushQ('food',[
+ {t:'q', q:'إيه اللي بنشربه في الفطار؟',      ch:['soda','milk','candy'],   c:1},
+ {t:'q', q:'إيه اللي بيخلّي العين قوية؟',      ch:['candy','carrot','soda'], c:1},
+ {t:'q', q:'إيه اللي بيضر الأسنان؟',           ch:['apple','candy','milk'],  c:1},
+ {t:'q', q:'مين اللي بيجيب لنا اللبن؟',        ch:['cow','cat','duck'],      c:0}
+]);
+pushQ('body',[
+ {t:'q', q:'فين الشعر؟',   ch:['head','foot','hand'], c:0},
+ {t:'q', q:'بإيه بنشم؟',   ch:['nose','ear','eye'],   c:0},
+ {t:'q', q:'فين السنان؟',  ch:['mouth','eye','foot'], c:0},
+ {t:'q', q:'بإيه بنمشي؟',  ch:['hand','foot','head'], c:1}
+]);
+pushQ('colors',[
+ {t:'q', q:'إيه لون العشب؟', ch:[{c:'#2E9E5B'},{c:'#2A6FD6'},{c:'#E63946'}], c:0},
+ {t:'q', q:'إيه لون الموز؟', ch:[{c:'#FFC93C'},{c:'#E63946'},{c:'#7C4DFF'}], c:0},
+ {t:'q', q:'إيه لون الدم؟',  ch:[{c:'#2A6FD6'},{c:'#E63946'},{c:'#FFFFFF'}], c:1},
+ {t:'q', q:'إيه لون الليل؟', ch:[{c:'#12263A'},{c:'#FFFFFF'},{c:'#FFC93C'}], c:0}
+]);
+pushQ('shapes',[
+ {t:'shape', pic:'star2',   ch:['نجمة','قلب','دايرة'], c:0},
+ {t:'shape', pic:'diamond', ch:['معيّن','مربع','بيضاوي'], c:0}
+]);
+pushQ('animals',[
+ {t:'animal', pic:'frog',    ch:['ضفدعة','سمكة','نحلة'], c:0},
+ {t:'animal', pic:'giraffe', ch:['زرافة','فيل','حصان'], c:0}
+]);
+pushQ('opp',[
+ {t:'opp', q:'إيه عكس «نور»؟', pic:'sun',   ch:['ضلمة','شمس','قمر'], c:0},
+ {t:'opp', q:'إيه عكس «حلو»؟', pic:'apple', ch:['مالح','كبير','سخن'], c:0}
+]);
+pushQ('harakat',[
+ {t:'haraka', l:'ر', h:'َ', ch:['الفتحة','الكسرة','الضمة'], c:0},
+ {t:'haraka', l:'ز', h:'ِ', ch:['الضمة','الكسرة','الفتحة'], c:1},
+ {t:'haraka', l:'ف', h:'ُ', ch:['الفتحة','الضمة','السكون'], c:1},
+ {t:'haraka', l:'و', h:'ْ', ch:['الكسرة','الفتحة','السكون'], c:2}
+]);
 
 SECTIONS.push(
  {id:'harakat', t:'حركات الحروف', s:'بَ بِ بُ بْ', cls:'c6', ic:'harf', pill:'تشكيل'},
