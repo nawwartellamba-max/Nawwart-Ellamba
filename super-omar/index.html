@@ -1161,7 +1161,7 @@ function openLetter(lang,idx){
   app.innerHTML = WEBS + `
   <div class="screen ldetail">
     <div class="head">
-      <button class="back" onclick="renderLetters('${lang}')">
+      <button class="back" onclick="backToLetters('${lang}')">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#12263A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
         كل الحروف
       </button>
@@ -1308,7 +1308,7 @@ function renderHarakat(){
   app.innerHTML = WEBS + `
   <div class="screen ldetail hs">
     <div class="head">
-      <button class="back" onclick="openLetter('ar',${idx})">
+      <button class="back" onclick="backToLetter(${idx})">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#12263A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
         حرف ${d.l}
       </button>
@@ -1719,6 +1719,73 @@ function showInstallHelp(){
 }
 
 /* ---- تشغيل ---- */
+
+/* ================= الرجوع بزرّ أندرويد (history) ================= */
+let SCREEN={v:'home'}, DEPTH=0, SUPPRESS=false;
+function markScreen(desc){
+  SCREEN=desc;
+  if(SUPPRESS) return;
+  try{
+    const cur0=history.state;
+    if(cur0 && JSON.stringify(cur0)===JSON.stringify(desc)) return;
+    if(cur0 && cur0.v===desc.v){ history.replaceState(desc,''); return; }
+    history.pushState(desc,'');
+    DEPTH++;
+  }catch(e){}
+}
+function applyScreen(st){
+  st=st||{v:'home'};
+  SUPPRESS=true;
+  try{
+    if(st.v==='list') renderList();
+    else if(st.v==='sci') renderSci();
+    else if(st.v==='stars') renderStars();
+    else if(st.v==='q'){ cur={key:st.k,i:0,locked:false,list:QUEUES[st.k]||[]}; renderQ(); }
+    else if(st.v==='letters') renderLetters(st.l||'ar');
+    else if(st.v==='letter') openLetter(st.l||'ar', st.i||0);
+    else if(st.v==='haraka') openHarakat(st.i||0);
+    else if(st.v==='harakat') renderHarakatPanel();
+    else if(st.v==='party') renderParty();
+    else renderHome();
+  }finally{ SUPPRESS=false; }
+}
+function navBack(){
+  if(DEPTH>0){ try{ history.back(); return; }catch(e){} }
+  renderHome();
+}
+function backToLetters(lang){
+  if(DEPTH>0){ try{ history.back(); return; }catch(e){} }
+  renderLetters(lang||'ar');
+}
+function backToLetter(idx){
+  if(DEPTH>0){ try{ history.back(); return; }catch(e){} }
+  openLetter('ar',idx);
+}
+(function(){
+  const wrap=function(fn, desc){
+    return function(){ const r=fn.apply(null,arguments); markScreen(desc.apply(null,arguments)); return r; };
+  };
+  renderHome   = wrap(renderHome,   function(){ return {v:'home'}; });
+  renderList   = wrap(renderList,   function(){ return {v:'list'}; });
+  renderSci    = wrap(renderSci,    function(){ return {v:'sci'}; });
+  renderStars  = wrap(renderStars,  function(){ return {v:'stars'}; });
+  renderQ      = wrap(renderQ,      function(){ return {v:'q', k:cur.key}; });
+  renderLetters= wrap(renderLetters,function(lang){ return {v:'letters', l:lang||'ar'}; });
+  openLetter   = wrap(openLetter,   function(lang,idx){ return {v:'letter', l:lang, i:idx}; });
+  renderHarakat= wrap(renderHarakat,function(){ return {v:'haraka', i:HAR_CUR.idx}; });
+  renderHarakatPanel = wrap(renderHarakatPanel, function(){ return {v:'harakat'}; });
+  renderParty  = wrap(renderParty,  function(){ return {v:'party'}; });
+  goBack = function(){
+    if(DEPTH>0){ try{ history.back(); return; }catch(e){} }
+    if(['food','body','colors'].includes(cur.key)) renderSci(); else renderList();
+  };
+  try{ history.replaceState({v:'home'},''); }catch(e){}
+  window.addEventListener('popstate', function(e){
+    DEPTH = Math.max(0, DEPTH-1);
+    applyScreen(e.state);
+  });
+})();
+
 const demo = new URLSearchParams(location.search).get('demo');
 if(new URLSearchParams(location.search).get('shot')) document.body.classList.add('shot');
 if(demo==='pic'){ openSection('ar'); }
