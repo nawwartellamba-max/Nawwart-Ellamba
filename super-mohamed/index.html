@@ -446,13 +446,13 @@ body.shot .bigpic,body.shot .eqbox{animation:none !important}
 .repbtn.busy{opacity:.55}
 .repn{background:#fff;border-radius:16px;padding:11px 14px;font-family:'Noto Kufi Arabic Black','Noto Kufi Arabic',system-ui;
   font-size:13px;color:var(--navy);box-shadow:0 8px 16px rgba(18,38,58,.10),0 3px 0 #E7DCCB;white-space:nowrap}
-.stgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px}
 .stcard{background:#fff;border:0;border-radius:22px;padding:10px 10px 12px;box-shadow:0 6px 16px rgba(18,38,58,.08);display:flex;flex-direction:column;gap:8px;cursor:pointer;font-family:inherit;text-align:center}
 .stpic{width:100%;aspect-ratio:1/1;border-radius:16px;overflow:hidden;background:#FFF7EC}
 .stpic svg{width:100%;height:100%;display:block}
 .sttt h4{margin:0;font-family:'Noto Kufi Arabic Black','Noto Kufi Arabic',system-ui;font-size:15px;color:#12263A}
 .sttt p{margin:2px 0 0;font-size:11.5px;color:#7A8794;font-weight:700}
-.stbody{flex:1;display:flex;flex-direction:column;align-items:center;gap:12px;padding:4px 16px}
+.stbody{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:4px 16px}
 .start{width:min(78vw,300px);aspect-ratio:1/1;border-radius:26px;overflow:hidden;box-shadow:0 10px 24px rgba(18,38,58,.12);background:#FFF7EC}
 .start svg{width:100%;height:100%;display:block}
 .stxt{font-family:'Noto Kufi Arabic Black','Noto Kufi Arabic',system-ui;font-size:22px;line-height:1.75;color:#12263A;text-align:center;padding:0 6px;transition:color .2s}
@@ -2030,7 +2030,7 @@ function renderStory(){
     </div>
     <div class="stnav">
       ${p>0?`<button class="stprev" onclick="storyGo(${p-1})">السابق</button>`:''}
-      <button class="stlisten" onclick="sayStory()">${speakerSVG()} اسمع</button>
+      <button class="stlisten" onclick="sayStory(1)">${speakerSVG()} اسمع</button>
       ${isMoral
         ? `<button class="stnext" onclick="renderStories()">خلصت ✓</button>`
         : `<button class="stnext" onclick="storyGo(${p+1})">التالي</button>`}
@@ -2052,12 +2052,12 @@ function storyKey(i,p){
   if(p>=s.pages.length) return 'st'+p2(i)+'_moral';
   return 'st'+p2(i)+'_p'+(p+1);
 }
-function sayStory(){
+function sayStory(flash){
   const i=STORY_CUR.i, p=STORY_CUR.p, s=STORIES[i];
   const txt = p>=s.pages.length ? s.moral : s.pages[p].x;
   playVo(storyKey(i,p), txt, 'ar-EG');
   const t=document.getElementById('stTxt');
-  if(t){ t.classList.add('lit'); setTimeout(function(){ t.classList.remove('lit'); }, 900); }
+  if(t && flash){ t.classList.add('lit'); setTimeout(function(){ t.classList.remove('lit'); }, 1100); }
 }
 
 /* ===== زرار الرجوع في الأندرويد: خطوة خطوة جوه الأبلكيشن ===== */
