@@ -1,4 +1,4 @@
-const CACHE = 'super-omar-v1';
+const CACHE = 'super-omar-v4';
 const ASSETS = [
   './',
   './index.html',
@@ -6,10 +6,10 @@ const ASSETS = [
   './icon-192.png',
   './icon-512.png',
   './icon-maskable-512.png',
-  './hero-home.png',
-  './hero-fly.png',
-  './hero-point.png',
-  './hero-head.png',
+  './hero-home.webp',
+  './hero-fly.webp',
+  './hero-point.webp',
+  './hero-head.webp',
   './vo/ar00_d.mp3',
   './vo/ar00_f.mp3',
   './vo/ar00_k.mp3',

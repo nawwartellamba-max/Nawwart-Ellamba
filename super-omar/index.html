@@ -7,6 +7,8 @@
 <title>سوبر عمر</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="preload" as="image" href="./hero-home.webp" fetchpriority="high">
+<link rel="preload" as="image" href="./hero-head.webp" fetchpriority="high">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="سوبر عمر">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -144,7 +146,7 @@ button{font-family:inherit;border:0;background:none;padding:0;color:inherit;curs
 .lesson.correct .hero-mini{left:50%;bottom:63%;transform:translate(-50%,50%) scale(1.5) rotate(-5deg);z-index:5}
 .lesson.correct .hero-mini::after{content:'';position:absolute;inset:-30px;border-radius:50%;background:radial-gradient(circle,rgba(255,201,60,.45),rgba(255,201,60,0) 68%);z-index:-1}
 .lesson.correct .hero-mini img{filter:drop-shadow(0 18px 26px rgba(30,107,230,.35))}
-.hero-mini.swap img{content:url('hero-fly.png')}
+.hero-mini.swap img{content:url('hero-fly.webp')}
 
 .spark{position:absolute;inset:0;opacity:0;transition:opacity .3s;z-index:4;pointer-events:none}
 .lesson.correct .spark{opacity:1}
@@ -679,7 +681,7 @@ function renderHome(){
       <div><h1>أهلاً يا عمر!</h1><p>يلا نلعب ونتعلم</p></div>
       <div class="side">
         <div class="chip" id="stChip">${starSVG()}<span id="stN">${stars}</span></div>
-        <div class="avatar"><img src="hero-head.png" alt=""></div>
+        <div class="avatar"><img src="hero-head.webp" alt="" decoding="async"></div>
       </div>
     </div>
     <div class="scroll">
@@ -692,7 +694,7 @@ function renderHome(){
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#12263A" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
           </div>
         </div>
-        <div class="art" onclick="tapHomeHero(this)"><img src="hero-home.png" alt="عمر"></div>
+        <div class="art" onclick="tapHomeHero(this)"><img src="hero-home.webp" alt="عمر" fetchpriority="high"></div>
       </div>
       <div class="sec"><h3>أقسام اللعب</h3><span>دوس على أي حاجة</span></div>
       <div class="grid">
@@ -783,7 +785,7 @@ function renderStars(){
         <div class="bar" style="margin-top:12px"><i style="width:${Math.min(100,Math.round(stars/12*100))}%"></i></div>
       </div>
       <div style="margin-top:18px;display:flex;flex-direction:column;align-items:center">
-        <img src="hero-fly.png" style="height:196px;animation:floaty 3.2s ease-in-out infinite;filter:drop-shadow(0 12px 18px rgba(18,38,58,.18))">
+        <img src="hero-fly.webp" loading="lazy" decoding="async" style="height:196px;animation:floaty 3.2s ease-in-out infinite;filter:drop-shadow(0 12px 18px rgba(18,38,58,.18))">
         <div style="font-family:'Noto Kufi Arabic Black','Noto Kufi Arabic',system-ui;font-size:15px;color:#E63946;margin-top:2px">عمر بطل!</div>
       </div>
       <div style="height:14px"></div>
@@ -871,7 +873,7 @@ function renderQ(){
     <div class="spark">${sparklesHTML()}</div>
     <div class="bubble">أحسنت يا <b>عمر</b>!</div>
     <div class="rewardbar">${starSVG('#12263A')} نجمة جديدة</div>
-    <div class="hero-mini breathe" id="heroMini" onclick="tapHero(this)"><img class="a" src="hero-home.png" alt=""><img class="b" src="hero-fly.png" alt=""></div>
+    <div class="hero-mini breathe" id="heroMini" onclick="tapHero(this)"><img class="a" src="hero-home.webp" alt="" decoding="async"><img class="b" src="hero-fly.webp" alt="" loading="lazy" decoding="async"></div>
   </div>`;
   setTimeout(()=>{ if(q.t==='listen') sayLetter(q.l,q.say||'',q.lat?1:0); },420);
 }
@@ -932,7 +934,7 @@ function renderParty(unlock){
   <div class="party">
     <div class="conf">${confettiHTML(46)}</div>
     <div style="z-index:2;display:flex;gap:6px">${Array.from({length:Math.min(stars,7)}).map(()=>starSVG()).join('')}</div>
-    <img class="hero-big" src="hero-fly.png" alt="">
+    <img class="hero-big" src="hero-fly.webp" alt="" loading="lazy" decoding="async">
     <h2>خلصت المجموعة!</h2>
     <p>عمر نجح في ${arNum(4)} أسئلة على التوالي</p>
     <div class="gift">
@@ -1139,7 +1141,7 @@ function renderLetters(lang){
             <b>${d.l}</b><span>${d.w}</span></button>`).join('')}
       </div>
       <div class="ltip">
-        <img src="hero-point.png" alt="">
+        <img src="hero-point.webp" alt="" loading="lazy" decoding="async">
         <div><b>دوس على أي حرف</b><span>تسمع نطقه، وتشوف شكله في أول ووسط وآخر الكلمة، وكلمة فيها صورة.</span></div>
       </div>
       <div style="height:16px"></div>
