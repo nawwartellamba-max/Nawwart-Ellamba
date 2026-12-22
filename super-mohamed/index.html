@@ -467,6 +467,9 @@ body.shot .bigpic,body.shot .eqbox{animation:none !important}
 .stlisten svg{width:20px;height:20px}
 .stnext{flex:1;background:linear-gradient(135deg,#54C98A,#2E9E5B);color:#fff;box-shadow:0 8px 18px rgba(46,158,91,.26)}
 .stprev{flex:.8;background:#fff;color:#12263A;box-shadow:0 6px 14px rgba(18,38,58,.1)}
+.sthint{display:none;margin:8px 16px 0;text-align:center;font-family:'Noto Kufi Arabic Black','Noto Kufi Arabic',system-ui;font-size:13px;font-weight:900;color:#E63946}
+.stlisten.need{animation:needPulse 1.3s ease-in-out infinite}
+@keyframes needPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 .chainwrap{margin-top:12px;display:flex;flex-direction:column;gap:8px;align-items:stretch}
 .chainbtn{display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#54C98A,#2E9E5B);color:#fff;border:0;border-radius:18px;padding:14px 12px;font-family:'Noto Kufi Arabic Black','Noto Kufi Arabic',system-ui;font-size:15px;font-weight:900;cursor:pointer;box-shadow:0 8px 18px rgba(46,158,91,.26)}
 .chainbtn svg{width:20px;height:20px}
@@ -821,12 +824,12 @@ function renderStars(){
 
 function openSection(id){
   if(id==='stories'){ renderStories(); return; }
-  if(id==='sci'){ renderSci(); setTimeout(function(){ sayUi(SEC_VO.sci); },450); return; }
-  if(id==='letters'){ renderLetters('ar'); setTimeout(function(){ sayUi(SEC_VO.letters); },450); return; }
-  if(id==='harakat'){ renderHarakatPanel(); setTimeout(function(){ sayUi(SEC_VO.harakat); },450); return; }
+  if(id==='sci'){ renderSci(); sayUiLater(SEC_VO.sci); return; }
+  if(id==='letters'){ renderLetters('ar'); sayUiLater(SEC_VO.letters); return; }
+  if(id==='harakat'){ renderHarakatPanel(); sayUiLater(SEC_VO.harakat); return; }
   cur={key:id, i:0, locked:false, list:QUEUES[id]};
   renderQ();
-  setTimeout(function(){ sayUi(SEC_VO[id]); },450);
+  sayUiLater(SEC_VO[id]);
 }
 function goBack(){ if(['food','body','colors'].includes(cur.key)) renderSci(); else renderList(); }
 
@@ -1283,7 +1286,7 @@ function openLetter(lang,idx){
 }
 
 /* ================= طبقة الصوت: ملفات مسجلة + بديل ================= */
-const VO_CACHE={}, VO_MISS={};
+const VO_MISS={};
 const VO_TEXT={
   'أحسنت يا محمد':'ui_great','حاول تاني':'ui_try','يلا نلعب':'ui_start','يلا بينا':'ui_start',
   'أهلاً يا محمد':'ui_hello','نطق الحروف':'ui_letters','الفتحة':'ui_fatha','الكسرة':'ui_kasra',
@@ -1295,47 +1298,60 @@ const VO_TEXT={
 };
 const SEC_VO={stories:'ui_stories',letters:'ui_letters',harakat:'ui_harakat',ar:'ui_listen',en:'ui_listen',math:'ui_math',
   shapes:'ui_shape',animals:'ui_ani',opp:'ui_opp',sci:'ui_food',food:'ui_food',body:'ui_body',colors:'ui_colors'};
+let VO_EPOCH=0;
 function sayUi(key){ if(!key) return; playVo(key, '', 'ar-EG'); }
-let VO_NOW=null;
+function sayUiLater(key, ms){
+  const e=VO_EPOCH;
+  setTimeout(function(){ if(VO_EPOCH===e) sayUi(key); }, ms||450);
+}
+let VO_NOW=null, VO_TOKEN=0;
+/* قناة صوت واحدة: عنصر صوت واحد لكل الأصوات. كده مستحيل يتشغّل مقطعين فوق بعض،
+   وأول ما الطفل يدوس على أي حاجة العنصر بيتفتح والمتصفح بيسمح بالتشغيل بعد كده. */
+const AUD=(function(){ try{ const a=new Audio(); a.preload='auto'; a.setAttribute('playsinline',''); a.setAttribute('webkit-playsinline',''); return a; }catch(e){ return null; } })();
+function voSrc(key){ return 'vo/'+key+'.mp3'; }
 function stopVoice(){
-  try{ if(VO_NOW){ VO_NOW.pause(); VO_NOW.currentTime=0; } }catch(e){}
+  VO_TOKEN++;
+  try{ if(AUD){ AUD.onended=null; AUD.onerror=null; AUD.pause(); try{ AUD.currentTime=0; }catch(e){} } }catch(e){}
   VO_NOW=null;
   try{ if(window.speechSynthesis) speechSynthesis.cancel(); }catch(e){}
 }
 window.__voStop = stopVoice;
+function needListen(){
+  try{
+    const b=document.querySelector('.stlisten'); if(b) b.classList.add('need');
+    const h=document.getElementById('stHint'); if(h) h.style.display='block';
+  }catch(e){}
+}
+window.__needListen = needListen;
 function playVo(key, fallbackText, lang){
   stopVoice();
-  if(!key || VO_MISS[key]){ sayText(fallbackText, lang, 0); return; }
-  let a=VO_CACHE[key];
-  if(!a){
-    try{ a=new Audio('vo/'+key+'.mp3'); }catch(e){ VO_MISS[key]=1; sayText(fallbackText,lang,0); return; }
-    VO_CACHE[key]=a;
-    a.addEventListener('error', function(){ VO_MISS[key]=1; });
-  }
+  VO_EPOCH++;
+  const tok=VO_TOKEN;
+  if(!key || VO_MISS[key] || !AUD){ sayText(fallbackText, lang, 0); return; }
   try{
-    a.pause(); a.currentTime=0;
-    VO_NOW=a;
-    const p=a.play();
-    if(p && p.catch) p.catch(function(){ /* autoplay blocked: the next tap will play it */ });
-  }catch(e){}
+    AUD.onended=null;
+    AUD.onerror=function(){ if(tok===VO_TOKEN){ VO_MISS[key]=1; sayText(fallbackText,lang,0); } };
+    AUD.src=voSrc(key);
+    VO_NOW=AUD;
+    const p=AUD.play();
+    if(p && p.then) p.then(function(){ try{ const b=document.querySelector('.stlisten.need'); if(b) b.classList.remove('need'); const h=document.getElementById('stHint'); if(h) h.style.display='none'; }catch(e){} })
+                      .catch(function(){ if(tok===VO_TOKEN) needListen(); });
+  }catch(e){ VO_MISS[key]=1; sayText(fallbackText,lang,0); }
 }
 function playClip(key, fb, lang, done){
   stopVoice();
-  if(!key || VO_MISS[key]){ sayText(fb,lang,0); setTimeout(function(){ done&&done(); },1300); return; }
-  let a=VO_CACHE[key];
-  if(!a){
-    try{ a=new Audio('vo/'+key+'.mp3'); }catch(e){ VO_MISS[key]=1; sayText(fb,lang,0); setTimeout(function(){ done&&done(); },1300); return; }
-    VO_CACHE[key]=a;
-    a.addEventListener('error', function(){ VO_MISS[key]=1; });
-  }
+  VO_EPOCH++;
+  const tok=VO_TOKEN;
   let fired=false;
-  const fin=function(){ if(fired) return; fired=true; done&&done(); };
-  a.onended=fin;
+  const fin=function(){ if(fired||tok!==VO_TOKEN) return; fired=true; done&&done(); };
+  if(!key || VO_MISS[key] || !AUD){ sayText(fb,lang,0); setTimeout(fin,1300); return; }
   try{
-    a.pause(); a.currentTime=0;
-    VO_NOW=a;
-    const pr=a.play();
-    if(pr && pr.catch) pr.catch(function(){ setTimeout(fin,1300); });
+    AUD.onended=fin;
+    AUD.onerror=function(){ if(tok===VO_TOKEN){ VO_MISS[key]=1; sayText(fb,lang,0); } };
+    AUD.src=voSrc(key);
+    VO_NOW=AUD;
+    const pr=AUD.play();
+    if(pr && pr.catch) pr.catch(function(){ if(tok===VO_TOKEN){ needListen(); setTimeout(fin,1300); } });
   }catch(e){ sayText(fb,lang,0); setTimeout(fin,1300); }
   setTimeout(fin, 3600);
 }
@@ -2014,7 +2030,7 @@ function renderStories(){
     </div>
     ${navHTML('list')}
   </div>`;
-  setTimeout(function(){ sayUi('ui_stories'); }, 450);
+  sayUiLater('ui_stories');
 }
 
 function openStory(i,p){
@@ -2039,13 +2055,14 @@ function renderStory(){
     </div>
     <div class="dots" style="justify-content:center;margin:2px 0 8px">${dots}</div>
     <div class="stbody">
-      <div class="start">${ART[isMoral?'light':s.pages[p].a]}</div>
+      <div class="start" onclick="sayStory(1)">${ART[isMoral?'light':s.pages[p].a]}</div>
       ${isMoral?`
         <div class="stmoral"><b>الدرس</b><span>${s.moral}</span></div>
       `:`
         <div class="stxt" id="stTxt">${s.pages[p].x}</div>
       `}
     </div>
+    <div class="sthint" id="stHint">دوس «اسمع» تسمع الحكاية</div>
     <div class="stnav">
       ${p>0?`<button class="stprev" onclick="storyGo(${p-1})">السابق</button>`:''}
       <button class="stlisten" onclick="sayStory(1)">${speakerSVG()} اسمع</button>
@@ -2056,10 +2073,8 @@ function renderStory(){
     ${navHTML('list')}
   </div>`;
   const _i=STORY_CUR.i, _p=STORY_CUR.p;
-  setTimeout(function(){
-    if(STORY_CUR.i!==_i || STORY_CUR.p!==_p) return;
-    try{ sayStory(); }catch(e){}
-  }, 500);
+  /* الصوت يبدأ جوه نفس لمسة الطفل (مش بمؤقت) عشان المتصفح يسمح بيه على الموبايل */
+  try{ if(STORY_CUR.i===_i && STORY_CUR.p===_p) sayStory(); }catch(e){}
 }
 
 function storyGo(p){
@@ -2195,7 +2210,16 @@ else { renderHome(); }
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
-    navigator.serviceWorker.register('./sw.js').catch(function () {});
+    var hadController = !!navigator.serviceWorker.controller;
+    var reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', function(){
+      if(!hadController || reloaded) return;
+      reloaded = true;
+      location.reload();
+    });
+    navigator.serviceWorker.register('./sw.js', {updateViaCache:'none'}).then(function (reg) {
+      try { reg.update(); } catch (e) {}
+    }).catch(function () {});
   });
 }
 </script>
