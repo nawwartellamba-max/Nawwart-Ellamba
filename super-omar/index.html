@@ -585,7 +585,12 @@ function icon(id){
   return ICON[id]||'';
 }
 
-function speak(t,lang){ try{ const u=new SpeechSynthesisUtterance(t); u.lang=lang||'ar-EG'; u.rate=.85; u.pitch=1.15; speechSynthesis.cancel(); speechSynthesis.speak(u);}catch(e){} }
+function speak(t,lang){
+  const L=lang||'ar-EG';
+  if(/^ar/i.test(L) && !arVoice()) return;   // مفيش صوت عربي على الجهاز -> نسكت بدل ما يطلع كلام مش مفهوم
+  stopAudio();
+  try{ const u=new SpeechSynthesisUtterance(t); u.lang=L; u.rate=.9; u.pitch=1.05; speechSynthesis.speak(u); }catch(e){}
+}
 let ac=null;
 function tone(freqs,dur,type){ try{
   ac = ac || new (window.AudioContext||window.webkitAudioContext)();
@@ -793,7 +798,7 @@ function renderStars(){
         <div class="bar" style="margin-top:12px"><i style="width:${Math.min(100,Math.round(stars/9*100))}%"></i></div>
       </div>
       <div style="margin-top:18px;display:flex;flex-direction:column;align-items:center">
-        <img src="hero-fly.webp" loading="lazy" decoding="async" style="height:196px;animation:floaty 3.2s ease-in-out infinite;filter:drop-shadow(0 12px 18px rgba(18,38,58,.18))">
+        <img src="hero-red.webp" loading="lazy" decoding="async" style="height:196px;animation:floaty 3.2s ease-in-out infinite;filter:drop-shadow(0 12px 18px rgba(18,38,58,.18))">
         <div style="font-family:'Noto Kufi Arabic Black','Noto Kufi Arabic',system-ui;font-size:15px;color:#E63946;margin-top:2px">عمر بطل!</div>
       </div>
       <div style="height:14px"></div>
@@ -808,7 +813,6 @@ function openSection(id){
   if(id==='harakat'){ renderHarakatPanel(); setTimeout(function(){ sayUi(SEC_VO.harakat); },450); return; }
   cur={key:id, i:0, locked:false, list:QUEUES[id]};
   renderQ();
-  setTimeout(function(){ sayUi(SEC_VO[id]); },450);
 }
 function goBack(){ if(['food','body','colors'].includes(cur.key)) renderSci(); else renderList(); }
 
@@ -816,13 +820,13 @@ function modelHTML(q){
   if(q.t==='pic'){
     const lang=q.lat?'en-US':'ar-EG';
     return `<div class="lettercard" onclick="promptSay()"><div class="tick"></div><div class="g ${q.lat?'lat':''}">${q.l}</div></div>
-      <div class="listen" onclick="sayWord('${q.w}','${lang}')"><div class="sp">${speakerSVG()}</div><b>${q.lat?'Listen':'اسمع الكلمة'}</b></div>
+      <div class="listen" onclick="sayQWord()"><div class="sp">${speakerSVG()}</div><b>${q.lat?'Listen':'اسمع الكلمة'}</b></div>
       <div class="word"><div class="pic">${ICON[q.pic]}</div><div class="tx"><em>${q.w[0]}</em>${q.w.slice(1)}</div></div>`;
   }
   if(q.t==='match'){
     const lang=q.lat?'en-US':'ar-EG';
     return `<div class="word" style="padding:12px 18px;background:#fff"><div class="pic" style="width:150px;height:150px">${ICON[q.pic]}</div></div>
-      <div class="listen" onclick="sayWord('${q.w}','${lang}')"><div class="sp">${speakerSVG()}</div><b>${q.lat?'Listen':'اسمع الكلمة'}</b></div>`;
+      <div class="listen" onclick="sayQWord()"><div class="sp">${speakerSVG()}</div><b>${q.lat?'Listen':'اسمع الكلمة'}</b></div>`;
   }
   if(q.t==='listen'){
     return `<div style="position:relative;display:flex;align-items:center;justify-content:center;margin:6px 0 4px">
@@ -866,12 +870,18 @@ function buildOrder(q){
 }
 function promptSay(){
   const q=cur.list[cur.i]; if(!q) return;
-  const lang=q.lat?'en-US':'ar-EG';
-  if(q.t==='pic') speak(q.lat ? ('Find the picture that starts with '+q.snd) : ('دوس على الصورة اللي بتبدأ بـ '+q.l), lang);
-  else if(q.t==='match') sayWord(q.w,lang);
-  else if(q.t==='count') speak('كام واحد؟','ar-EG');
-  else if(q.t==='listen') sayLetter(q.l,q.say||'',q.lat?1:0);
-  else speak(q.q,'ar-EG');
+  const lat=!!q.lat, i=letterIdx(q.l,lat);
+  if(q.t==='pic'||q.t==='match'){
+    if(i>=0) return playVo((lat?'en':'ar')+p2(i)+'_word'+(lat?'':'_f'),'',lat?'en-US':'ar-EG');
+    return speak(q.w,lat?'en-US':'ar-EG');
+  }
+  if(q.t==='listen'){
+    if(i>=0) return playVo((lat?'en':'ar')+p2(i)+'_name','',lat?'en-US':'ar-EG');
+    return speak(q.say||q.l,lat?'en-US':'ar-EG');
+  }
+  if(q.t==='count') return playVo('ui_count','','ar-EG');
+  const k=(cur.key==='body')?'ui_body':(cur.key==='colors')?'ui_colors':'ui_food';
+  return playVo(k,'','ar-EG');
 }
 function sparklesHTML(){
   let h='';
@@ -907,14 +917,37 @@ function renderQ(){
     <div class="rewardbar">${starSVG('#12263A')} نجمة جديدة</div>
     <div class="hero-mini breathe" id="heroMini" onclick="tapHero(this)"><img class="a" src="hero-home.webp" alt="" decoding="async"><img class="b" src="hero-fly.webp" alt="" loading="lazy" decoding="async"></div>
   </div>`;
-  setTimeout(()=>{
-    if(q.t==='listen') sayLetter(q.l,q.say||'',q.lat?1:0);
-    else promptSay();
-  },620);
+  narrate(620, promptSay);
 }
-function sayWord(t,lang){ speak(t,lang); sTap(); }
-function sayLetter(l,say,lat){ sTap(); if(lat){ speak(l.toUpperCase(),'en-US'); } else { speak(say||l,'ar-EG'); } }
-function tapHero(el){ el.classList.remove('tap'); void el.offsetWidth; el.classList.add('tap'); sTap(); const p=['أنا سوبر عمر!','يلا بينا!','إنت شاطر!','كمّل كده!']; speak(p[Math.floor(Math.random()*p.length)],'ar-EG'); }
+function stripAr(t){ return String(t||'').replace(/[\u064B-\u0652\u0670\u0640]/g,'').trim(); }
+function letterIdx(l,lat){ const arr=lat?EN_L:AR_L; for(let i=0;i<arr.length;i++){ if(String(arr[i].l)===String(l)) return i; } return -1; }
+function sayWord(t,lang){
+  sTap();
+  const lat=/^en/i.test(lang||''), arr=lat?EN_L:AR_L;
+  const norm=lat?String(t).toLowerCase().trim():stripAr(t);
+  let idx=-1;
+  for(let i=0;i<arr.length;i++){
+    const w=lat?String(arr[i].w||'').toLowerCase():stripAr(arr[i].w||'');
+    if(w && (w===norm || w.indexOf(norm)>=0 || norm.indexOf(w)>=0)){ idx=i; break; }
+  }
+  if(idx>=0) playVo((lat?'en':'ar')+p2(idx)+'_word'+(lat?'':'_f'),'',lat?'en-US':'ar-EG');
+  else speak(t,lat?'en-US':'ar-EG');
+}
+function sayLetter(l,say,lat){
+  sTap();
+  const i=letterIdx(l,!!lat);
+  if(i>=0) playVo((lat?'en':'ar')+p2(i)+'_name','',lat?'en-US':'ar-EG');
+  else speak(say||l,lat?'en-US':'ar-EG');
+}
+function sayQWord(){
+  const q=cur.list[cur.i]; if(!q) return;
+  sTap();
+  const lat=!!q.lat, i=letterIdx(q.l,lat);
+  if(i>=0) playVo((lat?'en':'ar')+p2(i)+'_word'+(lat?'':'_f'),'',lat?'en-US':'ar-EG');
+  else speak(q.w,lat?'en-US':'ar-EG');
+}
+function tapHero(el){ el.classList.remove('tap'); void el.offsetWidth; el.classList.add('tap'); sTap();
+  const p=['ui_start','ui_great','ui_next','ui_again']; playVo(p[Math.floor(Math.random()*p.length)],'','ar-EG'); }
 
 function flyStar(fromEl){
   try{
@@ -939,7 +972,7 @@ function pick(el, idx){
     el.classList.add('ok');
     L.classList.add('correct');
     setTimeout(()=>{ sCorrect(); flyStar(el); },120);
-    setTimeout(()=>speak('أحسنت يا عمر','ar-EG'),520);
+    setTimeout(()=>playVo('ui_great','','ar-EG'),520);
     stars++; saveStars(); solved++;
     const sn=document.getElementById('starN'); if(sn) sn.textContent=stars;
     const before=REWARDS.filter(r=>stars-1>=r.at).length, after=REWARDS.filter(r=>stars>=r.at).length;
@@ -947,10 +980,10 @@ function pick(el, idx){
     setTimeout(()=>{
       if(solved%3===0){ renderParty(justUnlocked); return; }
       cur.i=(cur.i+1)%cur.list.length; cur.locked=false; renderQ();
-    },2100);
+    },2700);
   } else {
     el.classList.add('bad');
-    sWrong(); speak('حاول تاني','ar-EG');
+    sWrong(); playVo('ui_try','','ar-EG');
     setTimeout(()=>el.classList.remove('bad'),500);
     cur.miss=(cur.miss||0)+1;
     if(cur.miss>=2){
@@ -1123,18 +1156,22 @@ function fallbackTone(i){
   tone([f, f*1.25],0.14,'sine');
   setTimeout(()=>tone([f*1.5],0.16,'triangle'),170);
 }
+/* ===== قناة صوت واحدة: أي صوت جديد بيوقف اللي قبله، ومفيش اتنين مع بعض ===== */
+let AUD_EL=null, NARR_TOKEN=0, NARR_TIMER=null;
+function stopAudio(){
+  try{ speechSynthesis.cancel(); }catch(e){}
+  if(AUD_EL){ try{ AUD_EL.onended=null; AUD_EL.pause(); AUD_EL.currentTime=0; }catch(e){} AUD_EL=null; }
+}
+function cancelNarration(){ NARR_TOKEN++; if(NARR_TIMER){ clearTimeout(NARR_TIMER); NARR_TIMER=null; } }
+function narrate(delay, fn){
+  const tok=++NARR_TOKEN;
+  if(NARR_TIMER) clearTimeout(NARR_TIMER);
+  NARR_TIMER=setTimeout(function(){ if(tok!==NARR_TOKEN) return; NARR_TIMER=null; fn(); }, delay);
+}
 function sayText(txt,lang,i){
-  let ok=false;
-  try{
-    if('speechSynthesis' in window && typeof SpeechSynthesisUtterance!=='undefined'){
-      const u=new SpeechSynthesisUtterance(txt);
-      u.lang=lang||'ar-EG'; u.rate=.8; u.pitch=1.12;
-      const v=arVoice(); if(lang==='ar-EG' && v) u.voice=v;
-      u.onerror=function(){ fallbackTone(i); };
-      speechSynthesis.cancel(); speechSynthesis.speak(u); ok=true;
-    }
-  }catch(e){ ok=false; }
-  if(!ok) fallbackTone(i);
+  const L=lang||'ar-EG';
+  if(/^ar/i.test(L) && !arVoice()){ fallbackTone(i); return; }
+  speak(txt,L);
 }
 function p2(i){ return String(i).padStart(2,'0'); }
 function sayLetterName(lang,idx){
@@ -1274,35 +1311,38 @@ const SEC_VO={letters:'ui_letters',harakat:'ui_harakat',ar:'ui_listen',en:'ui_li
   shapes:'ui_shape',animals:'ui_ani',opp:'ui_opp',sci:'ui_food',food:'ui_food',body:'ui_body',colors:'ui_colors'};
 function sayUi(key){ if(!key) return; playVo(key, '', 'ar-EG'); }
 function playVo(key, fallbackText, lang){
-  if(!key || VO_MISS[key]){ sayText(fallbackText, lang, 0); return; }
+  if(!key || VO_MISS[key]) return;
   let a=VO_CACHE[key];
   if(!a){
-    try{ a=new Audio('vo/'+key+'.mp3'); }catch(e){ VO_MISS[key]=1; sayText(fallbackText,lang,0); return; }
+    try{ a=new Audio('vo/'+key+'.mp3'); }catch(e){ VO_MISS[key]=1; return; }
     VO_CACHE[key]=a;
     a.addEventListener('error', function(){ VO_MISS[key]=1; });
   }
+  stopAudio();
   try{
-    a.pause(); a.currentTime=0;
+    a.currentTime=0; a.onended=null; AUD_EL=a;
     const p=a.play();
-    if(p && p.catch) p.catch(function(){ VO_MISS[key]=1; sayText(fallbackText,lang,0); });
-  }catch(e){ VO_MISS[key]=1; sayText(fallbackText,lang,0); }
+    if(p && p.catch) p.catch(function(){ VO_MISS[key]=1; });
+  }catch(e){ VO_MISS[key]=1; }
 }
 function playClip(key, fb, lang, done){
-  if(!key || VO_MISS[key]){ sayText(fb,lang,0); setTimeout(function(){ done&&done(); },1300); return; }
-  let a=VO_CACHE[key];
-  if(!a){
-    try{ a=new Audio('vo/'+key+'.mp3'); }catch(e){ VO_MISS[key]=1; sayText(fb,lang,0); setTimeout(function(){ done&&done(); },1300); return; }
-    VO_CACHE[key]=a;
-    a.addEventListener('error', function(){ VO_MISS[key]=1; });
+  let a=null;
+  if(key && !VO_MISS[key]){
+    a=VO_CACHE[key];
+    if(!a){
+      try{ a=new Audio('vo/'+key+'.mp3'); }catch(e){ a=null; VO_MISS[key]=1; }
+      if(a){ VO_CACHE[key]=a; a.addEventListener('error', function(){ VO_MISS[key]=1; }); }
+    }
   }
   let fired=false;
   const fin=function(){ if(fired) return; fired=true; done&&done(); };
-  a.onended=fin;
+  if(!a){ stopAudio(); setTimeout(fin,400); return; }
+  stopAudio();
   try{
-    a.pause(); a.currentTime=0;
+    a.currentTime=0; a.onended=fin; AUD_EL=a;
     const pr=a.play();
-    if(pr && pr.catch) pr.catch(function(){ VO_MISS[key]=1; sayText(fb,lang,0); setTimeout(fin,1300); });
-  }catch(e){ sayText(fb,lang,0); setTimeout(fin,1300); }
+    if(pr && pr.catch) pr.catch(function(){ VO_MISS[key]=1; setTimeout(fin,400); });
+  }catch(e){ setTimeout(fin,400); }
   setTimeout(fin, 3600);
 }
 (function(){
@@ -1805,7 +1845,7 @@ function backToLetter(idx){
 }
 (function(){
   const wrap=function(fn, desc){
-    return function(){ const r=fn.apply(null,arguments); markScreen(desc.apply(null,arguments)); return r; };
+    return function(){ cancelNarration(); stopAudio(); const r=fn.apply(null,arguments); markScreen(desc.apply(null,arguments)); return r; };
   };
   renderHome   = wrap(renderHome,   function(){ return {v:'home'}; });
   renderList   = wrap(renderList,   function(){ return {v:'list'}; });

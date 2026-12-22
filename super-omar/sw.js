@@ -1,4 +1,4 @@
-const CACHE = 'super-omar-v6';
+const CACHE = 'super-omar-v7';
 const ASSETS = [
   './',
   './index.html',
@@ -10,6 +10,7 @@ const ASSETS = [
   './hero-fly.webp',
   './hero-point.webp',
   './hero-head.webp',
+  './hero-red.webp',
   './vo/ar00_d.mp3',
   './vo/ar00_f.mp3',
   './vo/ar00_k.mp3',
