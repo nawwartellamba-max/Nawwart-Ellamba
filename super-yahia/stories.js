@@ -218,13 +218,13 @@ var CSS = [
 '.st-card{display:flex;align-items:center;gap:11px;background:var(--card,#FFFDF7);border:2px solid #CFE8F8;border-radius:18px;padding:10px;cursor:pointer;text-align:right;font-family:inherit;box-shadow:0 3px 10px rgba(30,110,160,.08)}',
 '.st-card:active{transform:scale(.99)}',
 '.st-thumb{flex:0 0 74px;width:74px;height:58px;border-radius:12px;overflow:hidden;background:#D6EDFF}',
-'.st-thumb svg{width:100%;height:100%;display:block}',
+'.st-thumb img{width:100%;height:100%;object-fit:cover;display:block}',
 '.st-ctext{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}',
 '.st-ctext strong{font-size:1rem;color:var(--blue-deep,#12496B)}',
 '.st-ctext small{font-size:.76rem;color:#5E86A0;line-height:1.5}',
 '.st-done{flex:0 0 24px;width:24px;height:24px;border-radius:50%;background:#4FBB70;color:#fff;display:grid;place-items:center;font-size:.8rem;font-weight:800}',
 '.st-art{border-radius:20px;overflow:hidden;background:#D6EDFF;border:2px solid #CFE8F8;box-shadow:0 4px 12px rgba(30,110,160,.12);margin:0 0 14px}',
-'.st-art svg{display:block;width:100%;height:auto}',
+'.st-art img{display:block;width:100%;height:auto}',
 '.st-text{margin:0;font-size:1.12rem;line-height:2.05;color:#1E4055;font-weight:700;letter-spacing:.1px}',
 '.st-dots{display:flex;gap:6px;justify-content:center;margin:14px 0 4px}',
 '.st-dots i{width:9px;height:9px;border-radius:50%;background:rgba(30,110,160,.22)}',
@@ -256,8 +256,8 @@ function toast(msg) {
   clearTimeout(t._t);
   t._t = setTimeout(function () { t.classList.remove('on'); }, 2200);
 }
-function artOf(key) { return '<div class="st-art">' + (ART[key] || ART.book) + '</div>'; }
-function thumbOf(key) { return '<div class="st-thumb">' + (ART[key] || ART.book) + '</div>'; }
+function artOf(key) { return '<div class="st-art"><img src="art/' + key + '.webp" alt="" width="800" height="450"></div>'; }
+function thumbOf(key) { return '<div class="st-thumb"><img src="art/' + key + '.webp" alt="" loading="lazy"></div>'; }
 function starsNow() { return typeof prog !== 'undefined' ? toAr(prog.stars) : '٠'; }
 
 var BOOK_SVG = '<svg viewBox="0 0 24 24"><path d="M4 5.4c2.7-.9 5.1-.5 8 1.3 2.9-1.8 5.3-2.2 8-1.3v13c-2.7-.9-5.1-.5-8 1.3-2.9-1.8-5.3-2.2-8-1.3Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M12 6.7v13" fill="none" stroke="currentColor" stroke-width="1.9"/></svg>';
@@ -315,7 +315,7 @@ function renderList() {
   for (var i = 0; i < tabs.length; i++) tabs[i].classList.toggle('is-on', tabs[i].getAttribute('data-tab') === tab);
   box.innerHTML = STORIES.filter(function (s) { return s.kind === tab; }).map(function (s) {
     return '<button class="st-card" data-story="' + s.id + '">' +
-      thumbOf(s.art) +
+      thumbOf(s.id + '-1') +
       '<span class="st-ctext"><strong>' + esc(s.title) + '</strong><small>' + esc(s.sub) + ' • ' + toAr(s.scenes.length) + ' مشاهد</small></span>' +
       (doneStories[s.id] ? '<span class="st-done">✓</span>' : '') +
       '</button>';
@@ -400,7 +400,7 @@ function renderPage() {
     var sc = s.scenes[i];
     if (bar) bar.style.width = Math.round(((i + 1) / total) * 100) + '%';
     if (cnt) cnt.textContent = 'مشهد ' + toAr(i + 1) + ' من ' + toAr(total);
-    host.innerHTML = artOf(sc.art) +
+    host.innerHTML = artOf(s.id + '-' + (i + 1)) +
       '<p class="st-text">' + esc(sc.text) + '</p>' +
       '<div class="st-dots">' + dots + '</div>' +
       '<div class="st-actions">' +
@@ -408,6 +408,7 @@ function renderPage() {
         '<button class="next" id="st-next">' + (i + 1 === total ? 'العبرة' : 'التالي') + '</button>' +
       '</div>';
     window.scrollTo(0, 0);
+    try { var nx = new Image(); nx.src = 'art/' + s.id + '-' + (i + 2) + '.webp'; } catch (e) {}
     if (autoRead) readCurrent();
     return;
   }
@@ -417,7 +418,7 @@ function renderPage() {
   if (cnt) cnt.textContent = 'خلصت القصة';
   var opts = [s.q.right].concat(s.q.wrong);
   for (var k = opts.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)); var t = opts[k]; opts[k] = opts[j]; opts[j] = t; }
-  host.innerHTML = artOf('heart') +
+  host.innerHTML = artOf(s.id + '-' + total) +
     '<div class="card st-end">' +
       '<h3>العبرة</h3>' +
       '<p class="lesson">' + esc(s.lesson) + '</p>' +
