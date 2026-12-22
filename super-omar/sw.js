@@ -1,16 +1,15 @@
-const CACHE = 'super-omar-v9';
+const CACHE = 'super-omar-v10';
 const ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './icon-192.png',
-  './icon-512.png',
-  './icon-maskable-512.png',
+  './icon-192.png?v=10',
+  './icon-512.png?v=10',
+  './icon-maskable-512.png?v=10',
   './hero-home.webp',
   './hero-fly.webp',
   './hero-point.webp',
   './hero-head.webp',
-  './hero-red.webp',
   './vo/ar00_d.mp3',
   './vo/ar00_f.mp3',
   './vo/ar00_k.mp3',
