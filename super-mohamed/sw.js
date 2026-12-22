@@ -1,4 +1,4 @@
-const CACHE = 'super-mohamed-v10';
+const CACHE = 'super-mohamed-v11';
 const ASSETS = [
   './',
   './index.html',

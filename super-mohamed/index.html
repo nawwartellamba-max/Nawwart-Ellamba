@@ -446,6 +446,27 @@ body.shot .bigpic,body.shot .eqbox{animation:none !important}
 .repbtn.busy{opacity:.55}
 .repn{background:#fff;border-radius:16px;padding:11px 14px;font-family:'Noto Kufi Arabic Black','Noto Kufi Arabic',system-ui;
   font-size:13px;color:var(--navy);box-shadow:0 8px 16px rgba(18,38,58,.10),0 3px 0 #E7DCCB;white-space:nowrap}
+.stgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stcard{background:#fff;border:0;border-radius:22px;padding:10px 10px 12px;box-shadow:0 6px 16px rgba(18,38,58,.08);display:flex;flex-direction:column;gap:8px;cursor:pointer;font-family:inherit;text-align:center}
+.stpic{width:100%;aspect-ratio:1/1;border-radius:16px;overflow:hidden;background:#FFF7EC}
+.stpic svg{width:100%;height:100%;display:block}
+.sttt h4{margin:0;font-family:'Noto Kufi Arabic Black','Noto Kufi Arabic',system-ui;font-size:15px;color:#12263A}
+.sttt p{margin:2px 0 0;font-size:11.5px;color:#7A8794;font-weight:700}
+.stbody{flex:1;display:flex;flex-direction:column;align-items:center;gap:12px;padding:4px 16px}
+.start{width:min(78vw,300px);aspect-ratio:1/1;border-radius:26px;overflow:hidden;box-shadow:0 10px 24px rgba(18,38,58,.12);background:#FFF7EC}
+.start svg{width:100%;height:100%;display:block}
+.stxt{font-family:'Noto Kufi Arabic Black','Noto Kufi Arabic',system-ui;font-size:22px;line-height:1.75;color:#12263A;text-align:center;padding:0 6px;transition:color .2s}
+.stxt.lit{color:#E63946}
+.stxt{transition:color .35s}
+.stmoral{background:#fff;border-radius:22px;padding:16px 18px;text-align:center;box-shadow:0 8px 20px rgba(18,38,58,.1);max-width:320px}
+.stmoral b{display:block;font-family:'Noto Kufi Arabic Black','Noto Kufi Arabic',system-ui;font-size:13px;color:#E63946;margin-bottom:6px}
+.stmoral span{font-family:'Noto Kufi Arabic Black','Noto Kufi Arabic',system-ui;font-size:19px;color:#12263A;line-height:1.7}
+.stnav{display:flex;align-items:center;gap:10px;padding:10px 16px 0}
+.stnav button{border:0;border-radius:18px;padding:14px 10px;font-family:'Noto Kufi Arabic Black','Noto Kufi Arabic',system-ui;font-size:15px;font-weight:900;cursor:pointer}
+.stlisten{flex:1.2;display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#FF6B76,#E63946);color:#fff;box-shadow:0 8px 18px rgba(230,57,70,.28)}
+.stlisten svg{width:20px;height:20px}
+.stnext{flex:1;background:linear-gradient(135deg,#54C98A,#2E9E5B);color:#fff;box-shadow:0 8px 18px rgba(46,158,91,.26)}
+.stprev{flex:.8;background:#fff;color:#12263A;box-shadow:0 6px 14px rgba(18,38,58,.1)}
 .chainwrap{margin-top:12px;display:flex;flex-direction:column;gap:8px;align-items:stretch}
 .chainbtn{display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#54C98A,#2E9E5B);color:#fff;border:0;border-radius:18px;padding:14px 12px;font-family:'Noto Kufi Arabic Black','Noto Kufi Arabic',system-ui;font-size:15px;font-weight:900;cursor:pointer;box-shadow:0 8px 18px rgba(46,158,91,.26)}
 .chainbtn svg{width:20px;height:20px}
@@ -508,7 +529,8 @@ const SECTIONS = [
   {id:'ar',   t:'فونكس عربي',    s:'أ ب ت',      cls:'c1', ic:'book', pill:'٦ أسئلة'},
   {id:'en',   t:'فونكس إنجليزي', s:'a b c',      cls:'c2', ic:'abc',  pill:'٤ أسئلة'},
   {id:'math', t:'أرقام وحساب',   s:'١ ٢ ٣',      cls:'c3', ic:'num',  pill:'٤ أسئلة'},
-  {id:'sci',  t:'علوم خفيفة',    s:'أكل وألوان', cls:'c4', ic:'leaf', pill:'٣ أقسام'}
+  {id:'sci',  t:'علوم خفيفة',    s:'أكل وألوان', cls:'c4', ic:'leaf', pill:'٣ أقسام'},
+  {id:'stories', t:'قصص', s:'حكايات ومواعظ', cls:'c5', ic:'book', pill:'٩ قصص'}
 ];
 const SCI = [
   {id:'food',   t:'أكل صحي وغير صحي', s:'اختَر الصورة الصح'},
@@ -798,6 +820,7 @@ function renderStars(){
 }
 
 function openSection(id){
+  if(id==='stories'){ renderStories(); return; }
   if(id==='sci'){ renderSci(); setTimeout(function(){ sayUi(SEC_VO.sci); },450); return; }
   if(id==='letters'){ renderLetters('ar'); setTimeout(function(){ sayUi(SEC_VO.letters); },450); return; }
   if(id==='harakat'){ renderHarakatPanel(); setTimeout(function(){ sayUi(SEC_VO.harakat); },450); return; }
@@ -1265,7 +1288,7 @@ const VO_TEXT={
   'اسمع كويس':'ui_listen','يلا نبدأ':'ui_start','تعالى نلعب بالحركات':'ui_harakat',
   'حيوانات':'ui_ani','أرقام وحساب':'ui_math','أجزاء الجسم':'ui_body','أكل صحي':'ui_food','عكس':'ui_opp'
 };
-const SEC_VO={letters:'ui_letters',harakat:'ui_harakat',ar:'ui_listen',en:'ui_listen',math:'ui_math',
+const SEC_VO={stories:'ui_stories',letters:'ui_letters',harakat:'ui_harakat',ar:'ui_listen',en:'ui_listen',math:'ui_math',
   shapes:'ui_shape',animals:'ui_ani',opp:'ui_opp',sci:'ui_food',food:'ui_food',body:'ui_body',colors:'ui_colors'};
 function sayUi(key){ if(!key) return; playVo(key, '', 'ar-EG'); }
 function playVo(key, fallbackText, lang){
@@ -1816,12 +1839,234 @@ function showInstallHelp(){
 }
 
 /* ---- تشغيل ---- */
+
+/* ================= قسم القصص ================= */
+/* كل مشهد مرسوم رمزي: مكان أو شيء أو حيوان — من غير تصوير أي نبي أو صحابي */
+const ART = {
+ sky:`<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#DCEBFF"/><circle cx="100" cy="100" r="58" fill="#FFF7EC"/><g fill="#FFC93C"><circle cx="46" cy="40" r="4"/><circle cx="158" cy="48" r="3"/><circle cx="150" cy="150" r="4"/><circle cx="40" cy="146" r="3"/></g><path d="M0 168 q50 -16 100 0 q50 16 100 0 v32 H0z" fill="#9CD3A6"/></svg>`,
+ light:`<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#FFF7EC"/><circle cx="100" cy="100" r="54" fill="#FFE9A8"/><circle cx="100" cy="100" r="34" fill="#FFC93C"/><g stroke="#E0A200" stroke-width="7" stroke-linecap="round"><path d="M100 20 v14"/><path d="M100 166 v14"/><path d="M20 100 h14"/><path d="M166 100 h14"/><path d="M44 44 l10 10"/><path d="M146 146 l10 10"/><path d="M156 44 l-10 10"/><path d="M54 146 l-10 10"/></g></svg>`,
+ village:`<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#DCEBFF"/><circle cx="164" cy="38" r="16" fill="#FFC93C"/><path d="M0 150 q50 -12 100 0 q50 12 100 0 v50 H0z" fill="#E8D9BC"/><g><rect x="26" y="106" width="44" height="44" fill="#FFF3D9" stroke="#D9C6A8" stroke-width="4"/><path d="M22 106 l26 -20 26 20z" fill="#E63946"/><rect x="84" y="96" width="52" height="54" fill="#FFF3D9" stroke="#D9C6A8" stroke-width="4"/><path d="M80 96 l30 -24 30 24z" fill="#2A6FD6"/><rect x="148" y="112" width="36" height="38" fill="#FFF3D9" stroke="#D9C6A8" stroke-width="4"/><path d="M144 112 l22 -18 22 18z" fill="#2E9E5B"/></g><rect x="40" y="126" width="14" height="24" fill="#B5762A"/><rect x="104" y="120" width="14" height="30" fill="#B5762A"/></svg>`,
+ sunset:`<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#FFE7C9"/><circle cx="100" cy="120" r="40" fill="#FF9F43"/><g stroke="#FFC93C" stroke-width="7" stroke-linecap="round"><path d="M100 62 v-14"/><path d="M52 120 h-14"/><path d="M148 120 h14"/><path d="M64 84 l-10 -10"/><path d="M136 84 l10 -10"/></g><path d="M0 132 q50 -10 100 0 q50 10 100 0 v68 H0z" fill="#C98A32"/><path d="M0 156 q50 -10 100 0 q50 10 100 0 v44 H0z" fill="#A9702A"/></svg>`,
+ tools:`<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#FFF7EC"/><path d="M0 158 q50 -12 100 0 q50 12 100 0 v42 H0z" fill="#E8D9BC"/><g><rect x="30" y="112" width="90" height="14" rx="6" fill="#B5762A"/><rect x="30" y="132" width="70" height="14" rx="6" fill="#C98A32"/><rect x="40" y="88" width="14" height="46" rx="5" fill="#7A5230"/><path d="M130 96 l26 46" stroke="#7A8794" stroke-width="9" stroke-linecap="round"/><path d="M124 88 l18 -10" stroke="#7A8794" stroke-width="9" stroke-linecap="round"/></g><circle cx="160" cy="52" r="14" fill="#FFC93C"/></svg>`,
+ ark:`<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#EAF3FF"/><circle cx="36" cy="34" r="14" fill="#FFC93C"/><path d="M0 140 q25 -14 50 0 q25 14 50 0 q25 -14 50 0 q25 14 50 0 v60 H0z" fill="#2A6FD6"/><path d="M0 158 q25 -14 50 0 q25 14 50 0 q25 -14 50 0 q25 14 50 0 v42 H0z" fill="#1B4B9B"/><path d="M40 120 h120 l-18 28 H58z" fill="#B5762A"/><path d="M40 120 h120 l-4 8 H44z" fill="#C98A32"/><rect x="98" y="56" width="8" height="64" fill="#7A5230"/><path d="M106 60 h46 l-14 26 h-32z" fill="#FFF3D9"/></svg>`,
+ flood:`<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#BFD8FF"/><path d="M40 74 q-28 0 -28 -24 q0 -22 24 -24 q6 -26 34 -26 q28 0 36 24 q28 0 28 24 q0 26 -26 26z" fill="#7FA8DE"/><path d="M140 60 q-20 0 -20 -18 q0 -16 18 -18 q6 -18 26 -18 q22 0 26 20 q18 2 18 18 q0 16 -18 16z" fill="#9FC2F0"/><g stroke="#2A6FD6" stroke-width="6" stroke-linecap="round"><path d="M46 100 v20"/><path d="M76 110 v20"/><path d="M106 100 v20"/><path d="M136 112 v20"/><path d="M166 102 v20"/></g><path d="M0 148 q50 -16 100 0 q50 16 100 0 v52 H0z" fill="#2A6FD6"/><path d="M0 172 q50 -14 100 0 q50 14 100 0 v28 H0z" fill="#1B4B9B"/></svg>`,
+ animals:`<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#EAF3FF"/><path d="M0 150 q25 -12 50 0 q25 12 50 0 q25 -12 50 0 q25 12 50 0 v50 H0z" fill="#2A6FD6"/><path d="M30 122 h140 l-20 26 H50z" fill="#B5762A"/><g><ellipse cx="66" cy="100" rx="16" ry="12" fill="#E8B45A"/><circle cx="52" cy="92" r="8" fill="#E8B45A"/><path d="M46 84 l-4 -10 10 6z" fill="#B5762A"/><circle cx="50" cy="91" r="2" fill="#12263A"/></g><g><ellipse cx="126" cy="104" rx="14" ry="10" fill="#fff"/><circle cx="140" cy="96" r="8" fill="#fff"/><path d="M146 92 l10 4 -10 4z" fill="#E0A200"/><circle cx="138" cy="95" r="2" fill="#12263A"/></g></svg>`,
+ calm:`<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#EAF7FF"/><circle cx="100" cy="70" r="30" fill="#FFC93C"/><path d="M20 120 q40 -30 80 0 q40 30 80 0" stroke="#2E9E5B" stroke-width="0" fill="none"/><path d="M0 150 q50 -16 100 0 q50 16 100 0 v50 H0z" fill="#8FD3F4"/><g fill="#2E9E5B"><path d="M36 150 q-10 -26 12 -34 q10 22 -12 34z"/><path d="M164 150 q10 -26 -12 -34 q-10 22 12 34z"/></g><path d="M60 96 q40 -26 80 0" stroke="#FF6B76" stroke-width="6" fill="none" stroke-linecap="round"/></svg>`,
+ night:`<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#12263A"/><g fill="#FFC93C"><circle cx="40" cy="40" r="3"/><circle cx="70" cy="26" r="2.4"/><circle cx="150" cy="34" r="3"/><circle cx="168" cy="70" r="2.4"/><circle cx="30" cy="96" r="2.4"/><circle cx="120" cy="58" r="2"/></g><circle cx="100" cy="104" r="40" fill="#FFE9A8"/><circle cx="86" cy="96" r="7" fill="#E8D08A"/><circle cx="112" cy="116" r="5" fill="#E8D08A"/><path d="M0 168 q50 -14 100 0 q50 14 100 0 v32 H0z" fill="#0B1A2B"/></svg>`,
+ star:`<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#12263A"/><path d="M100 44 l18 38 42 6 -30 30 7 42 -37 -20 -37 20 7 -42 -30 -30 42 -6z" fill="#FFC93C"/><g fill="#FFE9A8"><circle cx="34" cy="34" r="3"/><circle cx="166" cy="40" r="3"/><circle cx="40" cy="150" r="2.5"/><circle cx="162" cy="150" r="2.5"/></g></svg>`,
+ moon:`<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#12263A"/><path d="M132 40 q-52 10 -52 62 q0 52 52 62 q-74 6 -74 -62 q0 -68 74 -62z" fill="#FFE9A8"/><g fill="#FFC93C"><circle cx="150" cy="52" r="3"/><circle cx="166" cy="96" r="2.6"/><circle cx="146" cy="140" r="3"/></g></svg>`,
+ sun:`<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#FFF3D9"/><circle cx="100" cy="92" r="42" fill="#FFC93C"/><g stroke="#E0A200" stroke-width="8" stroke-linecap="round"><path d="M100 22 v16"/><path d="M100 146 v16"/><path d="M30 92 h16"/><path d="M154 92 h16"/><path d="M52 44 l11 11"/><path d="M137 129 l11 11"/><path d="M148 44 l-11 11"/><path d="M63 129 l-11 11"/></g><path d="M0 166 q50 -16 100 0 q50 16 100 0 v34 H0z" fill="#9CD3A6"/></svg>`,
+ fire:`<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#3A1E14"/><path d="M100 26 q26 34 26 62 q0 26 -26 26 q-26 0 -26 -26 q0 -28 26 -62z" fill="#FF8A3D"/><path d="M100 60 q16 22 16 40 q0 16 -16 16 q-16 0 -16 -16 q0 -18 16 -40z" fill="#FFC93C"/><path d="M56 148 q44 16 88 0 q10 20 -4 34 q-40 12 -80 0 q-14 -14 -4 -34z" fill="#7A5230"/><g fill="#E63946"><circle cx="46" cy="70" r="5"/><circle cx="156" cy="86" r="4"/></g></svg>`,
+ fire_cool:`<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#EAF7FF"/><path d="M100 40 q22 30 22 52 q0 22 -22 22 q-22 0 -22 -22 q0 -22 22 -52z" fill="#8FD3F4"/><path d="M100 68 q13 18 13 30 q0 13 -13 13 q-13 0 -13 -13 q0 -12 13 -30z" fill="#EAF7FF"/><path d="M52 146 q48 16 96 0 q8 18 -6 30 q-42 12 -84 0 q-14 -12 -6 -30z" fill="#9CD3A6"/><g fill="#FF6B76"><circle cx="60" cy="120" r="6"/><circle cx="140" cy="126" r="6"/><circle cx="100" cy="136" r="5"/></g></svg>`,
+ whale:`<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#1B4B9B"/><path d="M0 30 q26 -14 52 0 q26 14 52 0 q26 -14 52 0 q26 14 44 0 v18 q-18 14 -44 0 q-26 -14 -52 0 q-26 14 -52 0 q-26 -14 -52 0z" fill="#2A6FD6"/><path d="M30 100 q42 -36 92 -18 q32 12 34 32 q-8 22 -40 28 q-54 10 -86 -22 q-6 -10 0 -20z" fill="#3E7FCB"/><path d="M154 96 l32 -20 v48 l-32 -16z" fill="#3E7FCB"/><circle cx="60" cy="102" r="6" fill="#fff"/><path d="M46 138 q54 18 108 0" stroke="#2A6FD6" stroke-width="6" fill="none" stroke-linecap="round"/><g fill="#BFD8FF" opacity=".5"><circle cx="40" cy="62" r="6"/><circle cx="72" cy="46" r="4"/><circle cx="150" cy="56" r="5"/></g></svg>`,
+ dark:`<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#08131F"/><path d="M0 40 q30 -12 60 0 q30 12 60 0 q30 -12 60 0 v10 q-30 12 -60 0 q-30 -12 -60 0 q-30 12 -60 0z" fill="#12314F"/><g fill="#2A6FD6" opacity=".35"><circle cx="40" cy="90" r="6"/><circle cx="160" cy="76" r="5"/><circle cx="120" cy="120" r="7"/></g><circle cx="100" cy="110" r="16" fill="#FFE9A8" opacity=".18"/><circle cx="100" cy="110" r="7" fill="#FFE9A8" opacity=".5"/></svg>`,
+ shore:`<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#DCEBFF"/><circle cx="150" cy="42" r="18" fill="#FFC93C"/><path d="M0 110 q50 -16 100 0 q50 16 100 0 v90 H0z" fill="#8FD3F4"/><path d="M0 150 q60 -20 120 0 q40 12 80 0 v50 H0z" fill="#F2E2C4"/><path d="M0 172 q60 -18 120 0 q40 12 80 0 v28 H0z" fill="#E8D9BC"/><g fill="#2E9E5B"><path d="M36 150 q-8 -22 10 -30 q9 19 -10 30z"/></g></svg>`,
+ boat:`<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#EAF3FF"/><circle cx="34" cy="36" r="14" fill="#FFC93C"/><path d="M0 138 q25 -12 50 0 q25 12 50 0 q25 -12 50 0 q25 12 50 0 v62 H0z" fill="#2A6FD6"/><path d="M44 118 h112 l-14 24 H58z" fill="#C98A32"/><rect x="98" y="64" width="6" height="54" fill="#7A5230"/><path d="M104 68 h40 l-12 24 h-28z" fill="#FFF3D9"/><path d="M0 160 q25 -12 50 0 q25 12 50 0 q25 -12 50 0 q25 12 50 0 v40 H0z" fill="#1B4B9B"/></svg>`,
+ sea:`<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#DCEBFF"/><circle cx="160" cy="34" r="14" fill="#FFC93C"/><path d="M0 84 q34 18 66 0 q34 -18 68 0 q34 18 66 0 v116 H0z" fill="#2A6FD6"/><g stroke="#BFD8FF" stroke-width="6" fill="none" stroke-linecap="round"><path d="M14 128 q18 -10 36 0"/><path d="M144 142 q18 -10 36 0"/><path d="M60 170 q18 -10 36 0"/></g></svg>`,
+ sea_open:`<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#DCEBFF"/><path d="M0 0 h56 v200 H0z" fill="#2A6FD6"/><path d="M144 0 h56 v200 h-56z" fill="#2A6FD6"/><path d="M56 0 q18 60 14 100 q-4 40 -14 100 h88 q-10 -60 -14 -100 q-4 -40 14 -100z" fill="#FFF7EC"/><path d="M62 0 q14 60 11 100 q-3 40 -11 100" stroke="#9FC2F0" stroke-width="5" fill="none"/><path d="M138 0 q-14 60 -11 100 q3 40 11 100" stroke="#9FC2F0" stroke-width="5" fill="none"/><g fill="#2E9E5B"><path d="M76 176 q10 -14 22 0z"/><path d="M108 180 q10 -14 22 0z"/></g></svg>`,
+ staff:`<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#FFF7EC"/><path d="M86 176 l24 -136" stroke="#B5762A" stroke-width="10" stroke-linecap="round"/><path d="M104 44 q18 -14 28 2 q-14 6 -28 -2z" fill="#B5762A"/><path d="M0 178 q50 -14 100 0 q50 14 100 0 v22 H0z" fill="#E8D9BC"/><g fill="#FFC93C"><circle cx="46" cy="60" r="4"/><circle cx="152" cy="96" r="3"/></g></svg>`,
+ palace:`<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#EAF3FF"/><path d="M0 160 q50 -12 100 0 q50 12 100 0 v40 H0z" fill="#E8D9BC"/><rect x="44" y="90" width="112" height="72" fill="#FFF3D9" stroke="#D9C6A8" stroke-width="4"/><path d="M36 90 l64 -34 64 34z" fill="#2A6FD6"/><rect x="60" y="112" width="20" height="50" rx="10" fill="#7A8794"/><rect x="120" y="112" width="20" height="50" rx="10" fill="#7A8794"/><circle cx="100" cy="120" r="12" fill="#FFC93C"/><path d="M84 90 v-18 h32 v18z" fill="#E63946"/></svg>`,
+ well:`<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#FFF3D9"/><circle cx="34" cy="40" r="14" fill="#FFC93C"/><path d="M0 150 q50 -16 100 0 q50 16 100 0 v50 H0z" fill="#E8D9BC"/><ellipse cx="100" cy="146" rx="56" ry="16" fill="#7A5230"/><ellipse cx="100" cy="146" rx="42" ry="11" fill="#2E5C8A"/><path d="M52 146 v-46 h96 v46" fill="none" stroke="#B5762A" stroke-width="10"/><rect x="44" y="88" width="112" height="10" rx="5" fill="#7A5230"/><path d="M100 98 v22" stroke="#7A5230" stroke-width="4"/><rect x="90" y="118" width="20" height="16" rx="4" fill="#B5762A"/></svg>`,
+ caravan:`<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#FFE7C9"/><circle cx="162" cy="38" r="16" fill="#FFC93C"/><path d="M0 146 q50 -18 100 0 q50 18 100 0 v54 H0z" fill="#E8D9BC"/><g fill="#C98A32"><ellipse cx="86" cy="118" rx="34" ry="20"/><path d="M104 100 q14 -18 24 0 q-12 8 -24 0z"/><circle cx="116" cy="100" r="9"/><rect x="58" y="130" width="8" height="30" rx="4"/><rect x="78" y="132" width="8" height="30" rx="4"/><rect x="98" y="130" width="8" height="30" rx="4"/><path d="M120 106 l10 6 -10 6z"/></g><circle cx="120" cy="98" r="2.4" fill="#12263A"/><g fill="#B5762A"><rect x="132" y="96" width="16" height="34" rx="6"/><rect x="150" y="104" width="12" height="26" rx="6"/></g></svg>`,
+ cave:`<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#12263A"/><path d="M16 200 v-56 q0 -84 84 -84 q84 0 84 84 v56z" fill="#3A4A5E"/><path d="M60 200 v-44 q0 -48 40 -48 q40 0 40 48 v44z" fill="#0B1A2B"/><circle cx="100" cy="142" r="20" fill="#FFE9A8" opacity=".95"/><circle cx="100" cy="142" r="36" fill="#FFE9A8" opacity=".2"/><g fill="#FFC93C"><circle cx="38" cy="30" r="3"/><circle cx="162" cy="38" r="3"/></g></svg>`,
+ book:`<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#FFF7EC"/><circle cx="100" cy="100" r="66" fill="#FFE9A8" opacity=".6"/><path d="M46 62 q26 -12 54 0 v82 q-28 -12 -54 0z" fill="#fff" stroke="#D9C6A8" stroke-width="4"/><path d="M154 62 q-26 -12 -54 0 v82 q28 -12 54 0z" fill="#fff" stroke="#D9C6A8" stroke-width="4"/><path d="M100 62 v82" stroke="#D9C6A8" stroke-width="4"/><g stroke="#B9C2CC" stroke-width="4" stroke-linecap="round"><path d="M60 86 h28"/><path d="M60 100 h28"/><path d="M60 114 h22"/><path d="M112 86 h28"/><path d="M112 100 h28"/><path d="M112 114 h22"/></g></svg>`,
+ heart:`<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#FFF3D9"/><path d="M100 168 C40 128 24 96 24 74 a32 32 0 0 1 56 -20 a32 32 0 0 1 56 20 c0 22 -16 54 -76 94z" fill="#FF6B76"/><path d="M64 66 a14 14 0 0 1 16 -12" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/><g fill="#FFC93C"><circle cx="40" cy="44" r="4"/><circle cx="162" cy="52" r="3"/></g></svg>`,
+ race:`<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#E7F7EC"/><path d="M0 150 q50 -14 100 0 q50 14 100 0 v50 H0z" fill="#9CD3A6"/><g><ellipse cx="58" cy="112" rx="26" ry="20" fill="#D9D9D9"/><circle cx="40" cy="88" r="12" fill="#D9D9D9"/><path d="M40 78 v-16 h10 v16z" fill="#D9D9D9"/><circle cx="37" cy="86" r="2.6" fill="#12263A"/><path d="M82 122 q14 -6 16 -20" stroke="#BDBDBD" stroke-width="6" fill="none" stroke-linecap="round"/></g><g><ellipse cx="142" cy="132" rx="24" ry="14" fill="#2E9E5B"/><circle cx="166" cy="124" r="9" fill="#3FA34D"/><circle cx="169" cy="122" r="2.2" fill="#12263A"/><rect x="122" y="140" width="8" height="12" rx="4" fill="#2E9E5B"/><rect x="152" y="140" width="8" height="12" rx="4" fill="#2E9E5B"/></g><path d="M0 46 h200" stroke="#fff" stroke-width="6" stroke-dasharray="12 10"/></svg>`,
+ tree:`<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#EAF7FF"/><path d="M0 160 q50 -14 100 0 q50 14 100 0 v40 H0z" fill="#9CD3A6"/><rect x="94" y="110" width="14" height="56" rx="6" fill="#7A5230"/><circle cx="100" cy="86" r="40" fill="#3FA34D"/><circle cx="72" cy="104" r="24" fill="#2E9E5B"/><circle cx="130" cy="104" r="24" fill="#2E9E5B"/><circle cx="118" cy="70" r="6" fill="#E63946"/><circle cx="82" cy="94" r="5" fill="#E63946"/></svg>`,
+ crow:`<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#FFF3D9"/><g><ellipse cx="70" cy="94" rx="28" ry="20" fill="#3A4A5E"/><circle cx="96" cy="80" r="13" fill="#3A4A5E"/><path d="M108 78 l16 6 -16 6z" fill="#E0A200"/><circle cx="98" cy="76" r="2.4" fill="#fff"/><path d="M50 102 l-22 10 20 6z" fill="#3A4A5E"/></g><path d="M124 116 q-6 40 6 58 h40 q12 -18 6 -58z" fill="#BFD8FF" stroke="#9FC2F0" stroke-width="4"/><rect x="128" y="150" width="38" height="22" fill="#2A6FD6" opacity=".65"/></svg>`,
+ pebbles:`<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#FFF3D9"/><path d="M110 100 q-6 44 8 62 h44 q12 -18 6 -62z" fill="#BFD8FF" stroke="#9FC2F0" stroke-width="4"/><g fill="#7A8794"><circle cx="122" cy="150" r="6"/><circle cx="136" cy="146" r="6"/><circle cx="150" cy="152" r="5"/><circle cx="130" cy="160" r="5"/><circle cx="146" cy="162" r="4"/></g><g fill="#7A8794"><circle cx="60" cy="140" r="7"/><circle cx="76" cy="150" r="6"/></g><path d="M110 138 q24 8 48 0" stroke="#2A6FD6" stroke-width="4" fill="none"/></svg>`,
+ water_up:`<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#EAF7FF"/><path d="M110 92 q-6 46 8 64 h44 q12 -18 6 -64z" fill="#BFD8FF" stroke="#9FC2F0" stroke-width="4"/><rect x="114" y="118" width="48" height="40" fill="#2A6FD6" opacity=".75"/><g fill="#7A8794"><circle cx="126" cy="152" r="5"/><circle cx="140" cy="148" r="5"/><circle cx="152" cy="154" r="4"/></g><path d="M120 104 q18 6 36 0" stroke="#2A6FD6" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="50" cy="60" r="18" fill="#FFC93C"/></svg>`,
+ ant:`<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#FFF7EC"/><path d="M0 160 q50 -14 100 0 q50 14 100 0 v40 H0z" fill="#E8D9BC"/><g fill="#7A3B2E"><ellipse cx="66" cy="120" rx="16" ry="12"/><ellipse cx="88" cy="118" rx="12" ry="10"/><circle cx="102" cy="114" r="9"/><path d="M102 106 l8 -10 M102 106 l-6 -12" stroke="#7A3B2E" stroke-width="3"/><path d="M56 128 l-12 12 M64 132 l-6 14 M74 132 l2 14" stroke="#7A3B2E" stroke-width="3"/></g><ellipse cx="140" cy="140" rx="18" ry="12" fill="#E0A200"/><path d="M140 128 q6 -10 16 -6" stroke="#3FA34D" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="34" cy="44" r="16" fill="#FFC93C"/></svg>`,
+ store:`<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#FFF7EC"/><path d="M0 164 q50 -12 100 0 q50 12 100 0 v36 H0z" fill="#E8D9BC"/><path d="M40 92 h120 v62 H40z" fill="#FFF3D9" stroke="#D9C6A8" stroke-width="4"/><path d="M34 92 l26 -22 h80 l26 22z" fill="#E63946"/><rect x="60" y="108" width="30" height="46" fill="#B5762A"/><g fill="#FFC93C"><circle cx="112" cy="120" r="7"/><circle cx="130" cy="130" r="6"/><circle cx="120" cy="140" r="5"/></g></svg>`,
+ wheat:`<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#FFF7EC"/><circle cx="160" cy="40" r="14" fill="#FFC93C"/><path d="M0 166 q50 -12 100 0 q50 12 100 0 v34 H0z" fill="#E8D9BC"/><g stroke="#C98A32" stroke-width="5" fill="none" stroke-linecap="round"><path d="M60 170 v-64"/><path d="M100 174 v-72"/><path d="M140 170 v-60"/></g><g fill="#E0A200"><ellipse cx="52" cy="106" rx="9" ry="6"/><ellipse cx="68" cy="106" rx="9" ry="6"/><ellipse cx="60" cy="94" rx="8" ry="6"/><ellipse cx="92" cy="102" rx="9" ry="6"/><ellipse cx="108" cy="102" rx="9" ry="6"/><ellipse cx="100" cy="88" rx="8" ry="6"/><ellipse cx="132" cy="110" rx="9" ry="6"/><ellipse cx="148" cy="110" rx="9" ry="6"/><ellipse cx="140" cy="98" rx="8" ry="6"/></g></svg>`
+};
+
+const STORIES = [
+ {id:'nuh', t:'نوح والسفينة', sub:'الصبر والطاعة', art:'ark', pi:1,
+  pages:[
+   {a:'light',  x:'كان نوح نبيًّا من عند الله.'},
+   {a:'village',x:'كان يدعو قومه إلى عبادة الله وحده.'},
+   {a:'sunset', x:'دعاهم سنين طويلة، وهو صابر.'},
+   {a:'tools',  x:'أمره الله أن يبني سفينة كبيرة.'},
+   {a:'flood',  x:'نزل المطر، وفاض الماء في الأرض.'},
+   {a:'animals',x:'ركب المؤمنون، وحملوا معهم من كل حيوان زوجين.'},
+   {a:'calm',   x:'نجّى الله نوحًا ومن معه من المؤمنين.'}
+  ],
+  moral:'الصبر والطاعة لله.'},
+
+ {id:'ibrahim', t:'إبراهيم والنجوم', sub:'الله واحد', art:'star', pi:2,
+  pages:[
+   {a:'night',    x:'كان إبراهيم ينظر إلى السماء ويتفكّر.'},
+   {a:'star',     x:'رأى نجمًا يلمع، ثم غاب.'},
+   {a:'moon',     x:'ورأى القمر، ثم غاب القمر.'},
+   {a:'sun',      x:'ورأى الشمس، ثم غابت الشمس.'},
+   {a:'light',    x:'فقال: ربي هو الله الذي خلق كل شيء، وهو لا يغيب.'},
+   {a:'fire',     x:'حاول قومه أن يؤذوه بالنار.'},
+   {a:'fire_cool',x:'فأمر الله النار أن تكون بردًا وسلامًا.'}
+  ],
+  moral:'الله واحد، وهو خالق كل شيء.'},
+
+ {id:'yunus', t:'يونس والحوت', sub:'الدعاء والاعتذار', art:'whale', pi:3,
+  pages:[
+   {a:'boat',  x:'خرج يونس من قريته، وركب سفينة في البحر.'},
+   {a:'whale', x:'جاء حوت كبير، فابتلع يونس.'},
+   {a:'dark',  x:'كان في الظلام، فنادى ربه.'},
+   {a:'light', x:'قال: لا إله إلا أنت سبحانك إني كنت من الظالمين.'},
+   {a:'shore', x:'استجاب الله له، وأخرجه الحوت إلى الشاطئ.'}
+  ],
+  moral:'نعتذر وندعو الله، وهو يغفر.'},
+
+ {id:'musa', t:'موسى والبحر', sub:'الله مع المؤمنين', art:'sea_open', pi:4,
+  pages:[
+   {a:'light',   x:'أرسل الله موسى ليدعو الناس إلى عبادة الله.'},
+   {a:'palace',  x:'وكان فرعون ظالمًا، فخرج موسى بالمؤمنين.'},
+   {a:'sea',     x:'وصلوا إلى البحر، والبحر أمامهم.'},
+   {a:'staff',   x:'أمر الله موسى أن يضرب البحر بعصاه.'},
+   {a:'sea_open',x:'انفلق البحر، وصار الطريق يابسًا.'},
+   {a:'shore',   x:'عبر المؤمنون، ونجّاهم الله.'}
+  ],
+  moral:'الله مع المؤمنين، فلا نخاف.'},
+
+ {id:'yusuf', t:'يوسف والحلم', sub:'المسامحة', art:'well', pi:5,
+  pages:[
+   {a:'night',  x:'رأى يوسف في المنام أحد عشر كوكبًا.'},
+   {a:'star',   x:'قال لأبيه يعقوب ما رأى.'},
+   {a:'well',   x:'حسده إخوته، وألقوه في بئر.'},
+   {a:'caravan',x:'ومرّت قافلة، فأخرجوه من البئر.'},
+   {a:'palace', x:'وأنقذه الله، وصار في مصر عزيزًا.'},
+   {a:'heart',  x:'وجاءه إخوته، فسامحهم وقال: لا تثريب عليكم اليوم.'}
+  ],
+  moral:'نسامح من أخطأ في حقنا.'},
+
+ {id:'muhammad', t:'محمد الصادق الأمين', sub:'الصدق والأمانة', art:'cave', pi:6,
+  pages:[
+   {a:'light',  x:'كان محمد ﷺ صادقًا من صغره.'},
+   {a:'village',x:'وكان الناس يثقون به، ويسمونه الصادق الأمين.'},
+   {a:'cave',   x:'وكان يحب أن يجلس في غار حراء يتفكّر في خلق الله.'},
+   {a:'book',   x:'وهناك نزل عليه القرآن أول مرة: اقرأ باسم ربك.'},
+   {a:'light',  x:'فبدأ يدعو الناس إلى عبادة الله وحده.'}
+  ],
+  moral:'الصدق والأمانة.'},
+
+ {id:'rabbit', t:'الأرنب والسلحفاة', sub:'الصبر', art:'race', pi:7,
+  pages:[
+   {a:'race', x:'كان الأرنب سريعًا، وكان يتحدّث عن سرعته.'},
+   {a:'race', x:'وسخر من السلحفاة البطيئة.'},
+   {a:'race', x:'تسابقتا، فجرى الأرنب بسرعة.'},
+   {a:'tree', x:'ثم تعب، فنام تحت الشجرة.'},
+   {a:'race', x:'والسلحفاة مشت ولم تتوقف حتى وصلت.'}
+  ],
+  moral:'الصبر يوصّل، والسخرية تؤذي.'},
+
+ {id:'crow', t:'الغراب العطشان', sub:'الذكاء', art:'crow', pi:8,
+  pages:[
+   {a:'sun',      x:'كان غراب صغير عطشان جدًّا.'},
+   {a:'crow',     x:'وجد إبريقًا فيه ماء قليل.'},
+   {a:'pebbles',  x:'فكّر، ثم أخذ يضع فيه حصى صغيرة.'},
+   {a:'water_up', x:'ارتفع الماء حتى صار قريبًا.'},
+   {a:'water_up', x:'وشرب، وفرح فرحًا كبيرًا.'}
+  ],
+  moral:'الفكرة الذكية تحلّ المشكلة.'},
+
+ {id:'ant', t:'النملة والصرصور', sub:'الاستعداد', art:'ant', pi:9,
+  pages:[
+   {a:'ant',    x:'كانت النملة تجمع طعامها في الصيف.'},
+   {a:'sun',    x:'وكان الصرصور يغنّي ويلعب.'},
+   {a:'flood',  x:'جاء الشتاء، وقلّ الطعام.'},
+   {a:'store',  x:'كان عند النملة ما يكفيها.'},
+   {a:'wheat',  x:'فتعلّم الصرصور أن نستعد قبل أن نحتاج.'}
+  ],
+  moral:'نستعد قبل أن نحتاج.'}
+];
+
+let STORY_CUR = {i:0, p:0};
+
+function renderStories(){
+  app.innerHTML = WEBS + `
+  <div class="screen">
+    <div class="head"><div><h1>قصص</h1><p>اقعد واسمع حكاية حلوة</p></div>
+      <div class="side"><div class="chip">${starSVG()}<span>${stars}</span></div></div></div>
+    <div class="scroll">
+      <div class="stgrid">
+        ${STORIES.map((s,i)=>`<button class="stcard" style="animation-delay:${(0.04*i).toFixed(2)}s" onclick="openStory(${i})">
+          <div class="stpic">${ART[s.art]}</div>
+          <div class="sttt"><h4>${s.t}</h4><p>${s.sub}</p></div>
+        </button>`).join('')}
+      </div>
+      <div style="height:16px"></div>
+    </div>
+    ${navHTML('list')}
+  </div>`;
+  setTimeout(function(){ sayUi('ui_stories'); }, 450);
+}
+
+function openStory(i,p){
+  STORY_CUR={i:i, p:p||0};
+  renderStory();
+}
+
+function renderStory(){
+  const s=STORIES[STORY_CUR.i], p=STORY_CUR.p;
+  const isMoral = p>=s.pages.length;
+  const total = s.pages.length+1;
+  const dots=Array.from({length:total}).map((_,k)=>`<i class="${k===p?'on':''}"></i>`).join('');
+  app.innerHTML = WEBS + `
+  <div class="screen ststory">
+    <div class="head">
+      <button class="back" onclick="renderStories()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#12263A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+        القصص
+      </button>
+      <div class="chip">${starSVG()}<span>${stars}</span></div>
+    </div>
+    <div class="dots" style="justify-content:center;margin:2px 0 8px">${dots}</div>
+    <div class="stbody">
+      <div class="start">${ART[isMoral?'light':s.pages[p].a]}</div>
+      ${isMoral?`
+        <div class="stmoral"><b>الدرس</b><span>${s.moral}</span></div>
+      `:`
+        <div class="stxt" id="stTxt">${s.pages[p].x}</div>
+      `}
+    </div>
+    <div class="stnav">
+      ${p>0?`<button class="stprev" onclick="storyGo(${p-1})">السابق</button>`:''}
+      <button class="stlisten" onclick="sayStory()">${speakerSVG()} اسمع</button>
+      ${isMoral
+        ? `<button class="stnext" onclick="renderStories()">خلصت ✓</button>`
+        : `<button class="stnext" onclick="storyGo(${p+1})">التالي</button>`}
+    </div>
+    ${navHTML('list')}
+  </div>`;
+  setTimeout(function(){ try{ sayStory(); }catch(e){} }, 500);
+}
+
+function storyGo(p){
+  const s=STORIES[STORY_CUR.i];
+  if(p<0) return;
+  if(p>s.pages.length){ renderStories(); return; }
+  STORY_CUR.p=p; renderStory();
+}
+
+function storyKey(i,p){
+  const s=STORIES[i];
+  if(p>=s.pages.length) return 'st'+p2(i)+'_moral';
+  return 'st'+p2(i)+'_p'+(p+1);
+}
+function sayStory(){
+  const i=STORY_CUR.i, p=STORY_CUR.p, s=STORIES[i];
+  const txt = p>=s.pages.length ? s.moral : s.pages[p].x;
+  playVo(storyKey(i,p), txt, 'ar-EG');
+  const t=document.getElementById('stTxt');
+  if(t){ t.classList.add('lit'); setTimeout(function(){ t.classList.remove('lit'); }, 900); }
+}
+
 /* ===== زرار الرجوع في الأندرويد: خطوة خطوة جوه الأبلكيشن ===== */
 (function(){
   var R = {
     home: renderHome, list: renderList, sci: renderSci, stars: renderStars,
     letters: renderLetters, letter: openLetter, section: openSection,
-    harakat: renderHarakatPanel, party: renderParty
+    harakat: renderHarakatPanel, party: renderParty,
+    stories: renderStories, story: renderStory
   };
   var QUIET = false;
   function apply(st){
@@ -1841,6 +2086,8 @@ function showInstallHelp(){
         if(typeof st.idx==='number'){ HAR_CUR.idx=st.idx; HAR_CUR.h=st.h||0; }
         R.harakat();
       }
+      else if(st.v==='stories') R.stories();
+      else if(st.v==='story'){ STORY_CUR={i:st.i||0, p:st.p||0}; R.story(); }
       else if(st.v==='party'){
         if(st.key && QUEUES[st.key]){
           cur={key:st.key, i:Math.min(st.i||0, QUEUES[st.key].length-1), locked:false, list:QUEUES[st.key]};
@@ -1864,7 +2111,8 @@ function showInstallHelp(){
   window.renderLetters = function(lang){ push({v:'letters', lang:lang||'ar'}); R.letters(lang||'ar'); };
   window.openLetter = function(lang,idx){ push({v:'letter', lang:lang||'ar', idx:idx||0}); R.letter(lang||'ar', idx||0); };
   window.openSection = function(id){
-    if(id==='sci'){ push({v:'sci'}); }
+    if(id==='stories'){ push({v:'stories'}); }
+    else if(id==='sci'){ push({v:'sci'}); }
     else if(id==='letters'){ push({v:'letters', lang:'ar'}); }
     else if(id==='harakat'){ push({v:'harakat', idx:HAR_CUR.idx, h:HAR_CUR.h}); }
     else { push({v:'section', key:id, i:0}); }
@@ -1872,6 +2120,9 @@ function showInstallHelp(){
   };
   window.renderHarakatPanel = function(){ push({v:'harakat', idx:HAR_CUR.idx, h:HAR_CUR.h}); R.harakat(); };
   window.renderParty = function(u){ push({v:'party', key:(cur&&cur.key)||null, i:(cur&&cur.i)||0}); R.party(u); };
+  window.renderStories = function(){ push({v:'stories'}); R.stories(); };
+  window.openStory = function(i,p){ push({v:'story', i:i||0, p:p||0}); STORY_CUR={i:i||0,p:p||0}; R.story(); };
+  window.renderStory = function(){ push({v:'story', i:STORY_CUR.i, p:STORY_CUR.p}); R.story(); };
   window.goBack = function(){
     try{
       if(history.state && history.state.v && history.state.v!=='home'){ history.back(); return; }
