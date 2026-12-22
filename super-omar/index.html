@@ -1310,6 +1310,10 @@ const VO_TEXT={
 const SEC_VO={letters:'ui_letters',harakat:'ui_harakat',ar:'ui_listen',en:'ui_listen',math:'ui_math',
   shapes:'ui_shape',animals:'ui_ani',opp:'ui_opp',sci:'ui_food',food:'ui_food',body:'ui_body',colors:'ui_colors'};
 function sayUi(key){ if(!key) return; playVo(key, '', 'ar-EG'); }
+function clipFailed(key, err){
+  const n=err&&err.name;
+  if(n==='NotSupportedError'||n==='EncodingError') VO_MISS[key]=1;
+}
 function playVo(key, fallbackText, lang){
   if(!key || VO_MISS[key]) return;
   let a=VO_CACHE[key];
@@ -1322,8 +1326,8 @@ function playVo(key, fallbackText, lang){
   try{
     a.currentTime=0; a.onended=null; AUD_EL=a;
     const p=a.play();
-    if(p && p.catch) p.catch(function(){ VO_MISS[key]=1; });
-  }catch(e){ VO_MISS[key]=1; }
+    if(p && p.catch) p.catch(function(err){ clipFailed(key, err); });
+  }catch(e){ clipFailed(key, e); }
 }
 function playClip(key, fb, lang, done){
   let a=null;
@@ -1341,7 +1345,7 @@ function playClip(key, fb, lang, done){
   try{
     a.currentTime=0; a.onended=fin; AUD_EL=a;
     const pr=a.play();
-    if(pr && pr.catch) pr.catch(function(){ VO_MISS[key]=1; setTimeout(fin,400); });
+    if(pr && pr.catch) pr.catch(function(err){ clipFailed(key, err); setTimeout(fin,400); });
   }catch(e){ setTimeout(fin,400); }
   setTimeout(fin, 3600);
 }
