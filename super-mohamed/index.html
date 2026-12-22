@@ -1816,6 +1816,76 @@ function showInstallHelp(){
 }
 
 /* ---- تشغيل ---- */
+/* ===== زرار الرجوع في الأندرويد: خطوة خطوة جوه الأبلكيشن ===== */
+(function(){
+  var R = {
+    home: renderHome, list: renderList, sci: renderSci, stars: renderStars,
+    letters: renderLetters, letter: openLetter, section: openSection,
+    harakat: renderHarakatPanel, party: renderParty
+  };
+  var QUIET = false;
+  function apply(st){
+    st = st || {v:'home'};
+    QUIET = true;
+    try{
+      if(st.v==='list') R.list();
+      else if(st.v==='sci') R.sci();
+      else if(st.v==='stars') R.stars();
+      else if(st.v==='letters') R.letters(st.lang||'ar');
+      else if(st.v==='letter') R.letter(st.lang||'ar', st.idx||0);
+      else if(st.v==='section'){
+        R.section(st.key);
+        if(typeof st.i==='number' && cur && cur.key===st.key){ cur.i=Math.min(st.i, cur.list.length-1); cur.locked=false; renderQ(); }
+      }
+      else if(st.v==='harakat'){
+        if(typeof st.idx==='number'){ HAR_CUR.idx=st.idx; HAR_CUR.h=st.h||0; }
+        R.harakat();
+      }
+      else if(st.v==='party'){
+        if(st.key && QUEUES[st.key]){
+          cur={key:st.key, i:Math.min(st.i||0, QUEUES[st.key].length-1), locked:false, list:QUEUES[st.key]};
+          renderQ();
+        } else R.list();
+      }
+      else R.home();
+    } finally { QUIET=false; }
+  }
+  function push(st){
+    if(QUIET) return;
+    try{
+      var a=JSON.stringify(st), b=history.state?JSON.stringify(history.state):'';
+      if(a!==b) history.pushState(st,'',location.pathname+location.search);
+    }catch(e){}
+  }
+  window.renderHome = function(){ push({v:'home'}); R.home(); };
+  window.renderList = function(){ push({v:'list'}); R.list(); };
+  window.renderSci = function(){ push({v:'sci'}); R.sci(); };
+  window.renderStars = function(){ push({v:'stars'}); R.stars(); };
+  window.renderLetters = function(lang){ push({v:'letters', lang:lang||'ar'}); R.letters(lang||'ar'); };
+  window.openLetter = function(lang,idx){ push({v:'letter', lang:lang||'ar', idx:idx||0}); R.letter(lang||'ar', idx||0); };
+  window.openSection = function(id){
+    if(id==='sci'){ push({v:'sci'}); }
+    else if(id==='letters'){ push({v:'letters', lang:'ar'}); }
+    else if(id==='harakat'){ push({v:'harakat', idx:HAR_CUR.idx, h:HAR_CUR.h}); }
+    else { push({v:'section', key:id, i:0}); }
+    R.section(id);
+  };
+  window.renderHarakatPanel = function(){ push({v:'harakat', idx:HAR_CUR.idx, h:HAR_CUR.h}); R.harakat(); };
+  window.renderParty = function(u){ push({v:'party', key:(cur&&cur.key)||null, i:(cur&&cur.i)||0}); R.party(u); };
+  window.goBack = function(){
+    try{
+      if(history.state && history.state.v && history.state.v!=='home'){ history.back(); return; }
+    }catch(e){}
+    if(['food','body','colors'].indexOf(cur&&cur.key)>=0) renderSci(); else renderList();
+  };
+  try{ history.replaceState({v:'home'},'',location.pathname+location.search); }catch(e){}
+  window.addEventListener('popstate', function(e){
+    if(!e.state){ return; }
+    apply(e.state);
+    try{ window.scrollTo(0,0); }catch(_e){}
+  });
+})();
+
 const demo = new URLSearchParams(location.search).get('demo');
 if(new URLSearchParams(location.search).get('shot')) document.body.classList.add('shot');
 if(demo==='pic'){ openSection('ar'); }
