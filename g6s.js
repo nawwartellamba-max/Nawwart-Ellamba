@@ -297,24 +297,37 @@
     if (!isAr) return String(n);
     return String(n).replace(/[0-9]/g, function (c) { return '٠١٢٣٤٥٦٧٨٩'[+c]; });
   }
+  /* ترتيب الاختيارات: الإجابة الصحيحة مش دايمًا الأول - ثابت لكل سؤال */
+  function mixOrder(sim, i, n, right) {
+    var o = [];
+    for (var k = 0; k < n; k++) o.push(k);
+    if (n < 2 || typeof right !== 'number' || right < 0 || right >= n) return { o: o, r: right };
+    var h = 5381;
+    for (var j = 0; j < sim.length; j++) h = ((h << 5) + h + sim.charCodeAt(j)) | 0;
+    var tgt = ((h >>> 0) + i) % n;
+    if (tgt === right) return { o: o, r: right };
+    var tmp = o[tgt]; o[tgt] = o[right]; o[right] = tmp;
+    return { o: o, r: tgt };
+  }
   function quizHtml(sim, isAr) {
     var qs = QZ[sim];
     if (!qs) return '';
     var st = (window.G6STATE && window.G6STATE.sim && window.G6STATE.sim[sim]) || {};
     var ok = 0, done = 0, out = '';
     qs.forEach(function (q, i) {
+      var ord = mixOrder(sim, i, q.o.length, q.r), R = ord.r;
       var key = 'q' + (i + 1), pick = st[key], answered = pick != null && pick !== '', picked = answered ? +pick : -1;
-      if (answered) { done++; if (picked === q.r) ok++; }
+      if (answered) { done++; if (picked === R) ok++; }
       out += '<div class="q6q"><p class="q6t" dir="' + (isAr ? 'rtl' : 'ltr') + '"><span class="q6n">' + arN(i + 1, isAr) + '</span><span>' + E(W(q.q[0], q.q[1], isAr)) + '</span></p><div class="q6o">';
       q.o.forEach(function (o, k) {
-        var cls = 'qopt';
-        if (answered) { if (k === q.r) cls += ' right'; else if (k === picked) cls += ' wrong'; }
+        var cls = 'qopt', src = ord.o[k];
+        if (answered) { if (k === R) cls += ' right'; else if (k === picked) cls += ' wrong'; }
         out += '<button type="button" class="' + cls + '"' + (answered ? ' disabled' : '') +
-          ' data-g6sim="' + sim + '" data-g6pick="' + key + '" data-v="' + k + '" data-g6r="' + (k === q.r ? 1 : 0) + '">' + E(W(o[0], o[1], isAr)) + '</button>';
+          ' data-g6sim="' + sim + '" data-g6pick="' + key + '" data-v="' + k + '" data-g6r="' + (k === R ? 1 : 0) + '">' + E(W(q.o[src][0], q.o[src][1], isAr)) + '</button>';
       });
       out += '</div>';
       if (answered) {
-        out += picked === q.r
+        out += picked === R
           ? '<p class="q6f ok" dir="' + (isAr ? 'rtl' : 'ltr') + '">' + E(W('إجابة صحيحة. ', 'Correct. ', isAr)) + E(W(q.l[0], q.l[1], isAr)) + '</p>'
           : '<p class="q6f no" dir="' + (isAr ? 'rtl' : 'ltr') + '">' + E(W('الإجابة الصحيحة: ', 'Correct answer: ', isAr)) + E(W(q.o[q.r][0], q.o[q.r][1], isAr)) + '. ' + E(W(q.l[0], q.l[1], isAr)) + '</p>';
       }

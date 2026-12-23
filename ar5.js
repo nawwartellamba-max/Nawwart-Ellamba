@@ -57,11 +57,22 @@
     return prevSec(a);
   };
 
+  /* توزيع الإجابة الصحيحة على الاختيارات (مش دايمًا الأول) - ثابت لكل سؤال ومتوازن جوه كل درس */
+  function a5h(s){ var x = 5381; for (var i = 0; i < s.length; i++) x = ((x << 5) + x + s.charCodeAt(i)) | 0; return (x >>> 0); }
+  function a5mix(t, e, i){
+    var o = t[1] || [], r = t[2];
+    if (!o.length || typeof r !== 'number' || r < 0 || r >= o.length) return { o: o, r: r };
+    var n = o.length, tgt = (a5h(e) + i) % n;
+    if (tgt === r) return { o: o, r: r };
+    var c = o.slice(), tmp = c[tgt]; c[tgt] = c[r]; c[r] = tmp;
+    return { o: c, r: tgt };
+  }
   qlist = function(e){
     var a = lang==='ar' && A[e] ? A[e] : null;
     if(!a || !a.q) return prevQ(e);
-    return a.q.map(function(t){
-      return {l:e, q:{en:t[0]}, opts:t[1].map(function(o){return {en:o};}), right:t[2], line:{en:t[3]||''}, page:''};
+    return a.q.map(function(t, i){
+      var m = a5mix(t, e, i);
+      return {l:e, q:{en:t[0]}, opts:m.o.map(function(o){return {en:o};}), right:m.r, line:{en:t[3]||''}, page:''};
     });
   };
 

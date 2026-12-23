@@ -358,8 +358,11 @@
   };
   G.reg = reg;
   G.__snd = function () { return { ctx: !!SND.ctx, state: SND.ctx ? SND.ctx.state : null, hum: !!SND.hum, muted: SND.muted }; };
+  var QN = 0;
   function Q(qAr, qEn, a1, e1, a2, e2, a3, e3, r, exAr, exEn) {
-    return { q: [qAr, qEn], o: [[a1, e1], [a2, e2], [a3, e3]], r: r, e: [exAr, exEn] };
+    var o = [[a1, e1], [a2, e2], [a3, e3]], t = (QN++ + 1) % 3;
+    if (r >= 0 && r < 3 && r !== t) { var tmp = o[t]; o[t] = o[r]; o[r] = tmp; }
+    return { q: [qAr, qEn], o: o, r: (r >= 0 && r < 3 ? t : r), e: [exAr, exEn] };
   }
   G.L.Q = Q;
 
