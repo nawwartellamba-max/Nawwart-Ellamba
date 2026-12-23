@@ -1,4 +1,4 @@
-const CACHE = 'super-omar2-v1';
+const CACHE = 'super-omar2-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -404,7 +404,7 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE && (k.indexOf('super-omar2-') === 0 || k.indexOf('super-mohamed-') === 0)).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE && k.indexOf('super-omar2-') === 0).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
