@@ -554,13 +554,17 @@ function renderPage() {
       if (autoRead) readCurrent();
     }
     if (img) {
-      if (img.complete && img.naturalWidth) { img.classList.add('is-ready'); beginScene(); }
-      else {
-        img.addEventListener('load', function () { img.classList.add('is-ready'); beginScene(); }, { once: true });
-        img.addEventListener('error', function () { beginScene(); }, { once: true });
-        setTimeout(function () { img.classList.add('is-ready'); beginScene(); }, 2500);
-      }
-    } else { beginScene(); }
+      img.addEventListener('load', function () { img.classList.add('is-ready'); }, { once: true });
+      img.addEventListener('error', function () {}, { once: true });
+    }
+    if (cur.page === 0) {
+      beginScene();
+      setTimeout(function () { if (img) img.classList.add('is-ready'); }, 2500);
+    } else if (img && !(img.complete && img.naturalWidth)) {
+      setTimeout(function () { beginScene(); }, 1800);
+    } else {
+      beginScene();
+    }
     return;
   }
 
