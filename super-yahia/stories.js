@@ -445,22 +445,26 @@ function setAudioBtn(on) {
   playingNow = !!on;
   var btn = document.getElementById('st-audio-btn');
   if (!btn) return;
-  btn.classList.toggle('is-on', !!on);
+  var state = (on === true) ? true : !!(audioEl && !audioEl.paused);
+  btn.classList.toggle('is-on', state);
   var span = btn.querySelector('span');
-  if (span) span.textContent = on ? 'وقف' : 'اسمع';
+  if (span) span.textContent = state ? 'وقف' : 'اسمع';
 }
+
+function syncAudioBtn() { setAudioBtn(); }
 
 function playElement(a, text, onend) {
   var my = ++playToken;
   var fell = false;
   function fallback() { if (!fell && my === playToken) { fell = true; speak(text, onend); } }
   a.addEventListener('error', fallback);
+  a.addEventListener('play', syncAudioBtn);
+  a.addEventListener('pause', syncAudioBtn);
   a.addEventListener('ended', function () {
     if (my !== playToken) return;
-    setAudioBtn(false);
+    syncAudioBtn();
     if (onend) { var f = onend; onend = null; f(); }
   });
-  a.addEventListener('pause', function () { if (my === playToken && !a.ended) setAudioBtn(false); });
   var p = a.play();
   if (p && p.catch) p.catch(fallback);
   setAudioBtn(true);
@@ -476,7 +480,6 @@ function playSeg(map, seg, text, onend) {
   a.addEventListener('timeupdate', function () {
     if (a.currentTime >= seg[1] - 0.05 && !a.ended) {
       try { a.pause(); } catch (e) {}
-      setAudioBtn(false);
       if (onend) { var f = onend; onend = null; f(); }
     }
   });
