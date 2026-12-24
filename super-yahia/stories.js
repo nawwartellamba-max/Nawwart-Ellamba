@@ -235,6 +235,45 @@ var STORIES = [
   {art:'lut-6', text:'ونجا لوط ومن آمن معه، وكانت امرأته من الهالكين.'}
 ], lesson:'الطهر ينجّي صاحبه.',
   q:{q:'ماذا فعل الله بقرية قوم لوط؟', right:'قلبها عاليها سافلها', wrong:['أغرقها بالبحر','حوّلها إلى جبل']} }
+,
+{ id:'shuayb', kind:'prophet', title:'شعيب عليه السلام', sub:'الكيل والميزان', art:'shuayb-1', scenes:[
+  {art:'shuayb-1', text:'أرسل الله شعيباً إلى أهل مدين، وكانوا يبيعون بالكيل الناقص.'},
+  {art:'shuayb-2', text:'قال لهم شعيب: أوفوا الكيل ولا تكونوا من المخسرين، وزنوا بالقسطاس المستقيم.'},
+  {art:'shuayb-3', text:'وقال: لا تبخسوا الناس أشياءهم، ولا تعثوا في الأرض مفسدين.'},
+  {art:'shuayb-4', text:'فاستهزؤوا به وقالوا: يا شعيب، أصلاتك تأمرك؟'},
+  {art:'shuayb-5', text:'فأخذهم عذاب يوم الظلة، وأصبحت ديارهم خاوية.'},
+  {art:'shuayb-6', text:'ونجا شعيب والذين آمنوا برحمة الله.'}
+], lesson:'الأمانة في البيع والشراء من الإيمان.',
+  q:{q:'بماذا أمر شعيب قومه؟', right:'بإتمام الكيل والميزان', wrong:['بزيادة الأرباح','بترك السوق']} },
+
+{ id:'ismail', kind:'prophet', title:'إسماعيل عليه السلام', sub:'صادق الوعد', art:'ismail-1', scenes:[
+  {art:'ismail-1', text:'كان إسماعيل ابن إبراهيم، صادق الوعد، لا يخلف ما وعد به.'},
+  {art:'ismail-2', text:'وبنى إبراهيم وإسماعيل بيت الله الحرام، يرفعان قواعده ويدعوان الله.'},
+  {art:'ismail-3', text:'وكان يأمر أهله بالصلاة والزكاة، ويعلّمهم الخير بفعله قبل قوله.'},
+  {art:'ismail-4', text:'وابتُلي مع أبيه في أمر الذبح، فصدق وطاع، وفداه الله بكبش عظيم.'},
+  {art:'ismail-5', text:'وسار إسماعيل على طريق الصدق، فكان رسولاً نبياً.'},
+  {art:'ismail-6', text:'وترك الله في ذريته النبوة والبركة.'}
+], lesson:'صدق الوعد صفة عظيمة.',
+  q:{q:'ماذا كان إسماعيل لا يخلف؟', right:'وعده', wrong:['صلاته','سفره']} },
+
+{ id:'ishaq', kind:'prophet', title:'إسحاق عليه السلام', sub:'بشرى الله', art:'ishaq-1', scenes:[
+  {art:'ishaq-1', text:'بشّر الله إبراهيم بغلام عليم، وكان إسحاق بشرى من الله لوالده.'},
+  {art:'ishaq-2', text:'وجاءت الملائكة بالبشرى، فتعجّبت امرأة إبراهيم، فبشّروها بإسحاق، ومن وراء إسحاق يعقوب.'},
+  {art:'ishaq-3', text:'وكان إسحاق نبياً من الصالحين، أنعم الله عليه وهداه إلى صراط مستقيم.'},
+  {art:'ishaq-4', text:'وبارك الله فيه وفي ذريته، فكان من نسله يعقوب وأنبياء كثيرون.'},
+  {art:'ishaq-5', text:'والقرآن أخبرنا عنه بأشياء قليلة، فنؤمن به ولا نزيد على ما جاء.'}
+], lesson:'بشارة الله تجي في وقتها.',
+  q:{q:'من كان إسحاق؟', right:'بشرى من الله لإبراهيم', wrong:['ملك من الملائكة','صاحب سفينة']} },
+
+{ id:'yaqub', kind:'prophet', title:'يعقوب عليه السلام', sub:'الصبر الجميل', art:'yaqub-1', scenes:[
+  {art:'yaqub-1', text:'كان يعقوب يحب ابنه يوسف حباً كبيراً، وكان يشعر أن له شأناً عظيماً.'},
+  {art:'yaqub-2', text:'فلما فقد يوسف صبر صبراً جميلاً، وقال: إنما أشكو بثي وحزني إلى الله.'},
+  {art:'yaqub-3', text:'وحزن حتى ابيضّت عيناه، لكنه لم ييأس من رحمة الله.'},
+  {art:'yaqub-4', text:'وقال لأبنائه: اذهبوا فتحسّسوا من يوسف وأخيه، ولا تيأسوا من روح الله.'},
+  {art:'yaqub-5', text:'ورجع البشير بقميص يوسف، فارتدّ إليه بصره.'},
+  {art:'yaqub-6', text:'وجمع الله شمله بابنه، فشكر الله على نعمته.'}
+], lesson:'الصبر الجميل لا يقطع الرجاء.',
+  q:{q:'ماذا كان يقول يعقوب في حزنه؟', right:'إنما أشكو بثي وحزني إلى الله', wrong:['لا أمل بعد اليوم','سأنتقم']} }
 ];
 /* ---------- واجهة القصص ---------- */
 var FKEY = 'super-yahia-stories-v1';
@@ -358,7 +397,7 @@ function renderList() {
   box.innerHTML = list.map(function (s) {
     return '<button class="st-card" data-story="' + s.id + '">' +
       thumbOf(s.id + '-1') +
-      '<span class="st-ctext"><strong>' + esc(s.title) + '</strong><small>' + esc(s.sub) + ' • ' + toAr(s.scenes.length) + ' مشاهد</small></span>' +
+      '<span class="st-ctext"><strong>' + esc(s.title) + '</strong><small>' + esc(s.sub) + '، ' + toAr(s.scenes.length) + ' مشاهد</small></span>' +
       (doneStories[s.id] ? '<span class="st-done">✓</span>' : '') +
       '</button>';
   }).join('');
@@ -399,14 +438,32 @@ var AUDIO = {"adam":{"src":"vo/stories/adam.mp3","segs":[[0.0,11.3],[11.3,23.04]
 function clipSrc(s, i) { return 'vo/stories/' + s.id + '-' + (i + 1) + '.mp3'; }
 function preloadClip(src) { try { var a = new Audio(); a.preload = 'auto'; a.src = src; } catch (e) {} }
 
+var playToken = 0;
+var playingNow = false;
+
+function setAudioBtn(on) {
+  playingNow = !!on;
+  var btn = document.getElementById('st-audio-btn');
+  if (!btn) return;
+  btn.classList.toggle('is-on', !!on);
+  var span = btn.querySelector('span');
+  if (span) span.textContent = on ? 'وقف' : 'اسمع';
+}
+
 function playElement(a, text, onend) {
+  var my = ++playToken;
   var fell = false;
-  function fallback() { if (!fell) { fell = true; speak(text, onend); } }
+  function fallback() { if (!fell && my === playToken) { fell = true; speak(text, onend); } }
   a.addEventListener('error', fallback);
+  a.addEventListener('ended', function () {
+    if (my !== playToken) return;
+    setAudioBtn(false);
+    if (onend) { var f = onend; onend = null; f(); }
+  });
+  a.addEventListener('pause', function () { if (my === playToken && !a.ended) setAudioBtn(false); });
   var p = a.play();
   if (p && p.catch) p.catch(fallback);
-  var btn = document.getElementById('st-audio-btn');
-  if (btn) btn.classList.add('is-on');
+  setAudioBtn(true);
 }
 
 function playSeg(map, seg, text, onend) {
@@ -417,7 +474,11 @@ function playSeg(map, seg, text, onend) {
   audioEl = a;
   a.addEventListener('loadedmetadata', function () { try { a.currentTime = seg[0] + 0.02; } catch (e) {} });
   a.addEventListener('timeupdate', function () {
-    if (a.currentTime >= seg[1] - 0.05) { try { a.pause(); } catch (e) {} if (onend) { var f = onend; onend = null; f(); } }
+    if (a.currentTime >= seg[1] - 0.05 && !a.ended) {
+      try { a.pause(); } catch (e) {}
+      setAudioBtn(false);
+      if (onend) { var f = onend; onend = null; f(); }
+    }
   });
   playElement(a, text, onend);
 }
@@ -427,22 +488,25 @@ function playClip(src, text, onend) {
   var a = new Audio();
   a.src = src; a.preload = 'auto';
   audioEl = a;
-  a.addEventListener('ended', function () { if (onend) { var f = onend; onend = null; f(); } });
   playElement(a, text, onend);
 }
 
 function readCurrent() {
   var s = cur.story; if (!s) return;
   var map = AUDIO[s.id];
-  if (map) {
-    if (cur.page < s.scenes.length) { playSeg(map, map.segs[cur.page], s.scenes[cur.page].text); return; }
-    playSeg(map, map.lesson, s.lesson, function () { playSeg(map, map.q, s.q.q); });
-    return;
+  function advance() {
+    if (!autoRead) return;
+    if (cur.page < s.scenes.length) { cur.page += 1; renderPage(); }
   }
   if (cur.page < s.scenes.length) {
-    playClip(clipSrc(s, cur.page), s.scenes[cur.page].text);
+    if (map) { playSeg(map, map.segs[cur.page], s.scenes[cur.page].text, advance); return; }
+    playClip(clipSrc(s, cur.page), s.scenes[cur.page].text, advance);
     if (cur.page + 1 < s.scenes.length) preloadClip(clipSrc(s, cur.page + 1));
     else preloadClip('vo/stories/' + s.id + '-l.mp3');
+    return;
+  }
+  if (map) {
+    playSeg(map, map.lesson, s.lesson, function () { playSeg(map, map.q, s.q.q); });
     return;
   }
   playClip('vo/stories/' + s.id + '-l.mp3', s.lesson, function () {
@@ -536,13 +600,16 @@ document.addEventListener('click', function (ev) {
   if (goStories) { setTimeout(function () { renderList(); }, 0); }
 
   var back = t.closest('#st-back');
-  if (back) { stopAudio(); autoRead = false; if (sfx) sfx.tap(); show('stories'); renderList(); return; }
+  if (back) { stopAudio(); setAudioBtn(false); autoRead = false; if (sfx) sfx.tap(); show('stories'); renderList(); return; }
 
   var next = t.closest('#st-next');
   if (next) { stopAudio(); if (sfx) sfx.tap(); cur.page += 1; renderPage(); return; }
 
   var aud = t.closest('#st-audio-btn');
-  if (aud) { autoRead = true; if (sfx) sfx.tap(); readCurrent(); return; }
+  if (aud) {
+    if (audioEl && !audioEl.paused) { autoRead = false; stopAudio(); setAudioBtn(false); return; }
+    autoRead = true; if (sfx) sfx.tap(); readCurrent(); return;
+  }
 
   var opt = t.closest('#st-opts .opt');
   if (opt && !opt.disabled) {

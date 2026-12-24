@@ -1,5 +1,5 @@
 /* كاش بسيط: أول تحميل بيحفظ الملفات، وبعدها الصفحة بتشتغل أوفلاين */
-var CACHE = 'super-yahia-v12';
+var CACHE = 'super-yahia-v13';
 var FILES = [
   './',
   './index.html',
