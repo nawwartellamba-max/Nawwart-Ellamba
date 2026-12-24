@@ -1312,9 +1312,53 @@ let VO_NOW=null, VO_TOKEN=0;
    وأول ما الطفل يدوس على أي حاجة العنصر بيتفتح والمتصفح بيسمح بالتشغيل بعد كده. */
 const AUD=(function(){ try{ const a=new Audio(); a.preload='auto'; a.setAttribute('playsinline',''); a.setAttribute('webkit-playsinline',''); return a; }catch(e){ return null; } })();
 function voSrc(key){ return 'vo/'+key+'.mp3'; }
+/* ===== تحميل مسبق للصوت =====
+   كل مقطع ليه عنصر صوت خاص بيه بيتحمّل قبل ما الطفل يحتاجه، فالصوت يبدأ فورًا
+   من غير ما يستنى الشبكة. وبرضه صوت واحد بس في نفس الوقت: أي تشغيل بيوقف الباقي. */
+const VOPOOL={}, VOPOOL_MAX=26;
+function voEl(key){
+  let el=VOPOOL[key];
+  if(!el){
+    try{ el=new Audio(); }catch(e){ return null; }
+    el.preload='auto';
+    el.setAttribute('playsinline',''); el.setAttribute('webkit-playsinline','');
+    el.src=voSrc(key);
+    VOPOOL[key]=el;
+  }
+  return el;
+}
+function preloadVo(keys){
+  try{
+    (keys||[]).forEach(function(k){
+      if(!k||VO_MISS[k]) return;
+      const el=voEl(k); if(!el) return;
+      try{ if(el.readyState===0) el.load(); }catch(e){}
+    });
+    const ks=Object.keys(VOPOOL);
+    if(ks.length>VOPOOL_MAX){
+      for(let i=0;i<ks.length-VOPOOL_MAX;i++){
+        const k=ks[i], el=VOPOOL[k];
+        if(el===VO_NOW) continue;
+        try{ el.pause(); el.removeAttribute('src'); el.load(); }catch(e){}
+        delete VOPOOL[k];
+      }
+    }
+  }catch(e){}
+}
+function prefetchImg(src){
+  try{ const im=new Image(); im.decoding='async'; im.src=src; }catch(e){}
+}
+function storyVoKeys(i){
+  const s=STORIES[i]; if(!s) return [];
+  const ks=[];
+  for(let k=0;k<s.pages.length;k++) ks.push('st'+p2(i)+'_p'+(k+1));
+  ks.push('st'+p2(i)+'_moral');
+  return ks;
+}
 function stopVoice(){
   VO_TOKEN++;
   try{ if(AUD){ AUD.onended=null; AUD.onerror=null; AUD.pause(); try{ AUD.currentTime=0; }catch(e){} } }catch(e){}
+  try{ Object.keys(VOPOOL).forEach(function(k){ const el=VOPOOL[k]; if(!el) return; try{ el.onended=null; el.onerror=null; el.pause(); }catch(e){} }); }catch(e){}
   VO_NOW=null;
   try{ if(window.speechSynthesis) speechSynthesis.cancel(); }catch(e){}
 }
@@ -1332,11 +1376,12 @@ function playVo(key, fallbackText, lang){
   const tok=VO_TOKEN;
   if(!key || VO_MISS[key] || !AUD){ sayText(fallbackText, lang, 0); return; }
   try{
-    AUD.onended=null;
-    AUD.onerror=function(){ if(tok===VO_TOKEN){ VO_MISS[key]=1; sayText(fallbackText,lang,0); } };
-    AUD.src=voSrc(key);
-    VO_NOW=AUD;
-    const p=AUD.play();
+    const el=voEl(key)||AUD;
+    el.onended=null;
+    el.onerror=function(){ if(tok===VO_TOKEN){ VO_MISS[key]=1; sayText(fallbackText,lang,0); } };
+    if(el.readyState===0){ el.src=voSrc(key); try{ el.load(); }catch(e){} }
+    VO_NOW=el;
+    const p=el.play();
     if(p && p.then) p.then(function(){ try{ const b=document.querySelector('.stlisten.need'); if(b) b.classList.remove('need'); const h=document.getElementById('stHint'); if(h) h.style.display='none'; }catch(e){} })
                       .catch(function(){ if(tok===VO_TOKEN) needListen(); });
   }catch(e){ VO_MISS[key]=1; sayText(fallbackText,lang,0); }
@@ -1349,11 +1394,12 @@ function playClip(key, fb, lang, done){
   const fin=function(){ if(fired||tok!==VO_TOKEN) return; fired=true; done&&done(); };
   if(!key || VO_MISS[key] || !AUD){ sayText(fb,lang,0); setTimeout(fin,1300); return; }
   try{
-    AUD.onended=fin;
-    AUD.onerror=function(){ if(tok===VO_TOKEN){ VO_MISS[key]=1; sayText(fb,lang,0); } };
-    AUD.src=voSrc(key);
-    VO_NOW=AUD;
-    const pr=AUD.play();
+    const el=voEl(key)||AUD;
+    el.onended=fin;
+    el.onerror=function(){ if(tok===VO_TOKEN){ VO_MISS[key]=1; sayText(fb,lang,0); } };
+    if(el.readyState===0){ el.src=voSrc(key); try{ el.load(); }catch(e){} }
+    VO_NOW=el;
+    const pr=el.play();
     if(pr && pr.catch) pr.catch(function(){ if(tok===VO_TOKEN){ needListen(); setTimeout(fin,1300); } });
   }catch(e){ sayText(fb,lang,0); setTimeout(fin,1300); }
   setTimeout(fin, 3600);
@@ -1375,6 +1421,28 @@ function playClip(key, fb, lang, done){
     }catch(e){}
     return oldSpeak(t,lang);
   };
+})();
+
+/* ===== تحميل خلفي هادي لباقي صوت القصص (عشان يفضل شغال من غير نت) ===== */
+(function(){
+  let started=false;
+  function warm(){
+    if(started) return; started=true;
+    try{ if(navigator.connection && navigator.connection.saveData) return; }catch(e){}
+    const q=[];
+    try{ for(let i=0;i<STORIES.length;i++) q.push.apply(q, storyVoKeys(i)); }catch(e){ return; }
+    let k=0;
+    function step(){
+      if(k>=q.length) return;
+      if(VO_NOW){ setTimeout(step,1200); return; }   /* مش بنحمّل والصوت شغال */
+      const batch=q.slice(k,k+2); k+=2;
+      preloadVo(batch);
+      setTimeout(step,700);
+    }
+    setTimeout(step,1500);
+  }
+  function arm(){ setTimeout(warm, 6000); }
+  if(document.readyState==='complete') arm(); else window.addEventListener('load', arm, {once:true});
 })();
 
 /* ================= شاشة الحركات ================= */
@@ -2034,10 +2102,19 @@ function renderStories(){
     ${navHTML('list')}
   </div>`;
   sayUiLater('ui_stories');
+  /* أول مشهد من كل قصة يبقى جاهز قبل ما الطفل يدوس */
+  try{ preloadVo(STORIES.map(function(_,i){ return 'st'+p2(i)+'_p1'; })); }catch(e){}
 }
 
 function openStory(i,p){
   STORY_CUR={i:i, p:p||0};
+  /* صوت القصة كلها يتحمّل في الخلفية، والصورة الجاية بس — مش الصور كلها مرة واحدة */
+  try{
+    preloadVo(storyVoKeys(i));
+    const q=(p||0);
+    prefetchImg('stories/st'+p2(i)+'_p'+(q+1)+'.webp');
+    prefetchImg('stories/st'+p2(i)+'_p'+(q+2)+'.webp');
+  }catch(e){}
   renderStory();
 }
 
@@ -2058,7 +2135,7 @@ function renderStory(){
     </div>
     <div class="dots" style="justify-content:center;margin:2px 0 8px">${dots}</div>
     <div class="stbody">
-      <div class="start" onclick="sayStory(1)"><div class="artfb">${ART[isMoral?'light':s.pages[p].a]}</div><img class="sceneimg" src="stories/st${p2(STORY_CUR.i)}_p${isMoral?s.pages.length:p+1}.webp" alt="" onerror="this.remove()"></div>
+      <div class="start" onclick="sayStory(1)"><div class="artfb">${ART[isMoral?'light':s.pages[p].a]}</div><img class="sceneimg" loading="eager" fetchpriority="high" decoding="async" src="stories/st${p2(STORY_CUR.i)}_p${isMoral?s.pages.length:p+1}.webp" alt="" onerror="this.remove()"></div>
       ${isMoral?`
         <div class="stmoral"><b>الدرس</b><span>${s.moral}</span></div>
       `:`
@@ -2078,6 +2155,14 @@ function renderStory(){
   const _i=STORY_CUR.i, _p=STORY_CUR.p;
   /* الصوت يبدأ جوه نفس لمسة الطفل (مش بمؤقت) عشان المتصفح يسمح بيه على الموبايل */
   try{ if(STORY_CUR.i===_i && STORY_CUR.p===_p) sayStory(); }catch(e){}
+  /* المشهد الجاي يبقى جاهز: صوته وصورته */
+  try{
+    const nx=_p+1;
+    if(nx<=s.pages.length){
+      preloadVo([storyKey(_i,nx)]);
+      prefetchImg('stories/st'+p2(_i)+'_p'+(nx+1)+'.webp');
+    }
+  }catch(e){}
 }
 
 function storyGo(p){
