@@ -207,8 +207,8 @@ var STORIES = [
 
 { id:'hud', kind:'prophet', title:'هود عليه السلام', sub:'قوم عاد', art:'hud-1', scenes:[
   {art:'hud-1', text:'أرسل الله هوداً إلى قوم عاد، وكانوا أمة عظيمة، أعطاهم الله أرضاً واسعة وقصوراً عالية وجنات وعيون.'},
-  {art:'hud-2', text:'وكانوا يبنون على كل مكان عالٍ آية يعبثون، ويأتون مصانع كأنهم يخلدون.'},
-  {art:'hud-3', text:'فقال لهم هود: اعبدوا الله ما لكم من إله غيره، واتقوه وأطيعون.'},
+  {art:'hud-2', text:'وكانوا يبنون على كل مرتفع آية يعبثون، ويتخذون مصانع كأنهم يخلدون.'},
+  {art:'hud-3', text:'فقال لهم هود: اعبدوا الله ما لكم من إله غيره، فاتقوا الله وأطيعون.'},
   {art:'hud-4', text:'فاستكبروا وقالوا: من أشد منا قوة؟'},
   {art:'hud-5', text:'فأرسل الله عليهم ريحاً صرصراً عاتية، سخرها عليهم سبع ليالٍ وثمانية أيام حسوماً.'},
   {art:'hud-6', text:'فأصبحوا كأنهم أعجاز نخل خاوية، وأصبحت ديارهم خالية.'},
@@ -219,7 +219,7 @@ var STORIES = [
 { id:'salih', kind:'prophet', title:'صالح عليه السلام', sub:'ناقة الله', art:'salih-1', scenes:[
   {art:'salih-1', text:'أرسل الله صالحاً إلى قوم ثمود، وكانوا ينحتون من الجبال بيوتاً عظيمة.'},
   {art:'salih-2', text:'دعاهم صالح إلى عبادة الله وحده، فتكبّر أكثرهم وسخروا منه.'},
-  {art:'salih-3', text:'وطلبوا آية، فأخرج الله لهم من الصخرة ناقة عظيمة، لها شرب يوم ولهم شرب يوم.'},
+  {art:'salih-3', text:'وطلبوا آية، فأخرج الله لهم من الصخرة ناقة عظيمة، لها شرب ولكم شرب يوم معلوم.'},
   {art:'salih-4', text:'وحذّرهم صالح: لا تمسّوها بسوء. لكنهم عقروها.'},
   {art:'salih-5', text:'فأخذتهم الصيحة، وأصبحت ديارهم خالية.'},
   {art:'salih-6', text:'ونجا صالح والذين آمنوا معه برحمة من الله.'}
@@ -259,7 +259,7 @@ var STORIES = [
 { id:'ishaq', kind:'prophet', title:'إسحاق عليه السلام', sub:'بشرى الله', art:'ishaq-1', scenes:[
   {art:'ishaq-1', text:'بشّر الله إبراهيم بغلام عليم، وكان إسحاق بشرى من الله لوالده.'},
   {art:'ishaq-2', text:'وجاءت الملائكة بالبشرى، فتعجّبت امرأة إبراهيم، فبشّروها بإسحاق، ومن وراء إسحاق يعقوب.'},
-  {art:'ishaq-3', text:'وكان إسحاق نبياً من الصالحين، أنعم الله عليه وهداه إلى صراط مستقيم.'},
+  {art:'ishaq-3', text:'وقال الله: وبشرناه بإسحاق نبياً من الصالحين، وباركنا عليه وعلى إسحاق.'},
   {art:'ishaq-4', text:'وبارك الله فيه وفي ذريته، فكان من نسله يعقوب وأنبياء كثيرون.'},
   {art:'ishaq-5', text:'والقرآن أخبرنا عنه بأشياء قليلة، فنؤمن به ولا نزيد على ما جاء.'}
 ], lesson:'بشارة الله تجي في وقتها.',
@@ -267,7 +267,7 @@ var STORIES = [
 
 { id:'yaqub', kind:'prophet', title:'يعقوب عليه السلام', sub:'الصبر الجميل', art:'yaqub-1', scenes:[
   {art:'yaqub-1', text:'كان يعقوب يحب ابنه يوسف حباً كبيراً، وكان يشعر أن له شأناً عظيماً.'},
-  {art:'yaqub-2', text:'فلما فقد يوسف صبر صبراً جميلاً، وقال: إنما أشكو بثي وحزني إلى الله.'},
+  {art:'yaqub-2', text:'فلما فقد يوسف قال: فصبر جميل، والله المستعان. وقال: إنما أشكو بثي وحزني إلى الله.'},
   {art:'yaqub-3', text:'وحزن حتى ابيضّت عيناه، لكنه لم ييأس من رحمة الله.'},
   {art:'yaqub-4', text:'وقال لأبنائه: اذهبوا فتحسّسوا من يوسف وأخيه، ولا تيأسوا من روح الله.'},
   {art:'yaqub-5', text:'ورجع البشير بقميص يوسف، فارتدّ إليه بصره.'},
@@ -303,11 +303,7 @@ var CSS = [
 '.st-ctext small{font-size:.76rem;color:#5E86A0;line-height:1.5}',
 '.st-done{flex:0 0 24px;width:24px;height:24px;border-radius:50%;background:#4FBB70;color:#fff;display:grid;place-items:center;font-size:.8rem;font-weight:800}',
 '.st-art{border-radius:20px;overflow:hidden;background:#D6EDFF;border:2px solid #CFE8F8;box-shadow:0 4px 12px rgba(30,110,160,.12);margin:0 0 14px}',
-'.st-art{position:relative;min-height:120px}',
-'.st-art img{display:block;width:100%;height:auto;opacity:0;transition:opacity .25s ease}',
-'.st-art img.is-ready{opacity:1}',
-'.st-spin{position:absolute;top:50%;left:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:4px solid rgba(44,110,143,.18);border-top-color:#E23B3B;animation:stspin .8s linear infinite}',
-'@keyframes stspin{to{transform:rotate(360deg)}}',
+'.st-art img{display:block;width:100%;height:auto}',
 '.st-text{margin:0;font-size:1.12rem;line-height:2.05;color:#1E4055;font-weight:700;letter-spacing:.1px}',
 '.st-dots{display:flex;gap:6px;justify-content:center;margin:14px 0 4px}',
 '.st-dots i{width:9px;height:9px;border-radius:50%;background:rgba(30,110,160,.22)}',
@@ -339,7 +335,7 @@ function toast(msg) {
   clearTimeout(t._t);
   t._t = setTimeout(function () { t.classList.remove('on'); }, 2200);
 }
-function artOf(key) { return '<div class="st-art"><span class="st-spin" aria-hidden="true"></span><img src="art/' + key + '.webp" alt="" width="800" height="450" decoding="async"></div>'; }
+function artOf(key) { return '<div class="st-art"><img src="art/' + key + '.webp" alt="" width="800" height="450"></div>'; }
 function thumbOf(key) { return '<div class="st-thumb"><img src="art/' + key + '.webp" alt="" loading="lazy"></div>'; }
 function starsNow() { return typeof prog !== 'undefined' ? toAr(prog.stars) : '٠'; }
 
@@ -436,7 +432,7 @@ function speak(text, onend) {
 }
 
 /* صوت القصص القديمة: ملف واحد لكل قصة + توقيت كل مشهد */
-var AUDIO = {"adam":{"src":"vo/stories/adam.mp3","segs":[[0.0,11.3],[11.3,23.04],[23.04,34.56],[34.56,47.11],[47.11,62.98],[62.98,75.62]],"lesson":[75.62,87.07],"q":[87.07,93.02],"total":93.02},"nuh":{"src":"vo/stories/nuh.mp3","segs":[[0.0,13.75],[13.75,26.02],[26.02,40.78],[40.78,54.0],[54.0,70.58],[70.58,83.35]],"lesson":[83.35,95.3],"q":[95.3,101.42],"total":101.42},"ibrahim":{"src":"vo/stories/ibrahim.mp3","segs":[[0.0,10.2],[10.2,23.95],[23.95,40.06],[40.06,57.5],[57.5,73.78],[73.78,86.04],[86.04,102.65]],"lesson":[102.65,114.24],"q":[114.24,120.74],"total":120.74},"yusuf":{"src":"vo/stories/yusuf.mp3","segs":[[0.0,13.37],[13.37,24.26],[24.26,34.22],[34.22,45.72],[45.72,61.3],[61.3,79.13]],"lesson":[79.13,91.54],"q":[91.54,97.63],"total":97.63},"musa":{"src":"vo/stories/musa.mp3","segs":[[0.0,14.62],[14.62,27.6],[27.6,38.18],[38.18,55.22],[55.22,72.72],[72.72,91.73],[91.73,106.08]],"lesson":[106.08,118.13],"q":[118.13,123.86],"total":123.86},"yunus":{"src":"vo/stories/yunus.mp3","segs":[[0.0,12.26],[12.26,23.95],[23.95,34.73],[34.73,48.5],[48.5,58.27],[58.27,69.55]],"lesson":[69.55,80.09],"q":[80.09,85.34],"total":85.34},"sulaiman":{"src":"vo/stories/sulaiman.mp3","segs":[[0.0,11.35],[11.35,27.29],[27.29,43.49],[43.49,60.17],[60.17,70.13],[70.13,80.42]],"lesson":[80.42,90.89],"q":[90.89,96.24],"total":96.24},"muhammad":{"src":"vo/stories/muhammad.mp3","segs":[[0.0,15.58],[15.58,29.88],[29.88,41.11],[41.11,55.08],[55.08,72.89],[72.89,86.35]],"lesson":[86.35,96.5],"q":[96.5,103.58],"total":103.58},"haris":{"src":"vo/stories/haris.mp3","segs":[[0.0,14.5],[14.5,29.86],[29.86,47.04],[47.04,61.87],[61.87,72.1]],"lesson":[72.1,82.9],"q":[82.9,88.42],"total":88.42},"newkid":{"src":"vo/stories/newkid.mp3","segs":[[0.0,12.53],[12.53,24.82],[24.82,37.8],[37.8,51.82],[51.82,61.01]],"lesson":[61.01,72.43],"q":[72.43,79.22],"total":79.22},"window":{"src":"vo/stories/window.mp3","segs":[[0.0,13.15],[13.15,26.5],[26.5,42.41],[42.41,53.93],[53.93,64.3]],"lesson":[64.3,75.38],"q":[75.38,80.52],"total":80.52},"purse":{"src":"vo/stories/purse.mp3","segs":[[0.0,11.59],[11.59,24.36],[24.36,36.91],[36.91,51.62],[51.62,61.27]],"lesson":[61.27,73.54],"q":[73.54,79.08],"total":79.08},"seed":{"src":"vo/stories/seed.mp3","segs":[[0.0,11.21],[11.21,25.03],[25.03,37.27],[37.27,48.72],[48.72,61.97]],"lesson":[61.97,73.32],"q":[73.32,78.48],"total":78.48}};
+var AUDIO = {"adam":{"src":"vo/stories/adam.mp3","segs":[[0.0,11.3],[11.3,23.04],[23.04,34.56],[34.56,47.54],[47.54,63.41],[63.41,76.06]],"lesson":[76.06,85.73],"q":[85.73,89.86],"total":89.86},"nuh":{"src":"vo/stories/nuh.mp3","segs":[[0.0,14.9],[14.9,27.17],[27.17,41.93],[41.93,55.15],[55.15,71.74],[71.74,84.5]],"lesson":[84.5,94.68],"q":[94.68,98.98],"total":98.98},"ibrahim":{"src":"vo/stories/ibrahim.mp3","segs":[[0.0,10.2],[10.2,23.95],[23.95,40.06],[40.06,57.5],[57.5,73.78],[73.78,86.04],[86.04,102.65]],"lesson":[102.65,114.24],"q":[114.24,120.74],"total":120.74},"yusuf":{"src":"vo/stories/yusuf.mp3","segs":[[0.0,14.95],[14.95,25.85],[25.85,35.81],[35.81,47.3],[47.3,62.88],[62.88,80.71]],"lesson":[80.71,91.34],"q":[91.34,95.62],"total":95.62},"musa":{"src":"vo/stories/musa.mp3","segs":[[0.0,14.62],[14.62,27.6],[27.6,38.18],[38.18,55.27],[55.27,72.77],[72.77,91.78],[91.78,106.13]],"lesson":[106.13,116.4],"q":[116.4,120.31],"total":120.31},"yunus":{"src":"vo/stories/yunus.mp3","segs":[[0.0,12.26],[12.26,23.95],[23.95,34.73],[34.73,48.5],[48.5,58.27],[58.27,69.55]],"lesson":[69.55,80.09],"q":[80.09,85.34],"total":85.34},"sulaiman":{"src":"vo/stories/sulaiman.mp3","segs":[[0.0,11.35],[11.35,27.29],[27.29,43.49],[43.49,60.17],[60.17,70.13],[70.13,80.42]],"lesson":[80.42,90.89],"q":[90.89,96.24],"total":96.24},"muhammad":{"src":"vo/stories/muhammad.mp3","segs":[[0.0,15.58],[15.58,29.88],[29.88,41.11],[41.11,55.08],[55.08,72.89],[72.89,86.35]],"lesson":[86.35,96.5],"q":[96.5,103.58],"total":103.58},"haris":{"src":"vo/stories/haris.mp3","segs":[[0.0,14.5],[14.5,29.86],[29.86,47.04],[47.04,61.87],[61.87,72.1]],"lesson":[72.1,82.9],"q":[82.9,88.42],"total":88.42},"newkid":{"src":"vo/stories/newkid.mp3","segs":[[0.0,12.53],[12.53,24.82],[24.82,37.8],[37.8,51.82],[51.82,61.01]],"lesson":[61.01,72.43],"q":[72.43,79.22],"total":79.22},"window":{"src":"vo/stories/window.mp3","segs":[[0.0,13.15],[13.15,26.5],[26.5,42.41],[42.41,53.93],[53.93,64.3]],"lesson":[64.3,75.38],"q":[75.38,80.52],"total":80.52},"purse":{"src":"vo/stories/purse.mp3","segs":[[0.0,11.59],[11.59,24.36],[24.36,36.91],[36.91,51.62],[51.62,61.27]],"lesson":[61.27,73.54],"q":[73.54,79.08],"total":79.08},"seed":{"src":"vo/stories/seed.mp3","segs":[[0.0,11.21],[11.21,25.03],[25.03,37.27],[37.27,48.72],[48.72,61.97]],"lesson":[61.97,73.32],"q":[73.32,78.48],"total":78.48}};
 
 /* صوت القصص الجديدة: ملف صغير لكل مشهد */
 function clipSrc(s, i) { return 'vo/stories/' + s.id + '-' + (i + 1) + '.mp3'; }
@@ -546,25 +542,7 @@ function renderPage() {
       '</div>';
     window.scrollTo(0, 0);
     try { var nx = new Image(); nx.src = 'art/' + s.id + '-' + (i + 2) + '.webp'; } catch (e) {}
-    var img = host.querySelector('.st-art img');
-    var startedScene = false;
-    function beginScene() {
-      if (startedScene) return;
-      startedScene = true;
-      if (autoRead) readCurrent();
-    }
-    if (img) {
-      img.addEventListener('load', function () { img.classList.add('is-ready'); }, { once: true });
-      img.addEventListener('error', function () {}, { once: true });
-    }
-    if (cur.page === 0) {
-      beginScene();
-      setTimeout(function () { if (img) img.classList.add('is-ready'); }, 2500);
-    } else if (img && !(img.complete && img.naturalWidth)) {
-      setTimeout(function () { beginScene(); }, 1800);
-    } else {
-      beginScene();
-    }
+    if (autoRead) readCurrent();
     return;
   }
 
@@ -596,7 +574,7 @@ function openStory(id) {
   for (var i = 0; i < STORIES.length; i++) if (STORIES[i].id === id) s = STORIES[i];
   if (!s) return;
   cur = { story: s, page: 0, answered: false };
-  autoRead = true;
+  autoRead = false;
   stopAudio();
   show('story');
   renderPage();
