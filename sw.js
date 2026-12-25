@@ -4,7 +4,7 @@
    - التثبيت بيحفظ الملفات الأساسية بس؛ ملفات الصفوف بتتحفظ أول ما تُفتح.
    لأي حد بيعدّل الموقع: لو غيّرت ملف JS ومحتاج التغيير يوصل فورًا لكل الناس،
    غيّر رقم V تحت - ده بيمسح الكاش القديم مرة واحدة. */
-var V = 'nl-v2';
+var V = 'nl-v14';
 var SHELL = [
   './', 'index.html', 'style.css', 'manifest.webmanifest', 'icon.svg', 'nl-bulb-logo.png', 'downloads.json',
   's01.js', 's27.js', 's28.js', 'lazy.js', 's29.js?v=2', 'g4n.js', 'nl-students.js?v=3', 's30.js', 'speed-link.js'
@@ -18,7 +18,9 @@ self.addEventListener('install', function (e) {
 
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (ks) {
-    return Promise.all(ks.filter(function (k) { return k !== V; }).map(function (k) { return caches.delete(k); }));
+    /* بنمسح كاشات الموقع ده بس (nl-) - الكاش على مستوى الأصل كله،
+       وفيه تطبيقات تانية بتشترك في نفس الأصل (سوبر عمر/محمد/يحيى/printscan). */
+    return Promise.all(ks.filter(function (k) { return k.indexOf('nl-') === 0 && k !== V; }).map(function (k) { return caches.delete(k); }));
   }).then(function () { return self.clients.claim(); }));
 });
 
