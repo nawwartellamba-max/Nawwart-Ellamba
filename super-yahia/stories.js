@@ -274,6 +274,41 @@ var STORIES = [
   {art:'yaqub-6', text:'وجمع الله شمله بابنه، فشكر الله على نعمته.'}
 ], lesson:'الصبر الجميل لا يقطع الرجاء.',
   q:{q:'ماذا كان يقول يعقوب في حزنه؟', right:'إنما أشكو بثي وحزني إلى الله', wrong:['لا أمل بعد اليوم','سأنتقم']} }
+,
+{ id:'ayyub', kind:'prophet', title:'أيوب عليه السلام', sub:'الصبر والفرج', art:'ayyub-1', scenes:[
+  {art:'ayyub-1', text:'كان أيوب غنياً، له مال وولد وأرض، وكان شاكراً لله.'},
+  {art:'ayyub-2', text:'وابتلاه الله بالضر، فذهب ماله ومرض جسده، فصبر ولم يشتكِ.'},
+  {art:'ayyub-3', text:'ونادى ربه: أني مسني الضر وأنت أرحم الراحمين.'},
+  {art:'ayyub-4', text:'فاستجاب الله له، وكشف عنه الضر، وأعطاه أهله ومثلهم معهم.'},
+  {art:'ayyub-5', text:'وكان صابراً، نِعم العبد إنه أوّاب.'}
+], lesson:'الصبر مع الدعاء مفتاح الفرج.',
+  q:{q:'ماذا قال أيوب لربه؟', right:'أني مسني الضر وأنت أرحم الراحمين', wrong:['لماذا أنا','لا أستطيع الصبر']} },
+
+{ id:'harun', kind:'prophet', title:'هارون عليه السلام', sub:'وزير أخيه', art:'harun-1', scenes:[
+  {art:'harun-1', text:'أرسل الله موسى وهارون إلى فرعون، وكان هارون أخاه ووزيره في الرسالة.'},
+  {art:'harun-2', text:'وقال موسى: واجعل لي وزيراً من أهلي هارون أخي اشدد به أزري وأشركه في أمري.'},
+  {art:'harun-3', text:'وكان هارون فصيح اللسان، يبلّغ كلام الله ويقف مع أخيه.'},
+  {art:'harun-4', text:'وحذّراه من الطغيان، فتكبّر فرعون وأصرّ.'},
+  {art:'harun-5', text:'ونجا هارون مع موسى ومن آمن، وأغرق الله فرعون وجنوده.'}
+], lesson:'الأخ الصالح يعين أخاه على الخير.',
+  q:{q:'من كان هارون لموسى؟', right:'أخوه ووزيره في الرسالة', wrong:['ملك مصر','صاحب سفينة']} },
+
+{ id:'dhulkifl', kind:'prophet', title:'ذو الكفل عليه السلام', sub:'من الصابرين الأخيار', art:'dhulkifl-1', scenes:[
+  {art:'dhulkifl-1', text:'ذو الكفل من أنبياء الله، ذكره الله في كتابه.'},
+  {art:'dhulkifl-2', text:'قال الله: واذكر إسماعيل واليسع وذا الكفل وكل من الأخيار. وذكره الله مع الصابرين.'},
+  {art:'dhulkifl-3', text:'وكان يفي بوعده، ويكفل من يحتاج، ويصبر على ما يشقّ.'},
+  {art:'dhulkifl-4', text:'والقرآن لم يقصّ علينا تفاصيل قصته، فنكتفي بما أخبرنا الله.'}
+], lesson:'الوفاء بالوعد والصبر من صفات الأخيار.',
+  q:{q:'بماذا وصف الله ذو الكفل؟', right:'من الصابرين الأخيار', wrong:['من الأغنياء','من الملوك']} },
+
+{ id:'dawud', kind:'prophet', title:'داود عليه السلام', sub:'الملك والنبوة', art:'dawud-1', scenes:[
+  {art:'dawud-1', text:'كان داود من بني إسرائيل، أعطاه الله الملك والنبوة.'},
+  {art:'dawud-2', text:'وكان صوته حسناً، وقال الله: إنا سخرنا الجبال معه يسبحن بالعشي والإشراق.'},
+  {art:'dawud-3', text:'وآتاه الله الزبور، وكان يقضي بين الناس بالحق.'},
+  {art:'dawud-4', text:'وخصّه الله بصنعة الدروع، وقال: وألنا له الحديد.'},
+  {art:'dawud-5', text:'وكان عادلاً شاكراً، يحكم بين الناس بالحق.'}
+], lesson:'العدل والشكر نعمة من الله.',
+  q:{q:'بماذا خصّ الله داود؟', right:'ألان له الحديد', wrong:['أعطاه سفينة','جعله ملك الروم']} }
 ];
 /* ---------- واجهة القصص ---------- */
 var FKEY = 'super-yahia-stories-v1';
@@ -303,7 +338,11 @@ var CSS = [
 '.st-ctext small{font-size:.76rem;color:#5E86A0;line-height:1.5}',
 '.st-done{flex:0 0 24px;width:24px;height:24px;border-radius:50%;background:#4FBB70;color:#fff;display:grid;place-items:center;font-size:.8rem;font-weight:800}',
 '.st-art{border-radius:20px;overflow:hidden;background:#D6EDFF;border:2px solid #CFE8F8;box-shadow:0 4px 12px rgba(30,110,160,.12);margin:0 0 14px}',
-'.st-art img{display:block;width:100%;height:auto}',
+'.st-art{position:relative;min-height:120px}',
+'.st-art img{display:block;width:100%;height:auto;opacity:0;transition:opacity .25s ease}',
+'.st-art img.is-ready{opacity:1}',
+'.st-spin{position:absolute;top:50%;left:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:4px solid rgba(44,110,143,.18);border-top-color:#E23B3B;animation:stspin .8s linear infinite}',
+'@keyframes stspin{to{transform:rotate(360deg)}}',
 '.st-text{margin:0;font-size:1.12rem;line-height:2.05;color:#1E4055;font-weight:700;letter-spacing:.1px}',
 '.st-dots{display:flex;gap:6px;justify-content:center;margin:14px 0 4px}',
 '.st-dots i{width:9px;height:9px;border-radius:50%;background:rgba(30,110,160,.22)}',
@@ -335,7 +374,7 @@ function toast(msg) {
   clearTimeout(t._t);
   t._t = setTimeout(function () { t.classList.remove('on'); }, 2200);
 }
-function artOf(key) { return '<div class="st-art"><img src="art/' + key + '.webp" alt="" width="800" height="450"></div>'; }
+function artOf(key) { return '<div class="st-art"><span class="st-spin" aria-hidden="true"></span><img src="art/' + key + '.webp" alt="" width="800" height="450" decoding="async"></div>'; }
 function thumbOf(key) { return '<div class="st-thumb"><img src="art/' + key + '.webp" alt="" loading="lazy"></div>'; }
 function starsNow() { return typeof prog !== 'undefined' ? toAr(prog.stars) : '٠'; }
 
@@ -542,7 +581,25 @@ function renderPage() {
       '</div>';
     window.scrollTo(0, 0);
     try { var nx = new Image(); nx.src = 'art/' + s.id + '-' + (i + 2) + '.webp'; } catch (e) {}
-    if (autoRead) readCurrent();
+    var img = host.querySelector('.st-art img');
+    var startedScene = false;
+    function beginScene() {
+      if (startedScene) return;
+      startedScene = true;
+      if (autoRead) readCurrent();
+    }
+    if (img) {
+      img.addEventListener('load', function () { img.classList.add('is-ready'); }, { once: true });
+      img.addEventListener('error', function () {}, { once: true });
+    }
+    if (cur.page === 0) {
+      beginScene();
+      setTimeout(function () { if (img) img.classList.add('is-ready'); }, 2500);
+    } else if (img && !(img.complete && img.naturalWidth)) {
+      setTimeout(function () { beginScene(); }, 1800);
+    } else {
+      beginScene();
+    }
     return;
   }
 
@@ -574,7 +631,7 @@ function openStory(id) {
   for (var i = 0; i < STORIES.length; i++) if (STORIES[i].id === id) s = STORIES[i];
   if (!s) return;
   cur = { story: s, page: 0, answered: false };
-  autoRead = false;
+  autoRead = true;
   stopAudio();
   show('story');
   renderPage();
