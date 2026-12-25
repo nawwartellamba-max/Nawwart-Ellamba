@@ -1,4 +1,4 @@
-const CACHE = 'super-omar-v11';
+const CACHE = 'super-omar-v12';
 const ASSETS = [
   './',
   './index.html',
