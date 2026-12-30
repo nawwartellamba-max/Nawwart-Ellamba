@@ -706,7 +706,8 @@
       wrappedQ.__nl = true;
       window.quizHtml = wrappedQ;
     }
-    loadSDK().catch(function () {});
+    /* الـSDK بيتحمّل بعد ما الصفحة تهدى - مش على أول فتحة (كان بينزّل ~٢٥٠ كيلو من جوجل كل مرة) */
+    setTimeout(function () { loadSDK().catch(function () {}); }, 2500);
     window.addEventListener('online', function () { flushQueue(); saveFinishedQuizzes(); });
   }
 

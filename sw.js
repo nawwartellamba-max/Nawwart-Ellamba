@@ -4,10 +4,10 @@
    - التثبيت بيحفظ الملفات الأساسية بس؛ ملفات الصفوف بتتحفظ أول ما تُفتح.
    لأي حد بيعدّل الموقع: لو غيّرت ملف JS ومحتاج التغيير يوصل فورًا لكل الناس،
    غيّر رقم V تحت - ده بيمسح الكاش القديم مرة واحدة. */
-var V = 'nl-v14';
+var V = 'nl-v15';
 var SHELL = [
   './', 'index.html', 'style.css', 'manifest.webmanifest', 'icon.svg', 'nl-bulb-logo.png', 'downloads.json',
-  's01.js', 's27.js', 's28.js', 'lazy.js', 's29.js?v=2', 'g4n.js', 'nl-students.js?v=3', 's30.js', 'speed-link.js'
+  's01.js', 's27.js', 's28.js', 'lazy.js?v=2', 's29.js?v=2', 'g4n.js', 'nl-students.js?v=3', 's30.js', 'speed-link.js'
 ];
 
 self.addEventListener('install', function (e) {
@@ -49,7 +49,7 @@ self.addEventListener('fetch', function (e) {
     return;
   }
 
-  e.respondWith(caches.match(r, { ignoreSearch: true }).then(function (hit) {
+  e.respondWith(caches.match(r).then(function (hit) {
     var net = fetch(r).then(function (res) { return put(r, res); }).catch(function () { return hit || Response.error(); });
     return hit || net;
   }));

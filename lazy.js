@@ -1,10 +1,10 @@
-/* تحميل الصفوف عند الحاجة - نوّرت اللمبة
-   كل صف بملفات بينزّل أول ما الطالب يفتحه، ومفيش صف بيتحمّل قبل كده.
-   بعد ما الرئيسية تظهر بنحمّل باقي الصفوف في الخلفية صف ورا صف،
-   عشان الضغط على أي صف تاني يبقى فوري. لو الطالب ضغط قبل ما التحميل يخلص،
-   بنستناه ونكمّل لوحدنا - من غير ما الطالب يحس بحاجة.
-   ترتيب الملفات جوه كل صف هو نفس ترتيبها القديم في index.html بالظبط،
-   لأن ملفات الموقع بتزوّد على بعضها (كل ملف بيلف اللي قبله). */
+/* تحميل الصفوف عند الحاجة - نوّرت اللمبة (نسخة ٢)
+   إيه اللي اتغيّر عن النسخة القديمة:
+   - مفيش تنزيل لكل الصفوف السبعة في الخلفية بعد فتح الموقع (ده كان بيحمّل ~٣ ميجا
+     ويبطّئ/يعلّق التطبيق على الموبايل). دلوقتي بنحمّل صف واحد بس: آخر صف فتحه الطالب.
+   - التحميل بقى متوازي (٦ ملفات مع بعض) بدل ملف ورا ملف، والترتيب زي ما هو.
+   - شاشة تحميل واضحة بدل تعتيم الصفحة، وبترجع تختفي أول ما الصف يخلص.
+   - بنتجاهل التحميل في الخلفية لو النت بطيء أو الطالب مفعّل توفير البيانات. */
 (function () {
  var G = {
    g4: ['s02.js','s03.js','s04.js','s05.js','s06.js','s07.js','s08.js','s09.js','s10.js',
@@ -33,10 +33,9 @@
  /* صف محتاج صف تاني قبل منه (عربي خامسة بيزوّد على إنجليزي خامسة) */
  var DEPS = { ar5: ['g5'] };
 
- /* ترتيب التحميل في الخلفية */
- var ORDER = ['g4', 'g5', 'ar5', 'g6', 'p1', 'p2', 'p3'];
-
- var loaded = {}, done = {}, pending = {}, quizReady = 0;
+ var PAR = 6;                 /* عدد الملفات اللي بتتحمّل مع بعض */
+ var IDLE_MS = 3000;          /* نستنى الصفحة تهدى شوية قبل تحميل الخلفية */
+ var loaded = {}, done = {}, pending = {}, quizReady = 0, booting = 0;
 
  function loadFile(src) {
   return new Promise(function (res) {
@@ -44,7 +43,7 @@
    loaded[src] = 1;
    var s = document.createElement('script');
    s.src = src;
-   s.async = false;
+   s.async = false;           /* async=false معناها: التنفيذ بترتيب الإضافة */
    s.onload = s.onerror = function () { res(); };
    document.head.appendChild(s);
   });
@@ -58,11 +57,19 @@
    var chain = Promise.resolve();
    deps.forEach(function (d) { chain = chain.then(function () { return loadGroup(d); }); });
    chain.then(function () {
-    var files = G[name] || [], i = 0;
-    (function next() {
-     if (i >= files.length) { done[name] = 1; after(name); res(); return; }
-     loadFile(files[i++]).then(function () { setTimeout(next, 20); });
-    })();
+    var files = G[name] || [], total = files.length, i = 0, running = 0, finished = 0;
+    if (!total) { done[name] = 1; after(name); res(); return; }
+    function pump() {
+     while (running < PAR && i < total) {
+      running++;
+      loadFile(files[i++]).then(function () {
+       running--; finished++;
+       if (finished >= total) { done[name] = 1; after(name); res(); }
+       else pump();
+      });
+     }
+    }
+    pump();
    });
   });
   return pending[name];
@@ -77,18 +84,26 @@
  function needFor(v) {
   v = String(v || '');
   var ar = window.lang === 'ar';
-  if (v === 'home' || v === 'primary' || v === 'prep') {
-   if (v === 'primary') return ar ? ['g4', 'g5', 'ar5', 'g6'] : ['g4', 'g5', 'g6'];
-   if (v === 'prep') return ['p1', 'p2', 'p3'];
-   return [];
-  }
-  if (/^c\d/.test(v) || v === 'quiz' || v === 'wind' || v === 'force' || v === 'rubber' || v === 'soil' || v === 'g4') return ['g4'];
-  if (/^f\d/.test(v) || v === 'g5') return ar ? ['g5', 'ar5'] : ['g5'];
-  if (/^g6/.test(v)) return ['g6'];
-  if (/^p1/.test(v)) return ['p1'];
-  if (/^p2/.test(v)) return ['p2'];
-  if (/^p3/.test(v)) return ['p3'];
-  return [];
+  if (v === 'home') return [];
+  if (v === 'primary') return ar ? ['g4', 'g5', 'ar5', 'g6'] : ['g4', 'g5', 'g6'];
+  if (v === 'prep') return ['p1', 'p2', 'p3'];
+  var g = groupOf(v);
+  if (!g) return [];
+  if (g === 'g5' && ar) return ['g5', 'ar5'];
+  return [g];
+ }
+
+ /* الشاشة دي بتاعة أنهي صف */
+ function groupOf(v) {
+  v = String(v || '');
+  if (v === 'g4' || /^c\d/.test(v) || v === 'quiz' || v === 'wind' || v === 'force' ||
+      v === 'rubber' || v === 'soil') return 'g4';
+  if (v === 'g5' || /^f\d/.test(v)) return 'g5';
+  if (v === 'g6' || /^g6/.test(v)) return 'g6';
+  if (/^p1/.test(v)) return 'p1';
+  if (/^p2/.test(v)) return 'p2';
+  if (/^p3/.test(v)) return 'p3';
+  return null;
  }
 
  /* حاجات بتتعمل مرة واحدة بعد ما الصف يخلص تحميله */
@@ -116,45 +131,79 @@
   } catch (e) { }
  }
 
- /* الشاشة: لو الصف مش محمّل، بنحمّله الأول وبعدين نرسم - من غير ما الطالب يحس بحاجة */
+ /* ستايل شاشة التحميل - جوه الملف ده عشان مفيش ملف تاني يتلمس */
+ function injectLoaderCSS() {
+  if (document.getElementById('nl-load-css')) return;
+  var st = document.createElement('style');
+  st.id = 'nl-load-css';
+  st.textContent = '.nlload{display:flex;align-items:center;justify-content:center;gap:12px;padding:64px 16px;' +
+   'font:inherit;font-weight:700;color:#251f21;opacity:.85}' +
+   '.nlspin{width:26px;height:26px;border-radius:50%;border:4px solid #d8f3ef;border-top-color:#19b5a5;' +
+   'animation:nlspin .8s linear infinite;display:inline-block}' +
+   '@keyframes nlspin{to{transform:rotate(360deg)}}';
+  document.head.appendChild(st);
+ }
+
+ function showLoader() {
+  var app = document.getElementById('app');
+  if (!app || app.querySelector('.nlload')) return;
+  var ar = window.lang === 'ar';
+  app.innerHTML = '<div class="nlload"><span class="nlspin"></span><span>' +
+   (ar ? 'لحظة… بنحمّل الدروس' : 'One moment… loading') + '</span></div>';
+ }
+
+ /* الشاشة: لو الصف مش محمّل، بنحمّله الأول وبعدين نرسم */
  var base = window.render;
  if (typeof base === 'function') {
   window.render = function () {
    var need = needFor(window.view);
    if (need.length && !allDone(need)) {
-    var app = document.getElementById('app');
-    var t = setTimeout(function () { if (app) app.style.opacity = '0.6'; }, 150);
+    injectLoaderCSS();
+    if (!booting) {
+     booting = 1;
+     showLoader();
+    }
     Promise.all(need.map(loadGroup)).then(function () {
-     clearTimeout(t);
-     if (app) app.style.opacity = '';
+     booting = 0;
      if (typeof window.render === 'function') window.render();
     });
     return;
    }
-   return base.apply(this, arguments);
+   booting = 0;
+   var r = base.apply(this, arguments);
+   rememberGrade();
+   return r;
   };
  }
+ /* عشان شاشة التحميل متفضلش عالقة لو حصل خطأ */
+ addEventListener('error', function () { booting = 0; });
 
- /* التحميل في الخلفية بعد ما الرئيسية تظهر */
+ /* بنفتكر آخر صف فتحه الطالب عشان نحمّله في الخلفية */
+ function rememberGrade() {
+  var g = groupOf(window.view);
+  if (!g) return;
+  try { localStorage.setItem('nl-last-grade', g); } catch (e) {}
+ }
+
+ /* التحميل في الخلفية: صف واحد بس - آخر صف فتحه الطالب (أو رابعة أول مرة) */
  function prefetch() {
   var c = navigator.connection;
-  if (c && (c.saveData || c.effectiveType === 'slow-2g' || c.effectiveType === '2g')) return;
-  var order = ORDER.slice();
-  if (window.lang !== 'ar') order = order.filter(function (n) { return n !== 'ar5'; });
-  (function next() {
-   var name = order.shift();
-   if (!name) return;
-   loadGroup(name).then(function () { setTimeout(next, 300); });
-  })();
+  if (c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || ''))) return;
+  if (navigator.deviceMemory && navigator.deviceMemory <= 2) return;
+  if (window.view && window.view !== 'home') return;   /* الطالب بدأ يتنقّل - منزحمهوش */
+  var last = null;
+  try { last = localStorage.getItem('nl-last-grade'); } catch (e) {}
+  var name = (last && G[last]) ? last : 'g4';
+  loadGroup(name);
  }
 
  function start() {
   var go = function () {
-   if ('requestIdleCallback' in window) requestIdleCallback(prefetch, { timeout: 1500 });
-   else setTimeout(prefetch, 600);
+   if ('requestIdleCallback' in window) requestIdleCallback(prefetch, { timeout: IDLE_MS });
+   else setTimeout(prefetch, IDLE_MS);
   };
-  if (document.readyState === 'complete') go();
-  else addEventListener('load', function () { setTimeout(go, 300); });
+  if (document.readyState === 'complete') setTimeout(go, IDLE_MS);
+  else addEventListener('load', function () { setTimeout(go, IDLE_MS); });
  }
  start();
 })();
