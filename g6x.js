@@ -1,5 +1,6 @@
 /* أسئلة إضافية — الفصل الأول: شروط الاحتراق */
 (function () {
+  if (window.__g6xDone) return; window.__g6xDone = 1;
   var U = window.G6UNITS;
   function add(id, arr) {
     for (var i = 0; i < U.length; i++) for (var j = 0; j < U[i].l.length; j++) if (U[i].l[j].id === id) { U[i].l[j].q = U[i].l[j].q.concat(arr); return; }
