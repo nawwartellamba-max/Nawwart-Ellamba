@@ -1,14 +1,14 @@
-/* تحديث 2026-12-31: إصلاح أداء الموقع (تحميل الصفوف عند الحاجة) — كاش nl-v15 */
+/* تحديث 2027-01-02: توزيع مكان الإجابة الصح في أسئلة رابعة إنجليزي + منع تكرار تحميل بنك أسئلة سادسة — كاش nl-v16 */
 /* نوّرت اللمبة - service worker
    - index.html: من الشبكة الأول (عشان أي تحديث يوصل فورًا)، ومن الكاش لو مفيش نت.
    - باقي الملفات (JS/CSS/صور): من الكاش فورًا، وبنحدّثها في الخلفية.
    - التثبيت بيحفظ الملفات الأساسية بس؛ ملفات الصفوف بتتحفظ أول ما تُفتح.
    لأي حد بيعدّل الموقع: لو غيّرت ملف JS ومحتاج التغيير يوصل فورًا لكل الناس،
    غيّر رقم V تحت - ده بيمسح الكاش القديم مرة واحدة. */
-var V = 'nl-v15';
+var V = 'nl-v16';
 var SHELL = [
   './', 'index.html', 'style.css', 'manifest.webmanifest', 'icon.svg', 'nl-bulb-logo.png', 'downloads.json',
-  's01.js', 's27.js', 's28.js', 'lazy.js?v=2', 's29.js?v=2', 'g4n.js', 'nl-students.js?v=3', 's30.js', 'speed-link.js'
+  's01.js', 's27.js', 's28.js', 'lazy.js?v=2', 's29.js?v=2', 'g4n.js', 'nl-students.js?v=3', 's30.js', 'nl-qbalance.js?v=1', 'speed-link.js'
 ];
 
 self.addEventListener('install', function (e) {

@@ -10,6 +10,7 @@
 <script defer src="g4n.js"></script>
 <script defer src="nl-students.js?v=3"></script>
 <script defer src="s30.js"></script>
+<script defer src="nl-qbalance.js?v=1"></script>
 <script defer src="speed-link.js"></script>
 <!-- باقي الصفوف مش هنا: lazy.js بيحمّلها عند الحاجة -->
 <script>if('serviceWorker' in navigator){var nlHad=!!navigator.serviceWorker.controller,nlDone=0;addEventListener('load',function(){navigator.serviceWorker.register('sw.js').then(function(r){function nudge(w){try{w&&w.postMessage({type:'SKIP_WAITING'})}catch(e){}}nudge(r.waiting);r.addEventListener('updatefound',function(){var w=r.installing;if(!w)return;w.addEventListener('statechange',function(){if(w.state==='installed')nudge(w)})})}).catch(function(){});});navigator.serviceWorker.addEventListener('controllerchange',function(){if(nlDone||!nlHad)return;nlDone=1;location.reload()})}</script>

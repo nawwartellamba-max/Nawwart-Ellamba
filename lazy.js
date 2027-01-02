@@ -24,7 +24,7 @@
       'ar5d28.js','ar5d29.js','ar5d30.js','ar5d31.js','ar5d32.js','ar5d33.js','ar5d34.js',
       'ar5d35.js','ar5d36.js','ar5d37.js','ar5d38.js','ar5d39.js','ar5d40.js','ar5q.js'],
    g6: ['g6.js','g6c1.js','g6c2.js','g6c3.js','g6c4.js','g6c5.js','g6c6.js','g6c7.js','g6c8.js',
-      'g6c9.js','g6c10.js','g6x.js'],
+      'g6c9.js','g6c10.js'],
    p1: ['p1.js','p1c1.js?v=4','p1c2.js?v=4','p1c3.js?v=4','p1c4.js?v=4','p1x.js'],
    p2: ['p2.js','p2c1.js?v=2','p2c2.js?v=2','p2c3.js?v=2','p2c4.js?v=2','p2x.js'],
    p3: ['p3.js?v=4','p3c1.js?v=4','p3c2.js?v=4','p3c3.js?v=4','p3c4.js?v=4','p3x.js']
